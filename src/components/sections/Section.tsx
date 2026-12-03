@@ -14,6 +14,8 @@ export interface SectionProps {
   tone?: keyof typeof tones;
   /** Класи на внутрішній контейнер 1296 px (розкладка вмісту секції). */
   className?: string;
+  /** Декоративний шар на всю ширину секції (зірочки тощо), під вмістом. Сам він має бути `aria-hidden`. */
+  decor?: ReactNode;
   children: ReactNode;
 }
 
@@ -21,10 +23,15 @@ export interface SectionProps {
  * Обгортка секції головної: фон на всю ширину екрана, бічні поля й відступи зверху і знизу,
  * а вміст — у контейнері `max-w-page` по центру.
  */
-export function Section({ id, labelledBy, tone = "canvas", className, children }: SectionProps) {
+export function Section({ id, labelledBy, tone = "canvas", className, decor, children }: SectionProps) {
   return (
-    <section id={id} aria-labelledby={labelledBy} className={`${tones[tone]} ${pageGutters} ${sectionSpacing}`}>
-      <div className={[pageContainer, className].filter(Boolean).join(" ")}>{children}</div>
+    <section
+      id={id}
+      aria-labelledby={labelledBy}
+      className={`${decor ? "relative" : ""} ${tones[tone]} ${pageGutters} ${sectionSpacing}`}
+    >
+      {decor}
+      <div className={[pageContainer, decor ? "relative" : "", className].filter(Boolean).join(" ")}>{children}</div>
     </section>
   );
 }

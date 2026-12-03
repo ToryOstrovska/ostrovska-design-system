@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3" height="3" viewBox="0 0 3 3">
+<!-- Піксельна зірка-плюсик (3×3 пікселі) для декоративного фону.
+     Колір не заданий: заливку дає <svg> у коді (fill-current від text-*). -->
+<path id="star" d="M1 0h1v1h1v1H2v1H1V2H0V1h1z"/>
+</svg>
