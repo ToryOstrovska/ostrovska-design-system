@@ -32,7 +32,7 @@
 | `danger` | текст помилки й межа поля в стані помилки (`text-danger`, `border-danger`) |
 | `action` | заливка основної кнопки (`bg-action`), текст на ній — `canvas` |
 
-**Темна тема.** У `@theme` — значення світлої теми. Темна вмикається атрибутом `data-theme="dark"` на `<html>`: селектор `[data-theme="dark"]` у `globals.css` перевизначає ті самі `--color-*`. Класи лишаються ті самі (`bg-canvas`, `text-ink`), `dark:` не потрібен. Елемент із `data-theme="light"` лишається світлим і в темній темі (так зроблено поляроїд). Перемикач — у Navigation; збережений вибір (або тему системи) ставить скрипт у `<head>` layout (`app/theme.ts`, `themeScript`), `app/ThemeRestore.tsx` повторює це після dev-перемонтування Strict Mode.
+**Темна тема.** У `@theme` — значення світлої теми. Темна вмикається атрибутом `data-theme="dark"` на `<html>`: селектор `[data-theme="dark"]` у `globals.css` перевизначає ті самі `--color-*`. Класи лишаються ті самі (`bg-canvas`, `text-ink`), `dark:` не потрібен. Елемент із `data-theme="light"` лишається світлим і в темній темі (так зроблено поляроїд і бульбашку «Привіт» у hero). Перемикач — у Navigation; збережений вибір (або тему системи) ставить скрипт у `<head>` layout (`app/theme.ts`, `themeScript`), `app/ThemeRestore.tsx` повторює це після dev-перемонтування Strict Mode.
 
 Прозорість токена дозволена для станів: `hover:bg-action/85`, `hover:bg-ink/5`.
 

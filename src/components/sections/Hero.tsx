@@ -107,8 +107,9 @@ export function Hero() {
       <div className="relative flex shrink-0 flex-col items-start lg:w-80 xl:w-112">
         <StarLayer items={gapStars} className="hidden xl:block" />
         {/* Бульбашка праворуч над фото; до lg лишається в межах поляроїда (на 375 не виходить
-            за край екрана). З lg — від лівого краю колонки, як у макеті: 112 (1024), 152 (1440). */}
-        <div className="relative z-10 mr-6 ml-auto flex flex-col items-start md:mr-3 lg:mr-0 lg:ml-28 xl:ml-38">
+            за край екрана). З lg — від лівого краю колонки, як у макеті: 112 (1024), 152 (1440).
+            Завжди світла, як поляроїд і як у макеті: data-theme="light" — світлий острівець із globals.css. */}
+        <div data-theme="light" className="relative z-10 mr-6 ml-auto flex flex-col items-start md:mr-3 lg:mr-0 lg:ml-28 xl:ml-38">
           <p className="rounded-card border-2 border-ink bg-surface px-4 py-3 font-hand text-hand whitespace-pre-line text-ink lg:px-3 lg:py-2 lg:text-lead lg:font-bold xl:px-4 xl:py-3 xl:text-hand">
             {"Привіт! Я Вікторія,\nрада, що ви тут"}
           </p>
