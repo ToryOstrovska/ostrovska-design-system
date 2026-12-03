@@ -62,7 +62,16 @@
   /* ---------- Розкладка сторінки ---------- */
   /* Лише для сторінок, не для компонентів. */
   --container-page: 1296px; /* ширина контенту: max-w-page */
-  --spacing-section: 80px; /* відстань між секціями: py-section, gap-section */
+
+  /* Відступ секції зверху і знизу: 48 (375) / 64 (md, 768) / 80 (lg, 1024 і 1440). */
+  --spacing-section-mobile: 48px; /* py-section-mobile */
+  --spacing-section-tablet: 64px; /* md:py-section-tablet */
+  --spacing-section: 80px; /* lg:py-section, gap-section */
+
+  /* Бічні поля сторінки: 16 (375) / 32 (md, 768) / 72 (lg, 1024 і 1440). */
+  --spacing-gutter-mobile: 16px; /* px-gutter-mobile */
+  --spacing-gutter-tablet: 32px; /* md:px-gutter-tablet */
+  --spacing-gutter: 72px; /* lg:px-gutter */
 }
 
 /* Шрифти: змінні --font-onest, --font-dela-gothic, --font-caveat задає next/font (app/fonts.ts). */

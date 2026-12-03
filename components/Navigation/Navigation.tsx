@@ -1,39 +1,30 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import logo from "@/assets/logo-fox.svg";
 import { THEME_KEY } from "@/app/theme";
 
-export type NavigationItemId = "cases" | "about" | "contacts";
-export type NavigationLanguage = "ua" | "en" | "de";
+export type NavigationItemId = "services" | "about" | "process" | "contact";
 
 export interface NavigationItem {
   id: NavigationItemId;
   label: string;
   href: string;
+  /** Лише в мобільному меню (до `lg`), у рядку на широкому екрані не показується. */
+  mobileOnly?: boolean;
 }
 
-/** Пункти меню сайту. Поки це якорі на секції головної сторінки. */
+/** Пункти меню: якорі на секції головної сторінки. «Як я працюю» — лише в мобільному меню. */
 export const navigationItems: NavigationItem[] = [
-  { id: "cases", label: "Кейси", href: "#cases" },
+  { id: "services", label: "Послуги", href: "#services" },
   { id: "about", label: "Про мене", href: "#about" },
-  { id: "contacts", label: "Контакти", href: "#contacts" },
-];
-
-const languages: { code: NavigationLanguage; label: string; name: string; lang: string }[] = [
-  { code: "ua", label: "UA", name: "Українська", lang: "uk" },
-  { code: "en", label: "EN", name: "English", lang: "en" },
-  { code: "de", label: "DE", name: "Deutsch", lang: "de" },
+  { id: "process", label: "Як я працюю", href: "#process", mobileOnly: true },
+  { id: "contact", label: "Контакти", href: "#contact" },
 ];
 
 export interface NavigationProps {
-  /** Активний пункт меню (сторінка чи секція, де зараз людина). Без значення — жоден. */
+  /** Активний пункт меню (секція, де зараз людина). Без значення — жоден. */
   current?: NavigationItemId;
-  /** Поточна мова сайту. За замовчуванням `ua`. */
-  language?: NavigationLanguage;
-  /** Викликається, коли людина обирає іншу мову. */
-  onLanguageChange?: (language: NavigationLanguage) => void;
   /** Додаткові класи на `<header>`. */
   className?: string;
 }
@@ -114,50 +105,15 @@ function SunIcon() {
   );
 }
 
-// ---------- Мова ----------
-
-function LanguageSwitch({
-  language,
-  onLanguageChange,
-}: {
-  language: NavigationLanguage;
-  onLanguageChange?: (language: NavigationLanguage) => void;
-}) {
-  return (
-    <ul className="flex items-center gap-3" aria-label="Мова сайту">
-      {languages.map((item) => {
-        const isCurrent = item.code === language;
-        return (
-          <li key={item.code}>
-            <button
-              type="button"
-              lang={item.lang}
-              aria-label={item.name}
-              aria-current={isCurrent ? "true" : undefined}
-              onClick={() => onLanguageChange?.(item.code)}
-              // Зона натискання не менше 24 × 24 (min-h-6 min-w-6).
-              className={`flex min-h-6 min-w-6 cursor-pointer items-center justify-center rounded-control text-small ${
-                isCurrent ? "font-semibold text-accent" : "text-ink-muted hover:text-ink"
-              } ${focusRing}`}
-            >
-              {item.label}
-            </button>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
 // ---------- Навігація ----------
 
 /**
- * Шапка сайту з головним меню: логотип (посилання на головну), пункти меню, перемикач мови
- * і перемикач теми. На вузькому екрані меню згортається в кнопку-бургер; відкрите меню
+ * Шапка сайту з головним меню: логотип (посилання на початок сторінки), пункти меню
+ * і перемикач теми. `<header id="nav">` — одна шапка на сторінку. На вузькому екрані меню згортається в кнопку-бургер; відкрите меню
  * показується поверх контенту і закривається клавішею Escape, кліком поза ним або вибором пункту.
  * Будується лише з токенів `@theme`.
  */
-export function Navigation({ current, language = "ua", onLanguageChange, className }: NavigationProps) {
+export function Navigation({ current, className }: NavigationProps) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const headerRef = useRef<HTMLElement>(null);
@@ -190,14 +146,16 @@ export function Navigation({ current, language = "ua", onLanguageChange, classNa
 
   return (
     <header
+      id="nav"
       ref={headerRef}
       className={["relative flex items-center justify-between gap-4 bg-canvas lg:gap-6 pr-4 lg:pr-8", className]
         .filter(Boolean)
         .join(" ")}
     >
-      <Link
-        href="/"
-        aria-label="Вікторія Островська — на головну"
+      {/* Лисичка й імʼя ведуть на початок сторінки: якір на саму шапку, вона стоїть угорі. */}
+      <a
+        href="#nav"
+        aria-label="Вікторія Островська — на початок сторінки"
         className={`group flex min-w-0 items-center gap-3 lg:gap-6 ${focusRing}`}
       >
         {/* Логотип з assets через <use>: плита бере колір через currentColor від text-ink
@@ -212,26 +170,25 @@ export function Navigation({ current, language = "ua", onLanguageChange, classNa
           <use href={`${logo.src}#logo`} />
         </svg>
         <span className="font-hand text-lead font-bold whitespace-nowrap text-ink decoration-2 underline-offset-8 group-hover:underline lg:text-hand">Вікторія Островська</span>
-      </Link>
+      </a>
 
       <nav aria-label="Головне меню" className="flex items-center gap-3 lg:gap-8">
         {/* Широкий екран: пункти в рядок. */}
         <ul className="hidden items-center gap-8 lg:flex">
-          {navigationItems.map((item) => (
-            <li key={item.id}>
-              <a
-                href={item.href}
-                aria-current={item.id === current ? "page" : undefined}
-                className={`${itemBase} ${itemState(item.id === current)}`}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
+          {navigationItems
+            .filter((item) => !item.mobileOnly)
+            .map((item) => (
+              <li key={item.id}>
+                <a
+                  href={item.href}
+                  aria-current={item.id === current ? "page" : undefined}
+                  className={`${itemBase} ${itemState(item.id === current)}`}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
         </ul>
-        <div className="hidden lg:block">
-          <LanguageSwitch language={language} onLanguageChange={onLanguageChange} />
-        </div>
 
         <ThemeSwitch />
 
@@ -271,9 +228,6 @@ export function Navigation({ current, language = "ua", onLanguageChange, classNa
               </li>
             ))}
           </ul>
-          <div className="px-4 pt-4">
-            <LanguageSwitch language={language} onLanguageChange={onLanguageChange} />
-          </div>
         </div>
       </nav>
     </header>

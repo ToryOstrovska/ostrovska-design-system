@@ -56,9 +56,23 @@
 ## Відступи, радіуси й пропорції
 
 - **Відступи:** окремих токенів немає, лише кроки 8, 12, 16, 24, 32 px — у класах `2`, `3`, `4`, `6`, `8` (`p-4`, `gap-6`, `px-8`).
-- **Розкладка сторінки** (лише на сторінках, не в компонентах): `max-w-page` (1296px), `section` (80px: `py-section`, `gap-section`).
+- **Розкладка сторінки** (лише на сторінках, не в компонентах):
+  - ширина контенту `max-w-page` (1296 px);
+  - відступ секції зверху і знизу: `py-section-mobile` (48) → `md:py-section-tablet` (64) → `lg:py-section` (80);
+  - бічні поля: `px-gutter-mobile` (16) → `md:px-gutter-tablet` (32) → `lg:px-gutter` (72).
 - **Радіуси — лише два** (`--radius-*: initial`): `rounded-control` (999px: кнопки, перемикач, чипи, поля форми, бургер), `rounded-card` (24px: картки, бульбашка). Поляроїд — без радіуса.
 - **Пропорції:** `aspect-cover` (16/9, обкладинка кейсу), `aspect-portrait` (7/8, фото в поляроїді).
+
+## Ширини
+
+| Макет | Префікс Tailwind |
+| --- | --- |
+| 375 | без префікса |
+| 768 | `md:` |
+| 1024 | `lg:` |
+| 1440 | `xl:` (у Tailwind вмикається з 1280 px, не перевизначаємо) |
+
+`sm:` і `2xl:` не використовуємо.
 
 ## Компоненти
 
@@ -71,14 +85,16 @@
   Стани: hover — `border-ink`; focus — контур `accent` 2 px з відступом 2 px; помилка (`error` + `errorMessage`) — `border-danger`, під полем іконка й текст `danger`, `aria-invalid="true"`, `aria-describedby`, `aria-live="polite"`; disabled — атрибут `disabled`, `bg-canvas`, пунктирна межа й текст `ink-muted`.
 - **WorkCard** — [components/WorkCard/WorkCard.tsx](components/WorkCard/WorkCard.tsx). `<article>`: обкладинка (`aspect-cover`, `next/image` з `fill`, обовʼязковий `coverAlt`), назва (`text-heading font-display`, `h3` або `h2` через `headingLevel`), опис (`text-body text-ink-muted line-clamp-2`). `bg-surface`, рамка 1 px `line`, `rounded-card`, `p-6`, `gap-6`, `gap-4`. Одне посилання на назві, його `::after` на всю картку.
   Стани: hover — `border-ink-muted`, назва підкреслена; focus — контур `accent` 2 px з відступом 2 px навколо картки.
-- **Navigation** — [components/Navigation/Navigation.tsx](components/Navigation/Navigation.tsx). `<header>`: логотип (`assets/logo-fox.svg` через `<svg><use href="…#logo">`, плита `fill="currentColor"` від `text-ink`; імʼя `font-hand`, `text-lead` / `lg:text-hand`) — посилання на головну з `aria-label="Вікторія Островська — на головну"`; `<nav aria-label="Головне меню">`: Кейси, Про мене, Контакти (`#cases`, `#about`, `#contacts`), мова UA / EN / DE, перемикач теми. Пропси: `current`, `language`, `onLanguageChange`.
-  Пункт: `text-button text-ink`; hover — підкреслення; активний — `text-accent` + підкреслення, `aria-current="page"`; focus — контур `accent`. Мова: поточна `text-small font-semibold text-accent` з `aria-current="true"`, інші `text-small text-ink-muted`, зона від 24×24. Тема — `button role="switch" aria-checked aria-label="Темна тема"`, змінює `data-theme` і `localStorage` (ключ `theme`), без анімації.
+- **Navigation** — [components/Navigation/Navigation.tsx](components/Navigation/Navigation.tsx). `<header>`: логотип (`assets/logo-fox.svg` через `<svg><use href="…#logo">`, плита `fill="currentColor"` від `text-ink`; імʼя `font-hand`, `text-lead` / `lg:text-hand`) — посилання на початок сторінки (`href="#nav"`, `<header id="nav">`) з `aria-label="Вікторія Островська — на початок сторінки"`; `<nav aria-label="Головне меню">`: Послуги, Про мене, Контакти (`#services`, `#about`, `#contact`), у мобільному меню ще «Як я працюю» (`#process`); перемикач теми. Пропси: `current`, `className`.
+  Пункт: `text-button text-ink`; hover — підкреслення; активний — `text-accent` + підкреслення, `aria-current="page"`; focus — контур `accent`. Тема — `button role="switch" aria-checked aria-label="Темна тема"`, змінює `data-theme` і `localStorage` (ключ `theme`), без анімації.
   До `lg` — бургер 44×44 (`aria-expanded`, `aria-controls`, межа `ink-muted`, `rounded-control`); панель `surface` поверх контенту (`absolute`), пункти по 48 px; закривається Escape, кліком поза нею або вибором пункту, фокус повертається на бургер.
 
 ## Правила
 
 - **Тільки токени.** Кольори, розміри тексту, радіуси й пропорції беруться лише з `@theme`. Класів, яких там немає (`text-white`, `bg-black`, `text-gray-500`, `rounded-lg`, `text-xl`), не використовуй.
-- **Відступи в компонентах** — тільки кроки 8, 12, 16, 24, 32 px (числа `2`, `3`, `4`, `6`, `8` у класах). Токени розкладки (`max-w-page`, `py-section`) — тільки на сторінках.
+- **Відступи в компонентах** — тільки кроки 8, 12, 16, 24, 32 px (числа `2`, `3`, `4`, `6`, `8` у класах).
+- **Токени розкладки — лише на сторінках** (`app/page.tsx` і секції сторінки в `src/components/sections/`): `max-w-page`, `py-section-*`, `px-gutter-*`. Всередині компонентів системи (`components/`) їх не використовуй.
+- **Ширини** — лише без префікса, `md:`, `lg:`, `xl:` (див. «Ширини»); `sm:` і `2xl:` не використовуй.
 - **Без довільних значень** у квадратних дужках: `p-[13px]`, `h-[150px]`, `text-[#...]` заборонені.
 - **Нових кольорів не додавай.** Потрібен новий — спитай мене й спершу онови `docs/tokens-draft.md`.
 - **Кольори ілюстрацій маскота не токенізуються.** Лисичка в SVG (`assets/logo-fox.svg` тощо) має власні кольори пікселів; токени — лише для інтерфейсу (плита логотипа — `currentColor`).

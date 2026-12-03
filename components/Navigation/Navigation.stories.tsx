@@ -19,17 +19,20 @@ const meta = {
   argTypes: {
     current: {
       control: "select",
-      options: [undefined, "cases", "about", "contacts"],
-      labels: { undefined: "жоден", cases: "Кейси", about: "Про мене", contacts: "Контакти" },
+      options: [undefined, "services", "about", "process", "contact"],
+      labels: {
+        undefined: "жоден",
+        services: "Послуги",
+        about: "Про мене",
+        process: "Як я працюю (лише в мобільному меню)",
+        contact: "Контакти",
+      },
       description: "Активний пункт меню",
     },
-    language: { control: "select", options: ["ua", "en", "de"], description: "Поточна мова" },
-    onLanguageChange: { action: "language change", table: { disable: true } },
     className: { table: { disable: true } },
   },
   args: {
-    current: "cases",
-    language: "ua",
+    current: "services",
   },
 } satisfies Meta<typeof Navigation>;
 

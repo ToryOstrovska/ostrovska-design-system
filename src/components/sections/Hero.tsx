@@ -3,6 +3,7 @@
 import { Button } from "@/components/Button/Button";
 import bubbleTail from "@/assets/bubble-tail.svg";
 import chevronDown from "@/assets/icon-chevron-down.svg";
+import { sectionSpacing } from "./layout";
 
 /**
  * Перший екран головної: підпис, позиціонування, лід, дві кнопки
@@ -14,26 +15,28 @@ import chevronDown from "@/assets/icon-chevron-down.svg";
 export function Hero() {
   return (
     <section
+      id="hero"
       aria-labelledby="hero-title"
-      className="flex flex-col items-center gap-8 pt-6 pb-8 lg:flex-row lg:justify-center lg:gap-section"
+      className={`flex flex-col items-center gap-8 lg:flex-row lg:justify-center lg:gap-section ${sectionSpacing}`}
     >
       {/* Текст */}
       <div className="flex w-full min-w-0 flex-col items-start gap-6 lg:max-w-155">
         <p className="text-small font-medium uppercase text-accent">UX/UI дизайнерка · Німеччина</p>
-        {/* До sm — text-heading: «e‑commerce-» у text-display (382 px) ширше за екран 375 px. */}
-        <h1 id="hero-title" className="font-display text-heading text-ink sm:text-display">
+        {/* До md — text-heading: «e‑commerce-» у text-display (382 px) ширше за екран 375 px. */}
+        <h1 id="hero-title" className="font-display text-heading text-ink md:text-display">
           Проєктую сайти й застосунки для e‑commerce-команд
         </h1>
         <p className="text-lead text-ink-muted">Щоб покупець не кинув кошик на півдорозі.</p>
 
         <div className="flex flex-wrap items-start gap-3 pt-4">
-          <Button size="lg" href="#cases">
-            Дивитись кейси
+          <Button size="lg" href="#contact">
+            Обговорити проєкт
             <svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true" className="size-4 shrink-0">
               <use href={`${chevronDown.src}#icon`} />
             </svg>
           </Button>
-          <Button size="lg" variant="secondary" disabled disabledHint="CV додам незабаром">
+          {/* Ghost-кнопка: другорядна дія для рекрутера. download — щоб next/link не відкривав PDF як сторінку. */}
+          <Button size="lg" variant="secondary" href="/Viktoriia-Ostrovska-CV.pdf" download>
             Завантажити CV
           </Button>
         </div>
@@ -44,7 +47,7 @@ export function Hero() {
         {/* Бульбашка: зсунута праворуч і трохи виходить за поляроїд; хвостик вказує на фото. */}
         <div className="relative z-10 -mr-8 ml-auto flex flex-col items-start">
           <p className="rounded-card border-2 border-ink bg-surface px-4 py-3 font-hand text-hand whitespace-pre-line text-ink">
-            {"Привіт! Я Вікторія,\nрада, що ти тут"}
+            {"Привіт! Я Вікторія,\nрада, що ви тут"}
           </p>
           {/* viewBox починається з y=10, а overflow="visible" дає смужці y 8–10 намалюватись
               над SVG, поверх нижньої межі бульбашки: перекриття без відʼємного відступу. */}
