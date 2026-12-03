@@ -3,7 +3,7 @@
 import { Button } from "@/components/Button/Button";
 import bubbleTail from "@/assets/bubble-tail.svg";
 import chevronDown from "@/assets/icon-chevron-down.svg";
-import { sectionSpacing } from "./layout";
+import { Section } from "./Section";
 
 /**
  * Перший екран головної: підпис, позиціонування, лід, дві кнопки
@@ -14,11 +14,7 @@ import { sectionSpacing } from "./layout";
  */
 export function Hero() {
   return (
-    <section
-      id="hero"
-      aria-labelledby="hero-title"
-      className={`flex flex-col items-center gap-8 lg:flex-row lg:justify-center lg:gap-section ${sectionSpacing}`}
-    >
+    <Section id="hero" labelledBy="hero-title" className="flex flex-col items-center gap-8 lg:flex-row lg:justify-center lg:gap-section">
       {/* Текст */}
       <div className="flex w-full min-w-0 flex-col items-start gap-6 lg:max-w-155">
         <p className="text-small font-medium uppercase text-accent">UX/UI дизайнерка · Німеччина</p>
@@ -72,6 +68,6 @@ export function Hero() {
           <figcaption className="font-hand text-hand text-ink">це я :)</figcaption>
         </figure>
       </div>
-    </section>
+    </Section>
   );
 }

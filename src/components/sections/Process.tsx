@@ -1,12 +1,10 @@
-import { sectionHeading, sectionSpacing } from "./layout";
+import { Section, SectionHeading } from "./Section";
 
 /** Секція «Як я працюю»: поки лише заголовок. Картки етапів — далі. */
 export function Process() {
   return (
-    <section id="process" aria-labelledby="process-title" className={sectionSpacing}>
-      <h2 id="process-title" className={sectionHeading}>
-        Як я працюю
-      </h2>
-    </section>
+    <Section id="process" labelledBy="process-title" tone="surface">
+      <SectionHeading id="process-title">Як я працюю</SectionHeading>
+    </Section>
   );
 }

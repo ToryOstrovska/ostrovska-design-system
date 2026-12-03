@@ -1,12 +1,10 @@
-import { sectionHeading, sectionSpacing } from "./layout";
+import { Section, SectionHeading } from "./Section";
 
 /** Секція «Про мене»: поки лише заголовок. Фото й тексти — далі. */
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className={sectionSpacing}>
-      <h2 id="about-title" className={sectionHeading}>
-        Про мене
-      </h2>
-    </section>
+    <Section id="about" labelledBy="about-title" tone="surface">
+      <SectionHeading id="about-title">Про мене</SectionHeading>
+    </Section>
   );
 }

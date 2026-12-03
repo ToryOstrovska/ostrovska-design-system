@@ -1,12 +1,10 @@
-import { sectionHeading, sectionSpacing } from "./layout";
+import { Section, SectionHeading } from "./Section";
 
 /** Секція заявки: поки лише заголовок. Форма — далі. */
 export function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className={sectionSpacing}>
-      <h2 id="contact-title" className={sectionHeading}>
-        Розкажіть про свій проєкт
-      </h2>
-    </section>
+    <Section id="contact" labelledBy="contact-title">
+      <SectionHeading id="contact-title">Розкажіть про свій проєкт</SectionHeading>
+    </Section>
   );
 }

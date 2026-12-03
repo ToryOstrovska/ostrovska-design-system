@@ -13,5 +13,3 @@ export const pageContainer = "mx-auto w-full max-w-page";
 /** Відступ секції зверху і знизу: 48 / 64 / 80. */
 export const sectionSpacing = "py-section-mobile md:py-section-tablet lg:py-section";
 
-/** Заголовок секції. */
-export const sectionHeading = "font-display text-heading text-ink";

@@ -5,21 +5,18 @@ import { Footer } from "@/src/components/sections/Footer";
 import { Hero } from "@/src/components/sections/Hero";
 import { Process } from "@/src/components/sections/Process";
 import { Services } from "@/src/components/sections/Services";
-import { pageContainer, pageGutters } from "@/src/components/sections/layout";
 
-/** Головна: секції в порядку з docs/homepage.md — nav, hero, services, about, process, contact, footer. */
+/** Головна (кожна секція сама дає фон на всю ширину й контейнер 1296 px): секції в порядку з docs/homepage.md — nav, hero, services, about, process, contact, footer. */
 export default function Home() {
   return (
     <>
       <Navigation />
-      <main className={pageGutters}>
-        <div className={pageContainer}>
-          <Hero />
-          <Services />
-          <About />
-          <Process />
-          <Contact />
-        </div>
+      <main>
+        <Hero />
+        <Services />
+        <About />
+        <Process />
+        <Contact />
       </main>
       <Footer />
     </>
