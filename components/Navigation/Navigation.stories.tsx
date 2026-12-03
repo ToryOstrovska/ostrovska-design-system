@@ -4,7 +4,17 @@ import { Navigation } from "./Navigation";
 const meta = {
   title: "Components/Navigation",
   component: Navigation,
-  parameters: { layout: "fullscreen" },
+  // Вигляд на 375 (без імені, логотип 76) і 768 (з іменем, логотип 80) — через Viewport у тулбарі.
+  parameters: {
+    layout: "fullscreen",
+    docs: {
+      description: {
+        component:
+          "Шапка: логотип-лисичка (76 px на 375, 80 px з md), імʼя з md, меню з lg, перемикач теми, бургер до lg. " +
+          "Ширину перевіряй кнопкою Viewport у тулбарі.",
+      },
+    },
+  },
   // Під шапкою — текст-заглушка сторінки: видно, що відкрите меню лягає поверх нього, а не зсуває вниз.
   decorators: [
     (Story) => (

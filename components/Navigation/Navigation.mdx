@@ -31,10 +31,10 @@ import * as NavigationStories from "./Navigation.stories";
   Картинка — `assets/logo-fox.svg`, підключена через `<svg><use href="…#logo">` з `aria-hidden`:
   плита й піксельний край мають `fill="currentColor"` і беруть колір від класу `text-ink` на
   обгортці (у темній темі плита кремова), кольори лисички задані в самому SVG.
-  Імʼя — `font-hand`, `text-hand` від `lg`. **Виняток:** на вузькому екрані імʼя
-  `font-hand text-lead font-bold` — `text-hand` (24) не вміщується поруч із перемикачем і бургером,
-  а `text-lead` не задає жирності, тому `font-bold` дописано вручну. При наведенні імʼя
-  підкреслюється (`group-hover:underline`, товщина 2, відступ 8).
+  **Розміри з макета:** логотип заввишки 76 (`h-19`, 375: плита на всю висоту шапки), з `md` — 80 (`h-20`).
+  Імʼя — `font-hand text-hand`, показується з `md` (768 і ширше); на 375 імені немає, як у макеті,
+  а назву посилання дає `aria-label`. При наведенні імʼя підкреслюється (`group-hover:underline`,
+  товщина 2, відступ 8).
 - `<nav aria-label="Головне меню">` зі списком пунктів і перемикачем теми.
 - Перемикач теми: кнопка `role="switch"` з `aria-checked` і `aria-label="Темна тема"`. Лише читає
   поточний `data-theme` з `<html>` і по кліку змінює його та запамʼятовує вибір у `localStorage`
@@ -69,7 +69,7 @@ import * as NavigationStories from "./Navigation.stories";
 
 - Кольори: `canvas`, `surface`, `ink` (текст і плита логотипа), `ink-muted`, `accent`, `line`
   (нижня лінія панелі).
-- Текст: `text-button` (пункти), `text-lead` / `text-hand` з `font-hand` (імʼя).
+- Текст: `text-button` (пункти), `text-hand` з `font-hand` (імʼя, з `md`).
 - Радіус: `rounded-control` (перемикач теми, контур фокусу пунктів, бургер).
 - Відступи: кроки 3, 4, 6, 8.
 

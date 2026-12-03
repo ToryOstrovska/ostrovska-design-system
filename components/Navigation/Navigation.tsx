@@ -156,20 +156,22 @@ export function Navigation({ current, className }: NavigationProps) {
       <a
         href="#nav"
         aria-label="Вікторія Островська — на початок сторінки"
-        className={`group flex min-w-0 items-center gap-3 lg:gap-6 ${focusRing}`}
+        className={`group flex min-w-0 items-center gap-3 md:gap-6 ${focusRing}`}
       >
         {/* Логотип з assets через <use>: плита бере колір через currentColor від text-ink
-            (у темній темі стає кремовою), кольори лисички задані в самому SVG. */}
+            (у темній темі стає кремовою), кольори лисички задані в самому SVG.
+            Висота як у макеті: 76 (375, плита на всю висоту шапки) → 80 (з md). */}
         <svg
           viewBox="0 0 128 80"
           width="128"
           height="80"
           aria-hidden="true"
-          className="h-10 w-auto shrink-0 text-ink lg:h-20"
+          className="h-19 w-auto shrink-0 text-ink md:h-20"
         >
           <use href={`${logo.src}#logo`} />
         </svg>
-        <span className="font-hand text-lead font-bold whitespace-nowrap text-ink decoration-2 underline-offset-8 group-hover:underline lg:text-hand">Вікторія Островська</span>
+        {/* До md імені немає (макет 375): лишається лисичка, а назву посилання дає aria-label. */}
+        <span className="hidden font-hand text-hand whitespace-nowrap text-ink decoration-2 underline-offset-8 group-hover:underline md:inline">Вікторія Островська</span>
       </a>
 
       <nav aria-label="Головне меню" className="flex items-center gap-3 lg:gap-8">

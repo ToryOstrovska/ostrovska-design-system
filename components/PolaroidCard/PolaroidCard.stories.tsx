@@ -1,0 +1,51 @@
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import foxSticker from "@/src/assets/fox-sticker-hi.png";
+import heroPhoto from "@/src/assets/hero.jpg";
+import { PolaroidCard } from "./PolaroidCard";
+
+const meta = {
+  title: "Components/PolaroidCard",
+  component: PolaroidCard,
+  argTypes: {
+    photo: { control: false, description: "Фото на лицьовому боці (імпорт з src/assets/)" },
+    photoAlt: { control: "text", description: "Опис фото для скрінрідера" },
+    caption: { control: "text", description: "Рукописний підпис під фото" },
+    sticker: { control: false, description: "Стікер на зворотному боці (PNG з прозорим фоном)" },
+    stickerAlt: { control: "text", description: "Опис стікера для скрінрідера" },
+    backCaption: { control: "text", description: "Підпис на зворотному боці (необовʼязковий)" },
+    defaultFlipped: { control: "boolean", description: "Почати зі зворотного боку (стікер)" },
+    sizes: { control: false },
+    preload: { control: false },
+    className: { control: false },
+  },
+  args: {
+    photo: heroPhoto,
+    photoAlt: "Вікторія Островська",
+    caption: "це я :)",
+    sticker: foxSticker,
+    stickerAlt: "Лисичка — мій маскот, малюнок Тоші",
+    defaultFlipped: false,
+    sizes: "236px",
+    className: "w-67",
+  },
+  // Картка стоїть на фоні з крапками, як у першому екрані головної.
+  decorators: [
+    (Story) => (
+      <div className="flex justify-center bg-dots p-8">
+        <Story />
+      </div>
+    ),
+  ],
+} satisfies Meta<typeof PolaroidCard>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+/**
+ * Одна історія на обидва боки: лицьовий — фото, зворотний — стікер-лисичка Тоші.
+ * Бік перемикає значок у правому нижньому куті або `defaultFlipped` у Controls
+ * (`key` перемальовує картку, бо `defaultFlipped` діє лише на старті).
+ */
+export const Playground: Story = {
+  render: (args) => <PolaroidCard key={String(args.defaultFlipped)} {...args} />,
+};

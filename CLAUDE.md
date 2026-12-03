@@ -32,9 +32,11 @@
 | `danger` | текст помилки й межа поля в стані помилки (`text-danger`, `border-danger`) |
 | `action` | заливка основної кнопки (`bg-action`), текст на ній — `canvas` |
 
-**Темна тема.** У `@theme` — значення світлої теми. Темна вмикається атрибутом `data-theme="dark"` на `<html>`: селектор `[data-theme="dark"]` у `globals.css` перевизначає ті самі `--color-*`. Класи лишаються ті самі (`bg-canvas`, `text-ink`), `dark:` не потрібен. Перемикач — у Navigation; збережений вибір (або тему системи) ставить скрипт у `<head>` layout (`app/theme.ts`, `themeScript`), `app/ThemeRestore.tsx` повторює це після dev-перемонтування Strict Mode.
+**Темна тема.** У `@theme` — значення світлої теми. Темна вмикається атрибутом `data-theme="dark"` на `<html>`: селектор `[data-theme="dark"]` у `globals.css` перевизначає ті самі `--color-*`. Класи лишаються ті самі (`bg-canvas`, `text-ink`), `dark:` не потрібен. Елемент із `data-theme="light"` лишається світлим і в темній темі (так зроблено поляроїд). Перемикач — у Navigation; збережений вибір (або тему системи) ставить скрипт у `<head>` layout (`app/theme.ts`, `themeScript`), `app/ThemeRestore.tsx` повторює це після dev-перемонтування Strict Mode.
 
 Прозорість токена дозволена для станів: `hover:bg-action/85`, `hover:bg-ink/5`.
+
+**Фон із крапками** — утиліта `bg-dots` (у `globals.css`, лише з токенів: крапка — `ink-muted`, змішаний із `canvas`). Для секцій hero і contact: `tone="dots"` у `Section`.
 
 ## Типографіка
 
@@ -46,6 +48,7 @@
 | `text-body` | 16 / 24 | — |
 | `text-lead` | 20 / 30 | — |
 | `text-heading` | 28 / 36 | `font-display` |
+| `text-heading-sm` | 26 / 32 | `font-display` (заголовок hero на 375) |
 | `text-display` | 48 / 60 | `font-display` |
 | `text-button` | 16 / 20, жирність 600 | — |
 | `text-small` | 14 / 20 | — |
@@ -85,9 +88,11 @@
   Стани: hover — `border-ink`; focus — контур `accent` 2 px з відступом 2 px; помилка (`error` + `errorMessage`) — `border-danger`, під полем іконка й текст `danger`, `aria-invalid="true"`, `aria-describedby`, `aria-live="polite"`; disabled — атрибут `disabled`, `bg-canvas`, пунктирна межа й текст `ink-muted`.
 - **WorkCard** — [components/WorkCard/WorkCard.tsx](components/WorkCard/WorkCard.tsx). `<article>`: обкладинка (`aspect-cover`, `next/image` з `fill`, обовʼязковий `coverAlt`), назва (`text-heading font-display`, `h3` або `h2` через `headingLevel`), опис (`text-body text-ink-muted line-clamp-2`). `bg-surface`, рамка 1 px `line`, `rounded-card`, `p-6`, `gap-6`, `gap-4`. Одне посилання на назві, його `::after` на всю картку.
   Стани: hover — `border-ink-muted`, назва підкреслена; focus — контур `accent` 2 px з відступом 2 px навколо картки.
-- **Navigation** — [components/Navigation/Navigation.tsx](components/Navigation/Navigation.tsx). `<header>`: логотип (`assets/logo-fox.svg` через `<svg><use href="…#logo">`, плита `fill="currentColor"` від `text-ink`; імʼя `font-hand`, `text-lead` / `lg:text-hand`) — посилання на початок сторінки (`href="#nav"`, `<header id="nav">`) з `aria-label="Вікторія Островська — на початок сторінки"`; `<nav aria-label="Головне меню">`: Послуги, Про мене, Контакти (`#services`, `#about`, `#contact`), у мобільному меню ще «Як я працюю» (`#process`); перемикач теми. Пропси: `current`, `className`.
+- **Navigation** — [components/Navigation/Navigation.tsx](components/Navigation/Navigation.tsx). `<header>`: логотип (`assets/logo-fox.svg` через `<svg><use href="…#logo">`, плита `fill="currentColor"` від `text-ink`, висота `h-19` (76) → `md:h-20`; імʼя `font-hand text-hand` лише з `md`, на 375 його немає) — посилання на початок сторінки (`href="#nav"`, `<header id="nav">`) з `aria-label="Вікторія Островська — на початок сторінки"`; `<nav aria-label="Головне меню">`: Послуги, Про мене, Контакти (`#services`, `#about`, `#contact`), у мобільному меню ще «Як я працюю» (`#process`); перемикач теми. Пропси: `current`, `className`.
   Пункт: `text-button text-ink`; hover — підкреслення; активний — `text-accent` + підкреслення, `aria-current="page"`; focus — контур `accent`. Тема — `button role="switch" aria-checked aria-label="Темна тема"`, змінює `data-theme` і `localStorage` (ключ `theme`), без анімації.
   До `lg` — бургер 44×44 (`aria-expanded`, `aria-controls`, межа `ink-muted`, `rounded-control`); панель `surface` поверх контенту (`absolute`), пункти по 48 px; закривається Escape, кліком поза нею або вибором пункту, фокус повертається на бургер.
+- **PolaroidCard** — [components/PolaroidCard/PolaroidCard.tsx](components/PolaroidCard/PolaroidCard.tsx). Поляроїд, що перевертається: лицьовий бік — фото (`photo`, `photoAlt`, `caption`), зворотний — стікер (`sticker`, `stickerAlt`, `backCaption`); обидві картинки `next/image`, `aspect-portrait`. `bg-surface`, рамка 1 px `line`, без радіуса, `rotate-4`; завжди світла — `data-theme="light"` на картці (світлий острівець у `globals.css`); ширину задає `className`, поля — container query (3 / `@3xs:` 4).
+  Кнопка «перевернути» (`assets/icon-flip.svg`, `size-5`, зона 24×24) в правому нижньому куті, одна на обидва боки: `aria-label` «Показати маскота» / «Показати фото» (без `aria-pressed`); значок `ink-muted`, hover — `ink` + `bg-ink/5`; focus — контур `accent`. Переворот `rotate-y-180` за 500 мс лише в `motion-safe:`; невидимий бік `aria-hidden`.
 
 ## Правила
 
@@ -98,11 +103,11 @@
 - **Без довільних значень** у квадратних дужках: `p-[13px]`, `h-[150px]`, `text-[#...]` заборонені.
 - **Нових кольорів не додавай.** Потрібен новий — спитай мене й спершу онови `docs/tokens-draft.md`.
 - **Кольори ілюстрацій маскота не токенізуються.** Лисичка в SVG (`assets/logo-fox.svg` тощо) має власні кольори пікселів; токени — лише для інтерфейсу (плита логотипа — `currentColor`).
-- **Готові компоненти** (Button, FormField, WorkCard, Navigation) використовуй замість нових. Посилання у вигляді кнопки — `Button` з `href`.
+- **Готові компоненти** (Button, FormField, WorkCard, InfoCard, Navigation, PolaroidCard) використовуй замість нових. Посилання у вигляді кнопки — `Button` з `href`.
 - **Стани.** Кожен інтерактивний елемент має default, hover, focus (`focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`) і disabled; поле форми — ще й помилку.
 - **Вимкнена кнопка** — через `aria-disabled` з поясненням (`disabledHint`), не атрибутом `disabled`.
 - **Іконки — лише два розміри:** `size-4` (16 px) або `size-5` (20 px). Колір — `currentColor` від тексту.
-- **Картинки** лежать у `assets/` і імпортуються (`import cover from "@/assets/…"`), не з `public/`.
+- **Картинки** (фото, стікери, обкладинки) лежать у `src/assets/` і імпортуються (`import photo from "@/src/assets/…"`), не з `public/`. SVG-іконки й декор (`icon-*.svg`, `logo-fox.svg`, зірки, хвостик бульбашки) — у `assets/` (`@/assets/…`).
 - **Темна тема** — лише через `data-theme`; `dark:` не використовуй.
 - **Storybook.** Після змін у компоненті онови його історію (`.stories.tsx`) і документацію (`.mdx`).
 

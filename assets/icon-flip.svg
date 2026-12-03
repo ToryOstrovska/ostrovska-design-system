@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+<!-- Значок «перевернути» з макета (Картка-поляроїд · фото ↔ маскот). Колір — currentColor від кнопки. -->
+<g id="icon" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round">
+<path d="M16.667 10a6.667 6.667 0 1 1-2.167-4.917"/>
+<path d="M16.667 3.333V7.5H12.5"/>
+</g>
+</svg>

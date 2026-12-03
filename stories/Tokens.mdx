@@ -34,7 +34,7 @@ import { Meta, ColorPalette, ColorItem, Typeset } from "@storybook/addon-docs/bl
 
 <Typeset
   fontFamily="var(--font-display)"
-  fontSizes={["var(--text-heading)", "var(--text-display)"]}
+  fontSizes={["var(--text-heading-sm)", "var(--text-heading)", "var(--text-display)"]}
   sampleText="Кейси й проєкти"
 />
 
@@ -53,6 +53,7 @@ import { Meta, ColorPalette, ColorItem, Typeset } from "@storybook/addon-docs/bl
 
 <div className="sb-unstyled bg-canvas text-ink rounded-card border border-line p-6 flex flex-col gap-4">
   <p className="text-display font-display">text-display · Кейси</p>
+  <p className="text-heading-sm font-display">text-heading-sm · Заголовок hero на 375</p>
   <p className="text-heading font-display">text-heading · Про мене</p>
   <p className="text-lead">text-lead · Вступний абзац сторінки</p>
   <p className="text-body">text-body · Основний текст абзацу, який читають найчастіше</p>
@@ -60,6 +61,14 @@ import { Meta, ColorPalette, ColorItem, Typeset } from "@storybook/addon-docs/bl
   <p className="text-caption text-ink-muted">text-caption · Підпис до картинки</p>
   <p className="text-button">text-button · Написати мені</p>
   <p className="text-hand font-hand">text-hand · рукописний підпис</p>
+</div>
+
+## Фон із крапками
+
+Утиліта `bg-dots` (hero, contact): `canvas` із квадратними крапками; колір крапки — `ink-muted`, змішаний із `canvas`. Нового кольору немає, у темній темі крапки перемикаються самі.
+
+<div className="sb-unstyled bg-dots text-ink rounded-card border border-line p-8">
+  <p className="text-small">bg-dots · фон секції на всю ширину</p>
 </div>
 
 ## Радіуси

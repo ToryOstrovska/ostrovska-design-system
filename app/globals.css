@@ -35,6 +35,9 @@
   --text-heading: 1.75rem; /* 28, разом із font-display */
   --text-heading--line-height: 2.25rem; /* 36 */
 
+  --text-heading-sm: 1.625rem; /* 26, разом із font-display: заголовок hero на 375 */
+  --text-heading-sm--line-height: 2rem; /* 32 */
+
   --text-display: 3rem; /* 48, разом із font-display */
   --text-display--line-height: 3.75rem; /* 60 */
 
@@ -98,6 +101,36 @@
   --color-ink-muted: #c9bfae;
   --color-danger: #f07c84;
   --color-action: #f0894a;
+}
+
+/* Світлий острівець: елемент із data-theme="light" лишається світлим і в темній темі
+   (поляроїд, як у макеті). Значення — ті самі, що в @theme вище; міняєш там — міняй і тут. */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --color-canvas: #fbf6ec;
+  --color-surface: #ffffff;
+  --color-line: #ede5d6;
+  --color-accent: #b04f1a;
+  --color-ink: #1e1b16;
+  --color-ink-muted: #5e574c;
+  --color-danger: #b0244a;
+  --color-action: #1e1b16;
+}
+
+/* Фон із крапками (макет: «Фон · крапки»): квадратні крапки 4×4 px у клітинці 32×32 px,
+   по центру клітинки. Лише з токенів: колір крапки — ink-muted, змішаний із canvas на 20 %,
+   тож у темній темі крапки самі стають світлішими за фон. Нових кольорів немає.
+   Як це малюється: верхній шар — смуги canvas скрізь, крім рядків 14–18 px;
+   під ним — вертикальна смужка крапкового кольору в стовпчиках 14–18 px.
+   Крапка видно лише там, де вони перетинаються. Клас: bg-dots (hero, contact). */
+@utility bg-dots {
+  --dots-color: color-mix(in oklab, var(--color-ink-muted) 20%, var(--color-canvas));
+  background-color: var(--color-canvas);
+  background-image:
+    linear-gradient(to bottom, var(--color-canvas) 14px, transparent 14px 18px, var(--color-canvas) 18px),
+    linear-gradient(to right, transparent 14px, var(--dots-color) 14px 18px, transparent 18px);
+  background-size: 32px 32px;
 }
 
 @layer base {

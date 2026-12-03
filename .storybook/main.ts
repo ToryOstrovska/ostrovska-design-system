@@ -16,6 +16,12 @@ const config: StorybookConfig = {
   // тому додаємо Tailwind окремим плагіном.
   viteFinal: async (config) => {
     config.plugins = [...(config.plugins ?? []), tailwindcss()];
+    // Маленькі SVG Vite вбудовує як data:-адресу, а <svg><use href="…#icon"> такої не відкриває
+    // (браузер блокує). Тому SVG завжди лишаються окремими файлами, решта — як за замовчуванням.
+    config.build = {
+      ...config.build,
+      assetsInlineLimit: (filePath) => (filePath.endsWith(".svg") ? false : undefined),
+    };
     return config;
   },
 };
