@@ -107,7 +107,7 @@
 - **Стани.** Кожен інтерактивний елемент має default, hover, focus (`focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`) і disabled; поле форми — ще й помилку.
 - **Вимкнена кнопка** — через `aria-disabled` з поясненням (`disabledHint`), не атрибутом `disabled`.
 - **Іконки — лише два розміри:** `size-4` (16 px) або `size-5` (20 px). Колір — `currentColor` від тексту.
-- **Картинки** (фото, стікери, обкладинки) лежать у `src/assets/` і імпортуються (`import photo from "@/src/assets/…"`), не з `public/`. SVG-іконки й декор (`icon-*.svg`, `logo-fox.svg`, зірки, хвостик бульбашки) — у `assets/` (`@/assets/…`).
+- **Картинки** (фото, стікери, обкладинки) лежать у `src/assets/` і імпортуються (`import photo from "@/src/assets/…"`), не з `public/`. SVG-іконки й декор (`icon-*.svg`, `logo-fox.svg`, зірки, хвостик бульбашки) — у `assets/` (`@/assets/…`). Тобто фото й растрові картинки — у `src/assets/` (через `next/image`), а SVG-іконки й піксельна графіка для `<use>` — у `assets/`.
 - **Темна тема** — лише через `data-theme`; `dark:` не використовуй.
 - **Storybook.** Після змін у компоненті онови його історію (`.stories.tsx`) і документацію (`.mdx`).
 
