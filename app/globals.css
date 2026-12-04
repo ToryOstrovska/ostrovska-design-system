@@ -140,3 +140,8 @@
     color: var(--color-ink);
   }
 }
+
+/* Ховає смугу прокрутки, прокрутка лишається (стрічка карток у process: її гортають пальцем, тачпадом і кнопками). */
+@utility scrollbar-none {
+  scrollbar-width: none;
+}
