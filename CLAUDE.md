@@ -64,7 +64,7 @@
   - відступ секції зверху і знизу: `py-section-mobile` (48) → `md:py-section-tablet` (64) → `lg:py-section` (80);
   - бічні поля: `px-gutter-mobile` (16) → `md:px-gutter-tablet` (32) → `lg:px-gutter` (72).
 - **Радіуси — лише два** (`--radius-*: initial`): `rounded-control` (999px: кнопки, перемикач, чипи, поля форми, бургер), `rounded-card` (24px: картки, бульбашка). Поляроїд — без радіуса.
-- **Пропорції:** `aspect-cover` (16/9, обкладинка кейсу), `aspect-portrait` (7/8, фото в поляроїді).
+- **Пропорції:** `aspect-cover` (16/9, обкладинка кейсу), `aspect-portrait` (7/8, фото в поляроїді), `aspect-photo` (5/6, фото в «Про мене»).
 
 ## Ширини
 
