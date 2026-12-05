@@ -109,7 +109,7 @@ function SunIcon() {
 
 /**
  * Шапка сайту з головним меню: логотип (посилання на початок сторінки), пункти меню
- * і перемикач теми. `<header id="nav">` — одна шапка на сторінку. На вузькому екрані меню згортається в кнопку-бургер; відкрите меню
+ * і перемикач теми. `<header id="nav">` — одна шапка на сторінку, закріплена вгорі (`sticky top-0`). На вузькому екрані меню згортається в кнопку-бургер; відкрите меню
  * показується поверх контенту і закривається клавішею Escape, кліком поза ним або вибором пункту.
  * Будується лише з токенів `@theme`.
  */
@@ -148,13 +148,16 @@ export function Navigation({ current, className }: NavigationProps) {
     <header
       id="nav"
       ref={headerRef}
-      className={["relative flex items-center justify-between gap-4 bg-canvas lg:gap-6 pr-4 lg:pr-8", className]
+      className={["sticky top-0 z-20 flex items-center justify-between gap-4 bg-canvas lg:gap-6 pr-4 lg:pr-8", className]
         .filter(Boolean)
         .join(" ")}
     >
-      {/* Лисичка й імʼя ведуть на початок сторінки: якір на саму шапку, вона стоїть угорі. */}
+      {/* Шапка закріплена (sticky top-0) на всіх ширинах, фон canvas — контент під нею не просвічує.
+          Висота 76 (до md) / 80 (з md) — від логотипа; на неї ж відступають секції (scroll-mt) у Section.
+          Лисичка й імʼя ведуть на початок сторінки: href="#top" (за HTML без елемента id="top" — прокрутка
+          на самий верх). Якір на саму шапку (#nav) тепер не працює: закріплена шапка вже «на місці». */}
       <a
-        href="#nav"
+        href="#top"
         aria-label="Вікторія Островська — на початок сторінки"
         className={`group flex min-w-0 items-center gap-3 md:gap-6 ${focusRing}`}
       >

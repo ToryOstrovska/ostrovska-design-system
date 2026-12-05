@@ -133,6 +133,17 @@ export function Button(props: ButtonProps) {
           {children}
         </a>
       );
+    } else if (href.startsWith("#") || (anchorRest.download !== undefined && anchorRest.download !== false)) {
+      // Звичайний <a> без prefetch, вигляд той самий:
+      // - файл для завантаження (download, напр. PDF): next/link підвантажив би його як сторінку
+      //   (запит ?_rsc=… і 404 у консолі);
+      // - якір на цій сторінці (#contact): next/link не прокручує, якщо роутер уже «на» цьому якорі,
+      //   а людина тим часом пішла звичайним посиланням деінде. Браузер прокручує щоразу (плавно — з globals.css).
+      control = (
+        <a {...anchorRest} href={href} onClick={onClick} aria-describedby={describedBy} className={classes}>
+          {children}
+        </a>
+      );
     } else {
       control = (
         <Link {...anchorRest} href={href} onClick={onClick} aria-describedby={describedBy} className={classes}>

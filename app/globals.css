@@ -141,6 +141,25 @@
     background-color: var(--color-canvas);
     color: var(--color-ink);
   }
+
+  /* Шапка закріплена (sticky) і має висоту 76 (до md) / 80 (з md) — як логотип h-19 / md:h-20.
+     Елемент у фокусі (Tab, Shift+Tab) не ховається під нею: прокрутка до нього лишає зверху висоту шапки.
+     Для секцій-якорів те саме дають класи scroll-mt-19 md:scroll-mt-20 у Section. */
+  :where(a[href], button, input, textarea, select, summary, [tabindex]) {
+    scroll-margin-top: calc(var(--spacing) * 19);
+  }
+  @media (width >= 48rem) {
+    :where(a[href], button, input, textarea, select, summary, [tabindex]) {
+      scroll-margin-top: calc(var(--spacing) * 20);
+    }
+  }
+}
+
+/* Плавна прокрутка до якорів — лише якщо людина не просила зменшити рух. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 /* Ховає смугу прокрутки, прокрутка лишається (стрічка карток у process: її гортають пальцем, тачпадом і кнопками). */

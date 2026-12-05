@@ -23,14 +23,15 @@ export interface SectionProps {
 
 /**
  * Обгортка секції головної: фон на всю ширину екрана, бічні поля й відступи зверху і знизу,
- * а вміст — у контейнері `max-w-page` по центру.
+ * а вміст — у контейнері `max-w-page` по центру. `scroll-mt-19 md:scroll-mt-20` — відступ на висоту
+ * закріпленої шапки (76 / 80), щоб перехід за якорем не ховав заголовок секції під нею.
  */
 export function Section({ id, labelledBy, tone = "canvas", className, decor, children }: SectionProps) {
   return (
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={`${decor ? "relative" : ""} ${tones[tone]} ${pageGutters} ${sectionSpacing}`}
+      className={`${decor ? "relative" : ""} scroll-mt-19 md:scroll-mt-20 ${tones[tone]} ${pageGutters} ${sectionSpacing}`}
     >
       {decor}
       <div className={[pageContainer, decor ? "relative" : "", className].filter(Boolean).join(" ")}>{children}</div>

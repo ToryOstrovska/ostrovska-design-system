@@ -82,7 +82,7 @@ export function Hero() {
           <Button size="lg" href="#contact" className="w-full md:w-auto">
             Обговорити проєкт
           </Button>
-          {/* Ghost-кнопка: другорядна дія для рекрутера. download — щоб next/link не відкривав PDF як сторінку. */}
+          {/* Ghost-кнопка: другорядна дія для рекрутера. з download Button рендерить звичайний <a> без prefetch (не next/link). */}
           <Button size="lg" variant="secondary" href="/Viktoriia-Ostrovska-CV.pdf" download className="w-full md:w-auto">
             Завантажити CV
           </Button>
