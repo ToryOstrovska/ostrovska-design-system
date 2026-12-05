@@ -32,6 +32,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+/** Однорядкове поле: радіус `field` (12), як і в багаторядкового. */
 export const Playground: Story = {};
 
 /** Однорядкове поле з помилкою: межа danger, іконка й текст; читач екрана чує «Помилка: …». */

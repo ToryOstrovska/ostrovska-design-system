@@ -1,7 +1,7 @@
 import starPixel from "@/assets/star-pixel.svg";
 
 /**
- * Шар декоративних піксельних зірок (hero, contact). Кожен елемент `items` — класи однієї зірки:
+ * Шар декоративних піксельних зірок (hero). Кожен елемент `items` — класи однієї зірки:
  * позиція, розмір (S 6 / M 12 / L 15 px) і колір (`text-line` або `text-accent opacity-50`).
  * Шар `aria-hidden` і не ловить кліки.
  */

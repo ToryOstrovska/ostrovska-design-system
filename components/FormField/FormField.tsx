@@ -31,7 +31,7 @@ export type FormFieldInputProps = FormFieldCommonProps &
     multiline?: false;
   };
 
-/** Багаторядкове поле `<textarea>`: той самий вигляд і стани, радіус `field`, висота від 140 px. */
+/** Багаторядкове поле `<textarea>`: той самий вигляд і стани, висота від 140 px. */
 export type FormFieldTextareaProps = FormFieldCommonProps &
   Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, keyof FormFieldCommonProps> & {
     multiline: true;
@@ -42,16 +42,13 @@ export type FormFieldProps = FormFieldInputProps | FormFieldTextareaProps;
 // Межа 2, фон surface, межа ink-muted (контраст не менше 3:1). Hover без нових токенів:
 // межа темнішає до ink, як у другорядної кнопки. Фокус: контур accent 2 з відступом 2.
 const base =
-  "w-full border-2 bg-surface px-4 py-3 font-sans text-body text-ink " +
+  "w-full rounded-field border-2 bg-surface px-4 py-3 font-sans text-body text-ink " +
   "placeholder:text-ink-muted transition-colors motion-reduce:transition-none " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
-// Однорядкове — «таблетка» (control), багаторядкове — радіус field 12 (на textarea control дав би овал).
+// Радіус обох полів — field 12 (radius/field в UI-Kit).
 // Висота textarea 140 (min-h-35), як у макеті; тягнути можна лише вниз.
-const shapes = {
-  input: "rounded-control",
-  textarea: "rounded-field min-h-35 resize-y",
-};
+const textareaShape = "min-h-35 resize-y";
 
 const normalStyle = "border-ink-muted hover:border-ink";
 const errorStyle = "border-danger";
@@ -111,11 +108,9 @@ export function FormField(props: FormFieldProps) {
     "aria-invalid": showError || undefined,
     "aria-describedby":
       [describedBy, hasMessage ? errorId : null, showHint ? hintId : null].filter(Boolean).join(" ") || undefined,
-    className: [
-      base,
-      multiline ? shapes.textarea : shapes.input,
-      disabled ? disabledStyle : showError ? errorStyle : normalStyle,
-    ].join(" "),
+    className: [base, multiline ? textareaShape : null, disabled ? disabledStyle : showError ? errorStyle : normalStyle]
+      .filter(Boolean)
+      .join(" "),
   };
 
   return (

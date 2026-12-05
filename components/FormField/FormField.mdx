@@ -13,7 +13,7 @@ import * as FormFieldStories from "./FormField.stories";
 - `label` — текст підпису над полем (`text-small font-medium`). Обовʼязковий.
 - `id` — `id` поля. На нього ведуть `<label for>`, `aria-describedby` і посилання зі зведення помилок
   (`href="#id"`). Якщо не передано, створюється автоматично; у формах передавай свій.
-- `multiline` — `true` дає багаторядкове поле `<textarea>`: той самий вигляд і стани, радіус `field` (12),
+- `multiline` — `true` дає багаторядкове поле `<textarea>`: той самий вигляд і стани,
   висота від 140 px, тягнеться лише вниз. За замовчуванням `false` (`<input>`).
 - `autoComplete` — підказка браузеру для автозаповнення: `name` для імені, `email` для пошти,
   `off` для повідомлення.
@@ -48,7 +48,7 @@ import * as FormFieldStories from "./FormField.stories";
 
 - Кольори: `surface`, `canvas`, `ink`, `ink-muted`, `accent`, `danger`.
 - Текст: `text-body` (поле), `text-small font-medium` (підпис), `text-small` (помилка), шрифт `font-sans`.
-- Радіус: `rounded-control` (однорядкове), `rounded-field` (багаторядкове).
+- Радіус: `rounded-field` (12, змінна `radius/field` в UI-Kit) — і в однорядкового, і в багаторядкового поля.
 - Відступи: кроки 2, 3, 4 (між підписом, полем і помилкою — 2; усередині поля — 4 × 3).
 
 ## Коли використовувати
