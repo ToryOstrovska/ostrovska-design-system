@@ -1,0 +1,255 @@
+"use client";
+
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { Button } from "@/components/Button/Button";
+import { ErrorSummary } from "@/components/ErrorSummary/ErrorSummary";
+import { FormField } from "@/components/FormField/FormField";
+import { FormMessage } from "@/components/FormMessage/FormMessage";
+import iconArrow from "@/assets/icon-arrow-up-right.svg";
+import {
+  CONTACT_FIELDS,
+  MESSAGE_MAX_LENGTH,
+  TRAP_FIELD,
+  hasErrors,
+  isTrapFilled,
+  normalizeContact,
+  validateContact,
+  type ContactErrors,
+  type ContactValues,
+} from "@/lib/contact-form";
+import { sendContact } from "@/lib/send-contact";
+
+/** Тексти форми — з docs/homepage.md, розділ «Тексти форми» (звертання «ви»). */
+const TEXT = {
+  lead: "Опишіть задачу і терміни. Шукаєте дизайнерку в команду — теж пишіть сюди, резюме надішлю у відповідь.",
+  labels: { name: "Імʼя", email: "Ваша пошта", message: "Повідомлення" },
+  placeholders: {
+    name: "Як до вас звертатися",
+    email: "name@company.com",
+    message: "Що за продукт, що треба зробити, терміни…",
+  },
+  messageHint: `до ${MESSAGE_MAX_LENGTH} символів`,
+  submit: "Надіслати заявку",
+  sending: "Надсилаю…",
+  replyTime: "Відповім протягом двох робочих днів.",
+  privacy: "Дані з форми використаю лише для відповіді. Не любите форми? Пишіть на",
+  summaryTitle: "Перевірте форму",
+  successTitle: "Дякую, заявку отримала",
+  successText: "Відповім на вашу пошту протягом двох робочих днів.",
+  successLink: "Поки чекаєте — мої кейси на Behance",
+  failureTitle: "Заявка не надіслалась",
+  failureBefore: "Спробуйте ще раз або напишіть мені на",
+  failureAfter: ". Усе введене лишилось у формі.",
+} as const;
+
+const EMAIL = "viktoriiaostrovskade@gmail.com";
+const BEHANCE = "https://www.behance.net/viktoriiaostrovska";
+
+/** id полів: на них ведуть label for, aria-describedby і посилання зі зведення помилок. */
+const FIELD_IDS = { name: "contact-name", email: "contact-email", message: "contact-message" } as const;
+
+const linkStyle =
+  "underline hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+
+type Status = "idle" | "sending" | "success" | "error";
+type FocusTarget = "summary" | "failure" | "success";
+
+export interface ContactFormProps {
+  /**
+   * Імітувати збій сервера в заглушці `sendContact` (історія «Збій» у Storybook).
+   * На сторінці не передається. На кроці 5 разом із заглушкою зникне.
+   */
+  simulateFailure?: boolean;
+  /** Початкові значення полів (історії Storybook: заповнена форма). На сторінці не передається. */
+  defaultValues?: Partial<ContactValues>;
+}
+
+function MailLink() {
+  return (
+    <a href={`mailto:${EMAIL}`} className={linkStyle}>
+      {EMAIL}
+    </a>
+  );
+}
+
+/**
+ * Форма заявки секції contact. Перевірки — lib/contact-form.ts (той самий код повторить сервер),
+ * надсилання — заглушка lib/send-contact.ts. Помилки лише після натискання кнопки: зведення
+ * над формою (фокус на нього) і текст біля кожного поля. Введене не стирається ніколи.
+ */
+export function ContactForm({ simulateFailure = false, defaultValues }: ContactFormProps) {
+  const [values, setValues] = useState<ContactValues>({ name: "", email: "", message: "", ...defaultValues });
+  const [errors, setErrors] = useState<ContactErrors>({});
+  const [status, setStatus] = useState<Status>("idle");
+  const [focusRequest, setFocusRequest] = useState<{ target: FocusTarget; n: number } | null>(null);
+
+  // Прапорець «вже надсилаємо»: ставиться синхронно, тож друге натискання до перемальовки не пройде.
+  const sendingRef = useRef(false);
+  const summaryRef = useRef<HTMLDivElement>(null);
+  const failureRef = useRef<HTMLDivElement>(null);
+  const successRef = useRef<HTMLDivElement>(null);
+
+  // Фокус ставимо після рендеру, коли зведення чи повідомлення вже в DOM.
+  useEffect(() => {
+    if (!focusRequest) return;
+    const refs = { summary: summaryRef, failure: failureRef, success: successRef };
+    refs[focusRequest.target].current?.focus();
+  }, [focusRequest]);
+
+  function requestFocus(target: FocusTarget) {
+    setFocusRequest((previous) => ({ target, n: (previous?.n ?? 0) + 1 }));
+  }
+
+  function handleChange(event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
+    const { name, value } = event.target;
+    setValues((previous) => ({ ...previous, [name]: value }));
+  }
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (sendingRef.current) return;
+    sendingRef.current = true;
+
+    // Пастка заповнена — це бот: тихий «успіх», нічого не надсилаємо.
+    if (isTrapFilled(new FormData(event.currentTarget).get(TRAP_FIELD))) {
+      setStatus("success");
+      requestFocus("success");
+      return;
+    }
+
+    const nextErrors = validateContact(values);
+    setErrors(nextErrors);
+    if (hasErrors(nextErrors)) {
+      sendingRef.current = false;
+      setStatus("idle");
+      requestFocus("summary");
+      return;
+    }
+
+    setStatus("sending");
+    let ok = false;
+    try {
+      ok = (await sendContact(normalizeContact(values), { simulateFailure })).ok;
+    } catch {
+      ok = false;
+    }
+    sendingRef.current = false;
+    setStatus(ok ? "success" : "error");
+    requestFocus(ok ? "success" : "failure");
+  }
+
+  const summaryItems = CONTACT_FIELDS.filter((field) => errors[field]).map((field) => ({
+    fieldId: FIELD_IDS[field],
+    message: errors[field] as string,
+  }));
+
+  const card = "flex flex-col gap-6 rounded-card border border-line bg-surface p-6 md:p-8";
+
+  if (status === "success") {
+    return (
+      <div className={card}>
+        <FormMessage ref={successRef} tone="success" title={TEXT.successTitle}>
+          <p>{TEXT.successText}</p>
+          <p>
+            <a
+              href={BEHANCE}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-small font-semibold text-accent decoration-2 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              {TEXT.successLink}
+              <svg viewBox="0 0 16 16" className="size-4 shrink-0" aria-hidden="true">
+                <use href={`${iconArrow.src}#icon`} />
+              </svg>
+              <span className="sr-only"> (відкривається в новій вкладці)</span>
+            </a>
+          </p>
+        </FormMessage>
+      </div>
+    );
+  }
+
+  return (
+    <div className={card}>
+      <p className="text-body text-ink-muted">{TEXT.lead}</p>
+
+      {status === "error" ? (
+        <FormMessage ref={failureRef} tone="error" title={TEXT.failureTitle}>
+          <p>
+            {TEXT.failureBefore} <MailLink />
+            {TEXT.failureAfter}
+          </p>
+        </FormMessage>
+      ) : null}
+
+      <ErrorSummary ref={summaryRef} title={TEXT.summaryTitle} errors={summaryItems} />
+
+      <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-6">
+        <div className="grid gap-6 md:grid-cols-2 md:gap-4">
+          <FormField
+            id={FIELD_IDS.name}
+            name="name"
+            label={TEXT.labels.name}
+            placeholder={TEXT.placeholders.name}
+            autoComplete="name"
+            value={values.name}
+            onChange={handleChange}
+            error={Boolean(errors.name)}
+            errorMessage={errors.name}
+          />
+          <FormField
+            id={FIELD_IDS.email}
+            name="email"
+            type="email"
+            inputMode="email"
+            label={TEXT.labels.email}
+            placeholder={TEXT.placeholders.email}
+            autoComplete="email"
+            spellCheck={false}
+            value={values.email}
+            onChange={handleChange}
+            error={Boolean(errors.email)}
+            errorMessage={errors.email}
+          />
+        </div>
+
+        <FormField
+          multiline
+          id={FIELD_IDS.message}
+          name="message"
+          label={TEXT.labels.message}
+          placeholder={TEXT.placeholders.message}
+          autoComplete="off"
+          rows={4}
+          hint={TEXT.messageHint}
+          value={values.message}
+          onChange={handleChange}
+          error={Boolean(errors.message)}
+          errorMessage={errors.message}
+        />
+
+        {/* Пастка для ботів: людина її не бачить і не потрапляє в неї клавішею Tab. */}
+        <div aria-hidden="true" className="sr-only">
+          <label htmlFor="contact-company-site">Сайт компанії</label>
+          <input id="contact-company-site" type="text" name={TRAP_FIELD} tabIndex={-1} autoComplete="off" defaultValue="" />
+        </div>
+
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-6">
+          <Button
+            type="submit"
+            loading={status === "sending"}
+            loadingText={TEXT.sending}
+            className="w-full md:w-auto"
+          >
+            {TEXT.submit}
+          </Button>
+          <p className="text-small text-ink-muted">{TEXT.replyTime}</p>
+        </div>
+
+        <p className="text-caption text-ink-muted">
+          {TEXT.privacy} <MailLink />
+        </p>
+      </form>
+    </div>
+  );
+}

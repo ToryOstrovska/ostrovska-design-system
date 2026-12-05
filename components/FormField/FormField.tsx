@@ -1,29 +1,57 @@
 "use client";
 
-import { useId, type InputHTMLAttributes } from "react";
+import { useId, type InputHTMLAttributes, type TextareaHTMLAttributes } from "react";
 
-export interface FormFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "id"> {
+interface FormFieldCommonProps {
   /** Підпис поля. Завжди стоїть над полем і звʼязаний з ним через `<label for>`. Обовʼязковий. */
   label: string;
-  /** `id` поля. Якщо не передано, створюється автоматично. */
+  /**
+   * `id` поля. На нього ведуть `<label for>`, `aria-describedby` і посилання зі зведення помилок
+   * (`href="#id"`). Якщо не передано, створюється автоматично.
+   */
   id?: string;
   /**
    * Стан помилки: межа поля `danger`, під полем іконка й текст помилки,
    * на полі `aria-invalid="true"` і `aria-describedby` на текст помилки.
    */
   error?: boolean;
-  /** Текст помилки під полем. Показується лише разом з `error`. Пиши, що виправити: «Вкажіть email». */
+  /** Текст помилки під полем. Показується лише разом з `error`. Пиши, що виправити: «Введіть імʼя». */
   errorMessage?: string;
+  /** Рядок-підказка під полем («до 1000 символів»). Поки в полі помилка, замість підказки — текст помилки. */
+  hint?: string;
   /** Вимикає поле (атрибут `disabled`): у поле не можна ввести текст і перейти клавішею Tab. */
   disabled?: boolean;
+  /** Класи на обгортку (підпис + поле + підказка або помилка). */
+  className?: string;
 }
+
+/** Однорядкове поле `<input>`. */
+export type FormFieldInputProps = FormFieldCommonProps &
+  Omit<InputHTMLAttributes<HTMLInputElement>, keyof FormFieldCommonProps> & {
+    multiline?: false;
+  };
+
+/** Багаторядкове поле `<textarea>`: той самий вигляд і стани, радіус `field`, висота від 140 px. */
+export type FormFieldTextareaProps = FormFieldCommonProps &
+  Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, keyof FormFieldCommonProps> & {
+    multiline: true;
+  };
+
+export type FormFieldProps = FormFieldInputProps | FormFieldTextareaProps;
 
 // Межа 2, фон surface, межа ink-muted (контраст не менше 3:1). Hover без нових токенів:
 // межа темнішає до ink, як у другорядної кнопки. Фокус: контур accent 2 з відступом 2.
 const base =
-  "w-full rounded-control border-2 bg-surface px-4 py-3 font-sans text-body text-ink " +
-  "placeholder:text-ink-muted transition-colors " +
+  "w-full border-2 bg-surface px-4 py-3 font-sans text-body text-ink " +
+  "placeholder:text-ink-muted transition-colors motion-reduce:transition-none " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+
+// Однорядкове — «таблетка» (control), багаторядкове — радіус field 12 (на textarea control дав би овал).
+// Висота textarea 140 (min-h-35), як у макеті; тягнути можна лише вниз.
+const shapes = {
+  input: "rounded-control",
+  textarea: "rounded-field min-h-35 resize-y",
+};
 
 const normalStyle = "border-ink-muted hover:border-ink";
 const errorStyle = "border-danger";
@@ -50,48 +78,78 @@ function ErrorIcon() {
 }
 
 /**
- * Поле форми: однорядкове текстове поле з підписом над ним.
- * Стани default, hover, focus, заповнене, помилка й disabled. Будується лише з токенів `@theme`.
+ * Поле форми з підписом над ним: однорядкове (`<input>`) або багаторядкове (`multiline`, `<textarea>`).
+ * Стани default, hover, focus, заповнене, помилка й disabled; рядок-підказка під полем.
+ * Будується лише з токенів `@theme`.
  */
-export function FormField({
-  label,
-  id,
-  error = false,
-  errorMessage,
-  disabled = false,
-  type = "text",
-  className,
-  "aria-describedby": describedBy,
-  ...rest
-}: FormFieldProps) {
+export function FormField(props: FormFieldProps) {
   const autoId = useId();
-  const inputId = id ?? autoId;
-  const errorId = `${inputId}-error`;
+  const {
+    label,
+    id,
+    error = false,
+    errorMessage,
+    hint,
+    disabled = false,
+    className,
+    multiline,
+    "aria-describedby": describedBy,
+    ...rest
+  } = props;
+
+  const fieldId = id ?? autoId;
+  const errorId = `${fieldId}-error`;
+  const hintId = `${fieldId}-hint`;
   const showError = error && !disabled;
   const hasMessage = showError && Boolean(errorMessage);
+  // Підказку показуємо, лише поки в полі немає тексту помилки.
+  const showHint = Boolean(hint) && !hasMessage;
+
+  const fieldProps = {
+    id: fieldId,
+    disabled,
+    "aria-invalid": showError || undefined,
+    "aria-describedby":
+      [describedBy, hasMessage ? errorId : null, showHint ? hintId : null].filter(Boolean).join(" ") || undefined,
+    className: [
+      base,
+      multiline ? shapes.textarea : shapes.input,
+      disabled ? disabledStyle : showError ? errorStyle : normalStyle,
+    ].join(" "),
+  };
 
   return (
     <div className={["flex flex-col gap-2", className].filter(Boolean).join(" ")}>
-      <label htmlFor={inputId} className={["text-small font-medium", disabled ? "text-ink-muted" : "text-ink"].join(" ")}>
+      <label htmlFor={fieldId} className={["text-small font-medium", disabled ? "text-ink-muted" : "text-ink"].join(" ")}>
         {label}
       </label>
 
-      <input
-        {...rest}
-        id={inputId}
-        type={type}
-        disabled={disabled}
-        aria-invalid={showError || undefined}
-        aria-describedby={[describedBy, hasMessage ? errorId : null].filter(Boolean).join(" ") || undefined}
-        className={[base, disabled ? disabledStyle : showError ? errorStyle : normalStyle].join(" ")}
-      />
+      {multiline ? (
+        <textarea {...(rest as Omit<FormFieldTextareaProps, keyof FormFieldCommonProps | "multiline">)} {...fieldProps} />
+      ) : (
+        <input
+          type="text"
+          {...(rest as Omit<FormFieldInputProps, keyof FormFieldCommonProps | "multiline">)}
+          {...fieldProps}
+        />
+      )}
 
-      {/* Контейнер завжди в DOM: так aria-live оголошує помилку, коли вона зʼявляється. */}
+      {showHint ? (
+        <p id={hintId} className="text-small text-ink-muted">
+          {hint}
+        </p>
+      ) : null}
+
+      {/* Контейнер завжди в DOM: так aria-live оголошує помилку, коли вона зʼявляється.
+          Префікс «Помилка: » чує лише читач екрана (як у GOV.UK Error message). */}
       <p id={errorId} aria-live="polite" className="text-small text-danger empty:hidden">
         {hasMessage ? (
           <span className="flex items-center gap-2">
             <ErrorIcon />
-            <span>{errorMessage}</span>
+            <span>
+              <span className="sr-only">Помилка: </span>
+              {errorMessage}
+            </span>
           </span>
         ) : null}
       </p>

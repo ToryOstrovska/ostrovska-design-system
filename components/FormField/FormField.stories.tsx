@@ -6,26 +6,65 @@ const meta = {
   component: FormField,
   argTypes: {
     label: { control: "text", description: "Підпис над полем" },
+    multiline: { control: "boolean", description: "Багаторядкове поле (textarea)" },
     defaultValue: { control: "text", description: "Значення поля (порожнє — default, з текстом — заповнене)" },
     placeholder: { control: "text", description: "Підказка в порожньому полі" },
+    hint: { control: "text", description: "Рядок-підказка під полем (поки немає помилки)" },
     error: { control: "boolean", description: "Стан помилки" },
     errorMessage: { control: "text", description: "Текст помилки під полем" },
     disabled: { control: "boolean", description: "Вимкнене поле" },
+    autoComplete: { control: "text", description: "Автозаповнення: name, email, off" },
+    id: { control: "text", description: "id поля (для label, aria-describedby і зведення помилок)" },
   },
   args: {
-    label: "Email",
+    label: "Ваша пошта",
     defaultValue: "",
-    placeholder: "name@example.com",
+    placeholder: "name@company.com",
     error: false,
-    errorMessage: "Вкажіть email у форматі name@example.com",
+    errorMessage: "Введіть пошту у форматі name@example.com",
     disabled: false,
-    type: "email",
+    autoComplete: "email",
   },
   // key перемальовує поле, коли в Controls змінюється значення: так перемикається стан «заповнене».
-  render: (args) => <FormField key={String(args.defaultValue)} {...args} />,
+  render: (args) => <FormField key={`${String(args.defaultValue)}-${String(args.multiline)}`} {...args} />,
 } satisfies Meta<typeof FormField>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+
+/** Однорядкове поле з помилкою: межа danger, іконка й текст; читач екрана чує «Помилка: …». */
+export const WithError: Story = {
+  args: { error: true, defaultValue: "olena@" },
+};
+
+/** Багаторядкове поле (textarea) з підказкою «до 1000 символів». */
+export const Multiline: Story = {
+  args: {
+    multiline: true,
+    label: "Повідомлення",
+    placeholder: "Що за продукт, що треба зробити, терміни…",
+    hint: "до 1000 символів",
+    autoComplete: "off",
+  },
+};
+
+/** Багаторядкове поле з помилкою: підказки немає, замість неї — текст помилки. */
+export const MultilineError: Story = {
+  args: {
+    ...Multiline.args,
+    error: true,
+    errorMessage: "Напишіть, з чим вам допомогти",
+  },
+};
+
+/** Вимкнене багаторядкове поле. */
+export const MultilineDisabled: Story = {
+  args: { ...Multiline.args, disabled: true, defaultValue: "Привіт! У нас інтернет-магазин косметики." },
+};
+
+/** Ті самі стани в темній темі. */
+export const WithErrorDark: Story = { ...WithError, globals: { theme: "dark" } };
+export const MultilineDark: Story = { ...Multiline, globals: { theme: "dark" } };
+export const MultilineErrorDark: Story = { ...MultilineError, globals: { theme: "dark" } };

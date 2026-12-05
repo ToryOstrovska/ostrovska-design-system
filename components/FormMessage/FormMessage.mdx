@@ -1,0 +1,47 @@
+import { Meta, Canvas, Controls, Source } from "@storybook/addon-docs/blocks";
+import * as FormMessageStories from "./FormMessage.stories";
+
+<Meta of={FormMessageStories} />
+
+# Повідомлення форми (FormMessage)
+
+Повідомлення після надсилання форми: що сталося і що далі. Отримує фокус (`tabIndex={-1}`),
+тож читач екрана одразу озвучує результат.
+
+## Параметри
+
+- `tone` — `success` (стоїть замість форми) або `error` (стоїть над формою, введене лишається). Обовʼязковий.
+- `title` — заголовок: що сталося. Обовʼязковий.
+- `children` — текст і посилання: що далі.
+- `headingLevel` — `2` або `3`, за замовчуванням `3`.
+- `ref` — на контейнер, щоб форма поставила на нього фокус.
+- `className` — класи на контейнер.
+
+## Варіанти
+
+- **success** — картка: фон `surface`, межа 1 `line`, радіус `card`, відступ 32, проміжок 12.
+  Заголовок `font-display text-heading` `ink`, текст `text-body` `ink-muted`.
+- **error** — як зведення помилок: межа 2 `danger`, радіус `field`, відступи 24 × 16, проміжок 8.
+  Заголовок `text-body font-semibold` `danger`, текст `text-small` `ink`.
+
+Фокус на блоці — контур `accent` 2 з відступом 2. Контейнер — `role="group"` з `aria-labelledby`.
+
+## Як брати в код
+
+<Source
+  language="tsx"
+  dark
+  code={`import { FormMessage } from "@/components/FormMessage/FormMessage";
+
+<FormMessage ref={failureRef} tone="error" title="Заявка не надіслалась">
+  <p>Спробуйте ще раз або напишіть мені на …</p>
+</FormMessage>`}
+/>
+
+## Спробувати
+
+<Canvas of={FormMessageStories.Success} />
+
+<Canvas of={FormMessageStories.Failure} />
+
+<Controls of={FormMessageStories.Playground} />

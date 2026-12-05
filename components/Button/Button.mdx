@@ -18,6 +18,9 @@ import * as ButtonStories from "./Button.stories";
   вона лишається у фокусі, натискання нічого не робить.
 - `disabledHint` — текст пояснення під вимкненою кнопкою, звʼязаний з нею через `aria-describedby`.
   Без значення за замовчуванням.
+- `loading` — `true` / `false`, за замовчуванням `false`. Стан «надсилається» (лише без `href`):
+  `aria-disabled` і `aria-busy`, кнопка лишається у фокусі, повторні натискання й відправка форми ігноруються.
+- `loadingText` — текст під час `loading` («Надсилаю…»). Без нього лишається `children`.
 - `type` — `button`, `submit` або `reset`. За замовчуванням `button`. Лише без `href`.
 - `href` — адреса: сторінка (`/about`) або якір на секцію (`#cases`). З нею рендериться посилання
   `next/link`, без неї (або з порожнім рядком) — `<button>`. Без значення за замовчуванням.
@@ -48,6 +51,8 @@ import * as ButtonStories from "./Button.stories";
 - **disabled** — для обох варіантів: фон `canvas`, пунктирна межа `ink-muted`, текст `ink-muted`,
   курсор «заборонено», без hover. Кнопка лишається у фокусі. Якщо передано `disabledHint`,
   під кнопкою зʼявляється пояснення (`text-small`, `ink-muted`).
+- **loading** (макет: «Стан=Loading») — заливка `ink` на 10 % (`bg-ink/10`, окремого токена немає),
+  без межі, текст `ink-muted`, курсор «очікування», без hover. `aria-busy="true"` і `aria-disabled="true"`.
 
 ## Токени
 
@@ -76,7 +81,8 @@ import * as ButtonStories from "./Button.stories";
 
 <Button>Написати мені</Button>
 <Button size="lg" href="#cases">Дивитись кейси</Button>
-<Button disabled disabledHint="Спершу заповніть усі поля форми">Надіслати</Button>`}
+<Button disabled disabledHint="Спершу заповніть усі поля форми">Надіслати</Button>
+<Button type="submit" loading={sending} loadingText="Надсилаю…">Надіслати заявку</Button>`}
 />
 
 ## Спробувати
@@ -87,3 +93,7 @@ import * as ButtonStories from "./Button.stories";
 <Canvas of={ButtonStories.Playground} />
 
 <Controls of={ButtonStories.Playground} />
+
+## Loading
+
+<Canvas of={ButtonStories.Loading} />

@@ -1,0 +1,63 @@
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { expect, userEvent, waitFor, within } from "storybook/test";
+import { ContactForm } from "@/src/components/sections/ContactForm";
+
+/**
+ * Форма заявки секції contact (сторінка, не компонент системи). Надсилання — заглушка
+ * lib/send-contact.ts. Історії «Збій» вмикають збій пропсом `simulateFailure`
+ * і самі заповнюють та надсилають форму.
+ */
+const meta = {
+  title: "Sections/ContactForm",
+  component: ContactForm,
+  argTypes: {
+    simulateFailure: { control: "boolean", description: "Заглушка відповідає збоєм" },
+    defaultValues: { control: "object", description: "Початкові значення полів" },
+  },
+  args: { simulateFailure: false },
+  decorators: [
+    (Story) => (
+      <div className="mx-auto w-full max-w-form bg-canvas p-8">
+        <Story />
+      </div>
+    ),
+  ],
+} satisfies Meta<typeof ContactForm>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};
+
+/** Натискання з порожніми полями: зведення над формою, текст біля кожного поля. */
+export const Errors: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Надіслати заявку" }));
+    const summary = await canvas.findByRole("group", { name: "Перевірте форму" });
+    // Фокус форма ставить в useEffect після рендеру, тому чекаємо.
+    await waitFor(() => expect(summary).toHaveFocus());
+  },
+};
+
+const filled = {
+  name: "Олена",
+  email: "olena@company.com",
+  message: "Привіт! У нас інтернет-магазин косметики, хочемо переробити кошик і оформлення замовлення.",
+};
+
+const sendFilled: Story["play"] = async ({ canvasElement }) => {
+  const canvas = within(canvasElement);
+  await userEvent.click(canvas.getByRole("button", { name: "Надіслати заявку" }));
+  const failure = await canvas.findByRole("group", { name: "Заявка не надіслалась" }, { timeout: 3000 });
+  await waitFor(() => expect(failure).toHaveFocus());
+  // Введене лишилось у формі.
+  await expect(canvas.getByLabelText("Імʼя")).toHaveValue("Олена");
+};
+
+/** Збій: над формою повідомлення з запасною поштою, введене лишається, фокус на повідомленні. */
+export const Failure: Story = { args: { simulateFailure: true, defaultValues: filled }, play: sendFilled };
+
+export const FailureDark: Story = { ...Failure, globals: { theme: "dark" } };
+
+export const ErrorsDark: Story = { ...Errors, globals: { theme: "dark" } };

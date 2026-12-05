@@ -15,6 +15,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Зібраний Storybook (npm run build-storybook): артефакт збірки, у git не потрапляє.
+    "public/storybook/**",
   ]),
   ...storybook.configs["flat/recommended"]
 ]);

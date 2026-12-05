@@ -61,9 +61,10 @@
 - **Відступи:** окремих токенів немає, лише кроки 8, 12, 16, 24, 32 px — у класах `2`, `3`, `4`, `6`, `8` (`p-4`, `gap-6`, `px-8`).
 - **Розкладка сторінки** (лише на сторінках, не в компонентах):
   - ширина контенту `max-w-page` (1296 px);
+  - ширина форми заявки `max-w-form` (760 px, `--container-form`): `w-full max-w-form mx-auto`;
   - відступ секції зверху і знизу: `py-section-mobile` (48) → `md:py-section-tablet` (64) → `lg:py-section` (80);
   - бічні поля: `px-gutter-mobile` (16) → `md:px-gutter-tablet` (32) → `lg:px-gutter` (72).
-- **Радіуси — лише два** (`--radius-*: initial`): `rounded-control` (999px: кнопки, перемикач, чипи, поля форми, бургер), `rounded-card` (24px: картки, бульбашка). Поляроїд — без радіуса.
+- **Радіуси — лише три** (`--radius-*: initial`): `rounded-control` (999px: кнопки, перемикач, чипи, однорядкові поля форми, бургер), `rounded-card` (24px: картки, бульбашка, повідомлення про успіх), `rounded-field` (12px, змінна `radius/field` в UI-Kit: багаторядкове поле, зведення помилок, повідомлення про збій). Поляроїд — без радіуса.
 - **Пропорції:** `aspect-cover` (16/9, обкладинка кейсу), `aspect-portrait` (7/8, фото в поляроїді), `aspect-photo` (5/6, фото в «Про мене»).
 
 ## Ширини
@@ -84,8 +85,11 @@
 - **Button** — [components/Button/Button.tsx](components/Button/Button.tsx). Варіанти `primary` (`bg-action text-canvas`) і `secondary` (`bg-canvas border-ink-muted text-ink`); розміри `md` (`px-6 py-3`) і `lg` (`px-8 py-4`); `rounded-control`, межа 2 px.
   Стани: hover — `bg-action/85` / `bg-ink/5` + `border-ink`; focus — `outline-2 outline-offset-2 outline-accent`; disabled — `aria-disabled` (не `disabled`), лишається у фокусі, пунктирна межа `ink-muted`, текст `ink-muted`; пояснення `disabledHint` під кнопкою через `aria-describedby`.
   З `href` рендериться `next/link` з тими самими стилями; вимкнене посилання — `<a>` без `href`, `role="link"`, `aria-disabled`.
-- **FormField** — [components/FormField/FormField.tsx](components/FormField/FormField.tsx). Однорядкове поле; підпис `text-small font-medium` над полем, справжній `<label for>`. `bg-surface`, межа 2 px `ink-muted` (не `line`), `rounded-control`, `text-body`.
-  Стани: hover — `border-ink`; focus — контур `accent` 2 px з відступом 2 px; помилка (`error` + `errorMessage`) — `border-danger`, під полем іконка й текст `danger`, `aria-invalid="true"`, `aria-describedby`, `aria-live="polite"`; disabled — атрибут `disabled`, `bg-canvas`, пунктирна межа й текст `ink-muted`.
+  Loading (`loading` + `loadingText`, лише без `href`): `bg-ink/10`, без межі, текст `ink-muted`, `aria-busy` і `aria-disabled`, натискання й відправка форми ігноруються.
+- **FormField** — [components/FormField/FormField.tsx](components/FormField/FormField.tsx). Однорядкове поле (`<input>`, `rounded-control`) або багаторядкове (`multiline` → `<textarea>`, `rounded-field`, `min-h-35`, `resize-y`); підпис `text-small font-medium` над полем, справжній `<label for>`. `bg-surface`, межа 2 px `ink-muted` (не `line`), `text-body`. Пропи `id` (на нього ведуть label, `aria-describedby` і зведення помилок), `autoComplete` (`name`, `email`, `off`), `hint` — рядок під полем `text-small text-ink-muted`, поки немає помилки.
+  Стани: hover — `border-ink`; focus — контур `accent` 2 px з відступом 2 px; помилка (`error` + `errorMessage`) — `border-danger`, під полем іконка й текст `danger` з прихованим префіксом «Помилка: » (`sr-only`), `aria-invalid="true"`, `aria-describedby` на помилку або підказку, `aria-live="polite"`; disabled — атрибут `disabled`, `bg-canvas`, пунктирна межа й текст `ink-muted`. `maxLength` не ставимо: він мовчки обрізає текст.
+- **ErrorSummary** — [components/ErrorSummary/ErrorSummary.tsx](components/ErrorSummary/ErrorSummary.tsx). Зведення помилок над формою (GOV.UK): `title` і `errors` (`{ fieldId, message }`); посилання `#id` ставить фокус у поле. `bg-surface`, межа 2 `danger`, `rounded-field`, `px-6 py-4`, текст `danger`. `tabIndex={-1}`, `role="group"` + `aria-labelledby`, `ref` — форма ставить на нього фокус.
+- **FormMessage** — [components/FormMessage/FormMessage.tsx](components/FormMessage/FormMessage.tsx). Повідомлення після надсилання: `tone="success"` (картка `rounded-card`, межа `line`, `p-8`, заголовок `font-display text-heading`) або `tone="error"` (межа 2 `danger`, `rounded-field`, заголовок `danger`). `title`, `children`, `ref`; `tabIndex={-1}`, фокус переходить на нього.
 - **WorkCard** — [components/WorkCard/WorkCard.tsx](components/WorkCard/WorkCard.tsx). `<article>`: обкладинка (`aspect-cover`, `next/image` з `fill`, обовʼязковий `coverAlt`), назва (`text-heading font-display`, `h3` або `h2` через `headingLevel`), опис (`text-body text-ink-muted line-clamp-2`). `bg-surface`, рамка 1 px `line`, `rounded-card`, `p-6`, `gap-6`, `gap-4`. Одне посилання на назві, його `::after` на всю картку.
   Стани: hover — `border-ink-muted`, назва підкреслена; focus — контур `accent` 2 px з відступом 2 px навколо картки.
 - **Navigation** — [components/Navigation/Navigation.tsx](components/Navigation/Navigation.tsx). `<header>`: логотип (`assets/logo-fox.svg` через `<svg><use href="…#logo">`, плита `fill="currentColor"` від `text-ink`, висота `h-19` (76) → `md:h-20`; імʼя `font-hand text-hand` лише з `md`, на 375 його немає) — посилання на початок сторінки (`href="#nav"`, `<header id="nav">`) з `aria-label="Вікторія Островська — на початок сторінки"`; `<nav aria-label="Головне меню">`: Послуги, Про мене, Контакти (`#services`, `#about`, `#contact`), у мобільному меню ще «Як я працюю» (`#process`); перемикач теми. Пропси: `current`, `className`.
@@ -103,7 +107,7 @@
 - **Без довільних значень** у квадратних дужках: `p-[13px]`, `h-[150px]`, `text-[#...]` заборонені.
 - **Нових кольорів не додавай.** Потрібен новий — спитай мене й спершу онови `docs/tokens-draft.md`.
 - **Кольори ілюстрацій маскота не токенізуються.** Лисичка в SVG (`assets/logo-fox.svg` тощо) має власні кольори пікселів; токени — лише для інтерфейсу (плита логотипа — `currentColor`).
-- **Готові компоненти** (Button, FormField, WorkCard, InfoCard, Navigation, PolaroidCard) використовуй замість нових. Посилання у вигляді кнопки — `Button` з `href`.
+- **Готові компоненти** (Button, FormField, ErrorSummary, FormMessage, WorkCard, InfoCard, Navigation, PolaroidCard) використовуй замість нових. Посилання у вигляді кнопки — `Button` з `href`.
 - **Стани.** Кожен інтерактивний елемент має default, hover, focus (`focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`) і disabled; поле форми — ще й помилку.
 - **Вимкнена кнопка** — через `aria-disabled` з поясненням (`disabledHint`), не атрибутом `disabled`.
 - **Іконки — лише два розміри:** `size-4` (16 px) або `size-5` (20 px). Колір — `currentColor` від тексту.
@@ -116,6 +120,20 @@
 - Зона натискання — не менше 24×24 px (бургер — 44×44).
 - Анімації й переходи поважають `prefers-reduced-motion`: для руху додавай `motion-reduce:transition-none` / `motion-reduce:animate-none`.
 - Фокус завжди видимий (контур `accent`); підписи полів — справжні `<label>`; помилки звʼязані через `aria-describedby`.
+
+## Форма заявки
+
+Секція `contact` (`id="contact"`): [src/components/sections/Contact.tsx](src/components/sections/Contact.tsx) — заголовок і обгортка `w-full max-w-form mx-auto`; сама форма — [src/components/sections/ContactForm.tsx](src/components/sections/ContactForm.tsx).
+
+- **Тексти** — лише з [docs/homepage.md](docs/homepage.md), розділ «Тексти форми» (звертання «ви»). У Figma тексти на «ти»: з макета беремо лише вигляд.
+- **Поля:** Імʼя (`name`, `autoComplete="name"`), Ваша пошта (`email`, `type="email"`, `autoComplete="email"`), Повідомлення (`message`, `multiline`, `autoComplete="off"`, підказка «до 1000 символів»). Мітка над кожним полем; `id` — `contact-name`, `contact-email`, `contact-message`. `maxLength` не ставимо.
+- **Перевірки** — [lib/contact-form.ts](lib/contact-form.ts) (без React і браузерних API): `validateContact` обрізає пробіли по краях і перевіряє порожнє імʼя, порожню пошту, пошту не у форматі name@example.com, порожнє повідомлення, понад 1000 символів (рахуються символи, не UTF-16). Серверна функція (крок 5) повторює їх **тим самим модулем**: `readContactForm(formData)` → `isTrapFilled` → `validateContact`.
+- **Коли показуємо помилки:** `noValidate` на формі, підказок браузера немає. Помилки — лише після натискання кнопки: `ErrorSummary` «Перевірте форму» над формою (фокус на нього, посилання ставлять фокус у поле) + текст біля кожного поля. Введене не стирається ніколи.
+- **Пастка для ботів:** поле `company_site` (`TRAP_FIELD`), `sr-only` у блоці з `aria-hidden`, `tabIndex={-1}`, `autoComplete="off"`. Заповнене — тихий «успіх», нічого не надсилаємо.
+- **Подвійне натискання = одна заявка:** прапорець `useRef` ставиться синхронно на початку обробника, повторні натискання ігноруються; кнопка у стані `loading` («Надсилаю…», `aria-busy`).
+- **Надсилання** — заглушка [lib/send-contact.ts](lib/send-contact.ts) (`sendContact`, ~1,2 с, лічильник викликів у консолі). На кроці 5 замінюється лише вона. Збій вмикається тільки пропсом `simulateFailure` форми (історії Storybook «Sections/ContactForm → Failure»). Ключів і `NEXT_PUBLIC_`-змінних у формі немає.
+- **Стани:** порожня → помилки (зведення + поля) → «Надсилаю…» → успіх (`FormMessage success` замість форми: що сталося, що далі, посилання на кейси Behance у новій вкладці; фокус на ньому) або збій (`FormMessage error` над формою з `mailto:` на запасну пошту, введене лишається; фокус на ньому).
+- **Розкладка:** картка `bg-surface border-line rounded-card p-6 md:p-8`; 375 — одна колонка, кнопка на всю ширину, під нею час відповіді; з 768 — імʼя й пошта в рядок, кнопка й час відповіді в рядок; з 1024 — форма 760 px по центру. Темна тема — тими самими токенами.
 
 ## Посилання
 

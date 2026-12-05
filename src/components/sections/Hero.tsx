@@ -3,10 +3,10 @@
 import { Button } from "@/components/Button/Button";
 import { PolaroidCard } from "@/components/PolaroidCard/PolaroidCard";
 import bubbleTail from "@/assets/bubble-tail.svg";
-import starPixel from "@/assets/star-pixel.svg";
 import foxSticker from "@/src/assets/fox-sticker-hi.png";
 import heroPhoto from "@/src/assets/hero.jpg";
 import { Section } from "./Section";
+import { StarLayer } from "./StarLayer";
 
 /**
  * Декоративні піксельні зірки першого екрана (макет, шар «Фон · піксельні зірки»).
@@ -38,18 +38,6 @@ const containerStars = [
 
 /** 1440: у проміжку 96 між текстом і поляроїдом, від лівого краю колонки (макет x 808 і 804). */
 const gapStars = ["-left-11 top-6 size-1.5 text-line", "-left-12 top-60 size-3 text-line"];
-
-function StarLayer({ items, className = "" }: { items: string[]; className?: string }) {
-  return (
-    <div aria-hidden="true" className={`pointer-events-none absolute inset-0 ${className}`}>
-      {items.map((item) => (
-        <svg key={item} viewBox="0 0 3 3" className={`absolute fill-current ${item}`}>
-          <use href={`${starPixel.src}#star`} />
-        </svg>
-      ))}
-    </div>
-  );
-}
 
 function Stars() {
   return <StarLayer items={stars} className="overflow-hidden" />;

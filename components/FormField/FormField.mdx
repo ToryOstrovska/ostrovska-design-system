@@ -5,22 +5,30 @@ import * as FormFieldStories from "./FormField.stories";
 
 # Поле форми (FormField)
 
-Однорядкове текстове поле з підписом над ним: імʼя, email, тема листа. Підпис завжди над полем
+Текстове поле з підписом над ним: однорядкове (імʼя, пошта) або багаторядкове (`multiline`, повідомлення). Підпис завжди над полем
 і звʼязаний з ним справжнім `<label for>`, тому клік по підпису ставить курсор у поле.
 
 ## Параметри
 
 - `label` — текст підпису над полем (`text-small font-medium`). Обовʼязковий.
-- `id` — `id` поля. Якщо не передано, створюється автоматично.
-- `type` — тип поля (`text`, `email`, `tel` тощо). За замовчуванням `text`.
+- `id` — `id` поля. На нього ведуть `<label for>`, `aria-describedby` і посилання зі зведення помилок
+  (`href="#id"`). Якщо не передано, створюється автоматично; у формах передавай свій.
+- `multiline` — `true` дає багаторядкове поле `<textarea>`: той самий вигляд і стани, радіус `field` (12),
+  висота від 140 px, тягнеться лише вниз. За замовчуванням `false` (`<input>`).
+- `autoComplete` — підказка браузеру для автозаповнення: `name` для імені, `email` для пошти,
+  `off` для повідомлення.
+- `hint` — рядок-підказка під полем (`text-small`, `ink-muted`), наприклад «до 1000 символів».
+  Поки в полі помилка, підказки немає — замість неї текст помилки.
+- `type` — тип однорядкового поля (`text`, `email`, `tel` тощо). За замовчуванням `text`.
 - `value` / `defaultValue` — значення поля. Порожнє — стан default, з текстом — заповнене.
 - `placeholder` — підказка в порожньому полі. Не заміняє підпис.
 - `error` — `true` / `false`, за замовчуванням `false`. Вмикає стан помилки.
 - `errorMessage` — текст помилки під полем. Показується лише разом з `error`.
 - `disabled` — `true` / `false`, за замовчуванням `false`.
 
-Інші атрибути `<input>` (`name`, `required`, `autoComplete`, `onChange` тощо) передаються як є.
-`className` ставиться на обгортку (підпис + поле + помилка).
+Інші атрибути `<input>` або `<textarea>` (`name`, `rows`, `onChange` тощо) передаються як є.
+`maxLength` для довгого тексту не став: він мовчки обрізає введене — краще помилка з поясненням.
+`className` ставиться на обгортку (підпис + поле + підказка або помилка).
 
 ## Стани
 
@@ -30,8 +38,9 @@ import * as FormFieldStories from "./FormField.stories";
 - **focus** (з клавіатури й мишею) — контур `accent` товщиною 2 з відступом 2 від поля.
 - **заповнене** — введений текст кольором `ink`, решта як у default.
 - **помилка** — межа `danger`; під полем іконка помилки й текст `errorMessage` кольором `danger`.
-  На полі `aria-invalid="true"` і `aria-describedby` на текст помилки, а сам текст оголошується
-  читачем екрана через `aria-live="polite"`.
+  На полі `aria-invalid="true"` і `aria-describedby` на текст помилки (або на підказку, коли помилки немає),
+  а сам текст оголошується читачем екрана через `aria-live="polite"`. Перед текстом — прихований префікс
+  «Помилка: » (`sr-only`, як у GOV.UK Error message): його чує лише читач екрана.
 - **disabled** — фон `canvas`, пунктирна межа `ink-muted`, текст і підпис `ink-muted`,
   курсор «заборонено», без hover. Поле недоступне для введення й для Tab. Помилка не показується.
 
@@ -39,7 +48,7 @@ import * as FormFieldStories from "./FormField.stories";
 
 - Кольори: `surface`, `canvas`, `ink`, `ink-muted`, `accent`, `danger`.
 - Текст: `text-body` (поле), `text-small font-medium` (підпис), `text-small` (помилка), шрифт `font-sans`.
-- Радіус: `rounded-control`.
+- Радіус: `rounded-control` (однорядкове), `rounded-field` (багаторядкове).
 - Відступи: кроки 2, 3, 4 (між підписом, полем і помилкою — 2; усередині поля — 4 × 3).
 
 ## Коли використовувати
@@ -48,7 +57,9 @@ import * as FormFieldStories from "./FormField.stories";
 - Стан **помилка** — після перевірки, коли значення не підходить; текст пояснює, що виправити.
 - Стан **disabled** — коли поле поки недоступне (наприклад, форма вже відправляється).
 
-Коли не використовувати: для довгого тексту (потрібне багаторядкове поле), для вибору з варіантів
+- `multiline` — для довгого тексту: повідомлення, опис задачі.
+
+Коли не використовувати: для вибору з варіантів
 (перемикачі чи список), підказка в `placeholder` замість підпису, помилка без тексту.
 
 ## Як брати в код
@@ -58,7 +69,15 @@ import * as FormFieldStories from "./FormField.stories";
   dark
   code={`import { FormField } from "@/components/FormField/FormField";
 
-<FormField label="Імʼя" name="name" autoComplete="name" />
+<FormField id="contact-name" label="Імʼя" name="name" autoComplete="name" />
+<FormField
+  multiline
+  id="contact-message"
+  label="Повідомлення"
+  name="message"
+  autoComplete="off"
+  hint="до 1000 символів"
+/>
 <FormField label="Email" type="email" name="email" placeholder="name@example.com" />
 <FormField
   label="Email"
@@ -78,3 +97,10 @@ import * as FormFieldStories from "./FormField.stories";
 <Canvas of={FormFieldStories.Playground} />
 
 <Controls of={FormFieldStories.Playground} />
+
+## Стани окремо
+
+<Canvas of={FormFieldStories.WithError} />
+<Canvas of={FormFieldStories.Multiline} />
+<Canvas of={FormFieldStories.MultilineError} />
+<Canvas of={FormFieldStories.MultilineDisabled} />

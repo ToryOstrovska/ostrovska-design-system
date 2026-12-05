@@ -1,0 +1,52 @@
+import { Meta, Canvas, Controls, Source } from "@storybook/addon-docs/blocks";
+import * as ErrorSummaryStories from "./ErrorSummary.stories";
+
+<Meta of={ErrorSummaryStories} />
+
+# Зведення помилок (ErrorSummary)
+
+Блок над формою зі списком усіх помилок (як GOV.UK Error summary). Зʼявляється лише після натискання
+кнопки надсилання; фокус переходить на нього, і читач екрана озвучує заголовок і список. Кожен рядок —
+посилання на своє поле: клік ставить фокус у поле.
+
+## Параметри
+
+- `title` — заголовок, наприклад «Перевірте форму». Обовʼязковий.
+- `errors` — масив `{ fieldId, message }` у порядку полів. `fieldId` — `id` поля (`FormField id`),
+  `message` — той самий текст, що під полем. Порожній масив — блок не рендериться.
+- `headingLevel` — `2` або `3`, за замовчуванням `3`.
+- `ref` — на контейнер (`tabIndex={-1}`), щоб форма поставила на нього фокус.
+- `className` — класи на контейнер.
+
+## Вигляд і стани
+
+- Фон `surface`, межа 2 `danger`, радіус `field` (12), відступи 24 × 16, проміжки 8.
+- Заголовок — `text-body font-semibold`, рядки — `text-small` з підкресленням, усе кольору `danger`.
+- **hover** посилання — товстіше підкреслення; **focus** — контур `accent` 2 з відступом 2
+  (і на посиланнях, і на самому блоці, коли на нього переходить фокус).
+- Контейнер — `role="group"` з `aria-labelledby` на заголовок.
+
+## Як брати в код
+
+<Source
+  language="tsx"
+  dark
+  code={`import { ErrorSummary } from "@/components/ErrorSummary/ErrorSummary";
+
+const summaryRef = useRef<HTMLDivElement>(null);
+
+<ErrorSummary
+  ref={summaryRef}
+  title="Перевірте форму"
+  errors={[{ fieldId: "contact-name", message: "Введіть імʼя" }]}
+/>
+// після натискання кнопки: summaryRef.current?.focus()`}
+/>
+
+## Спробувати
+
+Клацни посилання — фокус перейде в поле. Тема перемикається в тулбарі.
+
+<Canvas of={ErrorSummaryStories.Playground} />
+
+<Controls of={ErrorSummaryStories.Playground} />

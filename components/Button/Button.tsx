@@ -30,6 +30,13 @@ interface ButtonCommonProps {
    * і звʼязане з нею через `aria-describedby`.
    */
   disabledHint?: string;
+  /**
+   * Стан «надсилається» (лише для кнопки без `href`): кнопка отримує `aria-disabled` і `aria-busy`,
+   * лишається у фокусі, натискання ігнорує (і відправку форми теж), а замість `children` показує `loadingText`.
+   */
+  loading?: boolean;
+  /** Текст на кнопці під час `loading`, наприклад «Надсилаю…». Без нього лишається `children`. */
+  loadingText?: ReactNode;
   className?: string;
 }
 
@@ -69,6 +76,10 @@ const variants: Record<ButtonVariant, string> = {
 // Вимкнений стан однаковий для обох варіантів: без заливки, приглушений текст, пунктирна межа.
 const disabledStyle = "bg-canvas border-ink-muted border-dashed text-ink-muted cursor-not-allowed";
 
+// Стан Loading (макет: «Тип=Primary, Стан=Loading»): приглушена заливка без межі й текст ink-muted.
+// Окремого токена action/disabled немає, тому заливка — ink на 10 % (прозорість токена для стану).
+const loadingStyle = "bg-ink/10 border-transparent text-ink-muted cursor-progress";
+
 /**
  * Кнопка дизайн-системи. Два варіанти (основна й другорядна), два розміри,
  * стани default, hover, focus і disabled. З `href` рендериться як посилання (`next/link`)
@@ -83,6 +94,8 @@ export function Button(props: ButtonProps) {
     size = "md",
     disabled = false,
     disabledHint,
+    loading = false,
+    loadingText,
     className,
     href,
     "aria-describedby": ariaDescribedBy,
@@ -90,7 +103,9 @@ export function Button(props: ButtonProps) {
   } = props;
   const showHint = disabled && Boolean(disabledHint);
 
-  const classes = [base, sizes[size], disabled ? disabledStyle : variants[variant], className]
+  // Loading має сенс лише для кнопки: посилання форму не надсилає.
+  const isLoading = loading && !href;
+  const classes = [base, sizes[size], disabled ? disabledStyle : isLoading ? loadingStyle : variants[variant], className]
     .filter(Boolean)
     .join(" ");
   const describedBy =
@@ -133,8 +148,8 @@ export function Button(props: ButtonProps) {
     } = rest as Omit<ButtonAsButtonProps, keyof ButtonCommonProps | "href">;
 
     function handleClick(event: MouseEvent<HTMLButtonElement>) {
-      if (disabled) {
-        // Блокуємо і дію, і відправку форми, якщо type="submit".
+      if (disabled || isLoading) {
+        // Блокуємо і дію, і відправку форми, якщо type="submit" (також під час надсилання).
         event.preventDefault();
         return;
       }
@@ -145,12 +160,13 @@ export function Button(props: ButtonProps) {
       <button
         {...buttonRest}
         type={type}
-        aria-disabled={disabled || undefined}
+        aria-disabled={disabled || isLoading || undefined}
+        aria-busy={isLoading || undefined}
         aria-describedby={describedBy}
         onClick={handleClick}
         className={classes}
       >
-        {children}
+        {isLoading && loadingText ? loadingText : children}
       </button>
     );
   }
