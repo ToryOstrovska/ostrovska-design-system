@@ -15,10 +15,19 @@ export type ContactValues = Record<ContactField, string>;
 export type ContactErrors = Partial<Record<ContactField, string>>;
 
 /**
- * Пастка для ботів: назва поля нейтральна, щоб бот прийняв його за справжнє.
- * Людина його не бачить і не заповнює; заповнене — тиха «успішна» відповідь без надсилання.
+ * Пастка для ботів. Людина її не бачить і не заповнює; заповнена — тиха «успішна» відповідь без листа.
+ * Назва нейтральна й не схожа на те, що браузер заповнює сам (website, url, company, address,
+ * phone, name, email): евристики автозаповнення Chrome шукають саме такі слова в name, id і підписі.
+ * Колишня назва `company_site` («Сайт компанії») під них підпадала: Chrome заповнив пастку,
+ * і справжня заявка пропала як «бот».
  */
-export const TRAP_FIELD = "company_site";
+export const TRAP_FIELD = "fox_snack";
+
+/**
+ * autocomplete пастки. `off` Chrome для адрес ігнорує й однаково вгадує тип за назвою;
+ * нерозпізнане значення (не з переліку HTML) Chrome позначає як невідомий тип і не заповнює.
+ */
+export const TRAP_AUTOCOMPLETE = "fox-snack-ignore";
 
 /** Тексти помилок (docs/homepage.md). */
 export const CONTACT_ERRORS = {

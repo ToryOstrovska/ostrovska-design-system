@@ -9,9 +9,9 @@ import iconArrow from "@/assets/icon-arrow-up-right.svg";
 import {
   CONTACT_FIELDS,
   MESSAGE_MAX_LENGTH,
+  TRAP_AUTOCOMPLETE,
   TRAP_FIELD,
   hasErrors,
-  isTrapFilled,
   validateContact,
   type ContactErrors,
   type ContactSubmitResult,
@@ -110,14 +110,9 @@ export function ContactForm({ simulateFailure = false, defaultValues }: ContactF
     if (sendingRef.current) return;
     sendingRef.current = true;
     // Поля й пастку читаємо зараз: після await event.currentTarget уже порожній.
+    // Пастку перевіряє лише сервер (submitContact): там вона пише рядок у лог Vercel,
+    // тож якщо колись спрацює на людині, це буде видно.
     const formData = new FormData(event.currentTarget);
-
-    // Пастка заповнена — це бот: тихий «успіх», нічого не надсилаємо.
-    if (isTrapFilled(formData.get(TRAP_FIELD))) {
-      setStatus("success");
-      requestFocus("success");
-      return;
-    }
 
     const nextErrors = validateContact(values);
     setErrors(nextErrors);
@@ -240,10 +235,22 @@ export function ContactForm({ simulateFailure = false, defaultValues }: ContactF
           errorMessage={errors.message}
         />
 
-        {/* Пастка для ботів: людина її не бачить і не потрапляє в неї клавішею Tab. */}
-        <div aria-hidden="true" className="sr-only">
-          <label htmlFor="contact-company-site">Сайт компанії</label>
-          <input id="contact-company-site" type="text" name={TRAP_FIELD} tabIndex={-1} autoComplete="off" defaultValue="" />
+        {/*
+          Пастка для ботів: людина її не бачить і не потрапляє в неї клавішею Tab.
+          inert — поле не фокусується, а Chrome автозаповнює лише поля, які можна сфокусувати;
+          autocomplete — нерозпізнане значення, тип поля Chrome не вгадує. Підпис без слів
+          «сайт», «компанія», «адреса» тощо. Бот, що читає HTML, поле однаково бачить і заповнює.
+        */}
+        <div aria-hidden="true" inert className="sr-only">
+          <label htmlFor="fox-snack">Залиште порожнім</label>
+          <input
+            id="fox-snack"
+            type="text"
+            name={TRAP_FIELD}
+            tabIndex={-1}
+            autoComplete={TRAP_AUTOCOMPLETE}
+            defaultValue=""
+          />
         </div>
 
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-6">

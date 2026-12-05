@@ -38,8 +38,11 @@ export async function submitContact(formData: FormData): Promise<ContactSubmitRe
 
   const { values, trap } = readContactForm(formData);
 
-  // Пастка заповнена — бот: тихий «успіх», листа немає.
-  if (isTrapFilled(trap)) return { ok: true };
+  // Пастка заповнена — бот: тихий «успіх», листа немає. У лог — лише факт, без даних форми.
+  if (isTrapFilled(trap)) {
+    console.warn("[submitContact] пастка спрацювала: лист не надіслано");
+    return { ok: true };
+  }
 
   const errors = validateContact(values);
   if (hasErrors(errors)) return { ok: false, reason: "invalid", errors };
