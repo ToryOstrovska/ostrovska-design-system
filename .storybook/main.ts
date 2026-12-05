@@ -1,5 +1,6 @@
 import type { StorybookConfig } from "@storybook/nextjs-vite";
 import tailwindcss from "@tailwindcss/vite";
+import { fileURLToPath } from "node:url";
 
 const config: StorybookConfig = {
   stories: [
@@ -16,6 +17,20 @@ const config: StorybookConfig = {
   // тому додаємо Tailwind окремим плагіном.
   viteFinal: async (config) => {
     config.plugins = [...(config.plugins ?? []), tailwindcss()];
+    // Серверна функція форми (Resend, ключ) у Storybook не потрібна і не має туди потрапляти:
+    // підміняємо її заглушкою без листа.
+    const contactActionMock = fileURLToPath(new URL("./mocks/contact-action.ts", import.meta.url));
+    const aliases = config.resolve?.alias;
+    const contactAlias = [
+      { find: /^@\/lib\/contact-action$/, replacement: contactActionMock },
+      { find: /^\.\/contact-action$/, replacement: contactActionMock },
+    ];
+    config.resolve = {
+      ...config.resolve,
+      alias: Array.isArray(aliases)
+        ? [...contactAlias, ...aliases]
+        : [...contactAlias, ...Object.entries(aliases ?? {}).map(([find, replacement]) => ({ find, replacement }))],
+    };
     // Маленькі SVG Vite вбудовує як data:-адресу, а <svg><use href="…#icon"> такої не відкриває
     // (браузер блокує). Тому SVG завжди лишаються окремими файлами, решта — як за замовчуванням.
     config.build = {

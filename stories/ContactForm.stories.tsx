@@ -3,15 +3,16 @@ import { expect, userEvent, waitFor, within } from "storybook/test";
 import { ContactForm } from "@/src/components/sections/ContactForm";
 
 /**
- * Форма заявки секції contact (сторінка, не компонент системи). Надсилання — заглушка
- * lib/send-contact.ts. Історії «Збій» вмикають збій пропсом `simulateFailure`
+ * Форма заявки секції contact (сторінка, не компонент системи). На сайті заявка йде на сервер
+ * і листом через Resend; у Storybook серверна функція підмінена заглушкою без листа
+ * (.storybook/mocks/contact-action.ts). Історії «Збій» вмикають збій пропсом `simulateFailure`
  * і самі заповнюють та надсилають форму.
  */
 const meta = {
   title: "Sections/ContactForm",
   component: ContactForm,
   argTypes: {
-    simulateFailure: { control: "boolean", description: "Заглушка відповідає збоєм" },
+    simulateFailure: { control: "boolean", description: "Імітувати збій сервера (без запиту)" },
     defaultValues: { control: "object", description: "Початкові значення полів" },
   },
   args: { simulateFailure: false },

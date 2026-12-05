@@ -64,6 +64,16 @@ export function validateContact(input: Partial<Record<ContactField, unknown>>): 
   return errors;
 }
 
+/**
+ * Відповідь серверної функції submitContact (lib/contact-action.ts):
+ * `ok` — лист надіслано (або спрацювала пастка); `invalid` — помилки перевірки в тому ж форматі,
+ * що на клієнті; `failed` — лист не пішов (немає ключа, помилка Resend).
+ */
+export type ContactSubmitResult =
+  | { ok: true }
+  | { ok: false; reason: "invalid"; errors: ContactErrors }
+  | { ok: false; reason: "failed" };
+
 /** Чи є хоч одна помилка. */
 export function hasErrors(errors: ContactErrors): boolean {
   return CONTACT_FIELDS.some((field) => Boolean(errors[field]));

@@ -12,9 +12,9 @@ import {
   TRAP_FIELD,
   hasErrors,
   isTrapFilled,
-  normalizeContact,
   validateContact,
   type ContactErrors,
+  type ContactSubmitResult,
   type ContactValues,
 } from "@/lib/contact-form";
 import { sendContact } from "@/lib/send-contact";
@@ -56,8 +56,8 @@ type FocusTarget = "summary" | "failure" | "success";
 
 export interface ContactFormProps {
   /**
-   * Імітувати збій сервера в заглушці `sendContact` (історія «Збій» у Storybook).
-   * На сторінці не передається. На кроці 5 разом із заглушкою зникне.
+   * Імітувати збій сервера без запиту (історія «Збій» у Storybook).
+   * На сторінці не передається.
    */
   simulateFailure?: boolean;
   /** Початкові значення полів (історії Storybook: заповнена форма). На сторінці не передається. */
@@ -74,7 +74,7 @@ function MailLink() {
 
 /**
  * Форма заявки секції contact. Перевірки — lib/contact-form.ts (той самий код повторить сервер),
- * надсилання — заглушка lib/send-contact.ts. Помилки лише після натискання кнопки: зведення
+ * надсилання — lib/send-contact.ts → серверна функція lib/contact-action.ts (лист через Resend). Помилки лише після натискання кнопки: зведення
  * над формою (фокус на нього) і текст біля кожного поля. Введене не стирається ніколи.
  */
 export function ContactForm({ simulateFailure = false, defaultValues }: ContactFormProps) {
@@ -109,9 +109,11 @@ export function ContactForm({ simulateFailure = false, defaultValues }: ContactF
     event.preventDefault();
     if (sendingRef.current) return;
     sendingRef.current = true;
+    // Поля й пастку читаємо зараз: після await event.currentTarget уже порожній.
+    const formData = new FormData(event.currentTarget);
 
     // Пастка заповнена — це бот: тихий «успіх», нічого не надсилаємо.
-    if (isTrapFilled(new FormData(event.currentTarget).get(TRAP_FIELD))) {
+    if (isTrapFilled(formData.get(TRAP_FIELD))) {
       setStatus("success");
       requestFocus("success");
       return;
@@ -127,15 +129,25 @@ export function ContactForm({ simulateFailure = false, defaultValues }: ContactF
     }
 
     setStatus("sending");
-    let ok = false;
+    let result: ContactSubmitResult;
     try {
-      ok = (await sendContact(normalizeContact(values), { simulateFailure })).ok;
+      result = await sendContact(formData, { simulateFailure });
     } catch {
-      ok = false;
+      // Мережа впала або сервер не відповів — це теж збій.
+      result = { ok: false, reason: "failed" };
     }
     sendingRef.current = false;
-    setStatus(ok ? "success" : "error");
-    requestFocus(ok ? "success" : "failure");
+
+    // Сервер повторив перевірки й знайшов помилки: показуємо їх так само, як клієнтські.
+    if (!result.ok && result.reason === "invalid") {
+      setErrors(result.errors);
+      setStatus("idle");
+      requestFocus("summary");
+      return;
+    }
+
+    setStatus(result.ok ? "success" : "error");
+    requestFocus(result.ok ? "success" : "failure");
   }
 
   const summaryItems = CONTACT_FIELDS.filter((field) => errors[field]).map((field) => ({
