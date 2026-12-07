@@ -4,7 +4,9 @@ import { useEffect, useId, useRef, useState } from "react";
 import { FoxLogoButton } from "./FoxLogo";
 import { MobileMenu } from "./MobileMenu";
 import "./Navigation.css";
-import { focusRing, iconButtonClass, itemClass, itemHref, MenuIcon, navigationItems, type NavigationItemId } from "./shared";
+import { finishPekmen, usePekmenRun } from "./pekmen";
+import { PekmenLayer } from "./Pekmen";
+import { barClass, focusRing, iconButtonClass, itemClass, itemHref, MenuIcon, nameClass, navigationItems, type NavigationItemId } from "./shared";
 import { ThemeButton } from "./ThemeButton";
 
 export { navigationItems } from "./shared";
@@ -33,6 +35,8 @@ export function Navigation({ current, onHome = true, className }: NavigationProp
   const sentinelRef = useRef<HTMLDivElement>(null);
   const burgerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  // Поки біжить «Пекмен», шапка лишається в старій темі: нову їй дає «ніч», що накриває її слідом за лисичкою.
+  const pekmen = usePekmenRun();
 
   // «Сторож» 1 px на початку сторінки: видно не повністю — отже, сторінку прокручено.
   // Саме intersectionRatio: isIntersecting лишається true, коли сторож лише торкається краю (scrollY = 1).
@@ -48,6 +52,8 @@ export function Navigation({ current, onHome = true, className }: NavigationProp
   }, []);
 
   function openMenu() {
+    // Відкрите меню — без бігу: «Пекмен», що ще тривав, одразу доходить до кінця.
+    finishPekmen();
     dialogRef.current?.showModal();
     setOpen(true);
   }
@@ -65,12 +71,14 @@ export function Navigation({ current, onHome = true, className }: NavigationProp
       {/* Шапка закріплена (sticky top-0) на всіх ширинах, фон canvas — контент під нею не просвічує.
           Висота 76 (до md) / 80 (з md) — від логотипа; на неї ж відступають секції (scroll-mt) у Section.
           Лінія — ::after одразу під шапкою (top-full), а не border-b: висота не змінюється. Тінь — ::before.
-          Обидва псевдоелементи є завжди, data-scrolled змінює лише їхню opacity; перехід — у Navigation.css. */}
+          Обидва псевдоелементи є завжди, data-scrolled змінює лише їхню opacity; перехід — у Navigation.css.
+          data-theme під час «Пекмена» закріплює стару тему шапки (див. вище); сам шар «Пекмена» — останній нащадок. */}
       <header
         id="nav"
         data-scrolled={scrolled || undefined}
+        data-theme={pekmen?.from}
         className={[
-          "site-header sticky top-0 z-20 flex items-center justify-between gap-4 bg-canvas pr-4 lg:gap-6 lg:pr-8",
+          `site-header sticky top-0 z-20 ${barClass} bg-canvas`,
           "before:pointer-events-none before:absolute before:inset-0 before:opacity-0 before:shadow-header data-scrolled:before:opacity-100",
           "after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:border-b after:border-line after:opacity-0 data-scrolled:after:opacity-100",
           className,
@@ -86,7 +94,7 @@ export function Navigation({ current, onHome = true, className }: NavigationProp
           <a
             href={onHome ? "#top" : "/"}
             aria-label={`Вікторія Островська — ${onHome ? "на початок сторінки" : "на головну"}`}
-            className={`hidden font-hand text-hand whitespace-nowrap text-ink decoration-2 underline-offset-8 hover:underline md:inline ${focusRing}`}
+            className={`${nameClass} decoration-2 underline-offset-8 hover:underline ${focusRing}`}
           >
             Вікторія Островська
           </a>
@@ -125,6 +133,7 @@ export function Navigation({ current, onHome = true, className }: NavigationProp
             <MenuIcon name="burger" />
           </button>
         </nav>
+        <PekmenLayer current={current} />
       </header>
       <MobileMenu id={menuId} dialogRef={dialogRef} current={current} onHome={onHome} onClose={onMenuClose} />
     </>

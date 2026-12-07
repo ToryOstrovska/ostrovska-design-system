@@ -21,6 +21,12 @@ export function itemHref(item: NavigationItem, onHome: boolean) {
   return onHome ? item.href : `/${item.href}`;
 }
 
+/** Рядок шапки: розкладка `<header>` і її копії в шарі «Пекмена» (Pekmen.tsx) — одні й ті самі класи, щоб копія лягала точно. */
+export const barClass = "flex items-center justify-between gap-4 pr-4 lg:gap-6 lg:pr-8";
+
+/** Імʼя поруч із логотипом: з `md`, `font-hand`. Посилання й копія в «Пекмені» мають однаковий розмір. */
+export const nameClass = "hidden font-hand text-hand whitespace-nowrap text-ink md:inline";
+
 export const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 /** Текст пункту меню: активний — `accent` з підкресленням, решта — `ink`, підкреслення при hover. */

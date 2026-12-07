@@ -1,0 +1,328 @@
+/*
+  Рух «Пекмена» — зміна теми (CLAUDE.md, «Рух»; docs/homepage.md, «Анімації»; Figma 439:149699, розкадровка 181:32894).
+  Шар малює Pekmen.tsx, час і стан веде pekmen.ts. Тут — лише вигляд і рух: transform та opacity,
+  тривалості — токени --duration-pekmen (до 1023 px) і --duration-pekmen-wide (від 1024 px, усі кроки × 4/3),
+  easing — --ease-linear / --ease-pixel / --ease-out. Звичайний CSS, а не .module.css (див. MobileMenu.css).
+  64rem — це lg, 48rem — md.
+
+  Відсотки ключових кадрів — це мілісекунди таблиці макета, поділені на повний час:
+                              до 1023 (1500 мс)   від 1024 (2000 мс)
+    лисичка зістрибує           0–200               0–270
+    біг, «ніч» слідом           200–1300            270–1730
+    сторінка під шапкою         1000–1500           1330–2000   (JS: View Transitions, див. нижче)
+    «ніч» докриває шапку        1300–1400           1730–1870
+    «пуф»                       1300–1450           1730–1930
+    лисичка в плиті             1400–1500           1870–2000
+  Перша колонка — @keyframes без media, друга — у @media (width >= 64rem).
+
+  Без руху (prefers-reduced-motion: reduce) шару немає, нічого не біжить, крапок і «пуфу» теж:
+  кольори міняються фейдом --duration-fast (150 мс, лише opacity) — див. кінець файлу.
+*/
+
+.pekmen-layer {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pekmen-layer {
+    /* Розміри з макета: висота шапки й ширина плиті (як у FoxLogo), лисичка 44 → 24 px. */
+    --pekmen-h: calc(var(--spacing) * 19);
+    --pekmen-plate: calc(var(--spacing) * 19);
+    --pekmen-size: calc(var(--spacing) * 11);
+    --pekmen-small: calc(24 / 44);
+    --pekmen-t: var(--duration-pekmen);
+    --pekmen-legs-delay: calc(var(--duration-pekmen) * 2 / 15); /* 200 мс */
+    --pekmen-legs-count: 6.875; /* 1100 мс бігу ÷ 160 мс на два кадри */
+
+    display: block;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  @media (width >= 48rem) {
+    .pekmen-layer {
+      --pekmen-h: calc(var(--spacing) * 20);
+      --pekmen-plate: calc(var(--spacing) * 23);
+    }
+  }
+
+  @media (width >= 64rem) {
+    .pekmen-layer {
+      --pekmen-t: var(--duration-pekmen-wide);
+      --pekmen-legs-delay: calc(var(--duration-pekmen-wide) * 27 / 200); /* 270 мс */
+      --pekmen-legs-count: 9.125; /* 1460 мс бігу ÷ 160 мс */
+    }
+  }
+
+  /* Геометрія: лисичка стоїть у плиті (44×44 по центру), зістрибує вниз-вправо й приземляється на 18 px правіше
+     плиті, на 2 px вище низу шапки, вже 24×24. «Ніч» і крапки рахуються від цього місця. */
+  .pekmen-layer {
+    --pekmen-fox-x: calc((var(--pekmen-plate) - var(--pekmen-size)) / 2);
+    --pekmen-fox-y: calc((var(--pekmen-h) - var(--pekmen-size)) / 2);
+    --pekmen-land: calc(var(--pekmen-plate) + var(--spacing) * 4.5);
+    --pekmen-dx: calc(var(--pekmen-land) - var(--pekmen-fox-x));
+    --pekmen-dy: calc(var(--pekmen-h) - var(--spacing) * 6.5 - var(--pekmen-fox-y));
+  }
+
+  /* Крапки text/accent: по нижньому краю шапки, над лінією «прокручено» (вона під шапкою, ::after). */
+  .pekmen-dots {
+    position: absolute;
+    left: calc(var(--pekmen-land) + var(--spacing) * 0.5);
+    top: calc(var(--pekmen-h) - var(--spacing) * 3.5);
+    color: var(--color-accent);
+    animation: pekmen-dots var(--pekmen-t) var(--ease-out) both;
+  }
+
+  /* «Ніч»: вікно (width = місце приземлення + шлях) їде вправо, а копія шапки в ньому — назустріч,
+     тож копія стоїть на місці, а вікно відкриває її. Передній край вікна — піксельний, 12 px. */
+  .pekmen-night {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: calc(var(--pekmen-land) + var(--pekmen-run));
+    animation: pekmen-night var(--pekmen-t) var(--ease-linear) both;
+  }
+
+  .pekmen-night__clip {
+    position: absolute;
+    inset: 0 calc(var(--spacing) * 3) 0 0;
+    overflow: hidden;
+  }
+
+  .pekmen-night__ghost {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--pekmen-w);
+    height: 100%;
+    animation: pekmen-ghost var(--pekmen-t) var(--ease-linear) both;
+  }
+
+  .pekmen-night__edge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: calc(var(--spacing) * 3);
+    color: var(--color-canvas);
+  }
+
+  .pekmen-night__edge--sm {
+    height: calc(var(--spacing) * 19);
+  }
+
+  .pekmen-night__edge--md {
+    display: none;
+    height: calc(var(--spacing) * 20);
+  }
+
+  @media (width >= 48rem) {
+    .pekmen-night__edge--sm {
+      display: none;
+    }
+
+    .pekmen-night__edge--md {
+      display: block;
+    }
+  }
+
+  /* Плита зі старої теми, порожня: «ніч» її не накриває, поки лисичка не добігла. */
+  .pekmen-plate {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  /* Лисичка: вікно 44×44, scale від лівого верхнього кута (біг) або від центру (повернення в плиту). */
+  .pekmen-fox {
+    position: absolute;
+    left: var(--pekmen-fox-x);
+    top: var(--pekmen-fox-y);
+    width: var(--pekmen-size);
+    height: var(--pekmen-size);
+  }
+
+  .pekmen-fox__clip {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .pekmen-fox__sheet {
+    display: block;
+    width: 200%;
+    height: 100%;
+  }
+
+  .pekmen-fox--run {
+    transform-origin: 0 0;
+    animation: pekmen-fox-run var(--pekmen-t) var(--ease-linear) both;
+  }
+
+  /* Ніжки: два кадри по 80 мс, смужка зсувається на кадр кроками. Лише під час бігу. */
+  .pekmen-fox--run .pekmen-fox__sheet {
+    animation-name: pekmen-legs;
+    animation-duration: 160ms;
+    animation-timing-function: var(--ease-pixel);
+    animation-delay: var(--pekmen-legs-delay);
+    animation-iteration-count: var(--pekmen-legs-count);
+  }
+
+  @keyframes pekmen-legs {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  .pekmen-fox--home {
+    opacity: 0;
+    transform-origin: 50% 50%;
+    animation: pekmen-fox-home var(--pekmen-t) var(--ease-linear) both;
+  }
+
+  /* «Ніч» на всю шапку, з плитою в новій темі. */
+  .pekmen-cap {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    animation: pekmen-cap var(--pekmen-t) var(--ease-linear) both;
+  }
+
+  /* «Пуф»: чотири пікселі 6×6 зліва над кнопкою теми (не на бургері й не на «Контактах»), поза її фокус-обвідкою. */
+  .pekmen-puff {
+    position: absolute;
+    left: calc(var(--pekmen-btn-x) - var(--spacing) * 3.5);
+    top: calc(var(--pekmen-btn-y) + var(--spacing) * 3.5);
+    width: calc(var(--spacing) * 7);
+    height: calc(var(--spacing) * 8);
+    opacity: 0;
+    animation: pekmen-puff var(--pekmen-t) var(--ease-linear) both;
+  }
+
+  @keyframes pekmen-dots {
+    0% { opacity: 0; }
+    13.3333%, 100% { opacity: 1; }
+  }
+
+  @keyframes pekmen-night {
+    0%, 13.3333% { opacity: 0; transform: translateX(calc(-1 * var(--pekmen-run))); }
+    13.3433% { opacity: 1; transform: translateX(calc(-1 * var(--pekmen-run))); }
+    86.6667%, 100% { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes pekmen-ghost {
+    0%, 13.3333% { transform: translateX(var(--pekmen-run)); }
+    86.6667%, 100% { transform: translateX(0); }
+  }
+
+  @keyframes pekmen-fox-run {
+    0% { opacity: 1; transform: translate(0, 0) scale(1); animation-timing-function: var(--ease-pixel); }
+    13.3333% { transform: translate(var(--pekmen-dx), var(--pekmen-dy)) scale(var(--pekmen-small)); animation-timing-function: var(--ease-linear); }
+    86.6667% { opacity: 1; transform: translate(calc(var(--pekmen-dx) + var(--pekmen-run)), var(--pekmen-dy)) scale(var(--pekmen-small)); }
+    86.6767%, 100% { opacity: 0; transform: translate(calc(var(--pekmen-dx) + var(--pekmen-run)), var(--pekmen-dy)) scale(var(--pekmen-small)); }
+  }
+
+  @keyframes pekmen-cap {
+    0%, 86.6667% { opacity: 0; }
+    93.3333%, 100% { opacity: 1; }
+  }
+
+  @keyframes pekmen-puff {
+    0%, 86.6667% { opacity: 0; }
+    86.6767% { opacity: 1; }
+    96.6667%, 100% { opacity: 0; }
+  }
+
+  @keyframes pekmen-fox-home {
+    0%, 93.3333% { opacity: 0; transform: scale(var(--pekmen-small)); }
+    93.3433% { opacity: 1; transform: scale(var(--pekmen-small)); animation-timing-function: var(--ease-pixel); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  @media (width >= 64rem) {
+    @keyframes pekmen-dots {
+      0% { opacity: 0; }
+      13.5%, 100% { opacity: 1; }
+    }
+
+    @keyframes pekmen-night {
+      0%, 13.5% { opacity: 0; transform: translateX(calc(-1 * var(--pekmen-run))); }
+      13.51% { opacity: 1; transform: translateX(calc(-1 * var(--pekmen-run))); }
+      86.5%, 100% { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes pekmen-ghost {
+      0%, 13.5% { transform: translateX(var(--pekmen-run)); }
+      86.5%, 100% { transform: translateX(0); }
+    }
+
+    @keyframes pekmen-fox-run {
+      0% { opacity: 1; transform: translate(0, 0) scale(1); animation-timing-function: var(--ease-pixel); }
+      13.5% { transform: translate(var(--pekmen-dx), var(--pekmen-dy)) scale(var(--pekmen-small)); animation-timing-function: var(--ease-linear); }
+      86.5% { opacity: 1; transform: translate(calc(var(--pekmen-dx) + var(--pekmen-run)), var(--pekmen-dy)) scale(var(--pekmen-small)); }
+      86.51%, 100% { opacity: 0; transform: translate(calc(var(--pekmen-dx) + var(--pekmen-run)), var(--pekmen-dy)) scale(var(--pekmen-small)); }
+    }
+
+    @keyframes pekmen-cap {
+      0%, 86.5% { opacity: 0; }
+      93.5%, 100% { opacity: 1; }
+    }
+
+    @keyframes pekmen-puff {
+      0%, 86.5% { opacity: 0; }
+      86.51% { opacity: 1; }
+      96.5%, 100% { opacity: 0; }
+    }
+
+    @keyframes pekmen-fox-home {
+      0%, 93.5% { opacity: 0; transform: scale(var(--pekmen-small)); }
+      93.51% { opacity: 1; transform: scale(var(--pekmen-small)); animation-timing-function: var(--ease-pixel); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+  }
+
+  /*
+    Сторінка під шапкою: кросфейд старої й нової теми (View Transitions, лише opacity), 1000–1500 (1330–2000) мс.
+    Шапку з шаром винесено в окрему групу й показано наживо без анімації: її кольори веде «ніч», а не кросфейд.
+    Метка data-pekmen на <html> є, лише поки йде «Пекмен» (pekmen.ts).
+  */
+  html[data-pekmen] .site-header {
+    view-transition-name: pekmen-header;
+  }
+
+  html[data-pekmen]::view-transition-group(pekmen-header) {
+    animation: none;
+  }
+
+  html[data-pekmen]::view-transition-old(pekmen-header) {
+    display: none;
+  }
+
+  html[data-pekmen]::view-transition-new(pekmen-header) {
+    animation: none;
+  }
+
+  html[data-pekmen]::view-transition-old(root),
+  html[data-pekmen]::view-transition-new(root) {
+    animation-duration: calc(var(--duration-pekmen) / 3); /* 500 мс */
+    animation-timing-function: var(--ease-linear);
+  }
+
+  @media (width >= 64rem) {
+    html[data-pekmen]::view-transition-old(root),
+    html[data-pekmen]::view-transition-new(root) {
+      animation-duration: calc(var(--duration-pekmen-wide) / 3); /* ≈ 670 мс */
+    }
+  }
+}
+
+/* prefers-reduced-motion: reduce — нічого не біжить; кольори міняються фейдом (opacity, не рух). */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: var(--duration-fast);
+    animation-timing-function: var(--ease-linear);
+  }
+}
