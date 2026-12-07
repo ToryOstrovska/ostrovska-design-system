@@ -1,0 +1,57 @@
+import { Meta, Canvas, Controls, Source } from "@storybook/addon-docs/blocks";
+import * as SocialLinksStories from "./SocialLinks.stories";
+
+<Meta of={SocialLinksStories} />
+
+# Соцмережі (SocialLinks)
+
+Список посилань LinkedIn, Email, Behance, Telegram: іконка, назва текстом, стрілка ↗.
+Один і той самий у футері й у мобільному меню. Адреси задані в компоненті, джерело — `docs/homepage.md`.
+
+## Параметри
+
+- `variant` — `footer` (за замовчуванням) або `menu`.
+- `className` — додаткові класи на `<ul>`.
+
+## Варіанти
+
+- **footer** — на смузі `bg-ink`. 375: два ряди по два від центру, посилання по 48 px; з 768 — один рядок.
+  Контур фокусу `canvas`: `accent` на світлій смузі темної теми не дає контрасту 3:1.
+- **menu** — на фоні `canvas`. Ліворуч, з переносом, посилання по 48 px. Контур фокусу `accent`.
+
+Колір тексту компонент бере від батьківського елемента (`text-canvas` або `text-ink`).
+
+## Стани
+
+- **default** — без підкреслення.
+- **hover** — підкреслення товщиною 2.
+- **focus** — контур товщиною 2 з відступом 2.
+
+LinkedIn, Behance і Telegram відкриваються в новій вкладці, скрінрідер чує «(відкривається в новій вкладці)».
+Email — `mailto:`, без нової вкладки. Іконки `aria-hidden`.
+
+## Токени
+
+- Текст: `text-button`. Іконки: `size-5`, стрілка `size-4`, колір `currentColor`.
+- Відступи: 2 (іконка — текст), 6 (між посиланнями).
+
+## Коли використовувати
+
+У футері й мобільному меню. Коли не використовувати: для окремого посилання в тексті.
+
+## Як брати в код
+
+<Source
+  language="tsx"
+  dark
+  code={`import { SocialLinks } from "@/components/SocialLinks/SocialLinks";
+
+<SocialLinks />
+<SocialLinks variant="menu" />`}
+/>
+
+## Спробувати
+
+<Canvas of={SocialLinksStories.Playground} />
+
+<Controls of={SocialLinksStories.Playground} />

@@ -1,0 +1,52 @@
+import { Meta, Canvas, Controls, Source } from "@storybook/addon-docs/blocks";
+import * as PixelFooterStripStories from "./PixelFooterStrip.stories";
+
+<Meta of={PixelFooterStripStories} />
+
+# Піксельний край (PixelFooterStrip)
+
+Піксельний край з лисичкою над темною смугою: у футері сторінки й унизу мобільного меню.
+Лише декор, уся смужка `aria-hidden`.
+
+## Параметри
+
+- `variant` — `page` (за замовчуванням) або `compact`.
+- `className` — додаткові класи на смужку, наприклад бічні поля сторінки.
+- `innerClassName` — класи на внутрішній контейнер: лисичка стоїть від його правого краю.
+
+## Варіанти
+
+- **page** — 375: пікселі 6 px, лисичка 32 px; з 768: пікселі 8 px, лисичка 40 px; на 1024 лисички немає.
+- **compact** — пікселі 6 px і лисичка 32 px на всіх ширинах (меню завжди вузьке).
+
+Смугу `bg-ink` з текстом ставить той, хто використовує компонент, одразу під ним.
+
+## Стани
+
+Не інтерактивний: hover, focus і disabled немає.
+
+## Токени
+
+- Колір краю — `ink`, у темній темі він сам стає світлим. Кольори лисички задані в SVG.
+- Висота 64 (`h-16`), сам край — 24 (`h-6`).
+
+## Коли використовувати
+
+Над смугою `bg-ink` унизу сторінки або меню. Коли не використовувати: як роздільник між секціями.
+
+## Як брати в код
+
+<Source
+  language="tsx"
+  dark
+  code={`import { PixelFooterStrip } from "@/components/PixelFooterStrip/PixelFooterStrip";
+
+<PixelFooterStrip variant="compact" />
+<p className="bg-ink p-6 text-small text-canvas">© 2026 Вікторія Островська</p>`}
+/>
+
+## Спробувати
+
+<Canvas of={PixelFooterStripStories.Playground} />
+
+<Controls of={PixelFooterStripStories.Playground} />

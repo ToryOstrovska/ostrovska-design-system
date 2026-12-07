@@ -1,0 +1,77 @@
+import iconArrow from "@/assets/icon-arrow-up-right.svg";
+import iconBehance from "@/assets/icon-behance.svg";
+import iconLinkedIn from "@/assets/icon-linkedin.svg";
+import iconMail from "@/assets/icon-mail.svg";
+import iconTelegram from "@/assets/icon-telegram.svg";
+
+/** Адреси — з docs/homepage.md, розділ footer. */
+const links: { label: string; href: string; icon: { src: string } }[] = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/viktoriia-ostrovska-designer", icon: iconLinkedIn },
+  { label: "Email", href: "mailto:viktoriiaostrovskade@gmail.com", icon: iconMail },
+  { label: "Behance", href: "https://www.behance.net/viktoriiaostrovska", icon: iconBehance },
+  { label: "Telegram", href: "https://t.me/Viktoriia_Ostrovska", icon: iconTelegram },
+];
+
+const variants = {
+  /** На смузі `bg-ink`: 375 — два ряди по два від центру, з 768 — один рядок. Контур фокусу `canvas`. */
+  footer: {
+    list: "grid grid-cols-2 gap-x-6 md:flex md:flex-wrap md:gap-x-6 md:gap-y-2",
+    item: "odd:justify-self-end even:justify-self-start",
+    link: "md:min-h-6 focus-visible:outline-canvas",
+  },
+  /** На фоні `canvas` (мобільне меню): ліворуч, з переносом, кожне посилання 48 px. Контур фокусу `accent`. */
+  menu: {
+    list: "flex flex-wrap gap-x-6",
+    item: "",
+    link: "focus-visible:outline-accent",
+  },
+} as const;
+
+export interface SocialLinksProps {
+  /** Де стоять посилання: на темній смузі футера (`footer`) чи в мобільному меню (`menu`). */
+  variant?: keyof typeof variants;
+  /** Додаткові класи на `<ul>`. */
+  className?: string;
+}
+
+function Icon({ src, size }: { src: string; size: 16 | 20 }) {
+  return (
+    <svg viewBox={`0 0 ${size} ${size}`} className={`shrink-0 ${size === 20 ? "size-5" : "size-4"}`} aria-hidden="true">
+      <use href={`${src}#icon`} />
+    </svg>
+  );
+}
+
+/** Підказка для скрінрідера в посиланнях із `target="_blank"`. */
+export function NewTabHint() {
+  return <span className="sr-only"> (відкривається в новій вкладці)</span>;
+}
+
+/**
+ * Соцмережі й пошта: LinkedIn, Email, Behance, Telegram. Іконка, назва текстом, стрілка ↗.
+ * Зовнішні посилання — у новій вкладці, пошта (`mailto:`) — ні. Колір тексту — від батьківського елемента.
+ */
+export function SocialLinks({ variant = "footer", className }: SocialLinksProps) {
+  const styles = variants[variant];
+  return (
+    <ul className={[styles.list, className].filter(Boolean).join(" ")}>
+      {links.map(({ label, href, icon }) => {
+        const external = !href.startsWith("mailto:");
+        return (
+          <li key={label} className={styles.item || undefined}>
+            <a
+              href={href}
+              {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className={`inline-flex min-h-12 items-center gap-2 text-button decoration-2 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 ${styles.link}`}
+            >
+              <Icon src={icon.src} size={20} />
+              {label}
+              <Icon src={iconArrow.src} size={16} />
+              {external && <NewTabHint />}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
