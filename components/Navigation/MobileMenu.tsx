@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, type KeyboardEvent, type MouseEvent, type RefObject } from "react";
+import { useEffect, useRef, type KeyboardEvent, type MouseEvent, type RefObject, type SyntheticEvent, type TransitionEvent } from "react";
 import { PixelFooterStrip } from "@/components/PixelFooterStrip/PixelFooterStrip";
 import { SocialLinks } from "@/components/SocialLinks/SocialLinks";
 import { FoxLogoButton } from "./FoxLogo";
+import "./MobileMenu.css";
 import { iconButtonClass, itemClass, itemHref, MenuIcon, navigationItems, type NavigationItemId } from "./shared";
 import { ThemeButton } from "./ThemeButton";
 
@@ -34,25 +35,64 @@ function loopTab(event: KeyboardEvent<HTMLDialogElement>) {
   (event.shiftKey ? last : first).focus();
 }
 
-/** Клік по затемненню там, де браузер ще не знає closedby (Safari). */
-function closeOnBackdrop(event: MouseEvent<HTMLDialogElement>) {
+/** Чи це клік по затемненню там, де браузер ще не знає closedby (Safari). */
+function isBackdropClick(event: MouseEvent<HTMLDialogElement>) {
   const dialog = event.currentTarget;
-  if ("closedBy" in HTMLDialogElement.prototype || event.target !== dialog) return;
+  if ("closedBy" in HTMLDialogElement.prototype || event.target !== dialog) return false;
   const box = dialog.getBoundingClientRect();
   const inside =
     event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
-  if (!inside) dialog.close();
+  return !inside;
 }
+
+/** Запас (мс) до тривалості переходу, якщо transitionend не прийде. */
+const CLOSE_TIMEOUT_MARGIN = 50;
 
 /**
  * Мобільне меню (до `lg`): `<dialog>`, який Navigation відкриває через `showModal()`.
  * До `md` — на весь екран, з `md` до `lg` — шухляда 390 px справа із затемненням.
  * Решту сторінки браузер робить недоступною (inert), прокрутку блокує `html:has(dialog:modal)` у globals.css.
+ * Рух — у `MobileMenu.css`; закриття: `data-closing` → кінець переходу → `dialog.close()`.
  */
 export function MobileMenu({ id, dialogRef, current, onHome, onClose }: MobileMenuProps) {
-  const close = () => dialogRef.current?.close();
+  const closeTimer = useRef<number | undefined>(undefined);
 
-  // Екран став широким (lg) — пункти вже в шапці, меню закриваємо.
+  /** Анімоване закриття. Переходу немає (prefers-reduced-motion) — закриває одразу. */
+  function close() {
+    const dialog = dialogRef.current;
+    if (!dialog?.open || "closing" in dialog.dataset) return;
+    dialog.dataset.closing = "";
+    // Без subtree: лише переходи самої панелі, без затемнення й кнопок усередині.
+    const ends = dialog.getAnimations().map((animation) => Number(animation.effect?.getComputedTiming().endTime ?? 0));
+    if (ends.length === 0) dialog.close();
+    else closeTimer.current = window.setTimeout(() => dialog.close(), Math.max(...ends) + CLOSE_TIMEOUT_MARGIN);
+  }
+
+  /** Escape, «назад» на Android і клік по затемненню (closedby): замість миттєвого закриття — анімоване. */
+  function onCancel(event: SyntheticEvent<HTMLDialogElement>) {
+    // Повторний Escape браузер може не дати скасувати: тоді меню закриється саме, без анімації.
+    if (!event.nativeEvent.cancelable) return;
+    event.preventDefault();
+    close();
+  }
+
+  function onTransitionEnd(event: TransitionEvent<HTMLDialogElement>) {
+    const dialog = event.currentTarget;
+    // Події спливають від кнопок усередині, а затемнення (::backdrop) закінчує раніше за панель.
+    if (event.target !== dialog || event.pseudoElement || !("closing" in dialog.dataset)) return;
+    dialog.close();
+  }
+
+  /** Подія close приходить за будь-якого закриття, тож прибираємо тут. */
+  function onDialogClose() {
+    window.clearTimeout(closeTimer.current);
+    delete dialogRef.current?.dataset.closing;
+    onClose();
+  }
+
+  useEffect(() => () => window.clearTimeout(closeTimer.current), []);
+
+  // Екран став широким (lg) — пункти вже в шапці, меню закриваємо одразу, без анімації.
   useEffect(() => {
     const wide = window.matchMedia("(width >= 64rem)");
     const onChange = () => {
@@ -68,11 +108,15 @@ export function MobileMenu({ id, dialogRef, current, onHome, onClose }: MobileMe
       id={id}
       aria-label="Меню"
       closedby="any"
-      onClose={onClose}
-      onClick={closeOnBackdrop}
+      onCancel={onCancel}
+      onClose={onDialogClose}
+      onClick={(event) => {
+        if (isBackdropClick(event)) close();
+      }}
+      onTransitionEnd={onTransitionEnd}
       onKeyDown={loopTab}
       // open:flex, а не flex: інакше закритий діалог став би видимим.
-      className="fixed inset-y-0 right-0 left-auto h-dvh max-h-none w-full max-w-none flex-col overflow-y-auto overscroll-contain bg-canvas text-ink open:flex md:w-drawer lg:hidden backdrop:overflow-hidden backdrop:overscroll-contain backdrop:bg-scrim/45 theme-dark:backdrop:bg-scrim/60"
+      className="mobile-menu fixed inset-y-0 right-0 left-auto h-dvh max-h-none w-full max-w-none flex-col overflow-y-auto overscroll-contain bg-canvas text-ink open:flex md:w-drawer lg:hidden backdrop:overflow-hidden backdrop:overscroll-contain backdrop:bg-scrim/45 theme-dark:backdrop:bg-scrim/60"
     >
       {/* Рядок шапки: ті самі розміри й відступи, що в Navigation, тож хрестик стоїть на місці бургера.
           Закріплений: на низькому екрані хрестик видно й після прокрутки меню. */}
@@ -99,7 +143,7 @@ export function MobileMenu({ id, dialogRef, current, onHome, onClose }: MobileMe
                   ref={index === 0 ? markAutofocus : undefined}
                   href={itemHref(item, onHome)}
                   aria-current={item.id === current ? "page" : undefined}
-                  // Спершу закриваємо меню (сторінка знову прокручується), далі браузер сам їде до якоря.
+                  // Меню закривається, браузер сам їде до якоря: перехід за посиланням працює і під відкритим діалогом.
                   onClick={close}
                   className={`flex min-h-12 items-center rounded-field px-4 ${itemClass(item.id === current)}`}
                 >

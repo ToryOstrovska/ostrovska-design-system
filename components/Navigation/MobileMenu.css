@@ -1,0 +1,77 @@
+/*
+  Рух мобільного меню. Лише transform і opacity, лише токени --duration-* і --ease-* (CLAUDE.md, «Рух»).
+  Окремий файл, бо з --duration-* Tailwind утиліт не робить. Звичайний CSS, а не .module.css:
+  правило "*.css" у next.config.ts робить із модулів звичайні стилі, і імена класів губляться.
+
+  Відкриття: @starting-style → звичайний стан. Закриття: MobileMenu ставить data-closing,
+  чекає кінця переходу і лише тоді викликає dialog.close().
+  З prefers-reduced-motion: reduce переходів немає взагалі: меню відкривається й закривається миттєво.
+  48rem — це md.
+*/
+
+/* До md меню на весь екран, затемнення під ним не потрібне: інакше воно блимало б, поки меню напівпрозоре. */
+@media (width < 48rem) {
+  .mobile-menu::backdrop {
+    opacity: 0;
+  }
+}
+
+/* До md: на весь екран, проявляється і піднімається на 8 px. */
+@media (prefers-reduced-motion: no-preference) and (width < 48rem) {
+  .mobile-menu[open] {
+    transition-property: opacity, transform;
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--ease-out);
+  }
+
+  .mobile-menu[data-closing] {
+    opacity: 0;
+    transform: translateY(calc(var(--spacing) * 2));
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-in);
+  }
+
+  @starting-style {
+    .mobile-menu[open] {
+      opacity: 0;
+      transform: translateY(calc(var(--spacing) * 2));
+    }
+  }
+}
+
+/* md–lg: шухляда виїжджає справа, затемнення проявляється швидше за неї. */
+@media (prefers-reduced-motion: no-preference) and (width >= 48rem) {
+  .mobile-menu[open] {
+    transition-property: transform;
+    transition-duration: var(--duration-slow);
+    transition-timing-function: var(--ease-out);
+  }
+
+  .mobile-menu[open]::backdrop {
+    transition-property: opacity;
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--ease-out);
+  }
+
+  .mobile-menu[data-closing] {
+    transform: translateX(100%);
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--ease-in);
+  }
+
+  .mobile-menu[data-closing]::backdrop {
+    opacity: 0;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-in);
+  }
+
+  @starting-style {
+    .mobile-menu[open] {
+      transform: translateX(100%);
+    }
+
+    .mobile-menu[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}

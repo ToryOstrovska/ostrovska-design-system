@@ -73,6 +73,26 @@ import * as NavigationStories from "./Navigation.stories";
 - Вибір пункту закриває меню, і сторінка їде до секції.
 - Сторінка під меню не прокручується (`html:has(dialog:modal)` у `globals.css`) і не змінює ширину.
 
+### Рух меню
+
+Стилі — `MobileMenu.css`. Анімуються лише `transform` і `opacity`, тривалості й easing — токени.
+
+| Що | Зміна | Відкриття | Закриття |
+| --- | --- | --- | --- |
+| Меню до `md` | `opacity` 0 → 1, `translateY` 8 px → 0 | `--duration-base`, `--ease-out` | `--duration-fast`, `--ease-in` |
+| Шухляда `md`–`lg` | `translateX` 100% → 0 | `--duration-slow`, `--ease-out` | `--duration-base`, `--ease-in` |
+| Затемнення під шухлядою | `opacity` 0 → 1 | `--duration-base`, `--ease-out` | `--duration-fast`, `--ease-in` |
+
+Закриття: `<dialog>` отримує `data-closing`, після `transitionend` (або запасного таймауту) викликається `close()`,
+і фокус повертається на бургер. Якщо екран став ширшим за `lg`, меню закривається одразу.
+
+**З `prefers-reduced-motion: reduce`** меню відкривається й закривається миттєво. Як перевірити в Chrome:
+
+1. Відкрий історію «Меню відкрито» або «Шухляда відкрита» і натисни F12 (DevTools).
+2. Натисни Ctrl+Shift+P (на Mac — Cmd+Shift+P), набери «Rendering» і обери «Show Rendering».
+3. У полі «Emulate CSS media feature prefers-reduced-motion» обери `reduce`.
+4. Закрий і відкрий меню: воно має зʼявлятися й зникати без руху. Потім поверни «No emulation».
+
 Стани пункту меню:
 
 - **default** — текст `ink`, `text-button`.
