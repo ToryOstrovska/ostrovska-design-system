@@ -1,28 +1,41 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Navigation } from "./Navigation";
 
+/** Ширини макета: ті самі назви в тулбарі (Viewport) і в історіях. */
+const viewports = {
+  w375: { name: "375 · телефон", styles: { width: "375px", height: "844px" } },
+  w768: { name: "768 · планшет", styles: { width: "768px", height: "1024px" } },
+  w1440: { name: "1440 · компʼютер", styles: { width: "1440px", height: "900px" } },
+};
+
 const meta = {
   title: "Components/Navigation",
   component: Navigation,
-  // Вигляд на 375 (без імені, логотип 76) і 768 (з іменем, логотип 80) — через Viewport у тулбарі.
   parameters: {
     layout: "fullscreen",
+    viewport: { options: viewports },
     docs: {
       description: {
         component:
           "Шапка: логотип-лисичка (76 px на 375, 80 px з md), імʼя з md, меню з lg, перемикач теми, бургер до lg. " +
+          "Коли сторінку прокручено — лінія й тінь знизу. Бургер відкриває меню-діалог: до md на весь екран, з md шухляда. " +
           "Ширину перевіряй кнопкою Viewport у тулбарі.",
       },
     },
   },
-  // Під шапкою — текст-заглушка сторінки: видно, що відкрите меню лягає поверх нього, а не зсуває вниз.
+  // Під шапкою — висока сторінка-заглушка: її можна прокрутити, і видно, що меню лягає поверх неї.
+  // У Docs вона коротка, щоб не розтягувати сторінку документації.
   decorators: [
-    (Story) => (
-      <div className="min-h-80 bg-canvas">
+    (Story, { viewMode }) => (
+      <div className={`bg-canvas ${viewMode === "docs" ? "min-h-80" : "min-h-dvh"}`}>
         <Story />
-        <p className="p-4 text-body text-ink-muted">
-          Тут починається контент сторінки. Відкрите меню на вузькому екрані лягає поверх цього тексту.
-        </p>
+        <div className="flex flex-col gap-8 p-4 text-body text-ink-muted">
+          {Array.from({ length: viewMode === "docs" ? 1 : 24 }, (_, index) => (
+            <p key={index} className="rounded-card bg-surface p-6">
+              Контент сторінки. Прокрути вниз: шапка лишається вгорі, під нею зʼявляються лінія й тінь.
+            </p>
+          ))}
+        </div>
       </div>
     ),
   ],
@@ -41,12 +54,32 @@ const meta = {
     },
     className: { table: { disable: true } },
   },
-  args: {
-    current: "services",
-  },
 } satisfies Meta<typeof Navigation>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Playground: Story = {};
+/** Історія зі станом: тему й ширину задано, тож вигляд завжди той самий, що в макеті. */
+const at = (viewport: keyof typeof viewports, theme: "light" | "dark") => ({
+  theme,
+  viewport: { value: viewport, isRotated: false },
+});
+
+const scrollPage: Story["play"] = () => window.scrollTo({ top: 240, behavior: "instant" });
+
+const openMenu: Story["play"] = ({ canvasElement }) =>
+  canvasElement.querySelector<HTMLButtonElement>("button[aria-expanded]")?.click();
+
+export const Playground: Story = { args: { current: "services" } };
+
+export const TopLight: Story = { name: "Вгорі сторінки · світла", globals: at("w1440", "light") };
+export const TopDark: Story = { name: "Вгорі сторінки · темна", globals: at("w1440", "dark") };
+
+export const ScrolledLight: Story = { name: "Прокручено · світла", globals: at("w1440", "light"), play: scrollPage };
+export const ScrolledDark: Story = { name: "Прокручено · темна", globals: at("w1440", "dark"), play: scrollPage };
+
+export const MenuOpenLight: Story = { name: "Меню відкрито · 375 · світла", globals: at("w375", "light"), play: openMenu };
+export const MenuOpenDark: Story = { name: "Меню відкрито · 375 · темна", globals: at("w375", "dark"), play: openMenu };
+
+export const DrawerOpenLight: Story = { name: "Шухляда відкрита · 768 · світла", globals: at("w768", "light"), play: openMenu };
+export const DrawerOpenDark: Story = { name: "Шухляда відкрита · 768 · темна", globals: at("w768", "dark"), play: openMenu };

@@ -18,6 +18,9 @@ import { Meta, ColorPalette, ColorItem, Typeset } from "@storybook/addon-docs/bl
   <ColorItem title="ink-muted" subtitle="приглушений текст, межі полів" colors={{ "ink-muted": "var(--color-ink-muted)" }} />
   <ColorItem title="danger" subtitle="текст і межа помилки" colors={{ danger: "var(--color-danger)" }} />
   <ColorItem title="action" subtitle="bg-action · заливка основної кнопки" colors={{ action: "var(--color-action)" }} />
+  <ColorItem title="scrim" subtitle="bg-scrim/45 · bg-scrim/60 у темній · затемнення під меню" colors={{ scrim: "var(--color-scrim)" }} />
+  <ColorItem title="decor-stone" subtitle="декор «Про мене» й «Контакти»" colors={{ "decor-stone": "var(--color-decor-stone)" }} />
+  <ColorItem title="decor-stone-soft" subtitle="мʼяке тло декору" colors={{ "decor-stone-soft": "var(--color-decor-stone-soft)" }} />
 </ColorPalette>
 
 ## Шкала шрифтів
@@ -74,8 +77,15 @@ import { Meta, ColorPalette, ColorItem, Typeset } from "@storybook/addon-docs/bl
 ## Радіуси
 
 <div className="sb-unstyled bg-canvas text-ink rounded-card border border-line p-6 grid grid-cols-2 gap-6">
-  <div className="rounded-control bg-surface border border-ink-muted p-4 flex items-center justify-center text-center text-small"><p className="flex flex-col gap-2"><span className="whitespace-nowrap">rounded-control</span><span className="text-ink-muted">кнопки, чипи, поля форми</span></p></div>
+  <div className="rounded-control bg-surface border border-ink-muted p-4 flex items-center justify-center text-center text-small"><p className="flex flex-col gap-2"><span className="whitespace-nowrap">rounded-control</span><span className="text-ink-muted">кнопки, чипи</span></p></div>
+  <div className="rounded-field bg-surface border border-ink-muted p-4 flex items-center justify-center text-center text-small"><p className="flex flex-col gap-2"><span className="whitespace-nowrap">rounded-field</span><span className="text-ink-muted">поля форми, бургер, хрестик</span></p></div>
   <div className="rounded-card bg-surface border border-line p-4 flex items-center justify-center text-center text-small"><p className="flex flex-col gap-2"><span className="whitespace-nowrap">rounded-card</span><span className="text-ink-muted">картки, бульбашка</span></p></div>
+</div>
+
+## Тіні
+
+<div className="sb-unstyled bg-canvas text-ink rounded-card border border-line p-8">
+  <p className="bg-canvas border-b border-line p-4 text-small shadow-header">shadow-header · шапка, коли сторінку прокручено (разом із border-line)</p>
 </div>
 
 ## Пропорції
@@ -114,6 +124,7 @@ import { Meta, ColorPalette, ColorItem, Typeset } from "@storybook/addon-docs/bl
 | Токен | Клас | 375 | 768 (`md:`) | 1024 / 1440 (`lg:`) |
 | --- | --- | --- | --- | --- |
 | `--container-page` | `max-w-page` | — | — | 1296 px |
+| `--container-drawer` | `md:w-drawer` (компонент Navigation) | — | 390 px | — |
 | `--spacing-section-mobile` / `-tablet` / `--spacing-section` | `py-section-mobile md:py-section-tablet lg:py-section` | 48 | 64 | 80 |
 | `--spacing-gutter-mobile` / `-tablet` / `--spacing-gutter` | `px-gutter-mobile md:px-gutter-tablet lg:px-gutter` | 16 | 32 | 72 |
 

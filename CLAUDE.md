@@ -32,8 +32,10 @@
 | `ink-muted` | приглушений текст, межі полів і другорядних кнопок (`border-ink-muted`) |
 | `danger` | текст помилки й межа поля в стані помилки (`text-danger`, `border-danger`) |
 | `action` | заливка основної кнопки (`bg-action`), текст на ній — `canvas` |
+| `scrim` | затемнення під шухлядою меню, однакове в обох темах: `bg-scrim/45`, у темній `bg-scrim/60` |
+| `decor-stone`, `decor-stone-soft` | декор майбутніх сторінок «Про мене» й «Контакти», поки не використовуються |
 
-**Темна тема.** У `@theme` — значення світлої теми. Темна вмикається атрибутом `data-theme="dark"` на `<html>`: селектор `[data-theme="dark"]` у `globals.css` перевизначає ті самі `--color-*`. Класи лишаються ті самі (`bg-canvas`, `text-ink`), `dark:` не потрібен. Елемент із `data-theme="light"` лишається світлим і в темній темі (так зроблено поляроїд і бульбашку «Привіт» у hero). Перемикач — у Navigation; збережений вибір (або тему системи) ставить скрипт у `<head>` layout (`app/theme.ts`, `themeScript`), `app/ThemeRestore.tsx` повторює це після dev-перемонтування Strict Mode.
+**Темна тема.** У `@theme` — значення світлої теми. Темна вмикається атрибутом `data-theme="dark"` на `<html>`: селектор `[data-theme="dark"]` у `globals.css` перевизначає ті самі `--color-*`. Класи лишаються ті самі (`bg-canvas`, `text-ink`), `dark:` не потрібен. Якщо в темній темі має бути інша прозорість — варіант `theme-dark:` (`@custom-variant` від `data-theme`; зараз лише `theme-dark:backdrop:bg-scrim/60`). Елемент із `data-theme="light"` лишається світлим і в темній темі (так зроблено поляроїд і бульбашку «Привіт» у hero). Перемикач — у Navigation; збережений вибір (або тему системи) ставить скрипт у `<head>` layout (`app/theme.ts`, `themeScript`), `app/ThemeRestore.tsx` повторює це після dev-перемонтування Strict Mode.
 
 Прозорість токена дозволена для станів: `hover:bg-action/85`, `hover:bg-ink/5`.
 
@@ -65,7 +67,8 @@
   - ширина форми заявки `max-w-form` (760 px, `--container-form`): `w-full max-w-form mx-auto`;
   - відступ секції зверху і знизу: `py-section-mobile` (48) → `md:py-section-tablet` (64) → `lg:py-section` (80);
   - бічні поля: `px-gutter-mobile` (16) → `md:px-gutter-tablet` (32) → `lg:px-gutter` (72).
-- **Радіуси — лише три** (`--radius-*: initial`): `rounded-control` (999px: кнопки, перемикач, чипи, бургер), `rounded-card` (24px: картки, бульбашка, повідомлення про успіх), `rounded-field` (12px, змінна `radius/field` в UI-Kit: усі поля форми — однорядкові й багаторядкові, зведення помилок, повідомлення про збій). Поляроїд — без радіуса.
+- **Радіуси — лише три** (`--radius-*: initial`): `rounded-control` (999px: кнопки, перемикач, чипи), `rounded-card` (24px: картки, бульбашка, повідомлення про успіх), `rounded-field` (12px, змінна `radius/field` в UI-Kit: усі поля форми — однорядкові й багаторядкові, зведення помилок, повідомлення про збій; бургер, хрестик і пункти мобільного меню). Поляроїд — без радіуса.
+- **Тінь:** `shadow-header` — лише шапка, коли сторінку прокручено.
 - **Пропорції:** `aspect-cover` (16/9, обкладинка кейсу), `aspect-portrait` (7/8, фото в поляроїді), `aspect-photo` (5/6, фото в «Про мене»).
 
 ## Ширини
@@ -95,8 +98,11 @@
   Стани: hover — `border-ink-muted`, назва підкреслена; focus — контур `accent` 2 px з відступом 2 px навколо картки.
 - **Navigation** — [components/Navigation/Navigation.tsx](components/Navigation/Navigation.tsx). `<header>`: логотип (`assets/logo-fox.svg` через `<svg><use href="…#logo">`, плита `fill="currentColor"` від `text-ink`, висота `h-19` (76) → `md:h-20`; імʼя `font-hand text-hand` лише з `md`, на 375 його немає) — посилання на початок сторінки (`href="#top"` — браузер прокручує на самий верх; `#nav` на закріплену шапку не працює; `<header id="nav">`) з `aria-label="Вікторія Островська — на початок сторінки"`; `<nav aria-label="Головне меню">`: Послуги, Про мене, Контакти (`#services`, `#about`, `#contact`), у мобільному меню ще «Як я працюю» (`#process`); перемикач теми. Пропси: `current`, `className`.
   Пункт: `text-button text-ink`; hover — підкреслення; активний — `text-accent` + підкреслення, `aria-current="page"`; focus — контур `accent`. Тема — `button role="switch" aria-checked aria-label="Темна тема"`, змінює `data-theme` і `localStorage` (ключ `theme`), без анімації.
-  До `lg` — бургер 44×44 (`aria-expanded`, `aria-controls`, межа `ink-muted`, `rounded-control`); панель `surface` одразу під шапкою, поверх контенту (`absolute top-full`), пункти по 48 px; закривається Escape, кліком поза нею або вибором пункту (сторінка плавно їде до секції), фокус повертається на бургер.
-  Шапка закріплена: `sticky top-0 z-20 bg-canvas` на всіх ширинах. Висота 76 (до `md`) / 80 (з `md`) — від логотипа.
+  Меню за ширинами: до `md` — на весь екран, `md`–`lg` — шухляда справа `md:w-drawer` (390, `--container-drawer`) із затемненням `scrim`, з `lg` — пункти в шапці, без бургера.
+  Бургер і хрестик 44×44: `rounded-field`, межа 2 `ink`, hover `bg-ink/5`. Бургер (`aria-expanded`, `aria-controls`) відкриває `MobileMenu` — `<dialog aria-label="Меню">` через `showModal()`: рядок шапки, імʼя й роль, 4 пункти по 48 px (`<nav aria-label="Мобільне меню">`), `SocialLinks`, `PixelFooterStrip`. Фокус після відкриття на «Послуги», Tab по колу; Escape, хрестик, клік по затемненню (`closedby="any"` + запасний обробник для Safari) або вибір пункту закривають, фокус — на бургер. Прокрутку сторінки блокує `html:has(dialog:modal)` у `globals.css`. Анімації відкриття немає.
+  Шапка закріплена: `sticky top-0 z-20 bg-canvas` на всіх ширинах. Висота 76 (до `md`) / 80 (з `md`) — від логотипа. Прокручено (`data-scrolled`, `IntersectionObserver` на «сторожі» 1 px, без scroll-слухача) — лінія `line` (`::after` під шапкою, висоту не змінює) і `shadow-header`; перехід 150 мс лише в `motion-safe:`.
+- **SocialLinks** — [components/SocialLinks/SocialLinks.tsx](components/SocialLinks/SocialLinks.tsx). LinkedIn, Email, Behance, Telegram; `variant="footer"` (на смузі `bg-ink`, контур фокусу `canvas`) або `"menu"` (на `canvas`, контур `accent`). Тут же `NewTabHint` — «(відкривається в новій вкладці)» для скрінрідера.
+- **PixelFooterStrip** — [components/PixelFooterStrip/PixelFooterStrip.tsx](components/PixelFooterStrip/PixelFooterStrip.tsx). Піксельний край з лисичкою над смугою `bg-ink`, декор (`aria-hidden`); `variant="page"` (футер) або `"compact"` (мобільне меню).
 - **PolaroidCard** — [components/PolaroidCard/PolaroidCard.tsx](components/PolaroidCard/PolaroidCard.tsx). Поляроїд, що перевертається: лицьовий бік — фото (`photo`, `photoAlt`, `caption`), зворотний — стікер (`sticker`, `stickerAlt`, `backCaption`); обидві картинки `next/image`, `aspect-portrait`. `bg-surface`, рамка 1 px `line`, без радіуса, `rotate-4`; завжди світла — `data-theme="light"` на картці (світлий острівець у `globals.css`); ширину задає `className`, поля — container query (3 / `@3xs:` 4).
   Кнопка «перевернути» (`assets/icon-flip.svg`, `size-5`, зона 24×24) в правому нижньому куті, одна на обидва боки: `aria-label` «Показати маскота» / «Показати фото» (без `aria-pressed`); значок `ink-muted`, hover — `ink` + `bg-ink/5`; focus — контур `accent`. Переворот `rotate-y-180` за 500 мс лише в `motion-safe:`; невидимий бік `aria-hidden`.
 
@@ -115,7 +121,7 @@
 - **Без довільних значень** у квадратних дужках: `p-[13px]`, `h-[150px]`, `text-[#...]` заборонені.
 - **Нових кольорів не додавай.** Потрібен новий — спитай мене й спершу онови `docs/tokens-draft.md`.
 - **Кольори ілюстрацій маскота не токенізуються.** Лисичка в SVG (`assets/logo-fox.svg` тощо) має власні кольори пікселів; токени — лише для інтерфейсу (плита логотипа — `currentColor`).
-- **Готові компоненти** (Button, FormField, ErrorSummary, FormMessage, WorkCard, InfoCard, Navigation, PolaroidCard) використовуй замість нових. Посилання у вигляді кнопки — `Button` з `href`.
+- **Готові компоненти** (Button, FormField, ErrorSummary, FormMessage, WorkCard, InfoCard, Navigation, SocialLinks, PixelFooterStrip, PolaroidCard) використовуй замість нових. Посилання у вигляді кнопки — `Button` з `href`.
 - **Стани.** Кожен інтерактивний елемент має default, hover, focus (`focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`) і disabled; поле форми — ще й помилку.
 - **Вимкнена кнопка** — через `aria-disabled` з поясненням (`disabledHint`), не атрибутом `disabled`.
 - **Іконки — лише два розміри:** `size-4` (16 px) або `size-5` (20 px). Колір — `currentColor` від тексту.
