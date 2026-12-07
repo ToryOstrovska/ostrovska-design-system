@@ -53,6 +53,8 @@
 | `text-heading` | 28 / 36 | `font-display` |
 | `text-heading-sm` | 26 / 32 | `font-display` (заголовок hero на 375) |
 | `text-display` | 48 / 60 | `font-display` |
+| `text-status` | 96 / 120 | `font-display` (лише «404» і «Скоро», з `md`) |
+| `text-status-sm` | 64 / 80 | `font-display` (те саме на 375) |
 | `text-button` | 16 / 20, жирність 600 | — |
 | `text-small` | 14 / 20 | — |
 | `text-hand` | 24 / 28, жирність 700 | `font-hand` |
@@ -65,6 +67,7 @@
 - **Розкладка сторінки** (лише на сторінках, не в компонентах):
   - ширина контенту `max-w-page` (1296 px);
   - ширина форми заявки `max-w-form` (760 px, `--container-form`): `w-full max-w-form mx-auto`;
+  - ширина блоку 404 і /play `max-w-status` (520 px, `--container-status`);
   - відступ секції зверху і знизу: `py-section-mobile` (48) → `md:py-section-tablet` (64) → `lg:py-section` (80);
   - бічні поля: `px-gutter-mobile` (16) → `md:px-gutter-tablet` (32) → `lg:px-gutter` (72).
 - **Радіуси — лише три** (`--radius-*: initial`): `rounded-control` (999px: кнопки, перемикач, чипи), `rounded-card` (24px: картки, бульбашка, повідомлення про успіх), `rounded-field` (12px, змінна `radius/field` в UI-Kit: усі поля форми — однорядкові й багаторядкові, зведення помилок, повідомлення про збій; кнопка теми, бургер, хрестик і пункти мобільного меню). Поляроїд — без радіуса.

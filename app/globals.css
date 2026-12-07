@@ -53,6 +53,12 @@
   --text-display: 3rem; /* 48, разом із font-display */
   --text-display--line-height: 3.75rem; /* 60 */
 
+  --text-status-sm: 4rem; /* 64, разом із font-display: «404» і «Скоро» на 375 */
+  --text-status-sm--line-height: 5rem; /* 80 */
+
+  --text-status: 6rem; /* 96, разом із font-display: «404» і «Скоро» з md */
+  --text-status--line-height: 7.5rem; /* 120 */
+
   --text-button: 1rem; /* 16 */
   --text-button--line-height: 1.25rem; /* 20 */
   --text-button--font-weight: 600;
@@ -80,6 +86,7 @@
   /* Лише для сторінок, не для компонентів. */
   --container-page: 1296px; /* ширина контенту: max-w-page */
   --container-form: 760px; /* ширина форми заявки в contact: max-w-form */
+  --container-status: 520px; /* ширина блоку 404 і /play: max-w-status */
 
   /* Ширина шухляди мобільного меню з md до lg: md:w-drawer (компонент Navigation). */
   --container-drawer: 390px;

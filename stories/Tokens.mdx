@@ -37,7 +37,7 @@ import { Meta, ColorPalette, ColorItem, Typeset } from "@storybook/addon-docs/bl
 
 <Typeset
   fontFamily="var(--font-display)"
-  fontSizes={["var(--text-heading-sm)", "var(--text-heading)", "var(--text-display)"]}
+  fontSizes={["var(--text-heading-sm)", "var(--text-heading)", "var(--text-display)", "var(--text-status-sm)", "var(--text-status)"]}
   sampleText="Кейси й проєкти"
 />
 
@@ -55,6 +55,9 @@ import { Meta, ColorPalette, ColorItem, Typeset } from "@storybook/addon-docs/bl
 Так токени виглядають у коді: розмір разом із висотою рядка, жирністю й трекінгом із `@theme`.
 
 <div className="sb-unstyled bg-canvas text-ink rounded-card border border-line p-6 flex flex-col gap-4">
+  <p className="text-status font-display">404</p>
+  <p className="text-status-sm font-display">Скоро</p>
+  <p className="text-small text-ink-muted">text-status (з md) і text-status-sm (375) · лише 404 і /play</p>
   <p className="text-display font-display">text-display · Кейси</p>
   <p className="text-heading-sm font-display">text-heading-sm · Заголовок hero на 375</p>
   <p className="text-heading font-display">text-heading · Про мене</p>
@@ -124,6 +127,7 @@ import { Meta, ColorPalette, ColorItem, Typeset } from "@storybook/addon-docs/bl
 | Токен | Клас | 375 | 768 (`md:`) | 1024 / 1440 (`lg:`) |
 | --- | --- | --- | --- | --- |
 | `--container-page` | `max-w-page` | — | — | 1296 px |
+| `--container-status` | `max-w-status` (404 і /play) | — | 520 px | 520 px |
 | `--container-drawer` | `md:w-drawer` (компонент Navigation) | — | 390 px | — |
 | `--spacing-section-mobile` / `-tablet` / `--spacing-section` | `py-section-mobile md:py-section-tablet lg:py-section` | 48 | 64 | 80 |
 | `--spacing-gutter-mobile` / `-tablet` / `--spacing-gutter` | `px-gutter-mobile md:px-gutter-tablet lg:px-gutter` | 16 | 32 | 72 |
