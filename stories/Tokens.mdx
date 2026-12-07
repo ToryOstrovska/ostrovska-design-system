@@ -147,3 +147,21 @@ import { Meta, ColorPalette, ColorItem, Typeset } from "@storybook/addon-docs/bl
   <div className="flex items-center gap-4"><div className="h-6 w-gutter-tablet bg-accent" /><span className="text-caption">gutter-tablet · 32</span></div>
   <div className="flex items-center gap-4"><div className="h-6 w-gutter bg-accent" /><span className="text-caption">gutter · 72</span></div>
 </div>
+
+## Рух
+
+Анімуємо лише `transform` і `opacity`, лише коли немає `prefers-reduced-motion: reduce`. Для easing є класи
+(`ease-out`, `ease-in`, `ease-linear`, `ease-pixel`), для тривалостей класів немає — у CSS компонента `var(--duration-base)`.
+
+| Токен | Значення | Де |
+| --- | --- | --- |
+| `--duration-instant` | 100ms | Натискання кнопки |
+| `--duration-fast` | 150ms | Стрілки; закриття меню 375 і затемнення; фейд теми при reduced-motion |
+| `--duration-base` | 200ms | Відкриття меню 375 і затемнення; шапка «прокручено»; закриття шухляди |
+| `--duration-slow` | 280ms | Відкриття шухляди 768 |
+| `--duration-pekmen` | 1500ms | «Пекмен» до 1023 |
+| `--duration-pekmen-wide` | 2000ms | «Пекмен» від 1024 |
+| `--ease-out` | `cubic-bezier(0.2, 0, 0, 1)` | Поява, відкриття, наведення |
+| `--ease-in` | `cubic-bezier(0.4, 0, 1, 1)` | Закриття, зникнення |
+| `--ease-linear` | `linear` | Біг лисички, «ніч» |
+| `--ease-pixel` | `steps(2)` | Ніжки спрайта, зменшення / збільшення лисички |

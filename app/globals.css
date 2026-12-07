@@ -100,6 +100,21 @@
   --spacing-gutter-mobile: 16px; /* px-gutter-mobile */
   --spacing-gutter-tablet: 32px; /* md:px-gutter-tablet */
   --spacing-gutter: 72px; /* lg:px-gutter */
+
+  /* ---------- Рух ---------- */
+  /* Правила — CLAUDE.md, «Рух»: лише transform і opacity, лише в prefers-reduced-motion: no-preference.
+     Для --duration-* Tailwind утиліт не робить (duration-base немає): беремо var(--duration-…) у CSS компонента. */
+  --duration-instant: 100ms; /* натискання кнопки */
+  --duration-fast: 150ms; /* закриття меню 375 і затемнення, стрілки */
+  --duration-base: 200ms; /* відкриття меню 375 і затемнення, закриття шухляди, шапка «прокручено» */
+  --duration-slow: 280ms; /* відкриття шухляди 768 */
+  --duration-pekmen: 1500ms; /* «Пекмен» до lg */
+  --duration-pekmen-wide: 2000ms; /* «Пекмен» з lg */
+
+  --ease-out: cubic-bezier(0.2, 0, 0, 1); /* поява, відкриття, наведення */
+  --ease-in: cubic-bezier(0.4, 0, 1, 1); /* закриття, зникнення */
+  --ease-linear: linear; /* біг лисички, «ніч» */
+  --ease-pixel: steps(2); /* ніжки спрайта, зміна розміру лисички */
 }
 
 /* Шрифти: змінні --font-onest, --font-dela-gothic, --font-caveat задає next/font (app/fonts.ts). */
