@@ -40,7 +40,7 @@ export function WorkCard({
         // relative — щоб шар посилання ::after накрив усю картку.
         "group relative flex flex-col gap-6 rounded-card border border-line bg-surface p-6",
         // hover: окремого токена немає, декоративна рамка line темнішає до ink-muted.
-        "transition-colors hover:border-ink-muted",
+        "transition-fade hover:border-ink-muted",
         className,
       ]
         .filter(Boolean)

@@ -43,7 +43,7 @@ export type FormFieldProps = FormFieldInputProps | FormFieldTextareaProps;
 // межа темнішає до ink, як у другорядної кнопки. Фокус: контур accent 2 з відступом 2.
 const base =
   "w-full rounded-field border-2 bg-surface px-4 py-3 font-sans text-body text-ink " +
-  "placeholder:text-ink-muted transition-colors motion-reduce:transition-none " +
+  "placeholder:text-ink-muted transition-fade " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 // Радіус обох полів — field 12 (radius/field в UI-Kit).

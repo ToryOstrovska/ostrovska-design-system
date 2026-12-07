@@ -66,7 +66,7 @@ export function PolaroidCard({
             Обидва боки в одній клітинці сітки: картка завжди заввишки з більший бік. */}
         <span
           data-theme="light"
-          className={`grid transform-3d motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-in-out ${
+          className={`grid transform-3d motion-safe:transition-transform motion-safe:flip-duration motion-safe:ease-in-out ${
             flipped ? "rotate-y-180" : "rotate-y-0"
           }`}
         >

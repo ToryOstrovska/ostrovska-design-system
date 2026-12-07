@@ -110,6 +110,7 @@
   --duration-slow: 280ms; /* відкриття меню 375 */
   --duration-closing: 240ms; /* закриття шухляди 768 і затемнення */
   --duration-slower: 360ms; /* відкриття шухляди 768 і затемнення */
+  --duration-flip: 500ms; /* переворот поляроїда (виняток) */
   --duration-pekmen: 1500ms; /* «Пекмен» до lg */
   --duration-pekmen-wide: 2000ms; /* «Пекмен» з lg */
 
@@ -162,6 +163,20 @@
   --color-action: #1e1b16;
   --color-decor-stone: #4a3b32;
   --color-decor-stone-soft: #ede2cc;
+}
+
+/* Зміна кольору (hover) — не рух за WCAG, тож працює й без prefers-reduced-motion: no-preference.
+   Тривалість і easing — лише токени (CLAUDE.md, «Рух»). Для FormField і WorkCard; Button — у Button.css. */
+@utility transition-fade {
+  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-out);
+}
+
+/* Переворот поляроїда — виняток: власний токен --duration-flip (500 мс), easing лишається ease-in-out.
+   Використовується лише з motion-safe:, без руху боки просто міняються. */
+@utility flip-duration {
+  transition-duration: var(--duration-flip);
 }
 
 /* Фон із крапками (макет: «Фон · крапки»): квадратні крапки 4×4 px у клітинці 32×32 px,
