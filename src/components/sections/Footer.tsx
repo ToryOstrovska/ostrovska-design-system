@@ -1,8 +1,50 @@
+import Link from "next/link";
+import iconArrow from "@/assets/icon-arrow-right.svg";
+import iconGamepad from "@/assets/icon-gamepad.svg";
 import { PixelFooterStrip } from "@/components/PixelFooterStrip/PixelFooterStrip";
 import { NewTabHint, SocialLinks } from "@/components/SocialLinks/SocialLinks";
 import { pageContainer, pageGutters } from "./layout";
 
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-canvas";
+
+function Icon({ src }: { src: string }) {
+  return (
+    <svg viewBox="0 0 20 20" className="size-5 shrink-0" aria-hidden="true">
+      <use href={`${src}#icon`} />
+    </svg>
+  );
+}
+
+/**
+ * Бульбашка «Лисичка-бігунка» (макет 329:49768): прямокутна, без радіуса. Стоїть над піксельним краєм
+ * і заходить на нього відʼємним відступом, щоб торкнутися піксельного «хвостика» біля лисички.
+ */
+function GameBubble() {
+  return (
+    <div className={pageGutters}>
+      <div className={`flex justify-end pt-2 ${pageContainer}`}>
+        <div className="relative z-10 mr-2 -mb-3.5 border-2 border-ink bg-canvas px-4 pt-2 md:mr-11 md:-mb-1.5 xl:mr-17">
+          <p className="font-hand text-hand">Лисичка-бігунка</p>
+          <p className="text-small">Заберіть перше місце в рейтингу</p>
+          <Link
+            href="/play"
+            className="mb-1 inline-flex min-h-11 items-center gap-2 text-button decoration-2 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            <Icon src={iconGamepad.src} />
+            Грати
+            <span className="sr-only"> в «Лисичку-бігунку»</span>
+            <Icon src={iconArrow.src} />
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export interface FooterProps {
+  /** Бульбашка гри над краєм із посиланням на /play. `false` — на самій сторінці /play. */
+  showGame?: boolean;
+}
 
 /**
  * Футер сторінки (макет «Футер»: 353:76875 і сусідні). Тексти й адреси — з docs/homepage.md, розділ footer.
@@ -10,10 +52,11 @@ const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-
  * у темній темі токени міняються місцями, і смуга стає світлою, як у макеті.
  * Контур фокусу на смузі — `canvas` (колір тексту), бо `accent` на світлій смузі темної теми не дає контрасту 3:1.
  */
-export function Footer() {
+export function Footer({ showGame = true }: FooterProps) {
   return (
     <footer id="footer" className="text-ink">
-      <PixelFooterStrip className={pageGutters} innerClassName={pageContainer} />
+      {showGame && <GameBubble />}
+      <PixelFooterStrip tail={showGame} className={pageGutters} innerClassName={pageContainer} />
 
       <div className={`bg-ink pt-4 pb-8 text-canvas md:pt-8 ${pageGutters}`}>
         <div className={`flex flex-col items-center gap-2 text-center md:items-start md:gap-3 md:text-left ${pageContainer}`}>
