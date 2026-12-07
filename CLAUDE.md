@@ -103,8 +103,8 @@
   Лисичка-пасхалка: плита з лисичкою — `<button aria-label="Змінити тему" tabIndex={-1}>`, клік перемикає тему; поза Tab, бо з клавіатури є кнопка теми. Анімація «Пекмен» — окремим кроком, пізніше. Плита 76×76 → `md` 92×80, край 36×76, без масштабування.
   Пункт: `text-button text-ink`; hover — підкреслення; активний — `text-accent` + підкреслення, `aria-current="page"`; focus — контур `accent`. Кнопка теми (`ThemeButton.tsx`) — 44×44, як бургер; іконка `size-6` показує тему, яку увімкне (місяць / сонце), `aria-label` «Увімкнути темну тему» / «Увімкнути світлу тему», без `aria-pressed`; змінює `data-theme` і `localStorage` (ключ `theme`), без анімації.
   Меню за ширинами: до `md` — на весь екран, `md`–`lg` — шухляда справа `md:w-drawer` (390, `--container-drawer`) із затемненням `scrim`, з `lg` — пункти в шапці, без бургера.
-  Бургер і хрестик 44×44: `rounded-field`, межа 2 `ink`, hover `bg-ink/5`. Бургер (`aria-expanded`, `aria-controls`) відкриває `MobileMenu` — `<dialog aria-label="Меню">` через `showModal()`: рядок шапки, імʼя й роль, 4 пункти по 48 px (`<nav aria-label="Мобільне меню">`), `SocialLinks`, `PixelFooterStrip`. Фокус після відкриття на «Послуги», Tab по колу; Escape, хрестик, клік по затемненню (`closedby="any"` + запасний обробник для Safari) або вибір пункту закривають, фокус — на бургер. Прокрутку сторінки блокує `html:has(dialog:modal)` у `globals.css`. Анімації відкриття немає.
-  Шапка закріплена: `sticky top-0 z-20 bg-canvas` на всіх ширинах. Висота 76 (до `md`) / 80 (з `md`) — від логотипа. Прокручено (`data-scrolled`, `IntersectionObserver` на «сторожі» 1 px, без scroll-слухача) — лінія `line` (`::after` під шапкою, висоту не змінює) і `shadow-header`; перехід 150 мс лише в `motion-safe:`.
+  Бургер і хрестик 44×44: `rounded-field`, межа 2 `ink`, hover `bg-ink/5`. Бургер (`aria-expanded`, `aria-controls`) відкриває `MobileMenu` — `<dialog aria-label="Меню">` через `showModal()`: рядок шапки, імʼя й роль, 4 пункти по 48 px (`<nav aria-label="Мобільне меню">`), `SocialLinks`, `PixelFooterStrip`. Фокус після відкриття на «Послуги», Tab по колу; Escape, хрестик, клік по затемненню (`closedby="any"` + запасний обробник для Safari) або вибір пункту закривають, фокус — на бургер. Прокрутку сторінки блокує `html:has(dialog:modal)` у `globals.css`. Рух (`MobileMenu.css`): до `md` — прояв і підйом на 8 px, з `md` — шухляда виїжджає справа, затемнення проявляється; закриття через `data-closing` (див. «Рух»).
+  Шапка закріплена: `sticky top-0 z-20 bg-canvas` на всіх ширинах. Висота 76 (до `md`) / 80 (з `md`) — від логотипа. Прокручено (`data-scrolled`, `IntersectionObserver` на «сторожі» 1 px, без scroll-слухача) — лінія `line` (`::after` під шапкою, висоту не змінює) і `shadow-header` (`::before`); проявляються через `opacity`, `--duration-base` (`Navigation.css`).
 - **SocialLinks** — [components/SocialLinks/SocialLinks.tsx](components/SocialLinks/SocialLinks.tsx). LinkedIn, Email, Behance, Telegram; `variant="footer"` (на смузі `bg-ink`, контур фокусу `canvas`) або `"menu"` (на `canvas`, контур `accent`). Тут же `NewTabHint` — «(відкривається в новій вкладці)» для скрінрідера.
 - **PixelFooterStrip** — [components/PixelFooterStrip/PixelFooterStrip.tsx](components/PixelFooterStrip/PixelFooterStrip.tsx). Піксельний край з лисичкою над смугою `bg-ink`, декор (`aria-hidden`); `variant="page"` (футер) або `"compact"` (мобільне меню); `tail` — піксельний хвостик бульбашки біля лисички.
 - **PolaroidCard** — [components/PolaroidCard/PolaroidCard.tsx](components/PolaroidCard/PolaroidCard.tsx). Поляроїд, що перевертається: лицьовий бік — фото (`photo`, `photoAlt`, `caption`), зворотний — стікер (`sticker`, `stickerAlt`, `backCaption`); обидві картинки `next/image`, `aspect-portrait`. `bg-surface`, рамка 1 px `line`, без радіуса, `rotate-4`; завжди світла — `data-theme="light"` на боках картки (світлий острівець у `globals.css`); ширину задає `className`, поля — container query (3 / `@3xs:` 4).
@@ -115,6 +115,20 @@
 - **Footer** — `showGame` (за замовчуванням `true`): прямокутна бульбашка «Лисичка-бігунка» з посиланням «Грати» → `/play`. На /play — `showGame={false}`. У мобільному меню бульбашки немає.
 - **StatusPage** — службова сторінка цілком (шапка, стікер Тоші з бульбашкою, `h1`, текст, кнопки на всю ширину блоку 520, футер): `sticker`, `stickerAlt`, `bubble`, `title`, `text`, `actions`, `showGame`. Використовують `app/not-found.tsx` (404) і `app/play/page.tsx` («Скоро», `noindex`).
 - **SpeechBubble** — заокруглена бульбашка з хвостиком (hero, StatusPage): завжди світла, кліків не ловить.
+
+## Рух
+
+Таблиця анімацій — [docs/homepage.md](docs/homepage.md), «Анімації»; макет — фрейм Figma «Анімації · специфікація» (`439:149699`).
+
+- **Анімуємо лише `transform` і `opacity`** — не `width`, `height`, `box-shadow` чи кольори. Тінь проявляємо через `opacity` псевдоелемента.
+- **Увесь рух — усередині `@media (prefers-reduced-motion: no-preference)`.** Без нього — миттєво, без очікування.
+- **Рух лише у відповідь на дію:** без автозапуску, циклів, появи секцій під час прокрутки, анімації заголовків і фокус-обвідки, без підйому карток.
+- **Тривалості й easing — лише токени** (`@theme` у `globals.css`):
+  - `--duration-instant` 100, `--duration-fast` 150, `--duration-base` 200, `--duration-slow` 280, `--duration-pekmen` 1500, `--duration-pekmen-wide` 2000 мс;
+  - `--ease-out` (поява), `--ease-in` (зникнення), `--ease-linear`, `--ease-pixel` (`steps(2)`).
+- **Утиліти:** `ease-out`, `ease-in`, `ease-linear`, `ease-pixel` є; для `--duration-*` Tailwind їх не робить. Тому переходи пишемо в CSS поруч із компонентом (`MobileMenu.css`, `Navigation.css`) через `var(--duration-…)`, з унікальним класом (`mobile-menu`, `site-header`). Не `.module.css`: правило `*.css` у `next.config.ts` робить із модулів звичайні стилі, і `styles.назва` — `undefined`.
+- **Закриття `<dialog>`:** `data-closing` → `transitionend` (або запасний таймаут) → `close()`; переходу немає — `close()` одразу.
+- **Старіший код, ще не за цими правилами:** `transition-colors` у Button, FormField і WorkCard, переворот PolaroidCard (500 мс, `ease-in-out`). Не бери їх за зразок.
 
 ## Прокрутка до якорів
 
