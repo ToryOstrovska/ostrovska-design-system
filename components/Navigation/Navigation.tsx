@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { FoxLogoButton } from "./FoxLogo";
 import { MobileMenu } from "./MobileMenu";
-import { FoxLogo, focusRing, iconButtonClass, itemClass, MenuIcon, navigationItems, type NavigationItemId } from "./shared";
-import { ThemeSwitch } from "./ThemeSwitch";
+import { focusRing, iconButtonClass, itemClass, itemHref, MenuIcon, navigationItems, type NavigationItemId } from "./shared";
+import { ThemeButton } from "./ThemeButton";
 
 export { navigationItems } from "./shared";
 export type { NavigationItem, NavigationItemId } from "./shared";
@@ -11,18 +12,20 @@ export type { NavigationItem, NavigationItemId } from "./shared";
 export interface NavigationProps {
   /** Активний пункт меню (секція, де зараз людина). Без значення — жоден. */
   current?: NavigationItemId;
+  /** `false` поза головною (404, /play): пункти ведуть на `/#…`, імʼя — на `/`. За замовчуванням `true`. */
+  onHome?: boolean;
   /** Додаткові класи на `<header>`. */
   className?: string;
 }
 
 /**
- * Шапка сайту з головним меню: логотип (посилання на початок сторінки), пункти меню
- * і перемикач теми. `<header id="nav">` — одна шапка на сторінку, закріплена вгорі (`sticky top-0`).
+ * Шапка сайту з головним меню: лисичка (клік перемикає тему), імʼя (посилання на початок сторінки),
+ * пункти меню і кнопка теми. `<header id="nav">` — одна шапка на сторінку, закріплена вгорі (`sticky top-0`).
  * Коли сторінку прокручено (`data-scrolled`), знизу зʼявляються лінія `line` і тінь `shadow-header`.
  * До `lg` замість пунктів — бургер, який відкриває `MobileMenu` (`<dialog>`).
  * Будується лише з токенів `@theme`.
  */
-export function Navigation({ current, className }: NavigationProps) {
+export function Navigation({ current, onHome = true, className }: NavigationProps) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const menuId = useId();
@@ -74,19 +77,19 @@ export function Navigation({ current, className }: NavigationProps) {
           .filter(Boolean)
           .join(" ")}
       >
-        {/* Лисичка й імʼя ведуть на початок сторінки: href="#top" (за HTML без елемента id="top" — прокрутка
-            на самий верх). Якір на саму шапку (#nav) не працює: закріплена шапка вже «на місці». */}
-        <a
-          href="#top"
-          aria-label="Вікторія Островська — на початок сторінки"
-          className={`group flex min-w-0 items-center gap-3 md:gap-6 ${focusRing}`}
-        >
-          <FoxLogo />
-          {/* До md імені немає (макет 375): лишається лисичка, а назву посилання дає aria-label. */}
-          <span className="hidden font-hand text-hand whitespace-nowrap text-ink decoration-2 underline-offset-8 group-hover:underline md:inline">
+        <div className="flex min-w-0 items-center gap-6">
+          <FoxLogoButton />
+          {/* До md імені немає (макет 375). Імʼя веде на початок сторінки: href="#top" (за HTML без елемента id="top" — прокрутка
+              на самий верх). Якір на саму шапку (#nav) не працює: закріплена шапка вже «на місці».
+              Поза головною — на головну. */}
+          <a
+            href={onHome ? "#top" : "/"}
+            aria-label={`Вікторія Островська — ${onHome ? "на початок сторінки" : "на головну"}`}
+            className={`hidden font-hand text-hand whitespace-nowrap text-ink decoration-2 underline-offset-8 hover:underline md:inline ${focusRing}`}
+          >
             Вікторія Островська
-          </span>
-        </a>
+          </a>
+        </div>
 
         <nav aria-label="Головне меню" className="flex items-center gap-3 lg:gap-8">
           {/* Широкий екран: пункти в рядок. */}
@@ -96,7 +99,7 @@ export function Navigation({ current, className }: NavigationProps) {
               .map((item) => (
                 <li key={item.id}>
                   <a
-                    href={item.href}
+                    href={itemHref(item, onHome)}
                     aria-current={item.id === current ? "page" : undefined}
                     className={`rounded-control ${itemClass(item.id === current)}`}
                   >
@@ -106,7 +109,7 @@ export function Navigation({ current, className }: NavigationProps) {
               ))}
           </ul>
 
-          <ThemeSwitch />
+          <ThemeButton />
 
           {/* Вузький екран: бургер. Хрестик — у самому меню. */}
           <button
@@ -122,7 +125,7 @@ export function Navigation({ current, className }: NavigationProps) {
           </button>
         </nav>
       </header>
-      <MobileMenu id={menuId} dialogRef={dialogRef} current={current} onClose={onMenuClose} />
+      <MobileMenu id={menuId} dialogRef={dialogRef} current={current} onHome={onHome} onClose={onMenuClose} />
     </>
   );
 }

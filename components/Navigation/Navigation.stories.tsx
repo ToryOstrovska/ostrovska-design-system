@@ -17,7 +17,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Шапка: логотип-лисичка (76 px на 375, 80 px з md), імʼя з md, меню з lg, перемикач теми, бургер до lg. " +
+          "Шапка: логотип-лисичка (76 px на 375, 80 px з md; клік перемикає тему), імʼя з md, меню з lg, кнопка теми, бургер до lg. " +
           "Коли сторінку прокручено — лінія й тінь знизу. Бургер відкриває меню-діалог: до md на весь екран, з md шухляда. " +
           "Ширину перевіряй кнопкою Viewport у тулбарі.",
       },
@@ -52,6 +52,7 @@ const meta = {
       },
       description: "Активний пункт меню",
     },
+    onHome: { control: "boolean", description: "Головна (`#services`) чи інша сторінка (`/#services`)" },
     className: { table: { disable: true } },
   },
 } satisfies Meta<typeof Navigation>;

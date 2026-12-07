@@ -1,0 +1,39 @@
+"use client";
+
+import { iconButtonClass } from "./shared";
+import { toggleTheme, useIsDark } from "./useTheme";
+
+/**
+ * Кнопка теми 44×44, як бургер. Іконка й мітка показують тему, яку кнопка увімкне:
+ * у світлій — місяць, у темній — сонце. Мітка змінюється, тому `aria-pressed` немає.
+ * Іконку обирає CSS (`theme-dark:`), а не React: у збереженій темній темі місяць не блимає до гідратації.
+ */
+export function ThemeButton() {
+  const dark = useIsDark();
+  return (
+    <button
+      type="button"
+      aria-label={dark ? "Увімкнути світлу тему" : "Увімкнути темну тему"}
+      onClick={toggleTheme}
+      className={iconButtonClass}
+    >
+      {/* Tabler Icons (outline): moon, sun — 24 px, лінія 1.75, як у макеті. */}
+      <svg {...iconProps} className="size-6 theme-dark:hidden">
+        <path d="M12 3h.393a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 2.992z" />
+      </svg>
+      <svg {...iconProps} className="hidden size-6 theme-dark:block">
+        <path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M3 12h1M12 3v1M20 12h1M12 20v1M5.6 5.6l.7 .7M18.4 5.6l-.7 .7M17.7 17.7l.7 .7M6.3 17.7l-.7 .7" />
+      </svg>
+    </button>
+  );
+}
+
+const iconProps = {
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.75,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+  "aria-hidden": true,
+} as const;

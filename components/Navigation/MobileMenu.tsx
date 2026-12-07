@@ -3,13 +3,16 @@
 import { useEffect, type KeyboardEvent, type MouseEvent, type RefObject } from "react";
 import { PixelFooterStrip } from "@/components/PixelFooterStrip/PixelFooterStrip";
 import { SocialLinks } from "@/components/SocialLinks/SocialLinks";
-import { FoxLogo, focusRing, iconButtonClass, itemClass, MenuIcon, navigationItems, type NavigationItemId } from "./shared";
-import { ThemeSwitch } from "./ThemeSwitch";
+import { FoxLogoButton } from "./FoxLogo";
+import { iconButtonClass, itemClass, itemHref, MenuIcon, navigationItems, type NavigationItemId } from "./shared";
+import { ThemeButton } from "./ThemeButton";
 
 interface MobileMenuProps {
   id: string;
   dialogRef: RefObject<HTMLDialogElement | null>;
   current?: NavigationItemId;
+  /** Чи це головна: від цього залежать адреси пунктів. */
+  onHome: boolean;
   /** Меню закрилося будь-яким способом (подія `close` діалогу). */
   onClose: () => void;
 }
@@ -19,10 +22,10 @@ function markAutofocus(node: HTMLElement | null) {
   node?.setAttribute("autofocus", "");
 }
 
-/** Tab по колу: без цього після останнього елемента фокус іде в панель браузера. */
+/** Tab по колу: без цього після останнього елемента фокус іде в панель браузера. Лисичка (tabindex -1) не рахується. */
 function loopTab(event: KeyboardEvent<HTMLDialogElement>) {
   if (event.key !== "Tab") return;
-  const focusable = event.currentTarget.querySelectorAll<HTMLElement>("a[href], button");
+  const focusable = event.currentTarget.querySelectorAll<HTMLElement>("a[href], button:not([tabindex='-1'])");
   const first = focusable[0];
   const last = focusable[focusable.length - 1];
   const from = event.shiftKey ? first : last;
@@ -46,7 +49,7 @@ function closeOnBackdrop(event: MouseEvent<HTMLDialogElement>) {
  * До `md` — на весь екран, з `md` до `lg` — шухляда 390 px справа із затемненням.
  * Решту сторінки браузер робить недоступною (inert), прокрутку блокує `html:has(dialog:modal)` у globals.css.
  */
-export function MobileMenu({ id, dialogRef, current, onClose }: MobileMenuProps) {
+export function MobileMenu({ id, dialogRef, current, onHome, onClose }: MobileMenuProps) {
   const close = () => dialogRef.current?.close();
 
   // Екран став широким (lg) — пункти вже в шапці, меню закриваємо.
@@ -74,11 +77,9 @@ export function MobileMenu({ id, dialogRef, current, onClose }: MobileMenuProps)
       {/* Рядок шапки: ті самі розміри й відступи, що в Navigation, тож хрестик стоїть на місці бургера.
           Закріплений: на низькому екрані хрестик видно й після прокрутки меню. */}
       <div className="sticky top-0 z-10 flex shrink-0 items-center justify-between gap-4 bg-canvas pr-4">
-        <a href="#top" aria-label="Вікторія Островська — на початок сторінки" onClick={close} className={focusRing}>
-          <FoxLogo />
-        </a>
+        <FoxLogoButton />
         <div className="flex items-center gap-3">
-          <ThemeSwitch />
+          <ThemeButton />
           <button type="button" aria-label="Закрити меню" onClick={close} className={iconButtonClass}>
             <MenuIcon name="close" />
           </button>
@@ -96,7 +97,7 @@ export function MobileMenu({ id, dialogRef, current, onClose }: MobileMenuProps)
               <li key={item.id}>
                 <a
                   ref={index === 0 ? markAutofocus : undefined}
-                  href={item.href}
+                  href={itemHref(item, onHome)}
                   aria-current={item.id === current ? "page" : undefined}
                   // Спершу закриваємо меню (сторінка знову прокручується), далі браузер сам їде до якоря.
                   onClick={close}
