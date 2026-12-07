@@ -39,3 +39,47 @@ export const Loading: Story = {
 };
 
 export const LoadingDark: Story = { ...Loading, globals: { theme: "dark" } };
+
+/**
+ * Стан hover: колір змінюється плавно (`--duration-fast`). Тут його показано примусово класами, щоб було видно
+ * без миші; справжній hover — наведи курсор на кнопку у Playground.
+ */
+export const Hover: Story = {
+  render: (args) => (
+    <div className="flex flex-wrap items-center gap-4">
+      <Button {...args} variant="primary" className="bg-action/85 border-action/85">
+        Написати мені
+      </Button>
+      <Button {...args} variant="secondary" className="bg-ink/5 border-ink">
+        Дивитись кейси
+      </Button>
+    </div>
+  ),
+};
+
+/**
+ * Стан active (натискання): `scale` 1 → 0.98 за `--duration-instant`, лише з prefers-reduced-motion: no-preference.
+ * Показано примусово (`scale-98`); справжнє натискання — затисни кнопку мишею у Playground.
+ */
+export const Active: Story = {
+  render: (args) => (
+    <div className="flex flex-wrap items-center gap-4">
+      <Button {...args} variant="primary" className="scale-98">
+        Написати мені
+      </Button>
+      <Button {...args} variant="secondary" className="scale-98">
+        Дивитись кейси
+      </Button>
+    </div>
+  ),
+};
+
+/** Стрілка в кнопці-посиланні зсувається вправо на 2 px при наведенні (лише пристрої з hover) і при фокусі з клавіатури. */
+export const WithArrow: Story = {
+  args: { children: undefined, href: "https://www.behance.net/viktoriiaostrovska", variant: "secondary" },
+  render: (args) => (
+    <Button {...args}>
+      Мої кейси на Behance <span aria-hidden="true" className="arrow-nudge">↗</span>
+    </Button>
+  ),
+};

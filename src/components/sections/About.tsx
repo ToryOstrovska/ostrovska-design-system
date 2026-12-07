@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import aboutPhoto from "@/src/assets/about.jpg";
+import "@/components/Button/Arrow.css";
 import { Section, SectionHeading } from "./Section";
 
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
@@ -66,7 +67,7 @@ export function About() {
               href="https://www.behance.net/viktoriiaostrovska"
               className="inline-flex min-h-6 items-center gap-2 text-button text-accent decoration-2 underline-offset-4 hover:underline"
             >
-              Мої кейси на Behance<span aria-hidden="true">↗</span>
+              Мої кейси на Behance<span aria-hidden="true" className="arrow-nudge">↗</span>
             </ExternalLink>
           </p>
         </div>

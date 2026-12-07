@@ -6,6 +6,7 @@ import { ErrorSummary } from "@/components/ErrorSummary/ErrorSummary";
 import { FormField } from "@/components/FormField/FormField";
 import { FormMessage } from "@/components/FormMessage/FormMessage";
 import iconArrow from "@/assets/icon-arrow-up-right.svg";
+import "@/components/Button/Arrow.css";
 import {
   CONTACT_FIELDS,
   MESSAGE_MAX_LENGTH,
@@ -165,7 +166,7 @@ export function ContactForm({ simulateFailure = false, defaultValues }: ContactF
               className="inline-flex items-center gap-2 text-small font-semibold text-accent decoration-2 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               {TEXT.successLink}
-              <svg viewBox="0 0 16 16" className="size-4 shrink-0" aria-hidden="true">
+              <svg viewBox="0 0 16 16" className="arrow-nudge size-4 shrink-0" aria-hidden="true">
                 <use href={`${iconArrow.src}#icon`} />
               </svg>
               <span className="sr-only"> (відкривається в новій вкладці)</span>

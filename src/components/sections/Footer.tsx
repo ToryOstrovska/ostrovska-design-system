@@ -1,5 +1,6 @@
 import Link from "next/link";
 import iconArrow from "@/assets/icon-arrow-right.svg";
+import "@/components/Button/Arrow.css";
 import iconGamepad from "@/assets/icon-gamepad.svg";
 import { PixelFooterStrip } from "@/components/PixelFooterStrip/PixelFooterStrip";
 import { NewTabHint, SocialLinks } from "@/components/SocialLinks/SocialLinks";
@@ -7,9 +8,9 @@ import { pageContainer, pageGutters } from "./layout";
 
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-canvas";
 
-function Icon({ src }: { src: string }) {
+function Icon({ src, className = "" }: { src: string; className?: string }) {
   return (
-    <svg viewBox="0 0 20 20" className="size-5 shrink-0" aria-hidden="true">
+    <svg viewBox="0 0 20 20" className={`size-5 shrink-0 ${className}`.trim()} aria-hidden="true">
       <use href={`${src}#icon`} />
     </svg>
   );
@@ -33,7 +34,7 @@ function GameBubble() {
             <Icon src={iconGamepad.src} />
             Грати
             <span className="sr-only"> в «Лисичку-бігунку»</span>
-            <Icon src={iconArrow.src} />
+            <Icon src={iconArrow.src} className="arrow-nudge" />
           </Link>
         </div>
       </div>

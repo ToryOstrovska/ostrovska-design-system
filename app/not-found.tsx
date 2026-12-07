@@ -30,7 +30,7 @@ export default function NotFound() {
             rel="noopener noreferrer"
           >
             <span>
-              Кейси на Behance <span aria-hidden="true">↗</span>
+              Кейси на Behance <span aria-hidden="true" className="arrow-nudge">↗</span>
               <NewTabHint />
             </span>
           </Button>

@@ -1,4 +1,5 @@
 import iconArrow from "@/assets/icon-arrow-up-right.svg";
+import "@/components/Button/Arrow.css";
 import iconBehance from "@/assets/icon-behance.svg";
 import iconLinkedIn from "@/assets/icon-linkedin.svg";
 import iconMail from "@/assets/icon-mail.svg";
@@ -34,9 +35,9 @@ export interface SocialLinksProps {
   className?: string;
 }
 
-function Icon({ src, size }: { src: string; size: 16 | 20 }) {
+function Icon({ src, size, className = "" }: { src: string; size: 16 | 20; className?: string }) {
   return (
-    <svg viewBox={`0 0 ${size} ${size}`} className={`shrink-0 ${size === 20 ? "size-5" : "size-4"}`} aria-hidden="true">
+    <svg viewBox={`0 0 ${size} ${size}`} className={`shrink-0 ${size === 20 ? "size-5" : "size-4"} ${className}`.trim()} aria-hidden="true">
       <use href={`${src}#icon`} />
     </svg>
   );
@@ -66,7 +67,7 @@ export function SocialLinks({ variant = "footer", className }: SocialLinksProps)
             >
               <Icon src={icon.src} size={20} />
               {label}
-              <Icon src={iconArrow.src} size={16} />
+              <Icon src={iconArrow.src} size={16} className="arrow-nudge" />
               {external && <NewTabHint />}
             </a>
           </li>

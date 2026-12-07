@@ -1,0 +1,23 @@
+/*
+  Стрілка в кнопці чи посиланні («Грати →», «↗» у SocialLinks, «Мої кейси на Behance ↗»):
+  клас `arrow-nudge` на самій стрілці. translateX 0 → 2 px при наведенні на кнопку чи посилання
+  (лише пристрої з hover) і при :focus-visible, --duration-fast, --ease-out. Лише в no-preference.
+  inline-block — бо transform не діє на звичайний inline-елемент (текстову стрілку «↗»).
+  Звичайний CSS, а не .module.css (див. MobileMenu.css).
+*/
+@media (prefers-reduced-motion: no-preference) {
+  .arrow-nudge {
+    display: inline-block;
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  :is(a, button):focus-visible .arrow-nudge {
+    transform: translateX(2px);
+  }
+
+  @media (hover: hover) {
+    :is(a, button):not([aria-disabled="true"]):hover .arrow-nudge {
+      transform: translateX(2px);
+    }
+  }
+}

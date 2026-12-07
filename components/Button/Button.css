@@ -1,0 +1,25 @@
+/*
+  Рух кнопки. Тривалості й easing — лише токени (CLAUDE.md, «Рух»). Звичайний CSS, а не .module.css (див. MobileMenu.css).
+  Колір і натискання ділять одну властивість transition, тому живуть в одному файлі.
+
+  Колір (hover) міняється плавно за --duration-fast й без prefers-reduced-motion: no-preference:
+  це не рух за WCAG. Натискання (:active) — рух: scale 1 → 0.98, --duration-instant, лише в no-preference;
+  вимкнена кнопка (aria-disabled) і loading не стискаються.
+*/
+.button {
+  transition-property: color, background-color, border-color, outline-color;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-out);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button {
+    transition-property: color, background-color, border-color, outline-color, transform;
+    transition-duration:
+      var(--duration-fast), var(--duration-fast), var(--duration-fast), var(--duration-fast), var(--duration-instant);
+  }
+
+  .button:not([aria-disabled="true"]):active {
+    transform: scale(0.98);
+  }
+}

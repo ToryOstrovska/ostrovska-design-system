@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import "./Arrow.css";
+import "./Button.css";
 import {
   useId,
   type AnchorHTMLAttributes,
@@ -56,8 +58,7 @@ export type ButtonAsLinkProps = ButtonCommonProps &
 export type ButtonProps = ButtonAsButtonProps | ButtonAsLinkProps;
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-control border-2 font-sans text-button " +
-  "transition-colors " +
+  "button inline-flex items-center justify-center gap-2 rounded-control border-2 font-sans text-button " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 const sizes: Record<ButtonSize, string> = {

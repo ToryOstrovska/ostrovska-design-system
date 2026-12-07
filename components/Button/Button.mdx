@@ -48,7 +48,14 @@ import * as ButtonStories from "./Button.stories";
 - **default** — як описано у варіантах.
 - **hover** — змінюється колір, нових токенів немає: primary — заливка й межа `action` на 85 %
   (`hover:bg-action/85`), secondary — легка заливка `ink` на 5 % (`hover:bg-ink/5`) і межа `ink`.
-  Текст лишається не менше 4,5:1 в обох темах.
+  Текст лишається не менше 4,5:1 в обох темах. Колір міняється плавно: `--duration-fast`, `--ease-out`
+  (це не рух за WCAG, тож працює й з `prefers-reduced-motion: reduce`).
+- **active** (натискання) — кнопка стискається: `scale` 1 → 0.98, `--duration-instant`, `--ease-out`.
+  Лише з `prefers-reduced-motion: no-preference`; вимкнена й loading не стискаються.
+  Рух — у `Button.css`.
+- **стрілка** в кнопці чи посиланні (`↗`, `→`) — клас `arrow-nudge` на самій стрілці (`Arrow.css`):
+  `translateX` 0 → 2 px при наведенні (лише `@media (hover: hover)`) і `:focus-visible`,
+  `--duration-fast`, `--ease-out`, лише з `no-preference`.
 - **focus** (з клавіатури) — контур `accent` товщиною 2 з відступом 2 від кнопки.
 - **disabled** — для обох варіантів: фон `canvas`, пунктирна межа `ink-muted`, текст `ink-muted`,
   курсор «заборонено», без hover. Кнопка лишається у фокусі. Якщо передано `disabledHint`,
@@ -95,6 +102,16 @@ import * as ButtonStories from "./Button.stories";
 <Canvas of={ButtonStories.Playground} />
 
 <Controls of={ButtonStories.Playground} />
+
+## Hover, active і стрілка
+
+Hover і active показано примусово (щоб бачити без миші); справжні стани — у Playground.
+
+<Canvas of={ButtonStories.Hover} />
+
+<Canvas of={ButtonStories.Active} />
+
+<Canvas of={ButtonStories.WithArrow} />
 
 ## Loading
 
