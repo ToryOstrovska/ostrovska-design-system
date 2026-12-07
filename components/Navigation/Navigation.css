@@ -1,0 +1,13 @@
+/*
+  Рух шапки «прокручено»: лінія (::after) і тінь (::before) проявляються через opacity.
+  Сама тінь (box-shadow) не анімується. Вигляд і стан data-scrolled — класами в Navigation.tsx.
+  З prefers-reduced-motion: reduce — миттєво.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  .site-header::before,
+  .site-header::after {
+    transition-property: opacity;
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--ease-out);
+  }
+}

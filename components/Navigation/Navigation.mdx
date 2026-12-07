@@ -50,9 +50,10 @@ import * as NavigationStories from "./Navigation.stories";
 
 **Вгорі сторінки / прокручено.** Шапка закріплена (`sticky top-0 z-20`, фон `canvas`) на всіх ширинах.
 Вгорі сторінки вона без лінії й тіні. Щойно сторінку прокручено, `<header>` отримує `data-scrolled`:
-знизу зʼявляються лінія 1 px `line` і тінь `shadow-header`. Лінія малюється під шапкою (`::after`), тож висота
+знизу зʼявляються лінія 1 px `line` (`::after` під шапкою) і тінь `shadow-header` (`::before`), тож висота
 76 / 80 не змінюється. Стан визначає `IntersectionObserver` на «сторожі» 1 px угорі сторінки.
-Перехід 150 мс — лише без `prefers-reduced-motion`.
+Рух (`Navigation.css`): `opacity` обох псевдоелементів 0 → 1 і назад, `--duration-base`, `--ease-out`; сама тінь
+не анімується. З `prefers-reduced-motion: reduce` — миттєво.
 
 **Вузький екран** (до `lg`): пункти ховаються, замість них — бургер 44 × 44
 (`<button aria-expanded aria-controls aria-label="Відкрити меню">`). Він відкриває `<dialog aria-label="Меню">`

@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { FoxLogoButton } from "./FoxLogo";
 import { MobileMenu } from "./MobileMenu";
+import "./Navigation.css";
 import { focusRing, iconButtonClass, itemClass, itemHref, MenuIcon, navigationItems, type NavigationItemId } from "./shared";
 import { ThemeButton } from "./ThemeButton";
 
@@ -63,15 +64,15 @@ export function Navigation({ current, onHome = true, className }: NavigationProp
       <div ref={sentinelRef} aria-hidden="true" className="pointer-events-none absolute top-0 left-0 size-px" />
       {/* Шапка закріплена (sticky top-0) на всіх ширинах, фон canvas — контент під нею не просвічує.
           Висота 76 (до md) / 80 (з md) — від логотипа; на неї ж відступають секції (scroll-mt) у Section.
-          Лінія — ::after одразу під шапкою (top-full), а не border-b: висота не змінюється. */}
+          Лінія — ::after одразу під шапкою (top-full), а не border-b: висота не змінюється. Тінь — ::before.
+          Обидва псевдоелементи є завжди, data-scrolled змінює лише їхню opacity; перехід — у Navigation.css. */}
       <header
         id="nav"
         data-scrolled={scrolled || undefined}
         className={[
-          "sticky top-0 z-20 flex items-center justify-between gap-4 bg-canvas pr-4 lg:gap-6 lg:pr-8",
-          "after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:border-b after:border-transparent",
-          "data-scrolled:shadow-header data-scrolled:after:border-line",
-          "motion-safe:transition-shadow motion-safe:duration-150 motion-safe:after:transition-colors motion-safe:after:duration-150",
+          "site-header sticky top-0 z-20 flex items-center justify-between gap-4 bg-canvas pr-4 lg:gap-6 lg:pr-8",
+          "before:pointer-events-none before:absolute before:inset-0 before:opacity-0 before:shadow-header data-scrolled:before:opacity-100",
+          "after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:border-b after:border-line after:opacity-0 data-scrolled:after:opacity-100",
           className,
         ]
           .filter(Boolean)
