@@ -16,7 +16,7 @@
   Перша колонка — @keyframes без media, друга — у @media (width >= 64rem).
 
   Без руху (prefers-reduced-motion: reduce) шару немає, нічого не біжить, крапок і «пуфу» теж:
-  кольори міняються фейдом --duration-fast (150 мс, лише opacity) — див. кінець файлу.
+  кольори міняються фейдом --duration-fast (150 мс, лише opacity) — див. кінець файлу; так само при відкритому меню.
 */
 
 .pekmen-layer {
@@ -321,11 +321,14 @@
   }
 }
 
-/* prefers-reduced-motion: reduce — нічого не біжить; кольори міняються фейдом (opacity, не рух). */
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation-duration: var(--duration-fast);
-    animation-timing-function: var(--ease-linear);
-  }
+/*
+  Фейд теми без «Пекмена»: opacity, --duration-fast (150 мс). Коли він потрібен:
+  - prefers-reduced-motion: reduce — нічого не біжить, кольори міняються фейдом;
+  - відкрите меню (з будь-яким рухом) — «Пекмен» не біжить, але зміна не миттєва.
+  Мітку data-theme-fade на <html> ставить fadeTheme (useTheme.ts) і знімає, коли перехід скінчився.
+*/
+html[data-theme-fade]::view-transition-old(root),
+html[data-theme-fade]::view-transition-new(root) {
+  animation-duration: var(--duration-fast);
+  animation-timing-function: var(--ease-linear);
 }

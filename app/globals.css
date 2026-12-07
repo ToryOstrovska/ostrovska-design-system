@@ -105,9 +105,11 @@
   /* Правила — CLAUDE.md, «Рух»: лише transform і opacity, лише в prefers-reduced-motion: no-preference.
      Для --duration-* Tailwind утиліт не робить (duration-base немає): беремо var(--duration-…) у CSS компонента. */
   --duration-instant: 100ms; /* натискання кнопки */
-  --duration-fast: 150ms; /* закриття меню 375 і затемнення, стрілки */
-  --duration-base: 200ms; /* відкриття меню 375 і затемнення, закриття шухляди, шапка «прокручено» */
-  --duration-slow: 280ms; /* відкриття шухляди 768 */
+  --duration-fast: 150ms; /* стрілки, фейд теми при відкритому меню й reduced-motion */
+  --duration-base: 200ms; /* закриття меню 375, шапка «прокручено» */
+  --duration-slow: 280ms; /* відкриття меню 375 */
+  --duration-closing: 240ms; /* закриття шухляди 768 і затемнення */
+  --duration-slower: 360ms; /* відкриття шухляди 768 і затемнення */
   --duration-pekmen: 1500ms; /* «Пекмен» до lg */
   --duration-pekmen-wide: 2000ms; /* «Пекмен» з lg */
 

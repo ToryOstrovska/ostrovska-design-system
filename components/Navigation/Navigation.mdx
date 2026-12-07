@@ -81,12 +81,12 @@ import * as PekmenStories from "./Pekmen.stories";
 
 | Що | Зміна | Відкриття | Закриття |
 | --- | --- | --- | --- |
-| Меню до `md` | `opacity` 0 → 1, `translateY` 8 px → 0 | `--duration-base`, `--ease-out` | `--duration-fast`, `--ease-in` |
-| Шухляда `md`–`lg` | `translateX` 100% → 0 | `--duration-slow`, `--ease-out` | `--duration-base`, `--ease-in` |
-| Затемнення під шухлядою | `opacity` 0 → 1 | `--duration-base`, `--ease-out` | `--duration-fast`, `--ease-in` |
+| Меню до `md` | `opacity` 0 → 1, `translateY` 8 px → 0 | `--duration-slow` (280), `--ease-out` | `--duration-base` (200), `--ease-in` |
+| Шухляда `md`–`lg` | `translateX` 100% → 0 | `--duration-slower` (360), `--ease-out` | `--duration-closing` (240), `--ease-in` |
+| Затемнення під шухлядою | `opacity` 0 → 1 | `--duration-slower` (360), `--ease-out` | `--duration-closing` (240), `--ease-in` |
 
-Закриття: `<dialog>` отримує `data-closing`, після `transitionend` (або запасного таймауту) викликається `close()`,
-і фокус повертається на бургер. Якщо екран став ширшим за `lg`, меню закривається одразу.
+Закриття: `<dialog>` отримує `data-closing`, після `transitionend` (або запасного таймауту: тривалість закриття з
+обчисленого стилю + 50 мс, тож він сам іде за токенами) викликається `close()`, і фокус повертається на бургер. Якщо екран став ширшим за `lg`, меню закривається одразу.
 
 **З `prefers-reduced-motion: reduce`** меню відкривається й закривається миттєво. Як перевірити в Chrome:
 
@@ -111,7 +111,7 @@ import * as PekmenStories from "./Pekmen.stories";
 
 - Тривалість — токени `--duration-pekmen` (до 1023 px, 1,5 с) і `--duration-pekmen-wide` (від 1024 px, 2 с); рухаються лише `transform` і `opacity`.
 - `aria-pressed`, підпис кнопки й збереження теми оновлюються одразу після кліку; фокус лишається на кнопці. Шар — `aria-hidden`, `inert`, `pointer-events: none`.
-- Повторний клік під час анімації одразу доводить її до кінця й ще раз миттєво перемикає тему. Миттєво, без бігу: відкрите меню, зміна ширини вікна.
+- Повторний клік під час анімації одразу доводить її до кінця й ще раз миттєво перемикає тему. Без бігу: відкрите меню (тема міняється фейдом 150 мс, лише `opacity`, як при `reduce`) і зміна ширини вікна (миттєво).
 - **З `prefers-reduced-motion: reduce`** нічого не біжить, крапок і «пуфу» немає; кольори міняються фейдом 150 мс (`--duration-fast`, лише `opacity`). Перевірка — як для меню (DevTools → Rendering → `reduce`), потім запусти «Пекмена».
 - Браузер без View Transitions: «Пекмен» біжить, а тема сторінки міняється миттєво в 1000 (1330) мс.
 

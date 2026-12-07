@@ -16,18 +16,18 @@
   }
 }
 
-/* До md: на весь екран, проявляється і піднімається на 8 px. */
+/* До md: на весь екран, проявляється і піднімається на 8 px. Відкриття --duration-slow, закриття --duration-base. */
 @media (prefers-reduced-motion: no-preference) and (width < 48rem) {
   .mobile-menu[open] {
     transition-property: opacity, transform;
-    transition-duration: var(--duration-base);
+    transition-duration: var(--duration-slow);
     transition-timing-function: var(--ease-out);
   }
 
   .mobile-menu[data-closing] {
     opacity: 0;
     transform: translateY(calc(var(--spacing) * 2));
-    transition-duration: var(--duration-fast);
+    transition-duration: var(--duration-base);
     transition-timing-function: var(--ease-in);
   }
 
@@ -39,29 +39,30 @@
   }
 }
 
-/* md–lg: шухляда виїжджає справа, затемнення проявляється швидше за неї. */
+/* md–lg: шухляда виїжджає справа, затемнення проявляється разом із нею.
+   Відкриття --duration-slower, закриття --duration-closing — для панелі й затемнення однакові. */
 @media (prefers-reduced-motion: no-preference) and (width >= 48rem) {
   .mobile-menu[open] {
     transition-property: transform;
-    transition-duration: var(--duration-slow);
+    transition-duration: var(--duration-slower);
     transition-timing-function: var(--ease-out);
   }
 
   .mobile-menu[open]::backdrop {
     transition-property: opacity;
-    transition-duration: var(--duration-base);
+    transition-duration: var(--duration-slower);
     transition-timing-function: var(--ease-out);
   }
 
   .mobile-menu[data-closing] {
     transform: translateX(100%);
-    transition-duration: var(--duration-base);
+    transition-duration: var(--duration-closing);
     transition-timing-function: var(--ease-in);
   }
 
   .mobile-menu[data-closing]::backdrop {
     opacity: 0;
-    transition-duration: var(--duration-fast);
+    transition-duration: var(--duration-closing);
     transition-timing-function: var(--ease-in);
   }
 

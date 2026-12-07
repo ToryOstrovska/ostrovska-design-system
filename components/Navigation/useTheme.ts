@@ -13,7 +13,7 @@ import { cancelPekmen, isPekmenRunning, startPekmen } from "./pekmen";
 // одразу після кліку, <html> — у 1000 мс (з 1024 px — 1330), коли лисичка добігла до середини шляху.
 
 type DocumentWithTransitions = Document & {
-  startViewTransition?: (update: () => void) => unknown;
+  startViewTransition?: (update: () => void) => { finished: Promise<unknown> };
 };
 
 const listeners = new Set<() => void>();
@@ -74,12 +74,40 @@ function menuIsOpen() {
 }
 
 /**
+ * Тема міняється фейдом: кросфейд сторінки (View Transitions, лише `opacity`, `--duration-fast`).
+ * Для відкритого меню й `prefers-reduced-motion: reduce`. Мітка `data-theme-fade` на <html> дає CSS (Pekmen.css)
+ * потрібну тривалість і живе лише поки йде фейд. Браузер без View Transitions — тема міняється миттєво.
+ */
+let latestFade: unknown = null;
+
+function fadeTheme(dark: boolean) {
+  const start = (document as DocumentWithTransitions).startViewTransition;
+  if (!start) {
+    applyTheme(dark);
+    return;
+  }
+  const root = document.documentElement;
+  root.setAttribute("data-theme-fade", "");
+  try {
+    const active = start.call(document, () => applyTheme(dark));
+    // Повторний клік скасовує попередній перехід, а мітка потрібна, доки йде останній.
+    latestFade = active;
+    const clear = () => {
+      if (latestFade === active) root.removeAttribute("data-theme-fade");
+    };
+    active.finished.then(clear, clear);
+  } catch {
+    root.removeAttribute("data-theme-fade");
+    applyTheme(dark);
+  }
+}
+
+/**
  * Перемикає тему. Спільна дія кнопки теми й лисички-логотипа.
  *
  * Одразу після кліку: збереження, `aria-pressed` і підпис кнопки. Далі:
  * - повторний клік під час «Пекмена» — він одразу доходить до кінця, тема міняється ще раз миттєво, без другого «Пекмена»;
- * - відкрите меню — миттєво;
- * - `prefers-reduced-motion: reduce` — лише фейд кольорів 150 мс (Pekmen.css);
+ * - відкрите меню або `prefers-reduced-motion: reduce` — без «Пекмена», лише фейд кольорів 150 мс (`fadeTheme`);
  * - інакше — «Пекмен» (pekmen.ts), а за браузера без бігу (немає шапки) — миттєво.
  */
 export function toggleTheme() {
@@ -93,18 +121,12 @@ export function toggleTheme() {
     applyTheme(dark);
     return;
   }
-  if (menuIsOpen()) {
-    applyTheme(dark);
+  if (menuIsOpen() || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    fadeTheme(dark);
     return;
   }
   if (startPekmen(dark, applyTheme)) return;
-
-  const fade = (document as DocumentWithTransitions).startViewTransition;
-  if (fade && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    fade.call(document, () => applyTheme(dark));
-  } else {
-    applyTheme(dark);
-  }
+  applyTheme(dark);
 }
 
 /** `true`, коли людина обрала темну тему (на <html> вона може з'явитися трохи пізніше). На сервері — завжди світла. */
