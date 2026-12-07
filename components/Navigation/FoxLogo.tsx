@@ -1,13 +1,49 @@
-import logo from "@/assets/logo-fox.svg";
+import foxPixel from "@/assets/fox-pixel.svg";
+import { pixelPath } from "@/lib/pixel-path";
 import { focusRing } from "./shared";
 import { toggleTheme } from "./useTheme";
 
-/** Логотип з assets через <use>: плита бере колір від `text-ink`, кольори лисички задані в самому SVG. */
+/**
+ * Піксельний край плити (Figma 180:38228): сітка 6×6 px, перший ряд на y = 2, рамка 36×76.
+ * Перша смужка (`M-1…`) заходить на 1 px під плиту: між нею і краєм немає щілини.
+ */
+const edgePath = `M-1 2h4v72h-4z${pixelPath(
+  [
+    "####.", //
+    "##..#",
+    "###..",
+    "###..",
+    "#####",
+    "###..",
+    "#.#..",
+    "##...",
+    "####.",
+    "####.",
+    "#..#.",
+    "##.##",
+  ],
+  6,
+  0,
+  2,
+)}`;
+
+/**
+ * Логотип: плита `ink`, піксельний край одним `<path>` і лисичка. Нічого не масштабується:
+ * до `md` плита 76×76, з `md` — 92×80, край завжди 36×76, тож піксель — рівно 6 px.
+ * Кольори лисички задані в її SVG.
+ */
 function FoxLogo() {
   return (
-    <svg viewBox="0 0 128 80" width="128" height="80" aria-hidden="true" className="h-19 w-auto shrink-0 text-ink md:h-20">
-      <use href={`${logo.src}#logo`} />
-    </svg>
+    <span aria-hidden="true" className="flex h-19 items-center text-ink md:h-20">
+      <span className="flex h-full w-19 items-center justify-center bg-ink md:w-23">
+        <svg viewBox="0 0 18 18" shapeRendering="crispEdges" className="size-11">
+          <use href={`${foxPixel.src}#fox`} />
+        </svg>
+      </span>
+      <svg viewBox="0 0 36 76" shapeRendering="crispEdges" fill="currentColor" overflow="visible" className="h-19 w-9">
+        <path d={edgePath} />
+      </svg>
+    </span>
   );
 }
 

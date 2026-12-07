@@ -121,7 +121,8 @@
 - **Ширини** — лише без префікса, `md:`, `lg:`, `xl:` (див. «Ширини»); `sm:` і `2xl:` не використовуй.
 - **Без довільних значень** у квадратних дужках: `p-[13px]`, `h-[150px]`, `text-[#...]` заборонені.
 - **Нових кольорів не додавай.** Потрібен новий — спитай мене й спершу онови `docs/tokens-draft.md`.
-- **Кольори ілюстрацій маскота не токенізуються.** Лисичка в SVG (`assets/logo-fox.svg` тощо) має власні кольори пікселів; токени — лише для інтерфейсу (плита логотипа — `currentColor`).
+- **Логотип і піксельні краї — лише SVG** з `shape-rendering="crispEdges"`, один `<path>` на фігуру (`pixelPath` у `lib/pixel-path.ts`), без масштабування. Не окремі `div` чи `rect` на піксель і не `<pattern>`: на телефонах (DPR 2.6–3) між ними видно світлі лінії.
+- **Кольори ілюстрацій маскота не токенізуються.** Лисичка в SVG (`assets/fox-pixel.svg`) має власні кольори пікселів; токени — лише для інтерфейсу (плита логотипа — `ink`).
 - **Готові компоненти** (Button, FormField, ErrorSummary, FormMessage, WorkCard, InfoCard, Navigation, SocialLinks, PixelFooterStrip, PolaroidCard) використовуй замість нових. Посилання у вигляді кнопки — `Button` з `href`.
 - **Стани.** Кожен інтерактивний елемент має default, hover, focus (`focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`) і disabled; поле форми — ще й помилку.
 - **Вимкнена кнопка** — через `aria-disabled` з поясненням (`disabledHint`), не атрибутом `disabled`.

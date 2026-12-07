@@ -11,10 +11,11 @@ const meta = {
       options: ["page", "compact"],
       description: "page — футер сторінки, compact — мобільне меню",
     },
+    tail: { control: "boolean", description: "Піксельний «хвостик бульбашки» біля лисички" },
     className: { control: false },
     innerClassName: { control: false },
   },
-  args: { variant: "page" },
+  args: { variant: "page", tail: true },
   // Під краєм — смуга bg-ink, як у футері й меню: сам компонент її не малює.
   decorators: [
     (Story) => (
