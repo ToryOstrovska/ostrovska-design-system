@@ -9,6 +9,7 @@
 - Next.js 16 (App Router), React 19, TypeScript
 - Tailwind CSS 4: токени в `app/globals.css` (блоки `@theme static`), джерело рішень — [docs/tokens-draft.md](docs/tokens-draft.md)
 - Storybook 10 (`@storybook/nextjs-vite`, addon-a11y, addon-docs), конфіг у `.storybook/`
+- overrides glob ^14.0.6 для docgen-плагіна Storybook — закриває Dependabot #2 #3 #5 #8; прибрати, коли Storybook сам перейде на новий плагін
 - Шрифти через next/font у `app/fonts.ts` (latin + cyrillic)
 
 ## Робота з Git
