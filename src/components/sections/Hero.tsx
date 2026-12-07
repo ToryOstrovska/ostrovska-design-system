@@ -2,10 +2,10 @@
 
 import { Button } from "@/components/Button/Button";
 import { PolaroidCard } from "@/components/PolaroidCard/PolaroidCard";
-import bubbleTail from "@/assets/bubble-tail.svg";
 import foxSticker from "@/src/assets/fox-sticker-hi.png";
 import heroPhoto from "@/src/assets/hero.jpg";
 import { Section } from "./Section";
+import { SpeechBubble } from "./SpeechBubble";
 import { StarLayer } from "./StarLayer";
 
 /**
@@ -96,24 +96,13 @@ export function Hero() {
         <StarLayer items={gapStars} className="hidden xl:block" />
         {/* Бульбашка праворуч над фото; до lg лишається в межах поляроїда (на 375 не виходить
             за край екрана). З lg — від лівого краю колонки, як у макеті: 112 (1024), 152 (1440).
-            Завжди світла, як поляроїд і як у макеті: data-theme="light" — світлий острівець із globals.css. */}
-        <div data-theme="light" className="relative z-10 mr-6 ml-auto flex flex-col items-start md:mr-3 lg:mr-0 lg:ml-28 xl:ml-38">
-          <p className="rounded-card border-2 border-ink bg-surface px-4 py-3 font-hand text-hand whitespace-pre-line text-ink lg:px-3 lg:py-2 lg:text-lead lg:font-bold xl:px-4 xl:py-3 xl:text-hand">
-            {"Привіт! Я Вікторія,\nрада, що ви тут"}
-          </p>
-          {/* viewBox починається з y=10, а overflow="visible" дає смужці y 8–10 намалюватись
-              над SVG, поверх нижньої межі бульбашки: перекриття без відʼємного відступу. */}
-          <svg
-            viewBox="0 10 60 24"
-            width="60"
-            height="24"
-            overflow="visible"
-            aria-hidden="true"
-            className="block fill-surface text-ink"
-          >
-            <use href={`${bubbleTail.src}#tail`} />
-          </svg>
-        </div>
+            Перекриває верх картки, але кліків не ловить (pointer-events-none у SpeechBubble). */}
+        <SpeechBubble
+          className="relative z-10 mr-6 ml-auto md:mr-3 lg:mr-0 lg:ml-28 xl:ml-38"
+          bodyClassName="lg:px-3 lg:py-2 lg:text-lead lg:font-bold xl:px-4 xl:py-3 xl:text-hand"
+        >
+          {"Привіт! Я Вікторія,\nрада, що ви тут"}
+        </SpeechBubble>
 
         {/* Картка-поляроїд (фото ↔ стікер), компонент системи. Без тіні: тінь у макеті має колір
             поза токенами. Ширина: 256 (375) → 268 (768) → 200 (1024) → 268 (1440), відступ зліва

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { userEvent } from "storybook/test";
 import foxSticker from "@/src/assets/fox-sticker-hi.png";
 import heroPhoto from "@/src/assets/hero.jpg";
 import { PolaroidCard } from "./PolaroidCard";
@@ -42,10 +43,13 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * Одна історія на обидва боки: лицьовий — фото, зворотний — стікер-лисичка Тоші.
- * Бік перемикає значок у правому нижньому куті або `defaultFlipped` у Controls
+ * Лицьовий бік — фото, зворотний — стікер-лисичка Тоші. Бік перемикає клік по всій картці або `defaultFlipped` у Controls
  * (`key` перемальовує картку, бо `defaultFlipped` діє лише на старті).
  */
 export const Playground: Story = {
   render: (args) => <PolaroidCard key={String(args.defaultFlipped)} {...args} />,
 };
+
+export const Front: Story = { name: "Звичайний" };
+export const Flipped: Story = { name: "Перевернутий", args: { defaultFlipped: true } };
+export const Focus: Story = { name: "Фокус", play: () => userEvent.tab() };

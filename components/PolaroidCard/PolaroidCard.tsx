@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import Image, { type StaticImageData } from "next/image";
 import flipIcon from "@/assets/icon-flip.svg";
 
@@ -32,11 +32,10 @@ const face =
 
 /**
  * Картка-поляроїд, що перевертається: на лицьовому боці фото, на зворотному — стікер.
- * Перевертає кнопка зі значком у правому нижньому куті (одна на обидва боки, тож фокус
- * не губиться). Поворот анімований лише без `prefers-reduced-motion`; інакше боки
- * просто міняються. Невидимий бік схований від скрінрідера (`aria-hidden`).
- * Підпис кнопки каже, що буде після натискання («Показати маскота» / «Показати фото»),
- * тому `aria-pressed` немає. Картка завжди світла (`data-theme="light"`), і в темній темі теж.
+ * Уся картка — одна кнопка «Перевернути фото» з `aria-pressed` (натиснута = видно стікер);
+ * круглий значок у куті — лише підказка. Опис видимого боку скрінрідер чує через `aria-describedby`,
+ * бо вміст кнопки з `aria-label` він не читає. Поворот анімований лише без `prefers-reduced-motion`.
+ * Картка завжди світла (`data-theme="light"`), і в темній темі теж; контур фокусу — з теми сторінки.
  */
 export function PolaroidCard({
   photo,
@@ -51,62 +50,68 @@ export function PolaroidCard({
   className,
 }: PolaroidCardProps) {
   const [flipped, setFlipped] = useState(defaultFlipped);
+  const descriptionId = useId();
 
   return (
-    // data-theme="light": картка лишається світлою й у темній темі, як справжній поляроїд (макет).
-    <div
-      data-theme="light"
-      className={["@container relative rotate-4 perspective-distant", className].filter(Boolean).join(" ")}
-    >
-      {/* Обидва боки в одній клітинці сітки: картка завжди заввишки з більший бік. */}
-      <div
-        className={`grid transform-3d motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-in-out ${
-          flipped ? "rotate-y-180" : "rotate-y-0"
-        }`}
+    <div className={["@container relative rotate-4", className].filter(Boolean).join(" ")}>
+      <button
+        type="button"
+        aria-label="Перевернути фото"
+        aria-pressed={flipped}
+        aria-describedby={descriptionId}
+        onClick={() => setFlipped((value) => !value)}
+        className="group relative block w-full cursor-pointer text-left perspective-distant focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
-        <figure aria-hidden={flipped || undefined} className={face}>
-          <div className="relative aspect-portrait w-full overflow-hidden bg-canvas">
-            <Image
-              src={photo}
-              alt={photoAlt}
-              fill
-              sizes={sizes}
-              // У Next 16 `priority` замінено на `preload`.
-              preload={preload}
-              placeholder="blur"
-              className="object-cover"
-            />
-          </div>
-          <figcaption className="h-7 pr-8 font-hand text-hand text-ink">{caption}</figcaption>
-        </figure>
+        {/* Усередині кнопки — лише span: figure й div у <button> заборонені.
+            Обидва боки в одній клітинці сітки: картка завжди заввишки з більший бік. */}
+        <span
+          data-theme="light"
+          className={`grid transform-3d motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-in-out ${
+            flipped ? "rotate-y-180" : "rotate-y-0"
+          }`}
+        >
+          <span aria-hidden={flipped || undefined} className={face}>
+            <span className="relative block aspect-portrait w-full overflow-hidden bg-canvas">
+              <Image
+                src={photo}
+                alt={photoAlt}
+                fill
+                sizes={sizes}
+                // У Next 16 `priority` замінено на `preload`.
+                preload={preload}
+                placeholder="blur"
+                className="object-cover"
+              />
+            </span>
+            <span className="block h-7 pr-8 font-hand text-hand text-ink">{caption}</span>
+          </span>
 
-        <figure aria-hidden={!flipped || undefined} className={`${face} rotate-y-180`}>
-          <div className="relative aspect-portrait w-full">
-            <Image src={sticker} alt={stickerAlt} fill sizes={sizes} className="object-contain" />
-          </div>
-          {backCaption ? (
-            <figcaption className="h-7 pr-8 font-hand text-hand text-ink">{backCaption}</figcaption>
-          ) : (
-            <div className="h-7" />
-          )}
-        </figure>
-      </div>
+          <span aria-hidden={!flipped || undefined} className={`${face} rotate-y-180`}>
+            <span className="relative block aspect-portrait w-full">
+              <Image src={sticker} alt={stickerAlt} fill sizes={sizes} className="object-contain" />
+            </span>
+            <span className="block h-7 pr-8 font-hand text-hand text-ink">{backCaption}</span>
+          </span>
+        </span>
 
-      {/* Рядок підпису поверх обох боків: кнопка стоїть у ньому праворуч, по центру висоти. */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-end p-3 @3xs:p-4">
-        <div className="flex h-7 items-center">
-          <button
-            type="button"
-            aria-label={flipped ? "Показати фото" : "Показати маскота"}
-            onClick={() => setFlipped((value) => !value)}
-            className="pointer-events-auto flex size-6 items-center justify-center rounded-control text-ink-muted hover:bg-ink/5 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" className="size-5">
-              <use href={`${flipIcon.src}#icon`} />
-            </svg>
-          </button>
-        </div>
-      </div>
+        {/* Значок-підказка поверх обох боків, у рядку підпису праворуч. */}
+        <span
+          aria-hidden="true"
+          data-theme="light"
+          className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-end p-3 @3xs:p-4"
+        >
+          <span className="flex h-7 items-center">
+            <span className="flex size-6 items-center justify-center rounded-control text-ink-muted group-hover:bg-ink/5 group-hover:text-ink">
+              <svg viewBox="0 0 20 20" width="20" height="20" className="size-5">
+                <use href={`${flipIcon.src}#icon`} />
+              </svg>
+            </span>
+          </span>
+        </span>
+      </button>
+      <span id={descriptionId} hidden>
+        {flipped ? stickerAlt : photoAlt}
+      </span>
     </div>
   );
 }
