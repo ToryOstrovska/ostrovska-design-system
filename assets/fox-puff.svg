@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="28" height="32" viewBox="0 0 28 32" shape-rendering="crispEdges">
-<!-- «Пуф» лисички в «Пекмені»: чотири пікселі 6×6 (макет: decor/orange). Колір — колір ілюстрації маскота, не токен інтерфейсу. -->
-<path id="puff" fill="#e8742a" d="M4 8h6v6H4zM18 20h6v6h-6zM0 26h6v6H0zM22 0h6v6h-6z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="38" viewBox="0 0 20 38" shape-rendering="crispEdges">
+<!-- «Пуф» лисички в «Пекмені»: чотири пікселі 6×6 (макет: decor/orange), 20×38. Лягає зліва і вище кнопки теми,
+     поза нею й поза її фокус-обвідкою (див. Pekmen.css). Колір — колір ілюстрації маскота, не токен інтерфейсу. -->
+<path id="puff" fill="#e8742a" d="M14 0h6v6h-6zM6 12h6v6H6zM14 24h6v6h-6zM0 32h6v6H0z"/>
 </svg>

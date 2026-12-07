@@ -1,7 +1,7 @@
 import foxPixel from "@/assets/fox-pixel.svg";
 import { pixelPath } from "@/lib/pixel-path";
 import { focusRing } from "./shared";
-import { toggleTheme } from "./useTheme";
+import { toggleTheme, useIsDark } from "./useTheme";
 
 /**
  * Піксельний край плити (Figma 180:38228): сітка 6×6 px, перший ряд на y = 2, рамка 36×76.
@@ -52,15 +52,18 @@ export function FoxLogo({ empty = false }: { empty?: boolean }) {
 }
 
 /**
- * Лисичка-пасхалка: клік по логотипу перемикає тему, як `ThemeButton`.
+ * Лисичка-пасхалка: клік по логотипу перемикає тему, як `ThemeButton`, з тим самим підписом «Темна тема»
+ * і `aria-pressed` (true — темна ввімкнена).
  * Поза порядком Tab (`tabIndex={-1}`): з клавіатури тему змінює основна кнопка, двох однакових зупинок не треба.
  */
 export function FoxLogoButton() {
+  const dark = useIsDark();
   return (
     <button
       type="button"
       tabIndex={-1}
-      aria-label="Змінити тему"
+      aria-label="Темна тема"
+      aria-pressed={dark}
       onClick={toggleTheme}
       className={`shrink-0 cursor-pointer ${focusRing}`}
     >

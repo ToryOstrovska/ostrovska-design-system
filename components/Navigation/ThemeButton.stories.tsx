@@ -3,8 +3,8 @@ import { userEvent } from "storybook/test";
 import { ThemeButton } from "./ThemeButton";
 
 /**
- * Кнопка теми в шапці й мобільному меню (частина Navigation). Іконка й мітка показують тему,
- * яку кнопка увімкне: місяць — темну, сонце — світлу. Hover дивись мишею.
+ * Кнопка теми в шапці й мобільному меню (частина Navigation). Іконка показує тему, яку кнопка увімкне:
+ * місяць — темну, сонце — світлу. Підпис «Темна тема» незмінний, стан — `aria-pressed` (true — темна). Hover дивись мишею.
  */
 const meta = {
   title: "Components/Navigation/ThemeButton",

@@ -190,13 +190,16 @@
     animation: pekmen-cap var(--pekmen-t) var(--ease-linear) both;
   }
 
-  /* «Пуф»: чотири пікселі 6×6 зліва над кнопкою теми (не на бургері й не на «Контактах»), поза її фокус-обвідкою. */
+  /* «Пуф»: чотири пікселі 6×6 зліва й вище кнопки теми. Кнопка має контур фокусу 2 px з відступом 2 px, тобто
+     зону 4 px навколо; жоден піксель не заходить ні на кнопку, ні в цю зону, ні на бургер, ні на «Контакти»
+     (від них зона вільна: відступ до «Контактів» 32 px). Рамка SVG 20×38 стоїть на 24 px лівіше й на 10 px вище
+     кута кнопки; піксель найвище — на 10 px над кнопкою, у шапці (її верх — від 16 px над кнопкою). */
   .pekmen-puff {
     position: absolute;
-    left: calc(var(--pekmen-btn-x) - var(--spacing) * 3.5);
-    top: calc(var(--pekmen-btn-y) + var(--spacing) * 3.5);
-    width: calc(var(--spacing) * 7);
-    height: calc(var(--spacing) * 8);
+    left: calc(var(--pekmen-btn-x) - var(--spacing) * 6);
+    top: calc(var(--pekmen-btn-y) - var(--spacing) * 2.5);
+    width: calc(var(--spacing) * 5);
+    height: calc(var(--spacing) * 9.5);
     opacity: 0;
     animation: pekmen-puff var(--pekmen-t) var(--ease-linear) both;
   }

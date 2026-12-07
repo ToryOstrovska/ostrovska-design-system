@@ -70,7 +70,7 @@ export function PekmenLayer({ current }: { current?: NavigationItemId }) {
         <HeaderCopy current={current} />
       </div>
 
-      <svg className="pekmen-puff" viewBox="0 0 28 32" shapeRendering="crispEdges">
+      <svg className="pekmen-puff" viewBox="0 0 20 38" shapeRendering="crispEdges">
         <use href={`${foxPuff.src}#puff`} />
       </svg>
 
