@@ -19,6 +19,13 @@ const steps = [
   },
 ];
 
+/** Зірочки на полях (docs/layout.md, «Зірочки»). 768 і 1024 — праве поле; 1440 — праворуч від колонки 960. */
+const stars = [
+  "hidden md:block lg:hidden -right-5 top-1/2 size-1.5 text-decor-star-4",
+  "hidden lg:block -right-11 top-24 size-3 text-decor-star-3 xl:right-28",
+  "hidden lg:block -right-9 bottom-28 size-3.75 text-decor-star-1 xl:right-8",
+];
+
 /**
  * Секція «Мій шлях»: список із 3 пунктів, між ними (і по краях, як у макеті) лінія `line`.
  * 375 — мітка над назвою; з 768 — мітка 160 ліворуч, назва й текст праворуч. Колонка до 960 px.
@@ -29,6 +36,7 @@ export function AboutPath() {
       id="about-path"
       labelledBy="about-path-title"
       tone="canvas"
+      stars={stars}
       className="flex flex-col gap-6 md:gap-8"
     >
       <SectionHeading id="about-path-title">Мій шлях</SectionHeading>

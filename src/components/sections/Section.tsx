@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { pageContainer, pageGutters, sectionSpacing } from "./layout";
+import { StarLayer } from "./StarLayer";
 
 const tones = {
   canvas: "bg-canvas",
@@ -20,6 +21,11 @@ export interface SectionProps {
   className?: string;
   /** Декоративний шар на всю ширину секції (зірочки тощо), під вмістом. Сам він має бути `aria-hidden`. */
   decor?: ReactNode;
+  /**
+   * Піксельні зірочки (класи для `StarLayer`), відлік від країв контейнера, а не екрана: відʼємні відступи
+   * ставлять їх на поля. Правило — docs/layout.md, «Зірочки»: ніколи на тексті, кнопці чи фото.
+   */
+  stars?: string[];
   children: ReactNode;
 }
 
@@ -28,7 +34,7 @@ export interface SectionProps {
  * а вміст — у контейнері `max-w-page` по центру. Відступ на висоту закріпленої
  * шапки (76 / 80) при переході за якорем дає `scroll-padding-top` на `<html>` (app/globals.css).
  */
-export function Section({ id, labelledBy, tone = "canvas", className, decor, children }: SectionProps) {
+export function Section({ id, labelledBy, tone = "canvas", className, decor, stars, children }: SectionProps) {
   return (
     <section
       id={id}
@@ -36,7 +42,10 @@ export function Section({ id, labelledBy, tone = "canvas", className, decor, chi
       className={`${decor ? "relative" : ""} ${tones[tone]} ${pageGutters} ${sectionSpacing}`}
     >
       {decor}
-      <div className={[pageContainer, decor ? "relative" : "", className].filter(Boolean).join(" ")}>{children}</div>
+      <div className={[pageContainer, decor || stars ? "relative" : "", className].filter(Boolean).join(" ")}>
+        {stars && <StarLayer items={stars} />}
+        {children}
+      </div>
     </section>
   );
 }

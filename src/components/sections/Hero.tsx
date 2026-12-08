@@ -11,20 +11,28 @@ import { StarLayer } from "./StarLayer";
 /**
  * Декоративні піксельні зірки першого екрана (макет, шар «Фон · піксельні зірки»).
  * Розміри S 6 / M 12 / L 15 px, кольори — `decor-star-1`…`4`.
- * 375 і 1024 — без зірок; 768 — довкола поляроїда (відлік від низу секції, шар на всю секцію).
+ * 375 — без зірок; 768 — довкола поляроїда (відлік від низу секції, шар на всю секцію);
+ * 1024 — на полях (`gutterStars`) і праворуч від поляроїда (`besidePolaroidStars`).
  * 1440 — координати макета, але відлік не від секції, а від вмісту: ліва й праві — від країв
  * контейнера (`containerStars`), дві в проміжку між текстом і поляроїдом — від лівого краю
  * колонки поляроїда (`gapStars`). Так на ширших екранах вони не наїжджають на текст і картку.
  */
 const stars = [
   // 768
-  "hidden md:block lg:hidden left-1/5 bottom-97 size-1.5 text-decor-star-1",
-  "hidden md:block lg:hidden left-11/12 bottom-106 size-1.5 text-decor-star-2",
-  "hidden md:block lg:hidden left-2 bottom-68 size-3 text-decor-star-3",
-  "hidden md:block lg:hidden left-12/13 bottom-60 size-3.75 text-decor-star-4",
-  "hidden md:block lg:hidden left-3/20 bottom-38 size-1.5 text-decor-star-1",
-  "hidden md:block lg:hidden left-9/11 bottom-23 size-1.5 text-decor-star-2",
-  "hidden md:block lg:hidden right-2 bottom-26 size-1.5 text-decor-star-3",
+  "hidden md:block lg:hidden left-1/5 bottom-97 size-1.5 text-decor-star-4",
+  "hidden md:block lg:hidden left-3/20 bottom-38 size-3 text-decor-star-3",
+  "hidden md:block lg:hidden left-9/11 bottom-60 size-3.75 text-decor-star-2",
+  "hidden md:block lg:hidden left-11/12 bottom-26 size-3 text-decor-star-1",
+];
+
+/** 1024: ліве поле, від краю контейнера. */
+const gutterStars = ["-left-11 top-24 size-3 text-decor-star-3"];
+
+/** 1024: порожнє місце праворуч від поляроїда й праве поле, від правого краю колонки поляроїда. */
+const besidePolaroidStars = [
+  "right-6 bottom-28 size-3.75 text-decor-star-2",
+  "right-14 bottom-6 size-1.5 text-decor-star-4",
+  "-right-10 top-1/2 size-3 text-decor-star-1",
 ];
 
 /** 1440: від країв контейнера (макет x 108; 1348, 1336, 1364 → від правого краю 1296). */
@@ -63,6 +71,7 @@ export function Hero() {
       decor={<Stars />}
       className="flex flex-col items-center gap-8 lg:flex-row lg:gap-section-mobile xl:gap-24 xl:pl-16"
     >
+      <StarLayer items={gutterStars} className="hidden lg:block xl:hidden" />
       <StarLayer items={containerStars} className="hidden xl:block" />
 
       {/* Текст */}
@@ -93,6 +102,7 @@ export function Hero() {
           З lg колонка має ширину рамки з макету: 320 (1024; у макеті 333 — вужче на 13, щоб заголовок
           лишався в 4 рядки і зі смугою прокрутки Windows) і 448 (1440, у макеті 450). */}
       <div className="relative flex shrink-0 flex-col items-start lg:w-80 xl:w-112">
+        <StarLayer items={besidePolaroidStars} className="hidden lg:block xl:hidden" />
         <StarLayer items={gapStars} className="hidden xl:block" />
         {/* Бульбашка праворуч над фото; до lg лишається в межах поляроїда (на 375 не виходить
             за край екрана). З lg — від лівого краю колонки, як у макеті: 112 (1024), 152 (1440).

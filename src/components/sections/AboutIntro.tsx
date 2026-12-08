@@ -4,6 +4,15 @@ import { NewTabHint } from "@/components/SocialLinks/SocialLinks";
 import aboutPagePhoto from "@/src/assets/about-page.jpg";
 import { Section, SectionHeading } from "./Section";
 
+/** Зірочки на полях (docs/layout.md, «Зірочки»). 375 — куточок над заголовком; 768 — порожнє місце праворуч від фото; з 1024 — проміжок 96 між текстом і фото та ліве поле. */
+const stars = [
+  "md:hidden right-1 -top-7 size-1.5 text-decor-star-2",
+  "hidden md:block lg:hidden right-40 bottom-64 size-3.75 text-decor-star-2",
+  "hidden md:block lg:hidden right-16 bottom-24 size-1.5 text-decor-star-3",
+  "hidden lg:block right-111 top-6 size-3 text-decor-star-2",
+  "hidden lg:block -left-10 bottom-16 size-1.5 text-decor-star-4",
+];
+
 /**
  * Вступ сторінки /about: H1, лід, абзац, дві кнопки й фото. Тексти — дослівно з docs/about.md, розділ about-intro.
  *
@@ -16,6 +25,7 @@ export function AboutIntro() {
       id="about-intro"
       labelledBy="about-intro-title"
       tone="dots"
+      stars={stars}
       className="flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:gap-24"
     >
       <div className="flex w-full min-w-0 flex-col gap-6 lg:w-auto lg:flex-1">

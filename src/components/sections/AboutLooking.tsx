@@ -1,5 +1,10 @@
 import { Section, SectionHeading } from "./Section";
 
+/** Зірочки на полях (docs/layout.md, «Зірочки»). З 1024 — ліве поле. */
+const stars = [
+  "hidden lg:block -left-12 top-28 size-3.75 text-decor-star-3",
+];
+
 /** Секція «Що я шукаю»: заголовок і панель `decor-stone-soft`, колонка до 960 px. Текст — дослівно з docs/about.md, розділ about-looking. */
 export function AboutLooking() {
   return (
@@ -7,6 +12,7 @@ export function AboutLooking() {
       id="about-looking"
       labelledBy="about-looking-title"
       tone="canvas"
+      stars={stars}
       className="flex flex-col gap-6 md:gap-8"
     >
       <SectionHeading id="about-looking-title">Що я шукаю</SectionHeading>

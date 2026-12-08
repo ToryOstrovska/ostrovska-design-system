@@ -2,6 +2,14 @@ import { Button } from "@/components/Button/Button";
 import { NewTabHint } from "@/components/SocialLinks/SocialLinks";
 import { Section, SectionHeading } from "./Section";
 
+/** Зірочки на полях (docs/layout.md, «Зірочки»). 375 — два куточки; з 768 — порожнє місце праворуч від кнопок, з 1024 — ще й у рядку заголовка. */
+const stars = [
+  "md:hidden right-1 -top-7 size-1.5 text-decor-star-3",
+  "md:hidden left-1 -bottom-7 size-1.5 text-decor-star-4",
+  "hidden md:block right-12 bottom-4 size-3 text-decor-star-3 lg:right-8",
+  "hidden lg:block right-28 top-4 size-3.75 text-decor-star-1",
+];
+
 /**
  * Заклик наприкінці /about: заголовок, текст і дві кнопки. Тексти — дослівно з docs/about.md, розділ about-cta.
  * «Написати мені» веде на форму головної (`/#contact`), поки немає сторінки /contact.
@@ -9,7 +17,7 @@ import { Section, SectionHeading } from "./Section";
  */
 export function AboutCta() {
   return (
-    <Section id="about-cta" labelledBy="about-cta-title" tone="dots-end" className="flex flex-col gap-6 md:gap-8">
+    <Section id="about-cta" labelledBy="about-cta-title" tone="dots-end" stars={stars} className="flex flex-col gap-6 md:gap-8">
       <SectionHeading id="about-cta-title">Давайте знайомитись</SectionHeading>
       <p className="max-w-240 text-body text-ink">
         Розкажіть про свій проєкт або задачу, відповім протягом двох робочих днів. Про дизайн, навчання і життя пишу в
