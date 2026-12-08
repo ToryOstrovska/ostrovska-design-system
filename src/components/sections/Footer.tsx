@@ -11,10 +11,16 @@ import { pageContainer, pageGutters } from "./layout";
 
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-canvas";
 
-/** Посилання на сторінки сайту, під соцмережами. */
-const pageLinks = [
-  { label: "Про мене", href: "/about" },
-  { label: "Контакти", href: "/contact" },
+/** Посилання на сторінки сайту, під соцмережами. Дві пари: коли рядок не вміщується (375), друга пара переходить униз цілою. */
+const pageLinks: { label: string; href: string; lang?: "de" }[][] = [
+  [
+    { label: "Про мене", href: "/about" },
+    { label: "Контакти", href: "/contact" },
+  ],
+  [
+    { label: "Impressum", href: "/impressum", lang: "de" },
+    { label: "Datenschutz", href: "/datenschutz", lang: "de" },
+  ],
 ];
 
 function Icon({ src, className = "" }: { src: string; className?: string }) {
@@ -76,17 +82,19 @@ export function Footer({ showGame: showGameProp }: FooterProps) {
       <div className={`bg-ink pt-4 pb-8 text-canvas md:pt-8 ${pageGutters}`}>
         <div className={`flex flex-col items-center gap-2 text-center md:items-start md:gap-3 md:text-left ${pageContainer}`}>
           <SocialLinks />
-          <nav aria-label="Сторінки сайту">
-            {/* 48 px на дотикових ширинах (375, 768), 24 — з lg. */}
-            <ul className="flex gap-2 md:gap-6">
-              {pageLinks.map(({ label, href }) => (
-                <li key={href}>
-                  <Link href={href} className={`${linkClass} lg:min-h-6 focus-visible:outline-canvas`}>
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          {/* 48 px на дотикових ширинах (375, 768), 24 — з lg. */}
+          <nav aria-label="Сторінки сайту" className="flex flex-wrap justify-center gap-x-2 md:gap-x-6">
+            {pageLinks.map((pair) => (
+              <ul key={pair[0].href} className="flex gap-2 md:gap-6">
+                {pair.map(({ label, href, lang }) => (
+                  <li key={href}>
+                    <Link href={href} lang={lang} className={`${linkClass} lg:min-h-6 focus-visible:outline-canvas`}>
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ))}
           </nav>
           <p className="text-small">
             © 2026 Вікторія Островська

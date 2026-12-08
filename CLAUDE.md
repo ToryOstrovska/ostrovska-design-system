@@ -117,7 +117,7 @@
 
 Секції сторінок — у `src/components/sections/` (історії — `stories/`, «Sections/…»):
 
-- **Footer** — `showGame` (без значення — за адресою, `usePathname`: є всюди, крім /play): прямокутна бульбашка «Лисичка-бігунка» з посиланням «Грати» → `/play`. У мобільному меню бульбашки немає. Між соцмережами й «©» — `<nav aria-label="Сторінки сайту">`: «Про мене» → `/about`, «Контакти» → `/contact` (`next/link`, `linkClass` без іконок, 48 px до `lg`, 24 — з `lg`).
+- **Footer** — `showGame` (без значення — за адресою, `usePathname`: є всюди, крім /play): прямокутна бульбашка «Лисичка-бігунка» з посиланням «Грати» → `/play`. У мобільному меню бульбашки немає. Між соцмережами й «©» — `<nav aria-label="Сторінки сайту">`: «Про мене» → `/about`, «Контакти» → `/contact`, «Impressum» → `/impressum`, «Datenschutz» → `/datenschutz` (дві пари: на 375 — два ряди, з 383 — один; `next/link`, `linkClass` без іконок, 48 px до `lg`, 24 — з `lg`).
 - **StatusPage** — вміст службової сторінки (`<main>`: зірки, стікер Тоші з бульбашкою, `h1`, текст, кнопки на всю ширину блоку 520; шапка й футер — з layout): `sticker`, `stickerAlt`, `bubble`, `title`, `text`, `actions`. Використовують `app/not-found.tsx` (404) і `app/play/page.tsx` («Скоро», `noindex`).
 - **SpeechBubble** — заокруглена бульбашка з хвостиком (hero, StatusPage, форма на /contact): завжди світла, кліків не ловить.
 
