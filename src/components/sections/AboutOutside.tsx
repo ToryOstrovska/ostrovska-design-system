@@ -1,8 +1,9 @@
+import { AboutGallery } from "./AboutGallery";
 import { Section, SectionHeading } from "./Section";
 
 /**
- * Секція «Поза роботою»: заголовок і абзац, колонка до 960 px. Текст — дослівно з docs/about.md, розділ about-outside.
- * Галерея фото під текстом — окремий крок (docs/about.md).
+ * Секція «Поза роботою»: заголовок, абзац (колонка до 960 px) і галерея з 4 фото на всю ширину контенту.
+ * Текст — дослівно з docs/about.md, розділ about-outside.
  */
 export function AboutOutside() {
   return (
@@ -17,6 +18,7 @@ export function AboutOutside() {
         Колекціоную вінілові платівки: альбоми гуртів і виконавців, яких люблю. Живу з чоловіком і котом Локі, маємо
         невеликий сад. Люблю пекти смаколики, обожнюю аніме, фентезі-книги та серіали.
       </p>
+      <AboutGallery />
     </Section>
   );
 }

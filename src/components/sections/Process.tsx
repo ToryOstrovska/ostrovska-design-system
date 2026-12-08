@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useId } from "react";
 import chevronLeft from "@/assets/icon-chevron-left.svg";
 import chevronRight from "@/assets/icon-chevron-right.svg";
-import pawIcon from "@/assets/icon-paw.svg";
 import { InfoCard } from "@/components/InfoCard/InfoCard";
+import { CarouselIcon, CarouselPaws, focusRing } from "./CarouselPaws";
 import { Section, SectionHeading } from "./Section";
+import { useCarousel } from "./useCarousel";
 
 /** Тексти — дослівно з docs/homepage.md, розділ process. */
 const steps = [
@@ -31,27 +32,9 @@ const steps = [
   },
 ];
 
-const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
-
-/** Положення прокрутки стрічки: відступ і підпис лапки («Крок 2 з 4» або «Кроки 3–4 з 4», якщо видно кілька карток). */
-interface Stop {
-  left: number;
-  label: string;
-}
-
+/** Підпис лапки: «Крок 2 з 4» або «Кроки 3–4 з 4», якщо видно кілька карток. */
 const stepLabel = (first: number, last: number) =>
   first === last ? `Крок ${first + 1} з ${steps.length}` : `Кроки ${first + 1}–${last + 1} з ${steps.length}`;
-
-/** До вимірювання (сервер, перший рендер) — по лапці на картку. */
-const initialStops: Stop[] = steps.map((_, i) => ({ left: 0, label: stepLabel(i, i) }));
-
-function Icon({ href, viewBox = "0 0 20 20" }: { href: string; viewBox?: string }) {
-  return (
-    <svg viewBox={viewBox} aria-hidden="true" className="size-5">
-      <use href={`${href}#icon`} />
-    </svg>
-  );
-}
 
 /**
  * Секція «Як я працюю»: заголовок і 4 картки кроків (InfoCard).
@@ -60,92 +43,11 @@ function Icon({ href, viewBox = "0 0 20 20" }: { href: string; viewBox?: string 
  * 768 і 375 — карусель: стрічка карток гортається горизонтально всередині контейнера
  * (нативна прокрутка зі scroll-snap: палець, тачпад, стрілки клавіатури на сфокусованій стрічці).
  * Під нею керування з макета: лапки (1 лапка = 1 положення прокрутки) і на 768 — стрілки «назад» / «далі».
- * Карусель — частина секції, не компонент системи.
+ * Положення прокрутки й лапки — спільні з галереєю /about (useCarousel, CarouselPaws); це частини секцій, не компоненти системи.
  */
 export function Process() {
   const listId = useId();
-  const listRef = useRef<HTMLOListElement>(null);
-  const [stops, setStops] = useState<Stop[]>(initialStops);
-  const [active, setActive] = useState(0);
-  const [scrollable, setScrollable] = useState(false);
-  /** Положення, до якого зараз їде плавна прокрутка від кнопки (null — прокрутку веде користувач). */
-  const targetRef = useRef<number | null>(null);
-
-  /** Найближче до поточної прокрутки положення. */
-  const syncActive = useCallback((list: HTMLOListElement, current: Stop[]) => {
-    let nearest = 0;
-    current.forEach((stop, i) => {
-      if (Math.abs(stop.left - list.scrollLeft) < Math.abs(current[nearest].left - list.scrollLeft)) nearest = i;
-    });
-    setActive(nearest);
-  }, []);
-
-  /** Рахує положення прокрутки з розмірів карток: на 375 їх 4, на 768 — 3 (дві останні картки видно разом). */
-  const measure = useCallback(() => {
-    const list = listRef.current;
-    if (!list) return;
-    const max = list.scrollWidth - list.clientWidth;
-    setScrollable(max > 1);
-    if (max <= 1) return;
-
-    const items = Array.from(list.children) as HTMLElement[];
-    const next: Stop[] = [];
-    for (const item of items) {
-      const left = Math.min(item.offsetLeft, max);
-      if (next.some((stop) => Math.abs(stop.left - left) < 2)) continue;
-      const visible = items
-        .map((card, i) => ({ i, start: card.offsetLeft, end: card.offsetLeft + card.offsetWidth }))
-        .filter(({ start, end }) => start >= left - 1 && end <= left + list.clientWidth + 1)
-        .map(({ i }) => i);
-      next.push({ left, label: stepLabel(visible[0], visible[visible.length - 1]) });
-    }
-    setStops(next);
-    syncActive(list, next);
-  }, [syncActive]);
-
-  useEffect(() => {
-    const list = listRef.current;
-    if (!list) return;
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(list);
-    return () => observer.disconnect();
-  }, [measure]);
-
-  useEffect(() => {
-    const list = listRef.current;
-    if (!list) return;
-    let frame = 0;
-    let settle = 0;
-    const onScroll = () => {
-      // Під час плавної прокрутки від кнопки лапка вже стоїть на цілі: не перебиваємо її проміжними положеннями.
-      if (targetRef.current === null) {
-        cancelAnimationFrame(frame);
-        frame = requestAnimationFrame(() => syncActive(list, stops));
-      }
-      // Прокрутка вщухла (scrollend є не всюди) — знімаємо ціль і звіряємося з фактичним положенням.
-      window.clearTimeout(settle);
-      settle = window.setTimeout(() => {
-        targetRef.current = null;
-        syncActive(list, stops);
-      }, 150);
-    };
-    list.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      list.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(frame);
-      window.clearTimeout(settle);
-    };
-  }, [stops, syncActive]);
-
-  const goTo = (index: number) => {
-    const list = listRef.current;
-    if (!list || index < 0 || index >= stops.length) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (Math.abs(list.scrollLeft - stops[index].left) > 1) targetRef.current = index;
-    list.scrollTo({ left: stops[index].left, behavior: reduce ? "auto" : "smooth" });
-    setActive(index);
-  };
+  const { listRef, stops, active, scrollable, goTo } = useCarousel<HTMLOListElement>(steps.length, stepLabel);
 
   const atStart = active === 0;
   const atEnd = active === stops.length - 1;
@@ -188,27 +90,10 @@ export function Process() {
             onClick={() => !atStart && goTo(active - 1)}
             className={`hidden md:flex ${arrowClass(atStart)}`}
           >
-            <Icon href={chevronLeft.src} />
+            <CarouselIcon href={chevronLeft.src} />
           </button>
 
-          <ul className="flex items-center gap-2">
-            {stops.map((stop, i) => (
-              <li key={i} className="flex">
-                <button
-                  type="button"
-                  aria-label={stop.label}
-                  aria-controls={listId}
-                  aria-current={i === active ? "step" : undefined}
-                  onClick={() => goTo(i)}
-                  className={`flex size-6 cursor-pointer items-center justify-center rounded-control ${
-                    i === active ? "text-accent" : "text-ink hover:bg-ink/5"
-                  } ${focusRing}`}
-                >
-                  <Icon href={pawIcon.src} viewBox="0 0 20 18" />
-                </button>
-              </li>
-            ))}
-          </ul>
+          <CarouselPaws listId={listId} stops={stops} active={active} onSelect={goTo} />
 
           <button
             type="button"
@@ -218,7 +103,7 @@ export function Process() {
             onClick={() => !atEnd && goTo(active + 1)}
             className={`hidden md:flex ${arrowClass(atEnd)}`}
           >
-            <Icon href={chevronRight.src} />
+            <CarouselIcon href={chevronRight.src} />
           </button>
         </div>
       </div>
