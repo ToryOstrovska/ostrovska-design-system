@@ -39,7 +39,7 @@
 
 Прозорість токена дозволена для станів: `hover:bg-action/85`, `hover:bg-ink/5`.
 
-**Фон із крапками** — утиліта `bg-dots` (у `globals.css`, лише з токенів: крапка — `ink-muted`, змішаний із `canvas`). Для секцій hero і contact: `tone="dots"` у `Section`.
+**Фон із крапками** — утиліта `bg-dots` (у `globals.css`, лише з токенів: крапка — `ink-muted`, змішаний із `canvas`). Для hero — `tone="dots"` у `Section`. Contact і верх футера прозорі (`tone="transparent"`): крапки під ними дає одна обгортка `bg-dots` в `app/page.tsx` (на 404 і /play — у `StatusPage`), тож візерунок іде до смуги футера без стику.
 
 ## Типографіка
 
