@@ -2,7 +2,7 @@ import { AboutGallery } from "./AboutGallery";
 import { Section, SectionHeading } from "./Section";
 
 /**
- * Секція «Поза роботою»: заголовок, абзац (колонка до 960 px) і галерея з 4 фото на всю ширину контенту.
+ * Секція «Поза роботою»: заголовок, абзац (колонка до 960 px) і галерея з 8 фото на всю ширину контенту.
  * Текст — дослівно з docs/about.md, розділ about-outside.
  */
 export function AboutOutside() {

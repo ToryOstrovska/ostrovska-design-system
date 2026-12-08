@@ -2,28 +2,36 @@
 
 import Image from "next/image";
 import { useId } from "react";
-import elfPhoto from "@/src/assets/about-gallery-1.jpg";
-import alicePhoto from "@/src/assets/about-gallery-2.jpg";
-import puppyPhoto from "@/src/assets/about-gallery-3.jpg";
-import avatarPhoto from "@/src/assets/about-gallery-4.jpg";
+import recordsPhoto from "@/src/assets/gallery-1-plativky.jpg";
+import vyshyvankyPhoto from "@/src/assets/gallery-2-vyshyvanky.jpg";
+import lokiPhoto from "@/src/assets/gallery-3-loki-sad.jpg";
+import cheesecakePhoto from "@/src/assets/gallery-4-chizkeik-horishky.jpg";
+import animePhoto from "@/src/assets/gallery-5-anime-polytsia.jpg";
+import fantasyBooksPhoto from "@/src/assets/gallery-6-fentezi-knyhy.jpg";
+import harryPotterPhoto from "@/src/assets/gallery-7-harry-potter.jpg";
+import elfPhoto from "@/src/assets/gallery-8-elf.jpg";
 import { CarouselPaws, focusRing } from "./CarouselPaws";
 import { useCarousel } from "./useCarousel";
 
 /** Підписи — дослівно з docs/about.md, розділ about-outside. */
 const photos = [
-  { src: elfPhoto, alt: "Вікторія в образі ельфійки з луком" },
-  { src: alicePhoto, alt: "Вікторія нюхає велику паперову квітку на фотозоні в стилі «Аліси в Країні чудес»" },
-  { src: puppyPhoto, alt: "Вікторія з цуценям на руках" },
-  { src: avatarPhoto, alt: "Вікторія в гримі й костюмі на-ві з «Аватара»" },
+  { src: recordsPhoto, alt: "Мої вінілові платівки" },
+  { src: vyshyvankyPhoto, alt: "Я з чоловіком у вишиванках" },
+  { src: lokiPhoto, alt: "Наш кіт Локі в саду" },
+  { src: cheesecakePhoto, alt: "Чізкейк з горішками, який я спекла" },
+  { src: animePhoto, alt: "Полиця з аніме-фігурками" },
+  { src: fantasyBooksPhoto, alt: "Мої фентезі-книги" },
+  { src: harryPotterPhoto, alt: "Полиця з «Гаррі Поттером» українською і німецькою" },
+  { src: elfPhoto, alt: "Я в образі ельфійки" },
 ];
 
 const photoLabel = (first: number, last: number) =>
   first === last ? `Фото ${first + 1} з ${photos.length}` : `Фото ${first + 1}–${last + 1} з ${photos.length}`;
 
 /**
- * Галерея секції «Поза роботою»: 4 фото 4:5.
+ * Галерея секції «Поза роботою»: 8 фото 4:5.
  *
- * 1440 і 1024 — чотири в рядок; 768 — сітка 2 × 2; 375 — стрічка зі scroll-snap по одному фото
+ * 1440 і 1024 — два рядки по чотири; 768 — чотири рядки по два; 375 — стрічка зі scroll-snap по одному фото
  * (видно край наступного) і лапки під нею, як у «Як я працюю» на головній (useCarousel, CarouselPaws).
  */
 export function AboutGallery() {
