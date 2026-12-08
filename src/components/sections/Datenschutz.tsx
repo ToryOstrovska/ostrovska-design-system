@@ -28,12 +28,12 @@ export function DatenschutzUk() {
       </LegalPart>
       <LegalPart id="datenschutz-uk-hosting" headingLevel={2} title="3. Хостинг: Vercel">
         <p>
-          Сайт розміщено у Vercel Inc. (США). Коли ви відкриваєте сторінку, Vercel технічно отримує й коротко зберігає
-          в журналах сервера IP-адресу, дату й час, адресу сторінки, браузер і систему, сторінку, з якої ви прийшли.
-          Це потрібно, щоб показати сайт і захистити його від атак. Підстава: ст.&nbsp;6 (1) (f) DSGVO — законний інтерес у
-          стабільній і безпечній роботі сайту. Vercel сертифіковано за EU-U.S. Data Privacy Framework (ст.&nbsp;45 DSGVO),
-          з Vercel діє договір про обробку даних (Data Processing Addendum). Журнали видаляються автоматично за
-          короткий час.
+          Сайт розміщено у Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, США. Коли ви відкриваєте
+          сторінку, Vercel технічно отримує й коротко зберігає в журналах сервера IP-адресу, дату й час, адресу
+          сторінки, браузер і систему, сторінку, з якої ви прийшли. Це потрібно, щоб показати сайт і захистити його
+          від атак. Підстава: ст.&nbsp;6 (1) (f) DSGVO — законний інтерес у стабільній і безпечній роботі сайту.
+          Vercel сертифіковано за EU-U.S. Data Privacy Framework (ст.&nbsp;45 DSGVO), з Vercel діє договір про
+          обробку даних (Data Processing Addendum). Журнали видаляються автоматично за короткий час.
         </p>
       </LegalPart>
       <LegalPart id="datenschutz-uk-form" headingLevel={2} title="4. Форма заявки: Resend">
@@ -58,8 +58,10 @@ export function DatenschutzUk() {
           Cookies сайт не використовує. Коли ви перемикаєте тему (світла / темна), ваш вибір зберігається в
           localStorage браузера під ключем <code className="font-sans text-ink">theme</code>, щоб наступного разу
           сайт відкрився у вибраній темі. Запис відбувається лише після вашого натискання і потрібен саме для цієї
-          функції (§&nbsp;25 (2) Nr. 2 TDDDG). Мені ці дані не передаються, видалити їх можна в налаштуваннях браузера.
-          Бібліотека компонентів за адресою /storybook так само зберігає в браузері свої налаштування відображення.
+          функції (§&nbsp;25 (2) Nr. 2 TDDDG). Мені ці дані не передаються, видалити їх можна в налаштуваннях
+          браузера. Бібліотека компонентів за адресою /storybook, щойно ви її відкриєте, зберігає в localStorage і
+          sessionStorage браузера свої технічні налаштування (наприклад, яку історію ви переглядали останньою). Це
+          потрібно для роботи самої бібліотеки (§&nbsp;25 (2) Nr. 2 TDDDG), мені ці дані не передаються.
         </p>
       </LegalPart>
       <LegalPart id="datenschutz-uk-fonts" headingLevel={2} title="7. Шрифти">
@@ -108,13 +110,13 @@ export function DatenschutzDe() {
       </LegalPart>
       <LegalPart id="datenschutz-de-hosting" headingLevel={3} title="3. Hosting: Vercel">
         <p>
-          Die Website wird bei Vercel Inc. (USA) gehostet. Beim Aufruf einer Seite verarbeitet Vercel technisch
-          notwendige Daten in Server-Logs: IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser und
-          Betriebssystem, Referrer. Das ist nötig, um die Website auszuliefern und vor Angriffen zu schützen.
-          Rechtsgrundlage ist Art.&nbsp;6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem stabilen und sicheren
-          Betrieb). Vercel ist nach dem EU-U.S. Data Privacy Framework zertifiziert (Art.&nbsp;45 DSGVO); mit Vercel
-          besteht ein Auftragsverarbeitungsvertrag (Data Processing Addendum). Die Logs werden nach kurzer Zeit
-          automatisch gelöscht.
+          Die Website wird bei Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA, gehostet. Beim Aufruf
+          einer Seite verarbeitet Vercel technisch notwendige Daten in Server-Logs: IP-Adresse, Datum und Uhrzeit,
+          aufgerufene Seite, Browser und Betriebssystem, Referrer. Das ist nötig, um die Website auszuliefern und vor
+          Angriffen zu schützen. Rechtsgrundlage ist Art.&nbsp;6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem
+          stabilen und sicheren Betrieb). Vercel ist nach dem EU-U.S. Data Privacy Framework zertifiziert
+          (Art.&nbsp;45 DSGVO); mit Vercel besteht ein Auftragsverarbeitungsvertrag (Data Processing Addendum). Die
+          Logs werden nach kurzer Zeit automatisch gelöscht.
         </p>
       </LegalPart>
       <LegalPart id="datenschutz-de-form" headingLevel={3} title="4. Kontaktformular: Resend">
@@ -142,9 +144,11 @@ export function DatenschutzDe() {
           Die Website verwendet keine Cookies. Wenn Sie das Farbschema (hell / dunkel) wechseln, wird Ihre Wahl im
           localStorage Ihres Browsers unter dem Schlüssel „theme&quot; gespeichert, damit die Website beim nächsten
           Besuch im gewählten Schema erscheint. Die Speicherung erfolgt nur nach Ihrem Klick und ist für diese
-          Funktion unbedingt erforderlich (§&nbsp;25 Abs. 2 Nr. 2 TDDDG). Die Daten werden nicht an mich übertragen; Sie
-          können sie in den Browsereinstellungen löschen. Die Komponentenbibliothek unter /storybook speichert
-          ebenfalls Anzeigeeinstellungen lokal in Ihrem Browser.
+          Funktion unbedingt erforderlich (§&nbsp;25 Abs. 2 Nr. 2 TDDDG). Die Daten werden nicht an mich übertragen;
+          Sie können sie in den Browsereinstellungen löschen. Die Komponentenbibliothek unter /storybook speichert
+          beim Öffnen technische Einstellungen (z.&nbsp;B. die zuletzt angesehene Story) im localStorage und
+          sessionStorage Ihres Browsers. Das ist für die Funktion der Bibliothek erforderlich (§&nbsp;25 Abs. 2 Nr. 2
+          TDDDG); die Daten werden nicht an mich übertragen.
         </p>
       </LegalPart>
       <LegalPart id="datenschutz-de-fonts" headingLevel={3} title="7. Schriftarten">
