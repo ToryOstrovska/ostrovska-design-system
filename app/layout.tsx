@@ -7,9 +7,11 @@ import { themeScript } from "./theme";
 import { ThemeRestore } from "./ThemeRestore";
 import "./globals.css";
 
+// Title — для головної, інші сторінки мають свій; description спільний для всіх.
 export const metadata: Metadata = {
-  title: "Ostrovska Design System",
-  description: "Дизайн-система для сайту-портфоліо",
+  title: "Вікторія Островська — UX/UI дизайнерка",
+  description:
+    "UX/UI дизайнерка в Німеччині. Проєктую сайти й застосунки для e-commerce-команд: від дослідження до мобільної версії з усіма станами.",
 };
 
 /**
