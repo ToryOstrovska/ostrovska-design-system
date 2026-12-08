@@ -60,18 +60,22 @@ export function LegalPart({
   );
 }
 
-export function LegalMail() {
+/** Посилання в окремому рядку, не в реченні: зона натискання від 24 px. Рядки — окремі `<p>`, щоб зони не лягали на сусідній текст. */
+const rowLinkStyle = `${linkStyle} py-2`;
+
+/** `row` — пошта стоїть окремим рядком (/impressum), а не в реченні. */
+export function LegalMail({ row = false }: { row?: boolean }) {
   return (
-    <a href={`mailto:${EMAIL}`} className={linkStyle}>
+    <a href={`mailto:${EMAIL}`} className={row ? rowLinkStyle : linkStyle}>
       {EMAIL}
     </a>
   );
 }
 
-/** Посилання на сторінку з формою. */
+/** Посилання на сторінку з формою, окремим рядком. */
 export function LegalContactLink({ children }: { children: ReactNode }) {
   return (
-    <Link href="/contact" className={linkStyle}>
+    <Link href="/contact" className={rowLinkStyle}>
       {children}
     </Link>
   );

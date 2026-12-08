@@ -18,8 +18,9 @@ export function ImpressumDe() {
       </address>
       <LegalPart id="impressum-de-kontakt" headingLevel={2} title="Kontakt">
         <p>
-          <span className="whitespace-nowrap">E-Mail:</span> <LegalMail />
-          <br />
+          <span className="whitespace-nowrap">E-Mail:</span> <LegalMail row />
+        </p>
+        <p>
           Kontaktformular: <LegalContactLink>ostrovska-design-system.vercel.app/contact</LegalContactLink>
         </p>
       </LegalPart>
@@ -61,8 +62,9 @@ export function ImpressumUk() {
       </address>
       <LegalPart id="impressum-uk-contacts" headingLevel={3} title="Контакти">
         <p>
-          Пошта: <LegalMail />
-          <br />
+          Пошта: <LegalMail row />
+        </p>
+        <p>
           Форма: <LegalContactLink>сторінка «Контакти»</LegalContactLink>
         </p>
       </LegalPart>
