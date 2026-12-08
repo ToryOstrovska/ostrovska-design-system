@@ -10,10 +10,10 @@ const meta = {
   argTypes: {
     photo: { control: false, description: "Фото на лицьовому боці (імпорт з src/assets/)" },
     photoAlt: { control: "text", description: "Опис фото для скрінрідера" },
-    caption: { control: "text", description: "Рукописний підпис під фото" },
+    caption: { control: "text", description: "Рукописний підпис під фото; з нього починається назва кнопки" },
     sticker: { control: false, description: "Стікер на зворотному боці (PNG з прозорим фоном)" },
     stickerAlt: { control: "text", description: "Опис стікера для скрінрідера" },
-    backCaption: { control: "text", description: "Підпис на зворотному боці (необовʼязковий)" },
+    backCaption: { control: "text", description: "Підпис на зворотному боці (необовʼязковий); коли його видно, назва кнопки починається з нього" },
     defaultFlipped: { control: "boolean", description: "Почати зі зворотного боку (стікер)" },
     sizes: { control: false },
     preload: { control: false },
@@ -45,6 +45,7 @@ type Story = StoryObj<typeof meta>;
 /**
  * Лицьовий бік — фото, зворотний — стікер-лисичка Тоші. Бік перемикає клік по всій картці або `defaultFlipped` у Controls
  * (`key` перемальовує картку, бо `defaultFlipped` діє лише на старті).
+ * Назва кнопки для скрінрідера й голосового керування — «це я :) — перевернути фото».
  */
 export const Playground: Story = {
   render: (args) => <PolaroidCard key={String(args.defaultFlipped)} {...args} />,

@@ -32,7 +32,8 @@ const face =
 
 /**
  * Картка-поляроїд, що перевертається: на лицьовому боці фото, на зворотному — стікер.
- * Уся картка — одна кнопка «Перевернути фото» з `aria-pressed` (натиснута = видно стікер);
+ * Уся картка — одна кнопка з `aria-pressed` (натиснута = видно стікер). Її назва починається з видимого підпису:
+ * «це я :) — перевернути фото» (WCAG 2.5.3, голосове керування);
  * круглий значок у куті — лише підказка. Опис видимого боку скрінрідер чує через `aria-describedby`,
  * бо вміст кнопки з `aria-label` він не читає. Поворот анімований лише без `prefers-reduced-motion`.
  * Картка завжди світла (`data-theme="light"`), і в темній темі теж; контур фокусу — з теми сторінки.
@@ -51,12 +52,14 @@ export function PolaroidCard({
 }: PolaroidCardProps) {
   const [flipped, setFlipped] = useState(defaultFlipped);
   const descriptionId = useId();
+  // Зворотний бік без свого підпису лишає назву сталою: стан каже aria-pressed.
+  const visibleCaption = (flipped && backCaption) || caption;
 
   return (
     <div className={["@container relative rotate-4", className].filter(Boolean).join(" ")}>
       <button
         type="button"
-        aria-label="Перевернути фото"
+        aria-label={`${visibleCaption} — перевернути фото`}
         aria-pressed={flipped}
         aria-describedby={descriptionId}
         onClick={() => setFlipped((value) => !value)}
