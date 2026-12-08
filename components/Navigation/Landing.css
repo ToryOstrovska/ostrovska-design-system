@@ -1,0 +1,16 @@
+/*
+  «Приземлення» лисички в плиту логотипа (Figma 441:149701; docs/homepage.md, «Анімації»).
+  Мітку data-fox-landing на <html> ставить скрипт у <head> (app/fox-landing.ts), знімає landing-run.ts.
+  Без мітки (немає JS, reduced-motion, не перший захід за сесію) шару немає, лисичка в плиті з першого кадру.
+*/
+
+.fox-landing {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Плита порожня: лишаються її фон і піксельний край. */
+  html[data-fox-landing] .site-header .fox-logo {
+    opacity: 0;
+  }
+}

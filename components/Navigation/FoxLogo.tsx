@@ -31,6 +31,7 @@ const edgePath = `M-1 2h4v72h-4z${pixelPath(
  * до `md` плита 76×76, з `md` — 92×80, край завжди 36×76, тож піксель — рівно 6 px.
  * Кольори лисички задані в її SVG. `empty` — порожня плита без лисички: так «Пекмен» (Pekmen.tsx)
  * малює плиту, з якої лисичка зістрибнула, і копію шапки в новій темі.
+ * Клас `fox-logo` — за ним лисичку ховає «приземлення» (Landing.css).
  * `data-pekmen-plate` — за ним «Пекмен» міряє, де закінчується плита.
  */
 export function FoxLogo({ empty = false }: { empty?: boolean }) {
@@ -38,7 +39,7 @@ export function FoxLogo({ empty = false }: { empty?: boolean }) {
     <span aria-hidden="true" className="flex h-19 items-center text-ink md:h-20">
       <span data-pekmen-plate className="flex h-full w-19 items-center justify-center bg-ink md:w-23">
         {!empty && (
-          <svg viewBox="0 0 18 18" shapeRendering="crispEdges" className="size-11">
+          <svg viewBox="0 0 18 18" shapeRendering="crispEdges" className="fox-logo size-11">
             <use href={`${foxPixel.src}#fox`} />
           </svg>
         )}

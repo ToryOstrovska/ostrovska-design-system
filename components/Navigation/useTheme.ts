@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { THEME_KEY } from "@/app/theme";
+import { finishLanding } from "./landing-run";
 import { cancelPekmen, isPekmenRunning, startPekmen } from "./pekmen-run";
 
 // Збережену тему ставить скрипт у <head> layout сайту (app/theme.ts), ще до показу сторінки.
@@ -118,6 +119,8 @@ function fadeTheme(dark: boolean, applyTheme: (dark: boolean) => void) {
  * тож запізніла зміна від попереднього кліку перебила б новішу. Тому `apply` старого кліку нічого не робить.
  */
 export function toggleTheme() {
+  // Лисичка ще падає в плиту — вона одразу на місці, далі звичайна логіка.
+  finishLanding();
   const dark = !isDark();
   const click = ++latestClick;
   const apply = (value: boolean) => {

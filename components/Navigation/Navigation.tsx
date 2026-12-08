@@ -2,6 +2,8 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { FoxLogoButton } from "./FoxLogo";
+import { LandingLayer } from "./Landing";
+import { finishLanding } from "./landing-run";
 import { MobileMenu } from "./MobileMenu";
 import "./Navigation.css";
 import { finishPekmen, usePekmenRun } from "./pekmen-run";
@@ -52,6 +54,7 @@ export function Navigation({ current, onHome = true, className }: NavigationProp
   }, []);
 
   function openMenu() {
+    finishLanding();
     // Відкрите меню — без бігу: «Пекмен», що ще тривав, одразу доходить до кінця.
     finishPekmen();
     dialogRef.current?.showModal();
@@ -133,6 +136,7 @@ export function Navigation({ current, onHome = true, className }: NavigationProp
             <MenuIcon name="burger" />
           </button>
         </nav>
+        <LandingLayer />
         <PekmenLayer current={current} />
       </header>
       <MobileMenu id={menuId} dialogRef={dialogRef} current={current} onHome={onHome} onClose={onMenuClose} />
