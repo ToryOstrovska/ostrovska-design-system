@@ -29,6 +29,16 @@
   --color-decor-stone: #4a3b32;
   --color-decor-stone-soft: #ede2cc;
 
+  /* Піксельні зірочки на тлі (StarLayer), без прозорості. У коментарі — змінна Figma: світла / темна */
+  --color-decor-star-1: #e5dccb; /* sand/200 / cream/50 */
+  --color-decor-star-2: #e8742a; /* orange/500, однаковий в обох темах */
+  --color-decor-star-3: #a9b57a; /* olive/300, однаковий в обох темах */
+  --color-decor-star-4: #4a3b32; /* stone/700 / sand/300 */
+
+  /* Оливковий декор: поки ніде не використовується */
+  --color-decor-olive: #5b6634;
+  --color-decor-olive-soft: #e9ebd8;
+
   /* ---------- Тіні (стандартні лишаємо) ---------- */
   --shadow-header: 0 2px 6px rgb(30 27 22 / 0.04); /* шапка, коли сторінку прокручено */
 
@@ -147,6 +157,12 @@
   --color-action: #f0894a;
   --color-decor-stone: #d9c7a3;
   --color-decor-stone-soft: #3a352c;
+  --color-decor-star-1: #fbf6ec;
+  --color-decor-star-2: #e8742a;
+  --color-decor-star-3: #a9b57a;
+  --color-decor-star-4: #d9c7a3;
+  --color-decor-olive: #a9b57a;
+  --color-decor-olive-soft: #3a352c;
 }
 
 /* Світлий острівець: елемент із data-theme="light" лишається світлим і в темній темі
@@ -164,6 +180,12 @@
   --color-action: #1e1b16;
   --color-decor-stone: #4a3b32;
   --color-decor-stone-soft: #ede2cc;
+  --color-decor-star-1: #e5dccb;
+  --color-decor-star-2: #e8742a;
+  --color-decor-star-3: #a9b57a;
+  --color-decor-star-4: #4a3b32;
+  --color-decor-olive: #5b6634;
+  --color-decor-olive-soft: #e9ebd8;
 }
 
 /* Зміна кольору (hover) — не рух за WCAG, тож працює й без prefers-reduced-motion: no-preference.

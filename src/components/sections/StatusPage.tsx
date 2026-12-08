@@ -5,31 +5,31 @@ import { SpeechBubble } from "./SpeechBubble";
 import { StarLayer } from "./StarLayer";
 
 /**
- * Піксельні зірки (макет 368:127944 і 368:128063), як у hero: `line` і `accent` з `opacity-50`.
+ * Піксельні зірки (макет 368:127944 і 368:128063), як у hero: кольори `decor-star-1`…`4`.
  * Відлік від країв екрана, щоб не заходили під блок 520 по центру. На 375 зірок немає, як на головній.
  */
 const stars = [
   // 768 і 1024
-  "hidden md:block xl:hidden left-24 top-45 size-3 text-line",
-  "hidden md:block xl:hidden left-16 top-28 size-3.75 text-accent opacity-50",
-  "hidden md:block xl:hidden right-30 top-12 size-1.5 text-line",
-  "hidden md:block xl:hidden right-24 top-45 size-3 text-accent opacity-50",
-  "hidden md:block xl:hidden right-12 top-92 size-1.5 text-line",
-  "hidden md:block xl:hidden right-9 top-100 size-1.5 text-accent opacity-50",
+  "hidden md:block xl:hidden left-24 top-45 size-3 text-decor-star-1",
+  "hidden md:block xl:hidden left-16 top-28 size-3.75 text-decor-star-2",
+  "hidden md:block xl:hidden right-30 top-12 size-1.5 text-decor-star-3",
+  "hidden md:block xl:hidden right-24 top-45 size-3 text-decor-star-4",
+  "hidden md:block xl:hidden right-12 top-92 size-1.5 text-decor-star-1",
+  "hidden md:block xl:hidden right-9 top-100 size-1.5 text-decor-star-2",
   // 1440
-  "hidden xl:block left-45 top-21 size-1.5 text-line",
-  "hidden xl:block left-3 top-34 size-3 text-line",
-  "hidden xl:block left-64 top-35 size-1.5 text-line",
-  "hidden xl:block left-25 top-83 size-3.75 text-accent opacity-50",
-  "hidden xl:block left-57 top-99 size-3 text-accent opacity-50",
-  "hidden xl:block left-43 top-110 size-1.5 text-accent opacity-50",
-  "hidden xl:block left-18 top-132 size-3 text-line",
-  "hidden xl:block right-85 top-16 size-3 text-line",
-  "hidden xl:block right-23 top-46 size-1.5 text-accent opacity-50",
-  "hidden xl:block right-14 top-65 size-3 text-line",
-  "hidden xl:block right-40 top-82 size-3 text-line",
-  "hidden xl:block right-79 top-88 size-1.5 text-line",
-  "hidden xl:block right-27 top-123 size-3 text-line",
+  "hidden xl:block left-45 top-21 size-1.5 text-decor-star-3",
+  "hidden xl:block left-3 top-34 size-3 text-decor-star-1",
+  "hidden xl:block left-64 top-35 size-1.5 text-decor-star-3",
+  "hidden xl:block left-25 top-83 size-3.75 text-decor-star-4",
+  "hidden xl:block left-57 top-99 size-3 text-decor-star-2",
+  "hidden xl:block left-43 top-110 size-1.5 text-decor-star-4",
+  "hidden xl:block left-18 top-132 size-3 text-decor-star-1",
+  "hidden xl:block right-85 top-16 size-3 text-decor-star-3",
+  "hidden xl:block right-23 top-46 size-1.5 text-decor-star-2",
+  "hidden xl:block right-14 top-65 size-3 text-decor-star-1",
+  "hidden xl:block right-40 top-82 size-3 text-decor-star-3",
+  "hidden xl:block right-79 top-88 size-1.5 text-decor-star-1",
+  "hidden xl:block right-27 top-123 size-3 text-decor-star-3",
 ];
 
 export interface StatusPageProps {

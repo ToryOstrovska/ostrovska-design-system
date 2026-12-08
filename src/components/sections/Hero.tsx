@@ -10,8 +10,7 @@ import { StarLayer } from "./StarLayer";
 
 /**
  * Декоративні піксельні зірки першого екрана (макет, шар «Фон · піксельні зірки»).
- * Розміри S 6 / M 12 / L 15 px. Кольори зірок у макеті поза токенами, тому тут —
- * `line` (світлі) і `accent` з `opacity-50` (помаранчеві; прозорість шару є і в макеті).
+ * Розміри S 6 / M 12 / L 15 px, кольори — `decor-star-1`…`4`.
  * 375 і 1024 — без зірок; 768 — довкола поляроїда (відлік від низу секції, шар на всю секцію).
  * 1440 — координати макета, але відлік не від секції, а від вмісту: ліва й праві — від країв
  * контейнера (`containerStars`), дві в проміжку між текстом і поляроїдом — від лівого краю
@@ -19,25 +18,25 @@ import { StarLayer } from "./StarLayer";
  */
 const stars = [
   // 768
-  "hidden md:block lg:hidden left-1/5 bottom-97 size-1.5 text-line",
-  "hidden md:block lg:hidden left-11/12 bottom-106 size-1.5 text-accent opacity-50",
-  "hidden md:block lg:hidden left-2 bottom-68 size-3 text-line",
-  "hidden md:block lg:hidden left-12/13 bottom-60 size-3.75 text-accent opacity-50",
-  "hidden md:block lg:hidden left-3/20 bottom-38 size-1.5 text-line",
-  "hidden md:block lg:hidden left-9/11 bottom-23 size-1.5 text-accent opacity-50",
-  "hidden md:block lg:hidden right-2 bottom-26 size-1.5 text-line",
+  "hidden md:block lg:hidden left-1/5 bottom-97 size-1.5 text-decor-star-1",
+  "hidden md:block lg:hidden left-11/12 bottom-106 size-1.5 text-decor-star-2",
+  "hidden md:block lg:hidden left-2 bottom-68 size-3 text-decor-star-3",
+  "hidden md:block lg:hidden left-12/13 bottom-60 size-3.75 text-decor-star-4",
+  "hidden md:block lg:hidden left-3/20 bottom-38 size-1.5 text-decor-star-1",
+  "hidden md:block lg:hidden left-9/11 bottom-23 size-1.5 text-decor-star-2",
+  "hidden md:block lg:hidden right-2 bottom-26 size-1.5 text-decor-star-3",
 ];
 
 /** 1440: від країв контейнера (макет x 108; 1348, 1336, 1364 → від правого краю 1296). */
 const containerStars = [
-  "left-9 top-23 size-1.5 text-line",
-  "right-2 top-41 size-3 text-accent opacity-50",
-  "right-6.5 top-59 size-1.5 text-line",
-  "right-0 top-75 size-1.5 text-accent opacity-50",
+  "left-9 top-23 size-1.5 text-decor-star-1",
+  "right-2 top-41 size-3 text-decor-star-4",
+  "right-6.5 top-59 size-1.5 text-decor-star-3",
+  "right-0 top-75 size-1.5 text-decor-star-2",
 ];
 
 /** 1440: у проміжку 96 між текстом і поляроїдом, від лівого краю колонки (макет x 808 і 804). */
-const gapStars = ["-left-11 top-6 size-1.5 text-line", "-left-12 top-60 size-3 text-line"];
+const gapStars = ["-left-11 top-6 size-1.5 text-decor-star-1", "-left-12 top-60 size-3 text-decor-star-3"];
 
 function Stars() {
   return <StarLayer items={stars} className="overflow-hidden" />;
