@@ -1,0 +1,71 @@
+import Image from "next/image";
+import { Button } from "@/components/Button/Button";
+import { NewTabHint } from "@/components/SocialLinks/SocialLinks";
+import aboutPagePhoto from "@/src/assets/about-page.jpg";
+import { Section, SectionHeading } from "./Section";
+
+/**
+ * Вступ сторінки /about: H1, лід, абзац, дві кнопки й фото. Тексти — дослівно з docs/about.md, розділ about-intro.
+ *
+ * 1024 і 1440 — текст ліворуч, фото 400×480 праворуч, проміжок 96 (макет 446:151128).
+ * 768 — одна колонка, під текстом фото 360 ліворуч; 375 — фото й кнопки на всю ширину.
+ */
+export function AboutIntro() {
+  return (
+    <Section
+      id="about-intro"
+      labelledBy="about-intro-title"
+      tone="transparent"
+      className="flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:gap-24"
+    >
+      <div className="flex w-full min-w-0 flex-col gap-6 lg:w-auto lg:flex-1">
+        <SectionHeading id="about-intro-title" headingLevel={1}>
+          Про мене
+        </SectionHeading>
+        <p className="text-lead text-ink">
+          Я Вікторія, для друзів Торі. UX/UI дизайнерка: проєктую сайти й застосунки для{" "}
+          {/* Без розриву рядка після «e-». */}
+          <span className="whitespace-nowrap">e-commerce</span>-команд, від дослідження й user flow до
+          макетів у Figma, дизайн-системи і мобільної версії з усіма станами.
+        </p>
+        <p className="text-body text-ink-muted">
+          До дизайну я 8 років працювала в підтримці клієнтів. Тож коли дивлюся на макет, уже чую питання, які люди потім
+          поставлять у підтримку 😅 Тепер намагаюся відповісти на них ще в дизайні.
+        </p>
+        {/* 375 — кнопки одна під одною на всю ширину; з md — у рядок (на 1024 колонка вузька, друга переноситься). */}
+        <div className="flex flex-col gap-4 md:flex-row md:flex-wrap">
+          <Button size="lg" href="/Viktoriia-Ostrovska-CV.pdf" download className="w-full md:w-auto">
+            Завантажити CV
+          </Button>
+          <Button
+            size="lg"
+            variant="secondary"
+            href="https://www.linkedin.com/in/viktoriia-ostrovska-designer"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full md:w-auto"
+          >
+            <span>
+              Написати в LinkedIn <span aria-hidden="true" className="arrow-nudge">↗</span>
+              <NewTabHint />
+            </span>
+          </Button>
+        </div>
+      </div>
+
+      <div className="relative aspect-photo w-full shrink-0 overflow-hidden rounded-card bg-surface md:w-90 lg:w-100">
+        <Image
+          src={aboutPagePhoto}
+          alt="Вікторія Островська в солом'яному капелюсі"
+          fill
+          // Ширина рамки: контейнер мінус поля (375), 360 (768), 400 (з 1024).
+          sizes="(min-width: 1024px) 400px, (min-width: 768px) 360px, calc(100vw - 32px)"
+          placeholder="blur"
+          // Найбільша картинка першого екрана.
+          preload
+          className="object-cover"
+        />
+      </div>
+    </Section>
+  );
+}

@@ -24,7 +24,7 @@ export interface SectionProps {
 }
 
 /**
- * Обгортка секції головної: фон на всю ширину екрана, бічні поля й відступи зверху і знизу,
+ * Обгортка секції сторінки (головна, /about): фон на всю ширину екрана, бічні поля й відступи зверху і знизу,
  * а вміст — у контейнері `max-w-page` по центру. Відступ на висоту закріпленої
  * шапки (76 / 80) при переході за якорем дає `scroll-padding-top` на `<html>` (app/globals.css).
  */
@@ -41,11 +41,24 @@ export function Section({ id, labelledBy, tone = "canvas", className, decor, chi
   );
 }
 
-/** Заголовок змістової секції (services, about, process, contact): рукописний Caveat 48. */
-export function SectionHeading({ id, children }: { id: string; children: ReactNode }) {
+/**
+ * Заголовок змістової секції (services, about, process, contact, секції /about): рукописний Caveat 48.
+ * `headingLevel={1}` — для заголовка сторінки (/about), вигляд той самий.
+ */
+export function SectionHeading({
+  id,
+  headingLevel = 2,
+  children,
+}: {
+  id: string;
+  headingLevel?: 1 | 2;
+  children: ReactNode;
+}) {
+  const Heading = headingLevel === 1 ? "h1" : "h2";
+
   return (
-    <h2 id={id} className="font-hand text-display font-bold text-ink">
+    <Heading id={id} className="font-hand text-display font-bold text-ink">
       {children}
-    </h2>
+    </Heading>
   );
 }

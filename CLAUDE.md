@@ -33,7 +33,7 @@
 | `danger` | текст помилки й межа поля в стані помилки (`text-danger`, `border-danger`) |
 | `action` | заливка основної кнопки (`bg-action`), текст на ній — `canvas` |
 | `scrim` | затемнення під шухлядою меню, однакове в обох темах: `bg-scrim/45`, у темній `bg-scrim/60` |
-| `decor-stone`, `decor-stone-soft` | декор майбутніх сторінок «Про мене» й «Контакти», поки не використовуються |
+| `decor-stone`, `decor-stone-soft` | сторінка «Про мене»: мітки років (`text-decor-stone`) і тло панелі «Що я шукаю» (`bg-decor-stone-soft`); далі — «Контакти» |
 
 **Темна тема.** У `@theme` — значення світлої теми. Темна вмикається атрибутом `data-theme="dark"` на `<html>`: селектор `[data-theme="dark"]` у `globals.css` перевизначає ті самі `--color-*`. Класи лишаються ті самі (`bg-canvas`, `text-ink`), `dark:` не потрібен. Якщо в темній темі має бути інша прозорість — варіант `theme-dark:` (`@custom-variant` від `data-theme`; зараз лише `theme-dark:backdrop:bg-scrim/60`). Елемент із `data-theme="light"` лишається світлим і в темній темі (так зроблено поляроїд і бульбашку «Привіт» у hero). Перемикає кнопка теми (`ThemeButton`) або клік по лисичці в Navigation (`toggleTheme` у `components/Navigation/useTheme.ts`); збережений вибір (або тему системи) ставить скрипт у `<head>` layout (`app/theme.ts`, `themeScript`), `app/ThemeRestore.tsx` повторює це після dev-перемонтування Strict Mode.
 
