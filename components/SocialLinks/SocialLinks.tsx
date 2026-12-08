@@ -18,11 +18,11 @@ export const linkClass =
   "inline-flex min-h-12 items-center gap-2 text-button decoration-2 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2";
 
 const variants = {
-  /** На смузі `bg-ink`: 375 — два ряди по два від центру, з 768 — один рядок. Контур фокусу `canvas`. */
+  /** На смузі `bg-ink`: 375 — два ряди по два від центру, з 768 — один рядок. Посилання 48 px, з `lg` — 24. Контур фокусу `canvas`. */
   footer: {
     list: "grid grid-cols-2 gap-x-6 md:flex md:flex-wrap md:gap-x-6 md:gap-y-2",
     item: "odd:justify-self-end even:justify-self-start",
-    link: "md:min-h-6 focus-visible:outline-canvas",
+    link: "lg:min-h-6 focus-visible:outline-canvas",
   },
   /** На фоні `canvas` (мобільне меню): ліворуч, з переносом, кожне посилання 48 px. Контур фокусу `accent`. */
   menu: {
