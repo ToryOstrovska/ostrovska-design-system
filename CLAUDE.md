@@ -10,7 +10,7 @@
 - Tailwind CSS 4: токени в `app/globals.css` (блоки `@theme static`), джерело рішень — [docs/tokens-draft.md](docs/tokens-draft.md)
 - Storybook 10 (`@storybook/nextjs-vite`, addon-a11y, addon-docs), конфіг у `.storybook/`
 - overrides glob ^14.0.6 для docgen-плагіна Storybook — закриває Dependabot #2 #3 #5 #8; прибрати, коли Storybook сам перейде на новий плагін
-- Шрифти через next/font у `app/fonts.ts` (latin + cyrillic)
+- Шрифти через next/font у `app/fonts.ts` (latin + cyrillic). У зібраному Storybook файли шрифтів теж зі свого сервера: плагін `.storybook/self-hosted-fonts.ts` завантажує їх під час збірки; якщо в збірці лишається адреса Google Fonts, вона падає
 
 ## Робота з Git
 

@@ -1,6 +1,7 @@
 import type { StorybookConfig } from "@storybook/nextjs-vite";
 import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath } from "node:url";
+import { selfHostedFonts } from "./self-hosted-fonts";
 
 const config: StorybookConfig = {
   stories: [
@@ -16,7 +17,7 @@ const config: StorybookConfig = {
   // Next.js підключає Tailwind своїм збирачем, а Storybook працює на Vite,
   // тому додаємо Tailwind окремим плагіном.
   viteFinal: async (config) => {
-    config.plugins = [...(config.plugins ?? []), tailwindcss()];
+    config.plugins = [...(config.plugins ?? []), tailwindcss(), selfHostedFonts()];
     // Серверна функція форми (Resend, ключ) у Storybook не потрібна і не має туди потрапляти:
     // підміняємо її заглушкою без листа.
     const contactActionMock = fileURLToPath(new URL("./mocks/contact-action.ts", import.meta.url));
