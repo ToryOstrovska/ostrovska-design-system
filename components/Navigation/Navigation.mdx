@@ -58,6 +58,8 @@ import * as PekmenStories from "./Pekmen.stories";
 Рух (`Navigation.css`): `opacity` обох псевдоелементів 0 → 1 і назад, `--duration-base`, `--ease-out`; сама тінь
 не анімується. З `prefers-reduced-motion: reduce` — миттєво.
 
+**Зона натискання** пункту в шапці (з `lg`) — 45 px заввишки: `py-3` на рядковому посиланні, розкладку шапки він не змінює.
+
 **Вузький екран** (до `lg`): пункти ховаються, замість них — бургер 44 × 44
 (`<button aria-expanded aria-controls aria-label="Відкрити меню">`). Він відкриває `<dialog aria-label="Меню">`
 через `showModal()`:

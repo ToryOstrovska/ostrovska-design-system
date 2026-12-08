@@ -107,7 +107,8 @@ export function Navigation({ className }: NavigationProps) {
         </div>
 
         <nav aria-label="Головне меню" className="flex items-center gap-3 lg:gap-8">
-          {/* Широкий екран: пункти в рядок. */}
+          {/* Широкий екран: пункти в рядок. py-3 на рядковому посиланні: зона натискання 45 px, а розкладка шапки та сама
+              (копія в Pekmen.tsx обходиться без нього). */}
           <ul className="hidden items-center gap-8 lg:flex">
             {navigationItems
               .filter((item) => !item.mobileOnly)
@@ -116,7 +117,7 @@ export function Navigation({ className }: NavigationProps) {
                   <NavigationLink
                     href={item.href}
                     pathname={pathname}
-                    className={`rounded-control ${itemClass(item.href === pathname)}`}
+                    className={`rounded-control py-3 ${itemClass(item.href === pathname)}`}
                   >
                     {item.label}
                   </NavigationLink>
