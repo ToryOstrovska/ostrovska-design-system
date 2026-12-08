@@ -13,6 +13,10 @@ const links: { label: string; href: string; icon: { src: string } }[] = [
   { label: "Telegram", href: "https://t.me/Viktoriia_Ostrovska", icon: iconTelegram },
 ];
 
+/** Вигляд посилання, 48 px заввишки. Спільний із посиланнями на сторінки у футері; колір контуру фокусу додає місце. */
+export const linkClass =
+  "inline-flex min-h-12 items-center gap-2 text-button decoration-2 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2";
+
 const variants = {
   /** На смузі `bg-ink`: 375 — два ряди по два від центру, з 768 — один рядок. Контур фокусу `canvas`. */
   footer: {
@@ -64,7 +68,7 @@ export function SocialLinks({ variant = "footer", className }: SocialLinksProps)
             <a
               href={href}
               {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className={`inline-flex min-h-12 items-center gap-2 text-button decoration-2 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 ${styles.link}`}
+              className={`${linkClass} ${styles.link}`}
             >
               <Icon src={icon.src} size={20} />
               {label}

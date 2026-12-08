@@ -6,10 +6,16 @@ import iconArrow from "@/assets/icon-arrow-right.svg";
 import "@/components/Button/Arrow.css";
 import iconGamepad from "@/assets/icon-gamepad.svg";
 import { PixelFooterStrip } from "@/components/PixelFooterStrip/PixelFooterStrip";
-import { NewTabHint, SocialLinks } from "@/components/SocialLinks/SocialLinks";
+import { linkClass, NewTabHint, SocialLinks } from "@/components/SocialLinks/SocialLinks";
 import { pageContainer, pageGutters } from "./layout";
 
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-canvas";
+
+/** Посилання на сторінки сайту, під соцмережами. */
+const pageLinks = [
+  { label: "Про мене", href: "/about" },
+  { label: "Контакти", href: "/contact" },
+];
 
 function Icon({ src, className = "" }: { src: string; className?: string }) {
   return (
@@ -70,6 +76,18 @@ export function Footer({ showGame: showGameProp }: FooterProps) {
       <div className={`bg-ink pt-4 pb-8 text-canvas md:pt-8 ${pageGutters}`}>
         <div className={`flex flex-col items-center gap-2 text-center md:items-start md:gap-3 md:text-left ${pageContainer}`}>
           <SocialLinks />
+          <nav aria-label="Сторінки сайту">
+            {/* 48 px на дотикових ширинах (375, 768), 24 — з lg. */}
+            <ul className="flex gap-2 md:gap-6">
+              {pageLinks.map(({ label, href }) => (
+                <li key={href}>
+                  <Link href={href} className={`${linkClass} lg:min-h-6 focus-visible:outline-canvas`}>
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
           <p className="text-small">
             © 2026 Вікторія Островська
             <span className="hidden md:inline"> · </span>
