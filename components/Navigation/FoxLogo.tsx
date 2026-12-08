@@ -1,7 +1,6 @@
 import foxPixel from "@/assets/fox-pixel.svg";
 import { pixelPath } from "@/lib/pixel-path";
-import { focusRing } from "./shared";
-import { toggleTheme, useIsDark } from "./useTheme";
+import { toggleTheme } from "./useTheme";
 
 /**
  * Піксельний край плити (Figma 180:38228): сітка 6×6 px, перший ряд на y = 2, рамка 36×76.
@@ -52,20 +51,19 @@ export function FoxLogo({ empty = false }: { empty?: boolean }) {
 }
 
 /**
- * Лисичка-пасхалка: клік по логотипу перемикає тему, як `ThemeButton`, з тим самим підписом «Темна тема»
- * і `aria-pressed` (true — темна ввімкнена).
- * Поза порядком Tab (`tabIndex={-1}`): з клавіатури тему змінює основна кнопка, двох однакових зупинок не треба.
+ * Лисичка-пасхалка: клік по логотипу перемикає тему, як `ThemeButton`.
+ * Лише для миші й дотику: `aria-hidden` і `tabIndex={-1}`, бо для клавіатури й скрінрідера є основна кнопка.
+ * `preventDefault` на mousedown не дає кліку поставити фокус на схований від скрінрідера елемент.
  */
 export function FoxLogoButton() {
-  const dark = useIsDark();
   return (
     <button
       type="button"
       tabIndex={-1}
-      aria-label="Темна тема"
-      aria-pressed={dark}
+      aria-hidden="true"
+      onMouseDown={(event) => event.preventDefault()}
       onClick={toggleTheme}
-      className={`shrink-0 cursor-pointer ${focusRing}`}
+      className="shrink-0 cursor-pointer"
     >
       <FoxLogo />
     </button>
