@@ -1,3 +1,6 @@
+import Link from "next/link";
+import type { ComponentProps } from "react";
+
 export type NavigationItemId = "services" | "about" | "process" | "contact";
 
 export interface NavigationItem {
@@ -8,17 +11,31 @@ export interface NavigationItem {
   mobileOnly?: boolean;
 }
 
-/** Пункти меню: якорі на секції головної сторінки. «Як я працюю» — лише в мобільному меню. */
+/** Пункти меню: секції головної (`/#…`) і окремі сторінки. «Як я працюю» — лише в мобільному меню. */
 export const navigationItems: NavigationItem[] = [
-  { id: "services", label: "Послуги", href: "#services" },
-  { id: "about", label: "Про мене", href: "#about" },
-  { id: "process", label: "Як я працюю", href: "#process", mobileOnly: true },
-  { id: "contact", label: "Контакти", href: "#contact" },
+  { id: "services", label: "Послуги", href: "/#services" },
+  { id: "about", label: "Про мене", href: "/about" },
+  { id: "process", label: "Як я працюю", href: "/#process", mobileOnly: true },
+  { id: "contact", label: "Контакти", href: "/contact" },
 ];
 
-/** Якорі меню: на головній — `#services`, на інших сторінках — `/#services`. */
-export function itemHref(item: NavigationItem, onHome: boolean) {
-  return onHome ? item.href : `/${item.href}`;
+interface NavigationLinkProps extends Omit<ComponentProps<"a">, "href"> {
+  href: string;
+  /** Адреса поточної сторінки (`usePathname`). Збігається з `href` — посилання отримує `aria-current="page"`. */
+  pathname: string | null;
+}
+
+/**
+ * Посилання шапки й мобільного меню: перехід між сторінками — `next/link`.
+ * Якір на тій самій сторінці (`/#services` на головній) — звичайний `<a>`: браузер прокручує щоразу,
+ * а `next/link` не прокручує, якщо роутер уже «на» цьому якорі (так само в Button).
+ * Імʼя (`/`) на самій головній — `/#top`, початок сторінки: `next/link` на ту саму адресу не прокручує взагалі.
+ */
+export function NavigationLink({ href, pathname, ...rest }: NavigationLinkProps) {
+  const active = href === pathname;
+  const target = active && href === "/" ? "/#top" : href;
+  const props = { ...rest, href: target, "aria-current": active ? ("page" as const) : undefined };
+  return target.startsWith(`${pathname}#`) ? <a {...props} /> : <Link {...props} />;
 }
 
 /** Рядок шапки: розкладка `<header>` і її копії в шарі «Пекмена» (Pekmen.tsx) — одні й ті самі класи, щоб копія лягала точно. */

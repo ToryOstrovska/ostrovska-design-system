@@ -1,19 +1,18 @@
 "use client";
 
-import { useEffect, useRef, type KeyboardEvent, type MouseEvent, type RefObject, type SyntheticEvent, type TransitionEvent } from "react";
+import { useEffect, useEffectEvent, useRef, type KeyboardEvent, type MouseEvent, type RefObject, type SyntheticEvent, type TransitionEvent } from "react";
 import { PixelFooterStrip } from "@/components/PixelFooterStrip/PixelFooterStrip";
 import { SocialLinks } from "@/components/SocialLinks/SocialLinks";
 import { FoxLogoButton } from "./FoxLogo";
 import "./MobileMenu.css";
-import { iconButtonClass, itemClass, itemHref, MenuIcon, navigationItems, type NavigationItemId } from "./shared";
+import { focusRing, iconButtonClass, itemClass, MenuIcon, navigationItems, NavigationLink } from "./shared";
 import { ThemeButton } from "./ThemeButton";
 
 interface MobileMenuProps {
   id: string;
   dialogRef: RefObject<HTMLDialogElement | null>;
-  current?: NavigationItemId;
-  /** Чи це головна: від цього залежать адреси пунктів. */
-  onHome: boolean;
+  /** Адреса поточної сторінки: її пункт активний. */
+  pathname: string | null;
   /** Меню закрилося будь-яким способом (подія `close` діалогу). */
   onClose: () => void;
 }
@@ -54,7 +53,7 @@ const CLOSE_TIMEOUT_MARGIN = 50;
  * Решту сторінки браузер робить недоступною (inert), прокрутку блокує `html:has(dialog:modal)` у globals.css.
  * Рух — у `MobileMenu.css`; закриття: `data-closing` → кінець переходу → `dialog.close()`.
  */
-export function MobileMenu({ id, dialogRef, current, onHome, onClose }: MobileMenuProps) {
+export function MobileMenu({ id, dialogRef, pathname, onClose }: MobileMenuProps) {
   const closeTimer = useRef<number | undefined>(undefined);
 
   /** Анімоване закриття. Переходу немає (prefers-reduced-motion) — закриває одразу. */
@@ -91,6 +90,15 @@ export function MobileMenu({ id, dialogRef, current, onHome, onClose }: MobileMe
   }
 
   useEffect(() => () => window.clearTimeout(closeTimer.current), []);
+
+  // Змінився лише якір («назад» з /#services на /): сторінка та сама, тож pathname у Navigation цього не помітить.
+  // Після вибору пункту меню вже закривається, і повторний close() нічого не робить.
+  const onHashChange = useEffectEvent(close);
+  useEffect(() => {
+    const listener = () => onHashChange();
+    window.addEventListener("hashchange", listener);
+    return () => window.removeEventListener("hashchange", listener);
+  }, []);
 
   // Екран став широким (lg) — пункти вже в шапці, меню закриваємо одразу, без анімації.
   useEffect(() => {
@@ -131,24 +139,26 @@ export function MobileMenu({ id, dialogRef, current, onHome, onClose }: MobileMe
       </div>
 
       <div className="flex shrink-0 flex-col px-6 pt-6 pb-8">
-        <div className="px-4">
-          <p className="font-hand text-hand">Вікторія Островська</p>
-          <p className="text-small text-ink-muted">UX/UI і AI-продуктовий дизайн</p>
-        </div>
+        {/* Імʼя й роль — одне посилання на головну (48 px): на 375 у шапці імені немає. */}
+        <NavigationLink href="/" pathname={pathname} onClick={close} className={`group rounded-field px-4 ${focusRing}`}>
+          <span className="block font-hand text-hand decoration-2 underline-offset-8 group-hover:underline">Вікторія Островська</span>
+          <span className="block text-small text-ink-muted">UX/UI і AI-продуктовий дизайн</span>
+          <span className="sr-only"> — {pathname === "/" ? "на початок сторінки" : "на головну"}</span>
+        </NavigationLink>
         <nav aria-label="Мобільне меню" className="mt-3">
           <ul className="flex flex-col">
             {navigationItems.map((item, index) => (
               <li key={item.id}>
-                <a
+                <NavigationLink
                   ref={index === 0 ? markAutofocus : undefined}
-                  href={itemHref(item, onHome)}
-                  aria-current={item.id === current ? "page" : undefined}
-                  // Меню закривається, браузер сам їде до якоря: перехід за посиланням працює і під відкритим діалогом.
+                  href={item.href}
+                  pathname={pathname}
+                  // Будь-який пункт, зокрема поточної сторінки, закриває меню; перехід за посиланням працює і під відкритим діалогом.
                   onClick={close}
-                  className={`flex min-h-12 items-center rounded-field px-4 ${itemClass(item.id === current)}`}
+                  className={`flex min-h-12 items-center rounded-field px-4 ${itemClass(item.href === pathname)}`}
                 >
                   {item.label}
-                </a>
+                </NavigationLink>
               </li>
             ))}
           </ul>

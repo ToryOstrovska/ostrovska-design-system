@@ -9,31 +9,26 @@ import { MobileMenu } from "./MobileMenu";
 import "./Navigation.css";
 import { finishPekmen, usePekmenRun } from "./pekmen-run";
 import { PekmenLayer } from "./Pekmen";
-import { barClass, focusRing, iconButtonClass, itemClass, itemHref, MenuIcon, nameClass, navigationItems, type NavigationItemId } from "./shared";
+import { barClass, focusRing, iconButtonClass, itemClass, MenuIcon, nameClass, navigationItems, NavigationLink } from "./shared";
 import { ThemeButton } from "./ThemeButton";
 
 export { navigationItems } from "./shared";
 export type { NavigationItem, NavigationItemId } from "./shared";
 
 export interface NavigationProps {
-  /** Активний пункт меню (секція, де зараз людина). Без значення — жоден. */
-  current?: NavigationItemId;
-  /** Чи це головна. `false`: пункти ведуть на `/#…`, імʼя — на `/`. Без значення — за адресою (`usePathname`). */
-  onHome?: boolean;
   /** Додаткові класи на `<header>`. */
   className?: string;
 }
 
 /**
- * Шапка сайту з головним меню, одна на всі сторінки — в app/layout.tsx: лисичка (клік перемикає тему), імʼя (посилання на початок сторінки),
- * пункти меню і кнопка теми. `<header id="nav">` — одна шапка на сторінку, закріплена вгорі (`sticky top-0`).
+ * Шапка сайту з головним меню, одна на всі сторінки — в app/layout.tsx: лисичка (клік перемикає тему), імʼя (посилання на головну),
+ * пункти меню і кнопка теми. Поточну сторінку визначає сама за адресою (`usePathname`). `<header id="nav">` — одна шапка на сторінку, закріплена вгорі (`sticky top-0`).
  * Коли сторінку прокручено (`data-scrolled`), знизу зʼявляються лінія `line` і тінь `shadow-header`.
  * До `lg` замість пунктів — бургер, який відкриває `MobileMenu` (`<dialog>`).
  * Будується лише з токенів `@theme`.
  */
-export function Navigation({ current, onHome: onHomeProp, className }: NavigationProps) {
+export function Navigation({ className }: NavigationProps) {
   const pathname = usePathname();
-  const onHome = onHomeProp ?? pathname === "/";
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const menuId = useId();
@@ -56,7 +51,8 @@ export function Navigation({ current, onHome: onHomeProp, className }: Navigatio
     return () => observer.disconnect();
   }, []);
 
-  // Шапка в layout лишається між сторінками. «Назад» у браузері при відкритому меню міняє сторінку під ним — закриваємо меню.
+  // Шапка в layout лишається між сторінками: нова сторінка (пункт меню, «назад» у браузері) — закриваємо меню.
+  // Зміну самого якоря (/#services → /) ловить MobileMenu.
   useEffect(() => {
     dialogRef.current?.close();
   }, [pathname]);
@@ -99,16 +95,15 @@ export function Navigation({ current, onHome: onHomeProp, className }: Navigatio
       >
         <div className="flex min-w-0 items-center gap-6">
           <FoxLogoButton />
-          {/* До md імені немає (макет 375). Імʼя веде на початок сторінки: href="#top" (за HTML без елемента id="top" — прокрутка
-              на самий верх). Якір на саму шапку (#nav) не працює: закріплена шапка вже «на місці».
-              Поза головною — на головну. */}
-          <a
-            href={onHome ? "#top" : "/"}
-            aria-label={`Вікторія Островська — ${onHome ? "на початок сторінки" : "на головну"}`}
+          {/* До md імені немає (макет 375), там на головну веде імʼя в мобільному меню. На самій головній — на початок сторінки. */}
+          <NavigationLink
+            href="/"
+            pathname={pathname}
+            aria-label={`Вікторія Островська — ${pathname === "/" ? "на початок сторінки" : "на головну"}`}
             className={`${nameClass} decoration-2 underline-offset-8 hover:underline ${focusRing}`}
           >
             Вікторія Островська
-          </a>
+          </NavigationLink>
         </div>
 
         <nav aria-label="Головне меню" className="flex items-center gap-3 lg:gap-8">
@@ -118,13 +113,13 @@ export function Navigation({ current, onHome: onHomeProp, className }: Navigatio
               .filter((item) => !item.mobileOnly)
               .map((item) => (
                 <li key={item.id}>
-                  <a
-                    href={itemHref(item, onHome)}
-                    aria-current={item.id === current ? "page" : undefined}
-                    className={`rounded-control ${itemClass(item.id === current)}`}
+                  <NavigationLink
+                    href={item.href}
+                    pathname={pathname}
+                    className={`rounded-control ${itemClass(item.href === pathname)}`}
                   >
                     {item.label}
-                  </a>
+                  </NavigationLink>
                 </li>
               ))}
           </ul>
@@ -145,9 +140,9 @@ export function Navigation({ current, onHome: onHomeProp, className }: Navigatio
           </button>
         </nav>
         <LandingLayer />
-        <PekmenLayer current={current} />
+        <PekmenLayer pathname={pathname} />
       </header>
-      <MobileMenu id={menuId} dialogRef={dialogRef} current={current} onHome={onHome} onClose={onMenuClose} />
+      <MobileMenu id={menuId} dialogRef={dialogRef} pathname={pathname} onClose={onMenuClose} />
     </>
   );
 }

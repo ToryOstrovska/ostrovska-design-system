@@ -7,7 +7,7 @@ import { pixelPath } from "@/lib/pixel-path";
 import { FoxLogo } from "./FoxLogo";
 import "./Pekmen.css";
 import { registerPekmenHost, usePekmenRun } from "./pekmen-run";
-import { barClass, iconButtonClass, itemClass, MenuIcon, nameClass, navigationItems, type NavigationItemId } from "./shared";
+import { barClass, iconButtonClass, itemClass, MenuIcon, nameClass, navigationItems } from "./shared";
 import { ThemeIcons } from "./ThemeButton";
 
 /**
@@ -19,7 +19,7 @@ import { ThemeIcons } from "./ThemeButton";
  * Знизу вгору: крапки → «ніч» (копія шапки в новій темі, що біжить слідом за лисичкою й закриває крапки) →
  * плита зі старої теми (порожня) → лисичка-біжунка → «ніч» на всю шапку (докриває й плиту) → «пуф» → лисичка в плиті.
  */
-export function PekmenLayer({ current }: { current?: NavigationItemId }) {
+export function PekmenLayer({ pathname }: { pathname: string | null }) {
   useEffect(() => registerPekmenHost(), []);
   const run = usePekmenRun();
   if (!run) return null;
@@ -49,7 +49,7 @@ export function PekmenLayer({ current }: { current?: NavigationItemId }) {
       <div className="pekmen-night" data-theme={run.to}>
         <div className="pekmen-night__clip">
           <div className="pekmen-night__ghost">
-            <HeaderCopy current={current} />
+            <HeaderCopy pathname={pathname} />
           </div>
         </div>
         <svg className="pekmen-night__edge pekmen-night__edge--sm" viewBox="0 0 12 76" shapeRendering="crispEdges" fill="currentColor">
@@ -67,7 +67,7 @@ export function PekmenLayer({ current }: { current?: NavigationItemId }) {
       <Fox className="pekmen-fox pekmen-fox--run" />
 
       <div className="pekmen-cap" data-theme={run.to}>
-        <HeaderCopy current={current} />
+        <HeaderCopy pathname={pathname} />
       </div>
 
       <svg className="pekmen-puff" viewBox="0 0 20 38" shapeRendering="crispEdges">
@@ -117,7 +117,7 @@ function nightEdgePath(padding: number) {
  * Розкладка бере ті самі класи, що й справжня шапка (`barClass`, `nameClass`, `itemClass`, `iconButtonClass`),
  * плита порожня: лисичка повертається в неї наприкінці.
  */
-function HeaderCopy({ current }: { current?: NavigationItemId }) {
+function HeaderCopy({ pathname }: { pathname: string | null }) {
   return (
     <div className={`${barClass} h-full bg-canvas`}>
       <div className="flex min-w-0 items-center gap-6">
@@ -130,7 +130,7 @@ function HeaderCopy({ current }: { current?: NavigationItemId }) {
             .filter((item) => !item.mobileOnly)
             .map((item) => (
               <li key={item.id}>
-                <span className={`rounded-control ${itemClass(item.id === current)}`}>{item.label}</span>
+                <span className={`rounded-control ${itemClass(item.href === pathname)}`}>{item.label}</span>
               </li>
             ))}
         </ul>

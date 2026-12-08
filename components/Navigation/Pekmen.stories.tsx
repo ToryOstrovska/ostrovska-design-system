@@ -37,6 +37,7 @@ const meta = {
   parameters: {
     layout: "fullscreen",
     viewport: { options: viewports },
+    nextjs: { appDirectory: true, navigation: { pathname: "/" } },
   },
   // Під шапкою — сторінка-заглушка: на ній видно кросфейд теми. Кнопка запуску — частина історії, не шапки.
   decorators: [
@@ -59,11 +60,7 @@ const meta = {
       </div>
     ),
   ],
-  // У Storybook адреси сторінки немає, тож «головну» задаємо явно.
-  args: { onHome: true },
   argTypes: {
-    current: { table: { disable: true } },
-    onHome: { table: { disable: true } },
     className: { table: { disable: true } },
   },
 } satisfies Meta<typeof Navigation>;

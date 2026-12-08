@@ -14,6 +14,8 @@ const meta = {
   parameters: {
     layout: "fullscreen",
     viewport: { options: viewports },
+    // Адреса сторінки для usePathname: від неї залежить активний пункт.
+    nextjs: { appDirectory: true, navigation: { pathname: "/" } },
     docs: {
       description: {
         component:
@@ -39,22 +41,7 @@ const meta = {
       </div>
     ),
   ],
-  // У Storybook адреси сторінки немає, тож «головну» задаємо явно.
-  args: { onHome: true },
   argTypes: {
-    current: {
-      control: "select",
-      options: [undefined, "services", "about", "process", "contact"],
-      labels: {
-        undefined: "жоден",
-        services: "Послуги",
-        about: "Про мене",
-        process: "Як я працюю (лише в мобільному меню)",
-        contact: "Контакти",
-      },
-      description: "Активний пункт меню",
-    },
-    onHome: { control: "boolean", description: "Головна (`#services`) чи інша сторінка (`/#services`)" },
     className: { table: { disable: true } },
   },
 } satisfies Meta<typeof Navigation>;
@@ -73,7 +60,7 @@ const scrollPage: Story["play"] = () => window.scrollTo({ top: 240, behavior: "i
 const openMenu: Story["play"] = ({ canvasElement }) =>
   canvasElement.querySelector<HTMLButtonElement>("button[aria-expanded]")?.click();
 
-export const Playground: Story = { args: { current: "services" } };
+export const Playground: Story = {};
 
 export const TopLight: Story = { name: "Вгорі сторінки · світла", globals: at("w1440", "light") };
 export const TopDark: Story = { name: "Вгорі сторінки · темна", globals: at("w1440", "dark") };
