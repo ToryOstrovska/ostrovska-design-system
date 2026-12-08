@@ -77,12 +77,19 @@ export function Hero() {
       {/* Текст */}
       <div className="flex w-full min-w-0 flex-col items-center gap-6 text-center lg:w-auto lg:flex-1 lg:items-start lg:text-left xl:w-155 xl:flex-initial">
         <p className="text-small font-medium uppercase text-accent">UX/UI дизайнерка · Німеччина</p>
-        {/* До md — text-heading-sm (26, як у макеті 375): так «e‑commerce-команд» уміщається в рядок.
-            Дефіс у «e‑commerce» нерозривний (U+2011); inline-block (лише до md) переносить слово
-            цілим, а коли воно ширше за екран (320), дає розрив після дефіса, без горизонтальної прокрутки.
+        {/* До md — text-heading-sm (26, як у макеті 375): так «e-commerce-команд» уміщається в рядок.
+            «e-commerce-» не рветься: звичайні дефіси у whitespace-nowrap (U+2011 у шрифтах сайту немає);
+            місце переносу перед «команд» дає wbr, сам браузер після nowrap його не ставить.
+            inline-block (лише до md) переносить слово цілим, а коли воно ширше за екран (320),
+            воно рветься на wbr, без горизонтальної прокрутки.
             З md рядок знову може переноситись: у вужчих колонках 1024 і 1280 він ширший за текст. */}
         <h1 id="hero-title" className="font-display text-heading-sm text-ink md:text-display">
-          Проєктую сайти й застосунки для <span className="inline-block md:inline">e‑commerce-команд</span>
+          Проєктую сайти й застосунки для{" "}
+          <span className="inline-block md:inline">
+            <span className="whitespace-nowrap">e-commerce-</span>
+            <wbr />
+            команд
+          </span>
         </h1>
         <p className="text-lead text-ink-muted">Щоб покупець не кинув кошик на півдорозі.</p>
 
