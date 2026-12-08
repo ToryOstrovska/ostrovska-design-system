@@ -25,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         {/* Збережена тема ставиться до першого показу сторінки — без блимання. */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        {/* Перший захід за сесію: лисичка «приземляється» в плиту логотипа. */}
+        {/* Захід на сайт ззовні: лисичка «приземляється» в плиту логотипа. */}
         <script dangerouslySetInnerHTML={{ __html: foxLandingScript }} />
       </head>
       <body>
