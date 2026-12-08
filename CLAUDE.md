@@ -70,7 +70,7 @@
 - **Відступи:** окремих токенів немає, лише кроки 8, 12, 16, 24, 32 px — у класах `2`, `3`, `4`, `6`, `8` (`p-4`, `gap-6`, `px-8`).
 - **Розкладка сторінки** (лише на сторінках, не в компонентах):
   - ширина контенту `max-w-page` (1296 px);
-  - ширина форми заявки `max-w-form` (760 px, `--container-form`): `w-full max-w-form mx-auto`;
+  - ширина форми заявки `max-w-form` (760 px, `--container-form`): `w-full max-w-form mx-auto`; та сама ширина — колонка тексту на /impressum і /datenschutz (без `mx-auto`);
   - ширина блоку 404 і /play `max-w-status` (520 px, `--container-status`);
   - відступ секції зверху і знизу: `py-section-mobile` (48) → `md:py-section-tablet` (64) → `lg:py-section` (80);
   - бічні поля: `px-gutter-mobile` (16) → `md:px-gutter-tablet` (32) → `lg:px-gutter` (72).
@@ -200,5 +200,6 @@
 - Головна сторінка (секції, поведінка на 375 / 768 / 1024 / 1440, тексти форми, розкладка): [docs/homepage.md](docs/homepage.md)
 - Сторінка «Про мене», `/about` (секції, тексти, поведінка на ширинах): [docs/about.md](docs/about.md)
 - Сторінка «Контакти», `/contact` (секції, тексти, поведінка на ширинах): [docs/contact.md](docs/contact.md)
+- Impressum і Datenschutz, `/impressum` і `/datenschutz` (мови, секції, вигляд, коли оновлювати тексти): [docs/legal.md](docs/legal.md)
 - Рішення щодо токенів: [docs/tokens-draft.md](docs/tokens-draft.md)
 - Storybook: https://ostrovska-design-system.vercel.app/storybook/ (живий); локально `npm run storybook` → http://localhost:6006 (Docs кожного компонента, сторінка «Токени»); збірка — `npm run build-storybook`

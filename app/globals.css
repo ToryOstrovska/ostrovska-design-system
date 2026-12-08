@@ -96,7 +96,7 @@
   /* ---------- Розкладка сторінки ---------- */
   /* Лише для сторінок, не для компонентів. */
   --container-page: 1296px; /* ширина контенту: max-w-page */
-  --container-form: 760px; /* ширина форми заявки в contact: max-w-form */
+  --container-form: 760px; /* ширина форми заявки в contact і колонки тексту на /impressum, /datenschutz: max-w-form */
   --container-status: 520px; /* ширина блоку 404 і /play: max-w-status */
 
   /* Ширина шухляди мобільного меню з md до lg: md:w-drawer (компонент Navigation). */

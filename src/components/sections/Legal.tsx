@@ -1,0 +1,78 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { Section, SectionHeading } from "./Section";
+
+const EMAIL = "viktoriiaostrovskade@gmail.com";
+
+const linkStyle =
+  "text-ink wrap-anywhere underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+
+/**
+ * Одна мовна версія юридичної сторінки (/impressum, /datenschutz): заголовок як на /about і колонка тексту до 760.
+ * Фон однотонний: тексту багато, крапок і зірочок немає (docs/layout.md, «Крапки»).
+ * Перша версія дає `h1` сторінки, друга — `h2`; розділи всередині — на рівень нижче (`LegalPart`).
+ */
+export function LegalVersion({
+  id,
+  lang,
+  headingLevel,
+  title,
+  children,
+}: {
+  id: string;
+  /** Лише для німецької версії: мова сторінки — `uk`. */
+  lang?: "de";
+  headingLevel: 1 | 2;
+  title: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <Section id={id} labelledBy={`${id}-title`} lang={lang} tone="canvas">
+      <div className="flex w-full max-w-form flex-col gap-8 text-body text-pretty text-ink-muted">
+        <SectionHeading id={`${id}-title`} headingLevel={headingLevel}>
+          {title}
+        </SectionHeading>
+        {children}
+      </div>
+    </Section>
+  );
+}
+
+/** Розділ юридичного тексту. Заголовок — як `h3` на /about; рівень: `2` у першій версії сторінки, `3` — у другій. */
+export function LegalPart({
+  id,
+  headingLevel,
+  title,
+  children,
+}: {
+  id: string;
+  headingLevel: 2 | 3;
+  title: string;
+  children: ReactNode;
+}) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
+
+  return (
+    <section id={id} className="flex flex-col gap-2">
+      <Heading className="text-body font-semibold text-ink md:text-lead md:font-normal">{title}</Heading>
+      {children}
+    </section>
+  );
+}
+
+export function LegalMail() {
+  return (
+    <a href={`mailto:${EMAIL}`} className={linkStyle}>
+      {EMAIL}
+    </a>
+  );
+}
+
+/** Посилання на сторінку з формою. */
+export function LegalContactLink({ children }: { children: ReactNode }) {
+  return (
+    <Link href="/contact" className={linkStyle}>
+      {children}
+    </Link>
+  );
+}

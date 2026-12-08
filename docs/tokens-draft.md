@@ -112,7 +112,7 @@
 | Токен | Значення | Звідки |
 |---|---|---|
 | `--container-page` | 1296px | Ширина контенту |
-| `--container-form` | 760px | Ширина форми заявки в contact (`max-w-form`), з 768 обмежена контейнером |
+| `--container-form` | 760px | Ширина форми заявки в contact (`max-w-form`), з 768 обмежена контейнером; колонка тексту на /impressum і /datenschutz |
 | `--container-status` | 520px | Ширина блоку 404 і /play (`max-w-status`) |
 | `--container-drawer` | 390px | Ширина шухляди мобільного меню, 768–1023 (`md:w-drawer`) |
 | `--spacing-section` | 80px | Відстань між секціями (змінна `section/desktop` у Figma) |

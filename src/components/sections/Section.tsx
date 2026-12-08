@@ -15,6 +15,8 @@ export interface SectionProps {
   id: string;
   /** id заголовка секції для `aria-labelledby`. */
   labelledBy: string;
+  /** Мова вмісту, якщо не українська (німецькі версії на /impressum і /datenschutz). */
+  lang?: string;
   /** Фон смуги на всю ширину екрана: `canvas` (як сторінка, під довгим текстом), `surface`, `dots` (перший екран) або `dots-end` (остання секція перед футером). */
   tone?: keyof typeof tones;
   /** Класи на внутрішній контейнер 1296 px (розкладка вмісту секції). */
@@ -34,11 +36,12 @@ export interface SectionProps {
  * а вміст — у контейнері `max-w-page` по центру. Відступ на висоту закріпленої
  * шапки (76 / 80) при переході за якорем дає `scroll-padding-top` на `<html>` (app/globals.css).
  */
-export function Section({ id, labelledBy, tone = "canvas", className, decor, stars, children }: SectionProps) {
+export function Section({ id, labelledBy, lang, tone = "canvas", className, decor, stars, children }: SectionProps) {
   return (
     <section
       id={id}
       aria-labelledby={labelledBy}
+      lang={lang}
       className={`${decor ? "relative" : ""} ${tones[tone]} ${pageGutters} ${sectionSpacing}`}
     >
       {decor}
