@@ -20,6 +20,8 @@ const listeners = new Set<() => void>();
 let observer: MutationObserver | null = null;
 /** Тема, яку людина вже обрала, але на <html> її ще немає (іде «Пекмен»). `null` — вони збігаються. */
 let chosenDark: boolean | null = null;
+/** Номер останнього кліку: тему на <html> ставить лише він (див. `toggleTheme`). */
+let latestClick = 0;
 
 function notify() {
   listeners.forEach((listener) => listener());
@@ -80,7 +82,7 @@ function menuIsOpen() {
  */
 let latestFade: unknown = null;
 
-function fadeTheme(dark: boolean) {
+function fadeTheme(dark: boolean, applyTheme: (dark: boolean) => void) {
   const start = (document as DocumentWithTransitions).startViewTransition;
   if (!start) {
     applyTheme(dark);
@@ -111,24 +113,31 @@ function fadeTheme(dark: boolean) {
  * - повторний клік під час «Пекмена» — він одразу доходить до кінця, тема міняється ще раз миттєво, без другого «Пекмена»;
  * - відкрите меню або `prefers-reduced-motion: reduce` — без «Пекмена», лише фейд кольорів 150 мс (`fadeTheme`);
  * - інакше — «Пекмен» (pekmen-run.ts), а за браузера без бігу (немає шапки) — миттєво.
+ *
+ * Останній клік перемагає: `startViewTransition` викликає зміну теми асинхронно, навіть якщо перехід уже пропущено,
+ * тож запізніла зміна від попереднього кліку перебила б новішу. Тому `apply` старого кліку нічого не робить.
  */
 export function toggleTheme() {
   const dark = !isDark();
+  const click = ++latestClick;
+  const apply = (value: boolean) => {
+    if (click === latestClick) applyTheme(value);
+  };
   saveTheme(dark);
   chosenDark = dark;
   notify();
 
   if (isPekmenRunning()) {
     cancelPekmen();
-    applyTheme(dark);
+    apply(dark);
     return;
   }
   if (menuIsOpen() || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    fadeTheme(dark);
+    fadeTheme(dark, apply);
     return;
   }
-  if (startPekmen(dark, applyTheme)) return;
-  applyTheme(dark);
+  if (startPekmen(dark, apply)) return;
+  apply(dark);
 }
 
 /** `true`, коли людина обрала темну тему (на <html> вона може з'явитися трохи пізніше). На сервері — завжди світла. */
