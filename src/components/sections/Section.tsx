@@ -4,17 +4,17 @@ import { pageContainer, pageGutters, sectionSpacing } from "./layout";
 const tones = {
   canvas: "bg-canvas",
   surface: "bg-surface",
-  /** `canvas` з крапками (hero): утиліта `bg-dots` з app/globals.css. */
+  /** `canvas` з крапками для першого екрана (hero, about-intro): утиліта `bg-dots` з app/globals.css. */
   dots: "bg-dots",
-  /** Без свого фону (contact): видно крапки обгортки сторінки, спільні з футером. */
-  transparent: "",
+  /** Те саме для останньої секції (contact, about-cta): крапки переходять у верх футера без стику. */
+  "dots-end": "bg-dots-end",
 } as const;
 
 export interface SectionProps {
   id: string;
   /** id заголовка секції для `aria-labelledby`. */
   labelledBy: string;
-  /** Фон смуги на всю ширину екрана: `canvas` (як сторінка), `surface`, `dots` (`canvas` з крапками) або `transparent` (фон обгортки). */
+  /** Фон смуги на всю ширину екрана: `canvas` (як сторінка, під довгим текстом), `surface`, `dots` (перший екран) або `dots-end` (остання секція перед футером). */
   tone?: keyof typeof tones;
   /** Класи на внутрішній контейнер 1296 px (розкладка вмісту секції). */
   className?: string;

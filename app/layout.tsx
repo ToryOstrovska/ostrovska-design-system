@@ -13,8 +13,8 @@ export const metadata: Metadata = {
 };
 
 /**
- * Спільне для всіх сторінок (docs/layout.md): шапка, футер і крапки `bg-dots` під сторінкою й верхом футера.
- * Обгортка з крапками одна, тож там, де сторінка внизу прозора, візерунок іде до смуги футера без стику.
+ * Спільне для всіх сторінок (docs/layout.md): шапка й футер. Тло сторінки — однотонний `canvas` (body);
+ * крапки дають самі зони з малим текстом (`tone="dots"` / `"dots-end"` у Section, StatusPage) і верх футера.
  * Сторінка дає лише `<main className="flex-1">`: на високому екрані футер притиснутий до низу.
  * Що залежить від адреси (якорі шапки, бульбашка гри), Navigation і Footer визначають самі через usePathname.
  */
@@ -32,7 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ThemeRestore />
         <div className="flex min-h-dvh flex-col">
           <Navigation />
-          <div className="flex flex-1 flex-col bg-dots">
+          <div className="flex flex-1 flex-col">
             {children}
             <Footer />
           </div>

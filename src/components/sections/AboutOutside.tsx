@@ -10,7 +10,7 @@ export function AboutOutside() {
     <Section
       id="about-outside"
       labelledBy="about-outside-title"
-      tone="transparent"
+      tone="canvas"
       className="flex flex-col gap-6 md:gap-8"
     >
       <SectionHeading id="about-outside-title">Поза роботою</SectionHeading>

@@ -8,7 +8,7 @@ import { at, viewports } from "./viewports";
  * Службова сторінка: стікер Тоші з бульбашкою, великий заголовок, текст і кнопки на всю ширину блоку
  * (`sticker`, `stickerAlt`, `bubble`, `title`, `text`, `actions`).
  * Історії показують вміст справжніх сторінок: 404 (`app/not-found.tsx`) і «Скоро» (`app/play/page.tsx`).
- * Шапку, футер і крапки сайт додає в `app/layout.tsx`; тут крапки дає декоратор.
+ * Шапку й футер сайт додає в `app/layout.tsx`.
  */
 const meta = {
   title: "Sections/StatusPage",
@@ -16,7 +16,7 @@ const meta = {
   parameters: { layout: "fullscreen", viewport: { options: viewports }, controls: { disable: true } },
   decorators: [
     (Story) => (
-      <div className="flex min-h-dvh flex-col bg-dots">
+      <div className="flex min-h-dvh flex-col">
         <Story />
       </div>
     ),

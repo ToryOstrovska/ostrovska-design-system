@@ -15,7 +15,7 @@ export function AboutIntro() {
     <Section
       id="about-intro"
       labelledBy="about-intro-title"
-      tone="transparent"
+      tone="dots"
       className="flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:gap-24"
     >
       <div className="flex w-full min-w-0 flex-col gap-6 lg:w-auto lg:flex-1">

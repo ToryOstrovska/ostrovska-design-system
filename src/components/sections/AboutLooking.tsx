@@ -6,7 +6,7 @@ export function AboutLooking() {
     <Section
       id="about-looking"
       labelledBy="about-looking-title"
-      tone="transparent"
+      tone="canvas"
       className="flex flex-col gap-6 md:gap-8"
     >
       <SectionHeading id="about-looking-title">Що я шукаю</SectionHeading>

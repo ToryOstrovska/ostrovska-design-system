@@ -53,6 +53,7 @@ export interface FooterProps {
 /**
  * Футер сайту, один на всі сторінки — в app/layout.tsx (макет «Футер»: 353:76875 і сусідні).
  * Тексти й адреси — з docs/layout.md, розділ footer.
+ * Верх — крапки `bg-dots`: продовжують останню зону сторінки (`bg-dots-end`).
  * Зверху — піксельний край з лисичкою (декор, aria-hidden), під ним смуга `bg-ink` з текстом `canvas`:
  * у темній темі токени міняються місцями, і смуга стає світлою, як у макеті.
  * Контур фокусу на смузі — `canvas` (колір тексту), бо `accent` на світлій смузі темної теми не дає контрасту 3:1.
@@ -62,7 +63,7 @@ export function Footer({ showGame: showGameProp }: FooterProps) {
   const showGame = showGameProp ?? pathname !== "/play";
 
   return (
-    <footer id="footer" className="text-ink">
+    <footer id="footer" className="bg-dots text-ink">
       {showGame && <GameBubble />}
       <PixelFooterStrip tail={showGame} className={pageGutters} innerClassName={pageContainer} />
 

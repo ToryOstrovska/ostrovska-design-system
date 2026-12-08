@@ -6,7 +6,7 @@ export function AboutExperience() {
     <Section
       id="about-experience"
       labelledBy="about-experience-title"
-      tone="transparent"
+      tone="canvas"
       className="flex flex-col gap-6 md:gap-8"
     >
       <SectionHeading id="about-experience-title">З чим я працювала</SectionHeading>

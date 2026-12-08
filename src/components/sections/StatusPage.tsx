@@ -48,13 +48,14 @@ export interface StatusPageProps {
 }
 
 /**
- * Вміст службової сторінки: стікер з бульбашкою, заголовок, текст, кнопки. Шапка, футер і крапки — в app/layout.tsx.
+ * Вміст службової сторінки: стікер з бульбашкою, заголовок, текст, кнопки. Фон — крапки (`bg-dots-end`), без стику з верхом футера.
+ * Шапка й футер — в app/layout.tsx.
  * Використовують 404 (`app/not-found.tsx`) і /play (`app/play/page.tsx`). Макет: секції «09» і «10».
  * `flex-1`: на високому екрані `<main>` займає вільне місце, і футер притиснутий до низу.
  */
 export function StatusPage({ sticker, stickerAlt, bubble, title, text, actions }: StatusPageProps) {
   return (
-    <main className={`relative flex-1 ${pageGutters} ${sectionSpacing}`}>
+    <main className={`relative flex-1 bg-dots-end ${pageGutters} ${sectionSpacing}`}>
       <StarLayer items={stars} className="overflow-hidden" />
       <div className="relative mx-auto flex w-full max-w-status flex-col items-center gap-6 text-center">
         <div className="flex max-w-full items-start gap-1 md:gap-2">

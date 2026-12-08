@@ -9,7 +9,7 @@ import { Section, SectionHeading } from "./Section";
  */
 export function AboutCta() {
   return (
-    <Section id="about-cta" labelledBy="about-cta-title" tone="transparent" className="flex flex-col gap-6 md:gap-8">
+    <Section id="about-cta" labelledBy="about-cta-title" tone="dots-end" className="flex flex-col gap-6 md:gap-8">
       <SectionHeading id="about-cta-title">Давайте знайомитись</SectionHeading>
       <p className="max-w-240 text-body text-ink">
         Розкажіть про свій проєкт або задачу, відповім протягом двох робочих днів. Про дизайн, навчання і життя пишу в
