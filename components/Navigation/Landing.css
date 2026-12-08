@@ -2,6 +2,13 @@
   «Приземлення» лисички в плиту логотипа (Figma 441:149701; docs/homepage.md, «Анімації»).
   Мітку data-fox-landing на <html> ставить скрипт у <head> (app/fox-landing.ts), знімає landing-run.ts.
   Без мітки (немає JS, reduced-motion, не перший захід за сесію) шару немає, лисичка в плиті з першого кадру.
+
+    0–280 мс     лисичка 24 px падає в центр плити       --duration-slow, --ease-in
+    280–380 мс   24 → 44 px, як кінець «Пекмена»         --duration-instant, --ease-pixel
+    300–450 мс   «пуф» по боках                          --duration-fast, --ease-out
+
+  Кінцевий кадр (both) такий самий, як лисичка в плиті: якщо React запізниться зняти мітку, різниці не видно.
+  Звичайний CSS, а не .module.css (див. MobileMenu.css). 48rem — це md.
 */
 
 .fox-landing {
@@ -12,5 +19,90 @@
   /* Плита порожня: лишаються її фон і піксельний край. */
   html[data-fox-landing] .site-header .fox-logo {
     opacity: 0;
+  }
+
+  html[data-fox-landing] .fox-landing {
+    /* Розміри плити — як у FoxLogo: 76×76, з md 92×80. Лисичка 44×44 по центру. */
+    --landing-plate: calc(var(--spacing) * 19);
+    --landing-h: calc(var(--spacing) * 19);
+    --landing-size: calc(var(--spacing) * 11);
+    --landing-x: calc((var(--landing-plate) - var(--landing-size)) / 2);
+    --landing-y: calc((var(--landing-h) - var(--landing-size)) / 2);
+
+    display: block;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  @media (width >= 48rem) {
+    html[data-fox-landing] .fox-landing {
+      --landing-plate: calc(var(--spacing) * 23);
+      --landing-h: calc(var(--spacing) * 20);
+    }
+  }
+
+  .fox-landing__fall {
+    position: absolute;
+    left: var(--landing-x);
+    top: var(--landing-y);
+    width: var(--landing-size);
+    height: var(--landing-size);
+    animation: fox-landing-fall var(--duration-slow) var(--ease-in) both;
+  }
+
+  .fox-landing__grow {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    animation: fox-landing-grow var(--duration-instant) var(--ease-pixel) var(--duration-slow) both;
+  }
+
+  /* Смужка з двох кадрів: у вікні 44×44 видно перший. */
+  .fox-landing__sheet {
+    width: 200%;
+    max-width: none;
+    height: 100%;
+  }
+
+  /* Пікселі 6×6 по боках лисички, біля її ніжок: далеко від кнопки теми й бургера. До своєї черги невидимі. */
+  .fox-landing__puff {
+    position: absolute;
+    max-width: none;
+    object-fit: none; /* спрайт 20×38 без масштабування, object-position обирає потрібні пікселі */
+    opacity: 0;
+    animation: fox-landing-puff var(--duration-fast) var(--ease-out) calc(var(--duration-fast) * 2);
+  }
+
+  .fox-landing__puff--left {
+    left: calc(var(--landing-x) - var(--spacing) * 3.75);
+    top: calc(var(--landing-y) + var(--spacing) * 6.5);
+    width: calc(var(--spacing) * 3.5);
+    height: calc(var(--spacing) * 4.5);
+    object-position: calc(var(--spacing) * -1.5) 0;
+  }
+
+  .fox-landing__puff--right {
+    left: calc(var(--landing-x) + var(--landing-size) + var(--spacing) * 0.5);
+    top: calc(var(--landing-y) + var(--spacing) * 7.5);
+    width: calc(var(--spacing) * 5);
+    height: calc(var(--spacing) * 3.5);
+    object-position: 0 calc(var(--spacing) * -6);
+  }
+
+  @keyframes fox-landing-fall {
+    from { transform: translateY(calc(var(--spacing) * -24)); } /* −96 px */
+    to { transform: translateY(0); }
+  }
+
+  @keyframes fox-landing-grow {
+    from { transform: scale(calc(24 / 44)); }
+    to { transform: scale(1); }
+  }
+
+  @keyframes fox-landing-puff {
+    from { opacity: 1; }
+    to { opacity: 0; }
   }
 }
