@@ -6,7 +6,7 @@ import foxRun from "@/assets/fox-run.svg";
 import { pixelPath } from "@/lib/pixel-path";
 import { FoxLogo } from "./FoxLogo";
 import "./Pekmen.css";
-import { registerPekmenHost, usePekmenRun } from "./pekmen";
+import { registerPekmenHost, usePekmenRun } from "./pekmen-run";
 import { barClass, iconButtonClass, itemClass, MenuIcon, nameClass, navigationItems, type NavigationItemId } from "./shared";
 import { ThemeIcons } from "./ThemeButton";
 

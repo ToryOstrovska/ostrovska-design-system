@@ -1,6 +1,6 @@
 /*
   Рух «Пекмена» — зміна теми (CLAUDE.md, «Рух»; docs/homepage.md, «Анімації»; Figma 439:149699, розкадровка 181:32894).
-  Шар малює Pekmen.tsx, час і стан веде pekmen.ts. Тут — лише вигляд і рух: transform та opacity,
+  Шар малює Pekmen.tsx, час і стан веде pekmen-run.ts. Тут — лише вигляд і рух: transform та opacity,
   тривалості — токени --duration-pekmen (до 1023 px) і --duration-pekmen-wide (від 1024 px, усі кроки × 4/3),
   easing — --ease-linear / --ease-pixel / --ease-out. Звичайний CSS, а не .module.css (див. MobileMenu.css).
   64rem — це lg, 48rem — md.
@@ -289,7 +289,7 @@
   /*
     Сторінка під шапкою: кросфейд старої й нової теми (View Transitions, лише opacity), 1000–1500 (1330–2000) мс.
     Шапку з шаром винесено в окрему групу й показано наживо без анімації: її кольори веде «ніч», а не кросфейд.
-    Метка data-pekmen на <html> є, лише поки йде «Пекмен» (pekmen.ts).
+    Метка data-pekmen на <html> є, лише поки йде «Пекмен» (pekmen-run.ts).
   */
   html[data-pekmen] .site-header {
     view-transition-name: pekmen-header;

@@ -46,7 +46,7 @@ const FOX_GAP = 18;
 /** Коротший за це шлях бігти нема сенсу. */
 const MIN_RUN = 30;
 
-type ViewTransitionLike = { finished: Promise<unknown>; skipTransition(): void };
+type ViewTransitionLike = { ready: Promise<unknown>; finished: Promise<unknown>; skipTransition(): void };
 type DocumentWithTransitions = Document & {
   startViewTransition?: (update: () => void) => ViewTransitionLike;
 };
@@ -158,6 +158,8 @@ function switchPage(toDark: boolean, applyTheme: (dark: boolean) => void) {
   try {
     const active = start.call(document, () => applyTheme(toDark));
     transition = active;
+    // Пропущений перехід (повторний клік, зміна ширини) відхиляє ready з AbortError: це нормально, не помилка.
+    active.ready.catch(() => {});
     active.finished
       .catch(() => {})
       .finally(() => {

@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { FoxLogoButton } from "./FoxLogo";
 import { MobileMenu } from "./MobileMenu";
 import "./Navigation.css";
-import { finishPekmen, usePekmenRun } from "./pekmen";
+import { finishPekmen, usePekmenRun } from "./pekmen-run";
 import { PekmenLayer } from "./Pekmen";
 import { barClass, focusRing, iconButtonClass, itemClass, itemHref, MenuIcon, nameClass, navigationItems, type NavigationItemId } from "./shared";
 import { ThemeButton } from "./ThemeButton";

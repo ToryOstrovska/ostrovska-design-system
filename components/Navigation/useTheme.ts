@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { THEME_KEY } from "@/app/theme";
-import { cancelPekmen, isPekmenRunning, startPekmen } from "./pekmen";
+import { cancelPekmen, isPekmenRunning, startPekmen } from "./pekmen-run";
 
 // Збережену тему ставить скрипт у <head> layout сайту (app/theme.ts), ще до показу сторінки.
 // Тут лише читаємо поточний data-theme з <html> і змінюємо його по кліку,
@@ -13,7 +13,7 @@ import { cancelPekmen, isPekmenRunning, startPekmen } from "./pekmen";
 // одразу після кліку, <html> — у 1000 мс (з 1024 px — 1330), коли лисичка добігла до середини шляху.
 
 type DocumentWithTransitions = Document & {
-  startViewTransition?: (update: () => void) => { finished: Promise<unknown> };
+  startViewTransition?: (update: () => void) => { ready: Promise<unknown>; finished: Promise<unknown> };
 };
 
 const listeners = new Set<() => void>();
@@ -95,6 +95,8 @@ function fadeTheme(dark: boolean) {
     const clear = () => {
       if (latestFade === active) root.removeAttribute("data-theme-fade");
     };
+    // Пропущений перехід відхиляє ready з AbortError: це нормально, не помилка.
+    active.ready.catch(() => {});
     active.finished.then(clear, clear);
   } catch {
     root.removeAttribute("data-theme-fade");
@@ -108,7 +110,7 @@ function fadeTheme(dark: boolean) {
  * Одразу після кліку: збереження, `aria-pressed` і підпис кнопки. Далі:
  * - повторний клік під час «Пекмена» — він одразу доходить до кінця, тема міняється ще раз миттєво, без другого «Пекмена»;
  * - відкрите меню або `prefers-reduced-motion: reduce` — без «Пекмена», лише фейд кольорів 150 мс (`fadeTheme`);
- * - інакше — «Пекмен» (pekmen.ts), а за браузера без бігу (немає шапки) — миттєво.
+ * - інакше — «Пекмен» (pekmen-run.ts), а за браузера без бігу (немає шапки) — миттєво.
  */
 export function toggleTheme() {
   const dark = !isDark();
