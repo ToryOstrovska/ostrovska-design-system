@@ -12,7 +12,7 @@ const stars = [
 
 /**
  * Заклик наприкінці /about: заголовок, текст і дві кнопки. Тексти — дослівно з docs/about.md, розділ about-cta.
- * «Написати мені» веде на форму головної (`/#contact`), поки немає сторінки /contact.
+ * «Написати мені» веде на сторінку /contact.
  * 375 — кнопки на всю ширину одна під одною; з 768 — у рядок.
  */
 export function AboutCta() {
@@ -24,7 +24,7 @@ export function AboutCta() {
         LinkedIn.
       </p>
       <div className="flex flex-col gap-4 md:flex-row md:flex-wrap">
-        <Button size="lg" href="/#contact" className="w-full md:w-auto">
+        <Button size="lg" href="/contact" className="w-full md:w-auto">
           Написати мені
         </Button>
         <Button

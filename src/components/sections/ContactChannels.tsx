@@ -1,0 +1,104 @@
+import Link from "next/link";
+import iconArrow from "@/assets/icon-arrow-up-right.svg";
+import iconBehance from "@/assets/icon-behance.svg";
+import iconLinkedIn from "@/assets/icon-linkedin.svg";
+import iconMail from "@/assets/icon-mail.svg";
+import iconTelegram from "@/assets/icon-telegram.svg";
+import "@/components/Button/Arrow.css";
+import { Icon, NewTabHint } from "@/components/SocialLinks/SocialLinks";
+import { CopyEmailButton } from "./CopyEmailButton";
+
+const EMAIL = "viktoriiaostrovskade@gmail.com";
+const ADDRESS_ID = "contact-email-address";
+
+/** Тексти й адреси — з docs/contact.md, розділ contact-channels. */
+const channels: { label: string; text: string; href: string; icon: { src: string }; textId?: string }[] = [
+  {
+    label: "LinkedIn",
+    text: "in/viktoriia-ostrovska-designer",
+    href: "https://www.linkedin.com/in/viktoriia-ostrovska-designer",
+    icon: iconLinkedIn,
+  },
+  { label: "Пошта", text: EMAIL, href: `mailto:${EMAIL}`, icon: iconMail, textId: ADDRESS_ID },
+  { label: "Telegram", text: "@Viktoriia_Ostrovska", href: "https://t.me/Viktoriia_Ostrovska", icon: iconTelegram },
+  {
+    label: "Behance",
+    text: "Кейси у форматі презентацій",
+    href: "https://www.behance.net/viktoriiaostrovska",
+    icon: iconBehance,
+  },
+];
+
+const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+
+/**
+ * Канали звʼязку на /contact: панель «Відкрита до роботи», картки-посилання й кнопка «Скопіювати пошту».
+ * 375 — картки одним списком з лініями; 768 — сітка 2×2 однакової висоти; з 1024 — ліва колонка 304 (форма поруч вміщує кнопку в один рядок), з 1440 — 480, картки в стовпчик.
+ */
+export function ContactChannels() {
+  return (
+    <section
+      id="contact-channels"
+      aria-labelledby="contact-channels-title"
+      className="flex flex-col gap-6 lg:w-76 lg:shrink-0 lg:gap-4 xl:w-120"
+    >
+      <h2 id="contact-channels-title" className="sr-only">
+        Канали звʼязку
+      </h2>
+
+      <div className="flex flex-col items-start gap-2 rounded-card bg-decor-stone-soft p-6 lg:p-4 xl:p-6">
+        <h3 className="flex items-center gap-2 text-body font-semibold text-ink">
+          <span aria-hidden="true" className="size-2.5 shrink-0 bg-decor-stone" />
+          Відкрита до роботи й проєктів
+        </h3>
+        <p className="text-body text-ink-muted">
+          Беру проєкти й часткову зайнятість. Також розглядаю роль Junior Product або UI/UX Designer: віддалено чи
+          гібрид біля Нордгаузена.
+        </p>
+        {/* ink, а не accent: у світлій темі accent на decor-stone-soft — 4,1:1, замало для тексту 14 px. */}
+        <Link
+          href="/about"
+          className={`group py-1 text-small font-semibold text-ink ${focusRing}`}
+        >
+          <span className="underline underline-offset-4 group-hover:decoration-2">Детальніше на сторінці «Про мене»</span>{" "}
+          <span aria-hidden="true" className="arrow-nudge">
+            →
+          </span>
+        </Link>
+      </div>
+
+      <ul className="grid divide-y divide-line rounded-card border border-line bg-surface md:auto-rows-fr md:grid-cols-2 md:gap-3 md:divide-y-0 md:border-0 md:bg-transparent lg:grid-cols-1">
+        {channels.map(({ label, text, href, icon, textId }) => {
+          const external = !href.startsWith("mailto:");
+          return (
+            <li key={label}>
+              <a
+                href={href}
+                {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className={`group flex h-full items-center gap-3 rounded-card p-4 text-ink transition-fade md:border md:border-line md:bg-surface md:hover:border-ink-muted ${focusRing}`}
+              >
+                <Icon src={icon.src} size={20} />
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span className="text-body font-semibold decoration-2 underline-offset-4 group-hover:underline">
+                    {label}
+                  </span>{" "}
+                  <span id={textId} className="text-small wrap-anywhere text-ink-muted">
+                    {text}
+                  </span>
+                </span>
+                {external && (
+                  <>
+                    <Icon src={iconArrow.src} size={16} className="arrow-nudge" />
+                    <NewTabHint />
+                  </>
+                )}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+
+      <CopyEmailButton email={EMAIL} addressId={ADDRESS_ID} />
+    </section>
+  );
+}

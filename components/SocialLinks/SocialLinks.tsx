@@ -35,7 +35,8 @@ export interface SocialLinksProps {
   className?: string;
 }
 
-function Icon({ src, size, className = "" }: { src: string; size: 16 | 20; className?: string }) {
+/** Іконка з `assets/icon-*.svg`: 20 — канал, 16 — стрілка. Колір — від тексту. Спільна з картками на /contact. */
+export function Icon({ src, size, className = "" }: { src: string; size: 16 | 20; className?: string }) {
   return (
     <svg viewBox={`0 0 ${size} ${size}`} className={`shrink-0 ${size === 20 ? "size-5" : "size-4"} ${className}`.trim()} aria-hidden="true">
       <use href={`${src}#icon`} />

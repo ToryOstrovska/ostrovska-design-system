@@ -33,7 +33,7 @@
 | `danger` | текст помилки й межа поля в стані помилки (`text-danger`, `border-danger`) |
 | `action` | заливка основної кнопки (`bg-action`), текст на ній — `canvas` |
 | `scrim` | затемнення під шухлядою меню, однакове в обох темах: `bg-scrim/45`, у темній `bg-scrim/60` |
-| `decor-stone`, `decor-stone-soft` | сторінка «Про мене»: мітки років (`text-decor-stone`) і тло панелі «Що я шукаю» (`bg-decor-stone-soft`); далі — «Контакти» |
+| `decor-stone`, `decor-stone-soft` | «Про мене»: мітки років (`text-decor-stone`) і тло панелі «Що я шукаю» (`bg-decor-stone-soft`); «Контакти»: піксель статусу (`bg-decor-stone`) і тло панелі «Відкрита до роботи» |
 | `decor-star-1`…`decor-star-4` | лише піксельні зірочки на тлі (`StarLayer`: `text-decor-star-1`…`4`), без прозорості |
 | `decor-olive`, `decor-olive-soft` | оливковий декор із Figma; поки ніде не використовується |
 
@@ -41,7 +41,7 @@
 
 Прозорість токена дозволена для станів: `hover:bg-action/85`, `hover:bg-ink/5`.
 
-**Фон із крапками** — утиліта `bg-dots` (у `globals.css`, лише з токенів: крапка — 9 % `ink-muted` у `canvas`). **Лише там, де мало тексту:** перший екран сторінки, заклик / форма, 404, /play. Під довгим текстом — однотонний `canvas`. Перший екран — `tone="dots"` у `Section`; остання зона перед футером (contact, about-cta, `StatusPage`) — `tone="dots-end"` / `bg-dots-end`: клітинки від низу, тож крапки переходять у верх футера (`bg-dots`) без стику. Неповну клітинку на іншому краї зони утиліта зафарбовує `canvas`: обрізаних крапок на межі немає. Обгортки з крапками в `app/layout.tsx` більше немає.
+**Фон із крапками** — утиліта `bg-dots` (у `globals.css`, лише з токенів: крапка — 9 % `ink-muted` у `canvas`). **Лише там, де мало тексту:** перший екран сторінки, заклик / форма, 404, /play. Під довгим текстом — однотонний `canvas`. Перший екран — `tone="dots"` у `Section`; остання зона перед футером (contact, about-cta, `StatusPage`, уся /contact) — `tone="dots-end"` / `bg-dots-end`: клітинки від низу, тож крапки переходять у верх футера (`bg-dots`) без стику. Неповну клітинку на іншому краї зони утиліта зафарбовує `canvas`: обрізаних крапок на межі немає. Обгортки з крапками в `app/layout.tsx` більше немає.
 
 **Зірочки** — `StarLayer` (у `Section` — проп `stars`, відлік від країв контейнера). Ніколи на тексті, кнопці чи фото: лише поля й порожні місця; кольори змішані, `text-decor-star-1`…`4`. Кількість за ширинами — [docs/layout.md](docs/layout.md), «Зірочки».
 
@@ -118,7 +118,7 @@
 
 - **Footer** — `showGame` (без значення — за адресою, `usePathname`: є всюди, крім /play): прямокутна бульбашка «Лисичка-бігунка» з посиланням «Грати» → `/play`. У мобільному меню бульбашки немає.
 - **StatusPage** — вміст службової сторінки (`<main>`: зірки, стікер Тоші з бульбашкою, `h1`, текст, кнопки на всю ширину блоку 520; шапка й футер — з layout): `sticker`, `stickerAlt`, `bubble`, `title`, `text`, `actions`. Використовують `app/not-found.tsx` (404) і `app/play/page.tsx` («Скоро», `noindex`).
-- **SpeechBubble** — заокруглена бульбашка з хвостиком (hero, StatusPage): завжди світла, кліків не ловить.
+- **SpeechBubble** — заокруглена бульбашка з хвостиком (hero, StatusPage, форма на /contact): завжди світла, кліків не ловить.
 
 ## Рух
 
@@ -174,7 +174,7 @@
 
 ## Форма заявки
 
-Секція `contact` (`id="contact"`): [src/components/sections/Contact.tsx](src/components/sections/Contact.tsx) — заголовок і обгортка `w-full max-w-form mx-auto`; сама форма — [src/components/sections/ContactForm.tsx](src/components/sections/ContactForm.tsx).
+Секція `contact` (`id="contact"`): [src/components/sections/Contact.tsx](src/components/sections/Contact.tsx) — заголовок і обгортка `w-full max-w-form mx-auto`; сама форма — [src/components/sections/ContactForm.tsx](src/components/sections/ContactForm.tsx). Той самий `ContactForm` стоїть і на сторінці /contact (`id="contact-form"`, [src/components/sections/ContactFormSection.tsx](src/components/sections/ContactFormSection.tsx)); `id` секції дає обгортка, не форма.
 
 - **Тексти** — лише з [docs/homepage.md](docs/homepage.md), розділ «Тексти форми» (звертання «ви»). У Figma тексти на «ти»: з макета беремо лише вигляд.
 - **Поля:** Імʼя (`name`, `autoComplete="name"`), Ваша пошта (`email`, `type="email"`, `autoComplete="email"`), Повідомлення (`message`, `multiline`, `autoComplete="off"`, підказка «до 1000 символів»). Мітка над кожним полем; `id` — `contact-name`, `contact-email`, `contact-message`. `maxLength` не ставимо.
