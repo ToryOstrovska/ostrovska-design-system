@@ -198,5 +198,6 @@
 - Спільне для всіх сторінок (шапка, меню, футер, крапки під сторінкою): [docs/layout.md](docs/layout.md)
 - Головна сторінка (секції, поведінка на 375 / 768 / 1024 / 1440, тексти форми, розкладка): [docs/homepage.md](docs/homepage.md)
 - Сторінка «Про мене», `/about` (секції, тексти, поведінка на ширинах): [docs/about.md](docs/about.md)
+- Сторінка «Контакти», `/contact` (секції, тексти, поведінка на ширинах): [docs/contact.md](docs/contact.md)
 - Рішення щодо токенів: [docs/tokens-draft.md](docs/tokens-draft.md)
 - Storybook: https://ostrovska-design-system.vercel.app/storybook/ (живий); локально `npm run storybook` → http://localhost:6006 (Docs кожного компонента, сторінка «Токени»); збірка — `npm run build-storybook`
