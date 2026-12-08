@@ -1,7 +1,5 @@
 import type { ReactNode } from "react";
 import Image, { type StaticImageData } from "next/image";
-import { Navigation } from "@/components/Navigation/Navigation";
-import { Footer } from "./Footer";
 import { pageGutters, sectionSpacing } from "./layout";
 import { SpeechBubble } from "./SpeechBubble";
 import { StarLayer } from "./StarLayer";
@@ -47,39 +45,29 @@ export interface StatusPageProps {
   text: string;
   /** Одна або дві кнопки `Button`. Займають усю ширину блоку: до `md` одна під одною, з `md` — порівну в ряд. */
   actions: ReactNode;
-  /** Бульбашка гри у футері. На /play — `false`. */
-  showGame?: boolean;
 }
 
 /**
- * Службова сторінка цілком: шапка, стікер з бульбашкою, заголовок, текст, кнопки, футер.
+ * Вміст службової сторінки: стікер з бульбашкою, заголовок, текст, кнопки. Шапка, футер і крапки — в app/layout.tsx.
  * Використовують 404 (`app/not-found.tsx`) і /play (`app/play/page.tsx`). Макет: секції «09» і «10».
- * Крапки йдуть і під верхом футера; на високому екрані футер притиснутий до низу.
+ * `flex-1`: на високому екрані `<main>` займає вільне місце, і футер притиснутий до низу.
  */
-export function StatusPage({ sticker, stickerAlt, bubble, title, text, actions, showGame = true }: StatusPageProps) {
+export function StatusPage({ sticker, stickerAlt, bubble, title, text, actions }: StatusPageProps) {
   return (
-    <div className="flex min-h-dvh flex-col">
-      <Navigation onHome={false} />
-      <div className="relative flex flex-1 flex-col bg-dots">
-        <StarLayer items={stars} className="overflow-hidden" />
-        <main className={`relative flex-1 ${pageGutters} ${sectionSpacing}`}>
-          <div className="mx-auto flex w-full max-w-status flex-col items-center gap-6 text-center">
-            <div className="flex max-w-full items-start gap-1 md:gap-2">
-              {/* 130 (375) → 220 (з md). На екранах, вужчих за 375, стискається стікер, а не бульбашка. */}
-              <div className="relative aspect-square w-32.5 min-w-0 shrink md:w-55">
-                <Image src={sticker} alt={stickerAlt} fill sizes="(min-width: 768px) 220px, 130px" preload className="object-contain" />
-              </div>
-              <SpeechBubble className="shrink-0">{bubble}</SpeechBubble>
-            </div>
-            <h1 className="font-display text-status-sm text-ink md:text-status">{title}</h1>
-            <p className="text-lead text-pretty text-ink-muted">{text}</p>
-            <div className="grid w-full gap-3 md:auto-cols-fr md:grid-flow-col">{actions}</div>
+    <main className={`relative flex-1 ${pageGutters} ${sectionSpacing}`}>
+      <StarLayer items={stars} className="overflow-hidden" />
+      <div className="relative mx-auto flex w-full max-w-status flex-col items-center gap-6 text-center">
+        <div className="flex max-w-full items-start gap-1 md:gap-2">
+          {/* 130 (375) → 220 (з md). На екранах, вужчих за 375, стискається стікер, а не бульбашка. */}
+          <div className="relative aspect-square w-32.5 min-w-0 shrink md:w-55">
+            <Image src={sticker} alt={stickerAlt} fill sizes="(min-width: 768px) 220px, 130px" preload className="object-contain" />
           </div>
-        </main>
-        <div className="relative">
-          <Footer showGame={showGame} />
+          <SpeechBubble className="shrink-0">{bubble}</SpeechBubble>
         </div>
+        <h1 className="font-display text-status-sm text-ink md:text-status">{title}</h1>
+        <p className="text-lead text-pretty text-ink-muted">{text}</p>
+        <div className="grid w-full gap-3 md:auto-cols-fr md:grid-flow-col">{actions}</div>
       </div>
-    </div>
+    </main>
   );
 }

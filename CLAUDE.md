@@ -39,7 +39,7 @@
 
 Прозорість токена дозволена для станів: `hover:bg-action/85`, `hover:bg-ink/5`.
 
-**Фон із крапками** — утиліта `bg-dots` (у `globals.css`, лише з токенів: крапка — `ink-muted`, змішаний із `canvas`). Для hero — `tone="dots"` у `Section`. Contact і верх футера прозорі (`tone="transparent"`): крапки під ними дає одна обгортка `bg-dots` в `app/page.tsx` (на 404 і /play — у `StatusPage`), тож візерунок іде до смуги футера без стику.
+**Фон із крапками** — утиліта `bg-dots` (у `globals.css`, лише з токенів: крапка — `ink-muted`, змішаний із `canvas`). Для hero — `tone="dots"` у `Section`. Contact і верх футера прозорі (`tone="transparent"`): крапки під ними (і під 404 та /play) дає одна обгортка `bg-dots` в `app/layout.tsx`, тож візерунок іде до смуги футера без стику.
 
 ## Типографіка
 
@@ -99,11 +99,11 @@
 - **FormMessage** — [components/FormMessage/FormMessage.tsx](components/FormMessage/FormMessage.tsx). Повідомлення після надсилання: `tone="success"` (картка `rounded-card`, межа `line`, `p-8`, заголовок `font-display text-heading`) або `tone="error"` (межа 2 `danger`, `rounded-field`, заголовок `danger`). `title`, `children`, `ref`; `tabIndex={-1}`, фокус переходить на нього.
 - **WorkCard** — [components/WorkCard/WorkCard.tsx](components/WorkCard/WorkCard.tsx). `<article>`: обкладинка (`aspect-cover`, `next/image` з `fill`, обовʼязковий `coverAlt`), назва (`text-heading font-display`, `h3` або `h2` через `headingLevel`), опис (`text-body text-ink-muted line-clamp-2`). `bg-surface`, рамка 1 px `line`, `rounded-card`, `p-6`, `gap-6`, `gap-4`. Одне посилання на назві, його `::after` на всю картку.
   Стани: hover — `border-ink-muted`, назва підкреслена; focus — контур `accent` 2 px з відступом 2 px навколо картки.
-- **Navigation** — [components/Navigation/Navigation.tsx](components/Navigation/Navigation.tsx). `<header>`: лисичка (`FoxLogo.tsx`), імʼя `font-hand text-hand` (лише з `md`, на 375 його немає) — посилання на початок сторінки (`href="#top"` — браузер прокручує на самий верх; `#nav` на закріплену шапку не працює; `<header id="nav">`) з `aria-label="Вікторія Островська — на початок сторінки"`; `<nav aria-label="Головне меню">`: Послуги, Про мене, Контакти (`#services`, `#about`, `#contact`), у мобільному меню ще «Як я працюю» (`#process`); кнопка теми. Пропси: `current`, `onHome` (`false` поза головною: пункти ведуть на `/#…`, імʼя — на `/`), `className`.
+- **Navigation** — [components/Navigation/Navigation.tsx](components/Navigation/Navigation.tsx). `<header>`: лисичка (`FoxLogo.tsx`), імʼя `font-hand text-hand` (лише з `md`, на 375 його немає) — посилання на початок сторінки (`href="#top"` — браузер прокручує на самий верх; `#nav` на закріплену шапку не працює; `<header id="nav">`) з `aria-label="Вікторія Островська — на початок сторінки"`; `<nav aria-label="Головне меню">`: Послуги, Про мене, Контакти (`#services`, `#about`, `#contact`), у мобільному меню ще «Як я працюю» (`#process`); кнопка теми. Пропси: `current`, `onHome` (без значення — за адресою, `usePathname`; `false` поза головною: пункти ведуть на `/#…`, імʼя — на `/`), `className`.
   Лисичка-пасхалка: плита з лисичкою — `<button aria-hidden="true" tabIndex={-1}>` без мітки, клік або дотик перемикає тему; схована від скрінрідера, поза Tab і не бере фокус після кліку (`preventDefault` на mousedown), бо для них є кнопка теми. Анімація «Пекмен» — на кліку по ній і по кнопці теми (див. «Рух»). Плита 76×76 → `md` 92×80, край 36×76, без масштабування.
   Пункт: `text-button text-ink`; hover — підкреслення; активний — `text-accent` + підкреслення, `aria-current="page"`; focus — контур `accent`. Кнопка теми (`ThemeButton.tsx`) — 44×44, як бургер; іконка `size-6` показує тему, яку увімкне (місяць / сонце), незмінний `aria-label` «Темна тема» і `aria-pressed` (true — темна ввімкнена; змінний підпис разом з `aria-pressed` озвучувався б двічі); змінює `data-theme` і `localStorage` (ключ `theme`) через «Пекмена».
   Меню за ширинами: до `md` — на весь екран, `md`–`lg` — шухляда справа `md:w-drawer` (390, `--container-drawer`) із затемненням `scrim`, з `lg` — пункти в шапці, без бургера.
-  Бургер і хрестик 44×44: `rounded-field`, межа 2 `ink`, hover `bg-ink/5`. Бургер (`aria-expanded`, `aria-controls`) відкриває `MobileMenu` — `<dialog aria-label="Меню">` через `showModal()`: рядок шапки, імʼя й роль, 4 пункти по 48 px (`<nav aria-label="Мобільне меню">`), `SocialLinks`, `PixelFooterStrip`. Фокус після відкриття на «Послуги», Tab по колу; Escape, хрестик, клік по затемненню (`closedby="any"` + запасний обробник для Safari) або вибір пункту закривають, фокус — на бургер. Прокрутку сторінки блокує `html:has(dialog:modal)` у `globals.css`. Рух (`MobileMenu.css`): до `md` — прояв і підйом на 8 px, з `md` — шухляда виїжджає справа, затемнення проявляється; закриття через `data-closing` (див. «Рух»).
+  Бургер і хрестик 44×44: `rounded-field`, межа 2 `ink`, hover `bg-ink/5`. Бургер (`aria-expanded`, `aria-controls`) відкриває `MobileMenu` — `<dialog aria-label="Меню">` через `showModal()`: рядок шапки, імʼя й роль, 4 пункти по 48 px (`<nav aria-label="Мобільне меню">`), `SocialLinks`, `PixelFooterStrip`. Фокус після відкриття на «Послуги», Tab по колу; Escape, хрестик, клік по затемненню (`closedby="any"` + запасний обробник для Safari) або вибір пункту закривають, фокус — на бургер; зміна сторінки («назад») теж закриває. Прокрутку сторінки блокує `html:has(dialog:modal)` у `globals.css`. Рух (`MobileMenu.css`): до `md` — прояв і підйом на 8 px, з `md` — шухляда виїжджає справа, затемнення проявляється; закриття через `data-closing` (див. «Рух»).
   Шапка закріплена: `sticky top-0 z-20 bg-canvas` на всіх ширинах. Висота 76 (до `md`) / 80 (з `md`) — від логотипа. Прокручено (`data-scrolled`, `IntersectionObserver` на «сторожі» 1 px, без scroll-слухача) — лінія `line` (`::after` під шапкою, висоту не змінює) і `shadow-header` (`::before`); проявляються через `opacity`, `--duration-base` (`Navigation.css`).
 - **SocialLinks** — [components/SocialLinks/SocialLinks.tsx](components/SocialLinks/SocialLinks.tsx). LinkedIn, Email, Behance, Telegram; `variant="footer"` (на смузі `bg-ink`, контур фокусу `canvas`) або `"menu"` (на `canvas`, контур `accent`). Тут же `NewTabHint` — «(відкривається в новій вкладці)» для скрінрідера.
 - **PixelFooterStrip** — [components/PixelFooterStrip/PixelFooterStrip.tsx](components/PixelFooterStrip/PixelFooterStrip.tsx). Піксельний край з лисичкою над смугою `bg-ink`, декор (`aria-hidden`); `variant="page"` (футер) або `"compact"` (мобільне меню); `tail` — піксельний хвостик бульбашки біля лисички.
@@ -112,8 +112,8 @@
 
 Секції сторінок — у `src/components/sections/` (історії — `stories/`, «Sections/…»):
 
-- **Footer** — `showGame` (за замовчуванням `true`): прямокутна бульбашка «Лисичка-бігунка» з посиланням «Грати» → `/play`. На /play — `showGame={false}`. У мобільному меню бульбашки немає.
-- **StatusPage** — службова сторінка цілком (шапка, стікер Тоші з бульбашкою, `h1`, текст, кнопки на всю ширину блоку 520, футер): `sticker`, `stickerAlt`, `bubble`, `title`, `text`, `actions`, `showGame`. Використовують `app/not-found.tsx` (404) і `app/play/page.tsx` («Скоро», `noindex`).
+- **Footer** — `showGame` (без значення — за адресою, `usePathname`: є всюди, крім /play): прямокутна бульбашка «Лисичка-бігунка» з посиланням «Грати» → `/play`. У мобільному меню бульбашки немає.
+- **StatusPage** — вміст службової сторінки (`<main>`: зірки, стікер Тоші з бульбашкою, `h1`, текст, кнопки на всю ширину блоку 520; шапка й футер — з layout): `sticker`, `stickerAlt`, `bubble`, `title`, `text`, `actions`. Використовують `app/not-found.tsx` (404) і `app/play/page.tsx` («Скоро», `noindex`).
 - **SpeechBubble** — заокруглена бульбашка з хвостиком (hero, StatusPage): завжди світла, кліків не ловить.
 
 ## Рух
@@ -140,13 +140,14 @@
 ## Прокрутка до якорів
 
 - Плавна прокрутка — лише в `globals.css`: `@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }`. JS-прокрутки немає.
-- Секції з `id` (`Section`) мають `scroll-mt-19 md:scroll-mt-20` = висота шапки, щоб заголовок не ховався під нею. Змінюєш висоту шапки — міняй і це.
-- Фокусовані елементи мають той самий `scroll-margin-top` (`@layer base` у `globals.css`): фокус не ховається під шапкою (WCAG 2.4.11).
+- `scroll-padding-top` на `<html>` (і на `dialog` меню) = висота шапки, 76 / 80 (`@layer base` у `globals.css`): заголовок секції за якорем не ховається під нею, а Next після переходу за `Link` прокручує нову сторінку до верху. Змінюєш висоту шапки — міняй і це. `scroll-mt-*` на секціях не додавай: відступи складуться.
+- Той самий відступ діє й на елементи у фокусі: фокус не ховається під шапкою (WCAG 2.4.11).
 
 ## Правила
 
 - **Тільки токени.** Кольори, розміри тексту, радіуси й пропорції беруться лише з `@theme`. Класів, яких там немає (`text-white`, `bg-black`, `text-gray-500`, `rounded-lg`, `text-xl`), не використовуй.
 - **Відступи в компонентах** — тільки кроки 8, 12, 16, 24, 32 px (числа `2`, `3`, `4`, `6`, `8` у класах).
+- **Шапка і футер — лише в `app/layout.tsx`, сторінки їх не повторюють.** Сторінка дає тільки `<main className="flex-1">`.
 - **Токени розкладки — лише на сторінках** (`app/page.tsx` і секції сторінки в `src/components/sections/`): `max-w-page`, `py-section-*`, `px-gutter-*`. Всередині компонентів системи (`components/`) їх не використовуй.
 - **Ширини** — лише без префікса, `md:`, `lg:`, `xl:` (див. «Ширини»); `sm:` і `2xl:` не використовуй.
 - **Без довільних значень** у квадратних дужках: `p-[13px]`, `h-[150px]`, `text-[#...]` заборонені.
@@ -190,6 +191,7 @@
 ## Посилання
 
 - План сайту: [docs/plan.md](docs/plan.md)
+- Спільне для всіх сторінок (шапка, меню, футер, крапки під сторінкою): [docs/layout.md](docs/layout.md)
 - Головна сторінка (секції, поведінка на 375 / 768 / 1024 / 1440, тексти форми, розкладка): [docs/homepage.md](docs/homepage.md)
 - Рішення щодо токенів: [docs/tokens-draft.md](docs/tokens-draft.md)
 - Storybook: https://ostrovska-design-system.vercel.app/storybook/ (живий); локально `npm run storybook` → http://localhost:6006 (Docs кожного компонента, сторінка «Токени»); збірка — `npm run build-storybook`

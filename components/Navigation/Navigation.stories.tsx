@@ -39,6 +39,8 @@ const meta = {
       </div>
     ),
   ],
+  // У Storybook адреси сторінки немає, тож «головну» задаємо явно.
+  args: { onHome: true },
   argTypes: {
     current: {
       control: "select",

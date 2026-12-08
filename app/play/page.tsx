@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-/** Заглушка гри, поки її немає. Футер без бульбашки гри: вона вела б на цю ж сторінку. */
+/** Заглушка гри, поки її немає. Бульбашку гри на /play ховає сам футер: вона вела б на цю ж сторінку. */
 export default function Play() {
   return (
     <StatusPage
@@ -22,7 +22,6 @@ export default function Play() {
           На головну
         </Button>
       }
-      showGame={false}
     />
   );
 }

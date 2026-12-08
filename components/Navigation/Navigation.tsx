@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { FoxLogoButton } from "./FoxLogo";
 import { LandingLayer } from "./Landing";
@@ -17,20 +18,22 @@ export type { NavigationItem, NavigationItemId } from "./shared";
 export interface NavigationProps {
   /** Активний пункт меню (секція, де зараз людина). Без значення — жоден. */
   current?: NavigationItemId;
-  /** `false` поза головною (404, /play): пункти ведуть на `/#…`, імʼя — на `/`. За замовчуванням `true`. */
+  /** Чи це головна. `false`: пункти ведуть на `/#…`, імʼя — на `/`. Без значення — за адресою (`usePathname`). */
   onHome?: boolean;
   /** Додаткові класи на `<header>`. */
   className?: string;
 }
 
 /**
- * Шапка сайту з головним меню: лисичка (клік перемикає тему), імʼя (посилання на початок сторінки),
+ * Шапка сайту з головним меню, одна на всі сторінки — в app/layout.tsx: лисичка (клік перемикає тему), імʼя (посилання на початок сторінки),
  * пункти меню і кнопка теми. `<header id="nav">` — одна шапка на сторінку, закріплена вгорі (`sticky top-0`).
  * Коли сторінку прокручено (`data-scrolled`), знизу зʼявляються лінія `line` і тінь `shadow-header`.
  * До `lg` замість пунктів — бургер, який відкриває `MobileMenu` (`<dialog>`).
  * Будується лише з токенів `@theme`.
  */
-export function Navigation({ current, onHome = true, className }: NavigationProps) {
+export function Navigation({ current, onHome: onHomeProp, className }: NavigationProps) {
+  const pathname = usePathname();
+  const onHome = onHomeProp ?? pathname === "/";
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const menuId = useId();
@@ -53,6 +56,11 @@ export function Navigation({ current, onHome = true, className }: NavigationProp
     return () => observer.disconnect();
   }, []);
 
+  // Шапка в layout лишається між сторінками. «Назад» у браузері при відкритому меню міняє сторінку під ним — закриваємо меню.
+  useEffect(() => {
+    dialogRef.current?.close();
+  }, [pathname]);
+
   function openMenu() {
     finishLanding();
     // Відкрите меню — без бігу: «Пекмен», що ще тривав, одразу доходить до кінця.
@@ -72,7 +80,7 @@ export function Navigation({ current, onHome = true, className }: NavigationProp
     <>
       <div ref={sentinelRef} aria-hidden="true" className="pointer-events-none absolute top-0 left-0 size-px" />
       {/* Шапка закріплена (sticky top-0) на всіх ширинах, фон canvas — контент під нею не просвічує.
-          Висота 76 (до md) / 80 (з md) — від логотипа; на неї ж відступають секції (scroll-mt) у Section.
+          Висота 76 (до md) / 80 (з md) — від логотипа; на неї ж відступає прокрутка (scroll-padding-top у globals.css).
           Лінія — ::after одразу під шапкою (top-full), а не border-b: висота не змінюється. Тінь — ::before.
           Обидва псевдоелементи є завжди, data-scrolled змінює лише їхню opacity; перехід — у Navigation.css.
           data-theme під час «Пекмена» закріплює стару тему шапки (див. вище); сам шар «Пекмена» — останній нащадок. */}

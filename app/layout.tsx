@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Navigation } from "@/components/Navigation/Navigation";
+import { Footer } from "@/src/components/sections/Footer";
 import { fontVariables } from "./fonts";
 import { foxLandingScript } from "./fox-landing";
 import { themeScript } from "./theme";
@@ -10,6 +12,12 @@ export const metadata: Metadata = {
   description: "Дизайн-система для сайту-портфоліо",
 };
 
+/**
+ * Спільне для всіх сторінок (docs/layout.md): шапка, футер і крапки `bg-dots` під сторінкою й верхом футера.
+ * Обгортка з крапками одна, тож там, де сторінка внизу прозора, візерунок іде до смуги футера без стику.
+ * Сторінка дає лише `<main className="flex-1">`: на високому екрані футер притиснутий до низу.
+ * Що залежить від адреси (якорі шапки, бульбашка гри), Navigation і Footer визначають самі через usePathname.
+ */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // suppressHydrationWarning: скрипти в <head> міняють data-theme і data-fox-landing на <html> ще до React, і це очікувано.
@@ -22,7 +30,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body>
         <ThemeRestore />
-        {children}
+        <div className="flex min-h-dvh flex-col">
+          <Navigation />
+          <div className="flex flex-1 flex-col bg-dots">
+            {children}
+            <Footer />
+          </div>
+        </div>
       </body>
     </html>
   );

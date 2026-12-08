@@ -59,6 +59,8 @@ const meta = {
       </div>
     ),
   ],
+  // У Storybook адреси сторінки немає, тож «головну» задаємо явно.
+  args: { onHome: true },
   argTypes: {
     current: { table: { disable: true } },
     onHome: { table: { disable: true } },

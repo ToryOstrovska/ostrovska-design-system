@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import iconArrow from "@/assets/icon-arrow-right.svg";
 import "@/components/Button/Arrow.css";
 import iconGamepad from "@/assets/icon-gamepad.svg";
@@ -43,17 +46,21 @@ function GameBubble() {
 }
 
 export interface FooterProps {
-  /** Бульбашка гри над краєм із посиланням на /play. `false` — на самій сторінці /play. */
+  /** Бульбашка гри над краєм із посиланням на /play. Без значення — за адресою: є всюди, крім самої /play. */
   showGame?: boolean;
 }
 
 /**
- * Футер сторінки (макет «Футер»: 353:76875 і сусідні). Тексти й адреси — з docs/homepage.md, розділ footer.
+ * Футер сайту, один на всі сторінки — в app/layout.tsx (макет «Футер»: 353:76875 і сусідні).
+ * Тексти й адреси — з docs/layout.md, розділ footer.
  * Зверху — піксельний край з лисичкою (декор, aria-hidden), під ним смуга `bg-ink` з текстом `canvas`:
  * у темній темі токени міняються місцями, і смуга стає світлою, як у макеті.
  * Контур фокусу на смузі — `canvas` (колір тексту), бо `accent` на світлій смузі темної теми не дає контрасту 3:1.
  */
-export function Footer({ showGame = true }: FooterProps) {
+export function Footer({ showGame: showGameProp }: FooterProps) {
+  const pathname = usePathname();
+  const showGame = showGameProp ?? pathname !== "/play";
+
   return (
     <footer id="footer" className="text-ink">
       {showGame && <GameBubble />}

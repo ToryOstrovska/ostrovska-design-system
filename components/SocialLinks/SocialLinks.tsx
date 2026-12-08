@@ -5,7 +5,7 @@ import iconLinkedIn from "@/assets/icon-linkedin.svg";
 import iconMail from "@/assets/icon-mail.svg";
 import iconTelegram from "@/assets/icon-telegram.svg";
 
-/** Адреси — з docs/homepage.md, розділ footer. */
+/** Адреси — з docs/layout.md, розділ footer. */
 const links: { label: string; href: string; icon: { src: string } }[] = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/viktoriia-ostrovska-designer", icon: iconLinkedIn },
   { label: "Email", href: "mailto:viktoriiaostrovskade@gmail.com", icon: iconMail },

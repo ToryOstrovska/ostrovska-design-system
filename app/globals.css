@@ -201,14 +201,17 @@
   }
 
   /* Шапка закріплена (sticky) і має висоту 76 (до md) / 80 (з md) — як логотип h-19 / md:h-20.
-     Елемент у фокусі (Tab, Shift+Tab) не ховається під нею: прокрутка до нього лишає зверху висоту шапки.
-     Для секцій-якорів те саме дають класи scroll-mt-19 md:scroll-mt-20 у Section. */
-  :where(a[href], button, input, textarea, select, summary, [tabindex]) {
-    scroll-margin-top: calc(var(--spacing) * 19);
+     Будь-яка прокрутка лишає зверху її висоту: секція за якорем і елемент у фокусі (Tab, Shift+Tab) не ховаються під нею.
+     За цим же відступом Next вирішує, чи видно верх нової сторінки: без нього після переходу за Link
+     сторінка могла лишитися трохи прокрученою. Мобільне меню прокручується окремо і має такий самий рядок угорі. */
+  html,
+  dialog {
+    scroll-padding-top: calc(var(--spacing) * 19);
   }
   @media (width >= 48rem) {
-    :where(a[href], button, input, textarea, select, summary, [tabindex]) {
-      scroll-margin-top: calc(var(--spacing) * 20);
+    html,
+    dialog {
+      scroll-padding-top: calc(var(--spacing) * 20);
     }
   }
 }
