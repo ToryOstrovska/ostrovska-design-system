@@ -63,6 +63,11 @@ export interface ContactFormProps {
   simulateFailure?: boolean;
   /** Початкові значення полів (історії Storybook: заповнена форма). На сторінці не передається. */
   defaultValues?: Partial<ContactValues>;
+  /**
+   * З lg картка забирає всю висоту батька, а поле «Повідомлення» росте на зайве місце.
+   * Лише для /contact (форма на висоту лівої колонки); на головній не передається.
+   */
+  fill?: boolean;
 }
 
 function MailLink() {
@@ -78,7 +83,7 @@ function MailLink() {
  * надсилання — lib/send-contact.ts → серверна функція lib/contact-action.ts (лист через Resend). Помилки лише після натискання кнопки: зведення
  * над формою (фокус на нього) і текст біля кожного поля. Введене не стирається ніколи.
  */
-export function ContactForm({ simulateFailure = false, defaultValues }: ContactFormProps) {
+export function ContactForm({ simulateFailure = false, defaultValues, fill = false }: ContactFormProps) {
   const [values, setValues] = useState<ContactValues>({ name: "", email: "", message: "", ...defaultValues });
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<Status>("idle");
@@ -151,7 +156,7 @@ export function ContactForm({ simulateFailure = false, defaultValues }: ContactF
     message: errors[field] as string,
   }));
 
-  const card = "flex flex-col gap-6 rounded-card border border-line bg-surface p-6 md:p-8";
+  const card = `flex flex-col gap-6 rounded-card border border-line bg-surface p-6 md:p-8${fill ? " lg:flex-1" : ""}`;
 
   if (status === "success") {
     return (
@@ -192,7 +197,7 @@ export function ContactForm({ simulateFailure = false, defaultValues }: ContactF
 
       <ErrorSummary ref={summaryRef} title={TEXT.summaryTitle} errors={summaryItems} />
 
-      <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-6">
+      <form noValidate onSubmit={handleSubmit} className={`flex flex-col gap-6${fill ? " lg:flex-1" : ""}`}>
         <div className="grid gap-6 md:grid-cols-2 md:gap-4">
           <FormField
             id={FIELD_IDS.name}
@@ -223,6 +228,7 @@ export function ContactForm({ simulateFailure = false, defaultValues }: ContactF
 
         <FormField
           multiline
+          grow={fill}
           id={FIELD_IDS.message}
           name="message"
           label={TEXT.labels.message}

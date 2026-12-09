@@ -11,7 +11,7 @@ export function ContactFormSection() {
     <section
       id="contact-form"
       aria-labelledby="contact-form-title"
-      className="relative flex flex-col gap-2 lg:min-w-0 lg:flex-1"
+      className="relative flex flex-col gap-2 lg:min-w-0 lg:flex-1 lg:self-stretch"
     >
       <h2 id="contact-form-title" className="sr-only">
         Форма заявки
@@ -19,7 +19,7 @@ export function ContactFormSection() {
       <SpeechBubble className="lg:absolute lg:right-6 lg:bottom-full lg:z-10 lg:-mb-6">
         {"Або напишіть\nпросто тут"}
       </SpeechBubble>
-      <ContactForm />
+      <ContactForm fill />
     </section>
   );
 }

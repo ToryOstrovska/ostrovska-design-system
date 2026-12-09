@@ -21,6 +21,11 @@ interface FormFieldCommonProps {
   hint?: string;
   /** Вимикає поле (атрибут `disabled`): у поле не можна ввести текст і перейти клавішею Tab. */
   disabled?: boolean;
+  /**
+   * Багаторядкове поле забирає вільну висоту батька (батько — flex-колонка із заданою висотою):
+   * обгортка й `<textarea>` ростуть, `min-h-35` лишається мінімумом. Для однорядкового поля не діє.
+   */
+  grow?: boolean;
   /** Класи на обгортку (підпис + поле + підказка або помилка). */
   className?: string;
 }
@@ -89,6 +94,7 @@ export function FormField(props: FormFieldProps) {
     hint,
     disabled = false,
     className,
+    grow,
     multiline,
     "aria-describedby": describedBy,
     ...rest
@@ -108,13 +114,13 @@ export function FormField(props: FormFieldProps) {
     "aria-invalid": showError || undefined,
     "aria-describedby":
       [describedBy, hasMessage ? errorId : null, showHint ? hintId : null].filter(Boolean).join(" ") || undefined,
-    className: [base, multiline ? textareaShape : null, disabled ? disabledStyle : showError ? errorStyle : normalStyle]
+    className: [base, multiline ? textareaShape : null, multiline && grow ? "flex-1" : null, disabled ? disabledStyle : showError ? errorStyle : normalStyle]
       .filter(Boolean)
       .join(" "),
   };
 
   return (
-    <div className={["flex flex-col gap-2", className].filter(Boolean).join(" ")}>
+    <div className={["flex flex-col gap-2", multiline && grow ? "flex-1" : null, className].filter(Boolean).join(" ")}>
       <label htmlFor={fieldId} className={["text-small font-medium", disabled ? "text-ink-muted" : "text-ink"].join(" ")}>
         {label}
       </label>
