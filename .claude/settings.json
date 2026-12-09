@@ -7,10 +7,17 @@
       "Bash(vercel deploy --target production *)",
       "Bash(vercel promote *)",
       "Bash(vercel rollback *)",
-      "Bash(git push *)"
+      "Bash(git push *)",
+      "Bash(git reset --hard *)",
+      "Bash(npm install *)",
+      "Bash(npm i *)",
+      "Bash(npx *)"
     ],
     "deny": [
-      "Read(./.env*)"
+      "Read(./.env*)",
+      "Bash(cat .env*)",
+      "Bash(vercel env pull *)",
+      "Bash(rm -rf *)"
     ]
   }
 }
