@@ -1,0 +1,28 @@
+/* Ширина фото в каруселі галереї: рівно стільки, щоб у видимій частині стрічки було 1 (375: фіксована, край наступного видно),
+   2 (768) або 4 (з 1024) фото з проміжком gap-6. Положення прокрутки дають лише перші фото сторінки (скрол-снап), тож
+   стрілки й лапки гортають сторінками: useCarousel рахує лише картки зі scroll-snap-align. */
+.gallery-item {
+  scroll-snap-align: start;
+}
+
+@media (width >= 48rem) {
+  .gallery-item {
+    width: calc((100% - var(--spacing) * 6) / 2);
+    scroll-snap-align: none;
+  }
+  .gallery-item:nth-child(odd) {
+    scroll-snap-align: start;
+  }
+}
+
+@media (width >= 64rem) {
+  .gallery-item {
+    width: calc((100% - var(--spacing) * 18) / 4);
+  }
+  .gallery-item:nth-child(odd) {
+    scroll-snap-align: none;
+  }
+  .gallery-item:nth-child(4n + 1) {
+    scroll-snap-align: start;
+  }
+}

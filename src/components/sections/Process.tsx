@@ -1,10 +1,8 @@
 "use client";
 
 import { useId } from "react";
-import chevronLeft from "@/assets/icon-chevron-left.svg";
-import chevronRight from "@/assets/icon-chevron-right.svg";
 import { InfoCard } from "@/components/InfoCard/InfoCard";
-import { CarouselIcon, CarouselPaws, focusRing } from "./CarouselPaws";
+import { CarouselControls, focusRing } from "./CarouselPaws";
 import { Section, SectionHeading } from "./Section";
 import { useCarousel } from "./useCarousel";
 
@@ -43,24 +41,11 @@ const stepLabel = (first: number, last: number) =>
  * 768 і 375 — карусель: стрічка карток гортається горизонтально всередині контейнера
  * (нативна прокрутка зі scroll-snap: палець, тачпад, стрілки клавіатури на сфокусованій стрічці).
  * Під нею керування з макета: лапки (1 лапка = 1 положення прокрутки) і на 768 — стрілки «назад» / «далі».
- * Положення прокрутки й лапки — спільні з галереєю /about (useCarousel, CarouselPaws); це частини секцій, не компоненти системи.
+ * Положення прокрутки, стрілки й лапки — спільні з галереєю /about (useCarousel, CarouselControls); це частини секцій, не компоненти системи.
  */
 export function Process() {
   const listId = useId();
   const { listRef, stops, active, scrollable, goTo } = useCarousel<HTMLOListElement>(steps.length, stepLabel);
-
-  const atStart = active === 0;
-  const atEnd = active === stops.length - 1;
-
-  const arrowClass = (disabled: boolean) =>
-    [
-      // display задає `hidden md:flex` на кнопці: на 375 стрілок немає, як у макеті.
-      "size-11 shrink-0 items-center justify-center rounded-control border-2",
-      disabled
-        ? "cursor-not-allowed border-dashed border-ink-muted text-ink-muted"
-        : "cursor-pointer border-ink-muted text-ink hover:border-ink hover:bg-ink/5",
-      focusRing,
-    ].join(" ");
 
   return (
     <Section id="process" labelledBy="process-title" tone="surface" className="flex flex-col gap-6 md:gap-8">
@@ -81,31 +66,16 @@ export function Process() {
           ))}
         </ol>
 
-        <div role="group" aria-label="Гортання кроків" className="flex items-center justify-center gap-6 lg:hidden">
-          <button
-            type="button"
-            aria-label="Попередній крок"
-            aria-controls={listId}
-            aria-disabled={atStart || undefined}
-            onClick={() => !atStart && goTo(active - 1)}
-            className={`hidden md:flex ${arrowClass(atStart)}`}
-          >
-            <CarouselIcon href={chevronLeft.src} />
-          </button>
-
-          <CarouselPaws listId={listId} stops={stops} active={active} onSelect={goTo} />
-
-          <button
-            type="button"
-            aria-label="Наступний крок"
-            aria-controls={listId}
-            aria-disabled={atEnd || undefined}
-            onClick={() => !atEnd && goTo(active + 1)}
-            className={`hidden md:flex ${arrowClass(atEnd)}`}
-          >
-            <CarouselIcon href={chevronRight.src} />
-          </button>
-        </div>
+        <CarouselControls
+          listId={listId}
+          stops={stops}
+          active={active}
+          goTo={goTo}
+          prevLabel="Попередній крок"
+          nextLabel="Наступний крок"
+          groupLabel="Гортання кроків"
+          className="lg:hidden"
+        />
       </div>
     </Section>
   );

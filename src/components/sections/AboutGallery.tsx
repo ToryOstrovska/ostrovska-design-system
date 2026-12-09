@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useId } from "react";
+import { useId, useRef, useState } from "react";
 import recordsPhoto from "@/src/assets/gallery-1-plativky.jpg";
 import vyshyvankyPhoto from "@/src/assets/gallery-2-vyshyvanky.jpg";
 import lokiPhoto from "@/src/assets/gallery-3-loki-sad.jpg";
@@ -10,7 +10,9 @@ import animePhoto from "@/src/assets/gallery-5-anime-polytsia.jpg";
 import fantasyBooksPhoto from "@/src/assets/gallery-6-fentezi-knyhy.jpg";
 import harryPotterPhoto from "@/src/assets/gallery-7-harry-potter.jpg";
 import elfPhoto from "@/src/assets/gallery-8-elf.jpg";
-import { CarouselPaws, focusRing } from "./CarouselPaws";
+import "./AboutGallery.css";
+import { CarouselControls } from "./CarouselPaws";
+import { GalleryViewer } from "./GalleryViewer";
 import { useCarousel } from "./useCarousel";
 
 /** Підписи — дослівно з docs/about.md, розділ about-outside. */
@@ -29,14 +31,17 @@ const photoLabel = (first: number, last: number) =>
   first === last ? `Фото ${first + 1} з ${photos.length}` : `Фото ${first + 1}–${last + 1} з ${photos.length}`;
 
 /**
- * Галерея секції «Поза роботою»: 8 фото 4:5.
+ * Галерея секції «Поза роботою»: 8 фото 4:5, карусель на всіх ширинах.
  *
- * 1440 і 1024 — два рядки по чотири; 768 — чотири рядки по два; 375 — стрічка зі scroll-snap по одному фото
- * (видно край наступного) і лапки під нею, як у «Як я працюю» на головній (useCarousel, CarouselPaws).
+ * Нативна прокрутка зі scroll-snap, як «Як я працюю» (useCarousel, CarouselControls): 375 — по одному фото (видно край
+ * наступного), лапки без стрілок; 768 — по 2 фото; 1024 і 1440 — по 4 в ряд; стрілки «назад» / «далі» з 768. Ширину фото
+ * і положення прокрутки задає AboutGallery.css. Фото — кнопка: клік відкриває перегляд на весь екран (GalleryViewer).
  */
 export function AboutGallery() {
   const listId = useId();
-  const { listRef, stops, active, scrollable, goTo } = useCarousel<HTMLUListElement>(photos.length, photoLabel);
+  const { listRef, stops, active, goTo } = useCarousel<HTMLUListElement>(photos.length, photoLabel);
+  const [viewing, setViewing] = useState<number | null>(null);
+  const buttons = useRef<(HTMLButtonElement | null)[]>([]);
 
   return (
     <div className="flex flex-col gap-6">
@@ -44,30 +49,55 @@ export function AboutGallery() {
         id={listId}
         ref={listRef}
         aria-label="Фото поза роботою"
-        tabIndex={scrollable ? 0 : undefined}
-        className={`relative flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scrollbar-none md:grid md:grid-cols-2 md:gap-6 md:overflow-visible lg:grid-cols-4 ${focusRing}`}
+        className="relative flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scrollbar-none md:gap-6"
       >
-        {photos.map(({ src, alt }) => (
-          <li
-            key={alt}
-            className="relative aspect-gallery w-70 shrink-0 snap-start overflow-hidden rounded-card bg-surface md:w-auto"
-          >
-            <Image
-              src={src}
-              alt={alt}
-              fill
-              // 306 (1440), чверть контенту (1024), половина (768), 280 (375).
-              sizes="(min-width: 1440px) 306px, (min-width: 1024px) calc(25vw - 54px), (min-width: 768px) calc(50vw - 44px), 280px"
-              placeholder="blur"
-              className="object-cover"
-            />
+        {photos.map(({ src, alt }, i) => (
+          <li key={alt} className="gallery-item relative aspect-gallery w-70 shrink-0 overflow-hidden rounded-card bg-surface">
+            <button
+              type="button"
+              ref={(node) => {
+                buttons.current[i] = node;
+              }}
+              aria-label={`Відкрити фото на весь екран: ${alt}`}
+              aria-haspopup="dialog"
+              onClick={() => setViewing(i)}
+              // Контур всередині фото: рамку стрічки обрізає overflow.
+              className="absolute inset-0 block size-full cursor-zoom-in rounded-card focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-accent"
+            >
+              <Image
+                src={src}
+                alt=""
+                fill
+                // 306 (1440), чверть контенту (1024), половина (768), 280 (375).
+                sizes="(min-width: 1440px) 306px, (min-width: 1024px) calc(25vw - 54px), (min-width: 768px) calc(50vw - 44px), 280px"
+                placeholder="blur"
+                className="object-cover"
+              />
+            </button>
           </li>
         ))}
       </ul>
 
-      <div role="group" aria-label="Гортання фото" className="flex justify-center md:hidden">
-        <CarouselPaws listId={listId} stops={stops} active={active} onSelect={goTo} />
-      </div>
+      <CarouselControls
+        listId={listId}
+        stops={stops}
+        active={active}
+        goTo={goTo}
+        prevLabel="Попередні фото"
+        nextLabel="Наступні фото"
+        groupLabel="Гортання фото"
+      />
+
+      <GalleryViewer
+        photos={photos}
+        index={viewing}
+        onIndexChange={setViewing}
+        onClose={(last) => {
+          setViewing(null);
+          // Після того, як браузер сам поверне фокус на фото, з якого відкрили перегляд: ми ведемо на те, яке дивилися останнім.
+          requestAnimationFrame(() => buttons.current[last]?.focus());
+        }}
+      />
     </div>
   );
 }
