@@ -2,7 +2,7 @@ import { Section, SectionHeading } from "./Section";
 
 /** Тексти — дослівно з docs/about.md, розділ about-languages. */
 const languages = [
-  { name: "Українська", level: "рідна", note: "" },
+  { name: "Українська", level: "рідна", note: "мова роботи й спілкування" },
   { name: "Англійська", level: "A2", note: "вільно листуюся, вчу далі" },
   { name: "Німецька", level: "A2", note: "для щоденного життя й роботи" },
 ];
@@ -29,7 +29,7 @@ export function AboutLanguages() {
           >
             <dt className="text-body font-semibold text-ink">{language.name}</dt>
             <dd className="text-body font-semibold whitespace-nowrap text-accent">{language.level}</dd>
-            {language.note && <dd className="col-span-2 text-small text-ink-muted">{language.note}</dd>}
+            <dd className="col-span-2 text-small text-ink-muted">{language.note}</dd>
           </div>
         ))}
       </dl>
