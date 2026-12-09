@@ -17,13 +17,13 @@ import { useCarousel } from "./useCarousel";
 
 /** Підписи — дослівно з docs/about.md, розділ about-outside. */
 const photos = [
-  { src: recordsPhoto, alt: "Мої вінілові платівки" },
-  { src: vyshyvankyPhoto, alt: "Я з чоловіком у вишиванках" },
+  { src: recordsPhoto, alt: "Моя колекція вінілу" },
+  { src: vyshyvankyPhoto, alt: "Ми з чоловіком у вишиванках" },
   { src: lokiPhoto, alt: "Наш кіт Локі в саду" },
-  { src: cheesecakePhoto, alt: "Чізкейк з горішками, який я спекла" },
-  { src: animePhoto, alt: "Полиця з аніме-фігурками" },
-  { src: fantasyBooksPhoto, alt: "Мої фентезі-книги" },
-  { src: harryPotterPhoto, alt: "Полиця з «Гаррі Поттером» українською і німецькою" },
+  { src: cheesecakePhoto, alt: "Чізкейк з горішками — спекла сама" },
+  { src: animePhoto, alt: "Моя невелика колекція фігурок" },
+  { src: fantasyBooksPhoto, alt: "Моя книжкова полиця: фентезі й не тільки" },
+  { src: harryPotterPhoto, alt: "Полиця з «Гаррі Поттером» українською й німецькою" },
   { src: elfPhoto, alt: "Я в образі ельфійки" },
 ];
 
