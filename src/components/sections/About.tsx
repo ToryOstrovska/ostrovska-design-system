@@ -7,9 +7,9 @@ import { Section, SectionHeading } from "./Section";
 
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
-/** Окреме посилання-рядок: «Більше про мене» і «Мої кейси на Behance». */
+/** Окреме посилання-рядок: «Більше про мене» (головне, `text-accent`) і «Мої кейси на Behance» (другорядне, `text-ink`). */
 const actionLink =
-  "inline-flex min-h-6 items-center gap-2 text-button text-accent decoration-2 underline-offset-4 hover:underline";
+  "inline-flex min-h-6 items-center gap-2 text-button decoration-2 underline-offset-4 hover:underline";
 
 /** Зовнішнє посилання в новій вкладці; скрінрідер чує про це в кінці підпису. */
 function ExternalLink({ href, className, children }: { href: string; className: string; children: ReactNode }) {
@@ -71,12 +71,12 @@ export function About() {
             ).
           </p>
           <p>
-            <Link href="/about" className={`${actionLink} ${focusRing}`}>
+            <Link href="/about" className={`${actionLink} text-accent ${focusRing}`}>
               Більше про мене<span aria-hidden="true" className="arrow-nudge">→</span>
             </Link>
           </p>
           <p>
-            <ExternalLink href="https://www.behance.net/viktoriiaostrovska" className={actionLink}>
+            <ExternalLink href="https://www.behance.net/viktoriiaostrovska" className={`${actionLink} text-ink`}>
               Мої кейси на Behance<span aria-hidden="true" className="arrow-nudge">↗</span>
             </ExternalLink>
           </p>
