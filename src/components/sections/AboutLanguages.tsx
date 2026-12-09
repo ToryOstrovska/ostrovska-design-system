@@ -2,14 +2,15 @@ import { Section, SectionHeading } from "./Section";
 
 /** Тексти — дослівно з docs/about.md, розділ about-languages. */
 const languages = [
-  { name: "Українська", level: "рідна" },
-  { name: "Англійська", level: "вільно листуюся, підтягую до B1" },
-  { name: "Німецька", level: "базова, для щоденного життя" },
+  { name: "Українська", level: "рідна", note: "" },
+  { name: "Англійська", level: "A2", note: "вільно листуюся, вчу далі" },
+  { name: "Німецька", level: "A2", note: "для щоденного життя й роботи" },
 ];
 
 /**
- * Секція «Мови»: три клітинки «мова — рівень» на спільній картці `canvas`, фон секції `surface`.
- * 375 — список одне під одним (мова ліворуч, рівень праворуч); з 768 — три клітинки в рядок.
+ * Секція «Мови»: три клітинки на спільній картці `canvas`, фон секції `surface`. Будова однакова на всіх ширинах:
+ * назва ліворуч і рівень праворуч (`text-accent`, жирний, в один рядок), під ними дрібне пояснення `ink-muted`.
+ * 375 — клітинки одна під одною; з 768 — три в рядок.
  */
 export function AboutLanguages() {
   return (
@@ -24,10 +25,11 @@ export function AboutLanguages() {
         {languages.map((language) => (
           <div
             key={language.name}
-            className="flex items-center justify-between gap-4 px-6 py-4 md:flex-col md:items-start md:justify-start md:gap-2 md:py-6"
+            className="grid grid-cols-[1fr_auto] content-start items-baseline gap-x-4 gap-y-1 px-6 py-4 md:py-6"
           >
             <dt className="text-body font-semibold text-ink">{language.name}</dt>
-            <dd className="text-right text-small text-ink-muted md:text-left">{language.level}</dd>
+            <dd className="text-body font-semibold whitespace-nowrap text-accent">{language.level}</dd>
+            {language.note && <dd className="col-span-2 text-small text-ink-muted">{language.note}</dd>}
           </div>
         ))}
       </dl>
