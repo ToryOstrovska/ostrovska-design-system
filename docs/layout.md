@@ -89,7 +89,7 @@
 | Email | mailto:viktoriiaostrovskade@gmail.com |
 | Behance | https://www.behance.net/viktoriiaostrovska |
 | Telegram | https://t.me/Viktoriia_Ostrovska (@Viktoriia_Ostrovska) |
-| WhatsApp | https://wa.me/viktoriiaostrovska (@viktoriiaostrovska) |
+| WhatsApp | https://wa.me/viktoriiaostrovska |
 | Про мене | `/about` |
 | Контакти | `/contact` |
 | Impressum | `/impressum` |
