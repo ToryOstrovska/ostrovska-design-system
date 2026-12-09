@@ -141,7 +141,7 @@ export function MobileMenu({ id, dialogRef, pathname, onClose }: MobileMenuProps
       <div className="flex shrink-0 flex-col px-6 pt-6 pb-8">
         {/* Імʼя й роль — одне посилання на головну (48 px): на 375 у шапці імені немає. */}
         <NavigationLink href="/" pathname={pathname} onClick={close} className={`group rounded-field px-4 ${focusRing}`}>
-          <span className="block font-hand text-hand decoration-2 underline-offset-8 group-hover:underline">Вікторія Островська</span>
+          <span className="mb-1 block font-hand text-hand decoration-2 underline-offset-4 group-hover:underline">Вікторія Островська</span>
           <span className="block text-small text-ink-muted">UX/UI і AI-продуктовий дизайн</span>
           <span className="sr-only"> — {pathname === "/" ? "на початок сторінки" : "на головну"}</span>
         </NavigationLink>
