@@ -80,14 +80,7 @@
 
 ## Ширини
 
-| Макет | Префікс Tailwind |
-| --- | --- |
-| 375 | без префікса |
-| 768 | `md:` |
-| 1024 | `lg:` |
-| 1440 | `xl:` (у Tailwind вмикається з 1280 px, не перевизначаємо) |
-
-`sm:` і `2xl:` не використовуємо.
+375 — без префікса, 768 — `md:`, 1024 — `lg:`, 1440 — `xl:` (у Tailwind вмикається з 1280 px, не перевизначаємо). `sm:` і `2xl:` не використовуємо.
 
 ## Компоненти
 
@@ -123,30 +116,17 @@
 
 ## Рух
 
-Таблиця анімацій — [docs/homepage.md](docs/homepage.md), «Анімації»; макет — фрейм Figma «Анімації · специфікація» (`439:149699`).
+Повні правила, «Пекмен», приземлення, кнопки, меню, переворот поляроїда — [docs/motion.md](docs/motion.md); таблиця анімацій — [docs/homepage.md](docs/homepage.md), «Анімації»; макет — Figma «Анімації · специфікація» (`439:149699`).
 
 - **Анімуємо лише `transform` і `opacity`** — не `width`, `height`, `box-shadow` чи кольори. Тінь проявляємо через `opacity` псевдоелемента.
-- **Увесь рух — усередині `@media (prefers-reduced-motion: no-preference)`.** Без нього — миттєво, без очікування.
-- **Рух лише у відповідь на дію** (виняток — приземлення лисички): без автозапуску, циклів, появи секцій під час прокрутки, анімації заголовків і фокус-обвідки, без підйому карток.
-- **Тривалості й easing — лише токени** (`@theme` у `globals.css`):
-  - `--duration-instant` 100, `--duration-fast` 150, `--duration-base` 200, `--duration-closing` 240, `--duration-slow` 280, `--duration-slower` 360, `--duration-pekmen` 1500, `--duration-pekmen-wide` 2000 мс;
-  - `--ease-out` (поява), `--ease-in` (зникнення), `--ease-linear`, `--ease-pixel` (`steps(2)`).
-- **Утиліти:** `ease-out`, `ease-in`, `ease-linear`, `ease-pixel` є; для `--duration-*` Tailwind їх не робить. Тому переходи пишемо в CSS поруч із компонентом (`MobileMenu.css`, `Navigation.css`) через `var(--duration-…)`, з унікальним класом (`mobile-menu`, `site-header`). Не `.module.css`: правило `*.css` у `next.config.ts` робить із модулів звичайні стилі, і `styles.назва` — `undefined`.
-- **«Пекмен»** (зміна теми, `pekmen-run.ts` + `Pekmen.tsx` + `Pekmen.css`, історії «Шапка · Пекмен»): шар у `<header>`, `aria-hidden`, `inert`, `pointer-events: none`; до 1023 px `--duration-pekmen`, від 1024 px `--duration-pekmen-wide`; `aria-pressed` і збереження теми — одразу після кліку, `data-theme` на `<html>` — у 1000 (1330) мс через `startViewTransition`; повторний клік і зміна ширини вікна — одразу кінець; останній клік перемагає (`latestClick` у `useTheme.ts`): тема на сторінці, `aria-pressed` і збережена завжди збігаються; відкрите меню і `reduce` — без «Пекмена», лише фейд кольорів `--duration-fast` (150 мс, `opacity`, View Transitions, мітка `data-theme-fade` на `<html>`, `fadeTheme` у `useTheme.ts`).
-  - **Колір «пуфу»** живе в `assets/fox-puff.svg` (`#e8742a`, `decor/orange` з макета) як колір маскота, як і кольори `fox-pixel.svg`: токен для «пуфу» не потрібен (`decor-star-2` має те саме значення, але він лише для зірочок). Пікселі лежать зліва й вище кнопки теми — не на ній і не в її фокус-обвідці (4 px навколо).
-  - **Пересилання кліків — лише поки йде «Пекмен»** (`forwardClick` у `pekmen-run.ts`, слухач вішається на старті й знімається в кінці). Чому: під час кросфейду (1000–1500 мс) `startViewTransition` віддає клік групі шапки, тож `click` приходить на `<header>` чи `<html>`, а не на кнопку, і кнопка теми (та бургер) були б мертві саме тоді, коли повторний клік має доводити «Пекмена» до кінця. `pointer-events: none` на псевдоелементах переходу це не лікує. Пересилаємо лише клік, чия ціль — `<header>`/`<html>`, кнопці чи посиланню в шапці під курсором; звичайні кліки поза «Пекменом» не чіпаємо.
-- **Приземлення:** лисичка падає в плиту, коли людина зайшла на сайт ззовні; сховища браузера не використовуємо (рішення 08.12), заставки перед сайтом немає. Скрипт у `<head>` (`app/fox-landing.ts`) ставить `data-fox-landing` на `<html>`, лише якщо рух дозволено, тип навігації (`performance.getEntriesByType('navigation')[0].type`) — `navigate`, а `document.referrer` порожній або з іншого сайту; оновлення, «назад» і переходи всередині сайту — без руху; рух — `Landing.css`, кінець — `landing-run.ts` (`finishLanding`: клік, меню, зміна ширини вікна); історії «Шапка · Приземлення».
-- **Кнопки й стрілки** (`Button.css`, `Arrow.css`): натискання (`:active`) — `scale` 1 → 0.98, `--duration-instant`, `--ease-out`; стрілка в кнопці чи посиланні (клас `arrow-nudge` на самій стрілці: «Грати →», «↗» у SocialLinks, «Мої кейси на Behance ↗») — `translateX` 0 → 2 px при наведенні (лише `@media (hover: hover)`) і `:focus-visible`, `--duration-fast`, `--ease-out`. Усе — в `no-preference`. Нову стрілку в кнопці чи посиланні роби так само: імпортуй `@/components/Button/Arrow.css` і додай `arrow-nudge` (для текстової стрілки — на `<span aria-hidden>`: `display` ставить сам клас).
-- **Меню** (`MobileMenu.css`): до `md` відкриття `--duration-slow` (280), закриття `--duration-base` (200); шухляда md–lg і затемнення — відкриття `--duration-slower` (360), закриття `--duration-closing` (240); easing `--ease-out` / `--ease-in`.
-- **Закриття `<dialog>`:** `data-closing` → `transitionend` (або запасний таймаут = тривалість з обчисленого стилю + 50 мс, тож іде за токенами) → `close()`; переходу немає — `close()` одразу.
-- **Зміна кольору — не рух за WCAG** (Button, FormField, WorkCard: hover, межа, фон): працює й без `no-preference`, але тривалість `--duration-fast`, easing `--ease-out`, не числа. У Button — `Button.css`; у FormField і WorkCard — утиліта `transition-fade` (`globals.css`). Не `transition-colors` і не `motion-reduce:transition-none` для кольору.
-- **Переворот поляроїда — виняток:** власний токен `--duration-flip` 500 мс (утиліта `flip-duration`, easing лишається `ease-in-out`). Це рух (`transform`), тож лише `motion-safe:`; з reduce боки просто міняються, як і було.
+- **Увесь рух — усередині `@media (prefers-reduced-motion: no-preference)`.** Без нього — миттєво. Рух лише у відповідь на дію (виняток — приземлення лисички): без автозапуску, циклів, появи секцій під час прокрутки, підйому карток.
+- **Тривалості й easing — лише токени** `--duration-*` і `--ease-*` з `@theme` у `globals.css`; переходи пишемо в CSS поруч із компонентом через `var(--duration-…)`, не `.module.css` (див. docs/motion.md).
+- **Зміна кольору** (hover, межа, фон) — не рух за WCAG: `--duration-fast`, `--ease-out`, утиліта `transition-fade`, не `transition-colors`.
 
 ## Прокрутка до якорів
 
 - Плавна прокрутка — лише в `globals.css`: `@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }`. JS-прокрутки немає.
-- `scroll-padding-top` на `<html>` (і на `dialog` меню) = висота шапки, 76 / 80 (`@layer base` у `globals.css`): заголовок секції за якорем не ховається під нею, а Next після переходу за `Link` прокручує нову сторінку до верху. Змінюєш висоту шапки — міняй і це. `scroll-mt-*` на секціях не додавай: відступи складуться.
-- Той самий відступ діє й на елементи у фокусі: фокус не ховається під шапкою (WCAG 2.4.11).
+- `scroll-padding-top` на `<html>` (і на `dialog` меню) = висота шапки, 76 / 80 (`@layer base` у `globals.css`): заголовок секції за якорем не ховається під нею, а Next після переходу за `Link` прокручує нову сторінку до верху. Змінюєш висоту шапки — міняй і це. `scroll-mt-*` на секціях не додавай: відступи складуться. Той самий відступ діє й на елементи у фокусі (WCAG 2.4.11).
 
 ## Правила
 
