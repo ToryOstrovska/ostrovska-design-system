@@ -4,6 +4,7 @@ import iconBehance from "@/assets/icon-behance.svg";
 import iconLinkedIn from "@/assets/icon-linkedin.svg";
 import iconMail from "@/assets/icon-mail.svg";
 import iconTelegram from "@/assets/icon-telegram.svg";
+import iconWhatsapp from "@/assets/icon-whatsapp.svg";
 import "@/components/Button/Arrow.css";
 import { Icon, NewTabHint } from "@/components/SocialLinks/SocialLinks";
 import { CopyEmailButton } from "./CopyEmailButton";
@@ -21,6 +22,7 @@ const channels: { label: string; text: string; href: string; icon: { src: string
   },
   { label: "Пошта", text: EMAIL, href: `mailto:${EMAIL}`, icon: iconMail, textId: ADDRESS_ID },
   { label: "Telegram", text: "@Viktoriia_Ostrovska", href: "https://t.me/Viktoriia_Ostrovska", icon: iconTelegram },
+  { label: "WhatsApp", text: "@viktoriiaostrovska", href: "https://wa.me/viktoriiaostrovska", icon: iconWhatsapp },
   {
     label: "Behance",
     text: "Кейси у форматі презентацій",
@@ -33,7 +35,7 @@ const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-
 
 /**
  * Канали звʼязку на /contact: панель «Відкрита до роботи», картки-посилання й кнопка «Скопіювати пошту».
- * 375 — картки одним списком з лініями; 768 — сітка 2×2 однакової висоти; з 1024 — ліва колонка 304 (форма поруч вміщує кнопку в один рядок), з 1440 — 480, картки в стовпчик.
+ * 375 — картки одним списком з лініями; 768 — сітка в 2 колонки однакової висоти, остання картка на всю ширину; з 1024 — ліва колонка 304 (форма поруч вміщує кнопку в один рядок), з 1440 — 480, картки в стовпчик.
  */
 export function ContactChannels() {
   return (
@@ -71,7 +73,8 @@ export function ContactChannels() {
         {channels.map(({ label, text, href, icon, textId }) => {
           const external = !href.startsWith("mailto:");
           return (
-            <li key={label}>
+            // 5 карток: на 768 в сітці 2 колонки остання (Behance) на всю ширину; з 1024 — стовпчик.
+            <li key={label} className="md:last:col-span-2 lg:last:col-span-1">
               <a
                 href={href}
                 {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
