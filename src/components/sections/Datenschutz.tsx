@@ -49,7 +49,7 @@ export function DatenschutzUk() {
       <LegalPart id="datenschutz-uk-email" headingLevel={2} title="5. Пошта й посилання">
         <p>
           Якщо ви пишете мені на пошту, я обробляю ваші дані так само (ст.&nbsp;6 (1) (b) або (f) DSGVO). Мою скриньку
-          обслуговує Google (Gmail). LinkedIn, Behance, Telegram і WhatsApp на сайті — звичайні посилання, їхній вміст не
+          обслуговує Google (Gmail). LinkedIn, Behance і Telegram на сайті — звичайні посилання, їхній вміст не
           вбудовано. Правила цих сервісів діють лише після того, як ви на них перейдете.
         </p>
       </LegalPart>
@@ -134,7 +134,7 @@ export function DatenschutzDe() {
       <LegalPart id="datenschutz-de-email" headingLevel={3} title="5. E-Mail und Links">
         <p>
           Schreiben Sie mir per E-Mail, verarbeite ich Ihre Angaben ebenso (Art.&nbsp;6 Abs. 1 lit. b bzw. f DSGVO). Mein
-          Postfach wird von Google (Gmail) betrieben. LinkedIn, Behance, Telegram und WhatsApp sind einfache Links; Inhalte
+          Postfach wird von Google (Gmail) betrieben. LinkedIn, Behance und Telegram sind einfache Links; Inhalte
           dieser Dienste sind nicht eingebettet. Deren Datenschutzbestimmungen gelten erst, wenn Sie einen Link
           anklicken.
         </p>

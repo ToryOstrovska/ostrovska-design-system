@@ -13,7 +13,8 @@ const EMAIL = "viktoriiaostrovskade@gmail.com";
 const ADDRESS_ID = "contact-email-address";
 
 /** Тексти й адреси — з docs/contact.md, розділ contact-channels. */
-const channels: { label: string; text: string; href: string; icon: { src: string }; textId?: string }[] = [
+/** `enabled: false` — картку сховано. WhatsApp вимкнено до активації імені користувача. */
+const allChannels: { label: string; text: string; href: string; icon: { src: string }; textId?: string; enabled?: boolean }[] = [
   {
     label: "LinkedIn",
     text: "in/viktoriia-ostrovska-designer",
@@ -22,7 +23,7 @@ const channels: { label: string; text: string; href: string; icon: { src: string
   },
   { label: "Пошта", text: EMAIL, href: `mailto:${EMAIL}`, icon: iconMail, textId: ADDRESS_ID },
   { label: "Telegram", text: "@Viktoriia_Ostrovska", href: "https://t.me/Viktoriia_Ostrovska", icon: iconTelegram },
-  { label: "WhatsApp", text: "@viktoriiaostrovska", href: "https://wa.me/viktoriiaostrovska", icon: iconWhatsapp },
+  { label: "WhatsApp", text: "@viktoriiaostrovska", href: "https://wa.me/viktoriiaostrovska", icon: iconWhatsapp, enabled: false },
   {
     label: "Behance",
     text: "Кейси у форматі презентацій",
@@ -31,11 +32,13 @@ const channels: { label: string; text: string; href: string; icon: { src: string
   },
 ];
 
+const channels = allChannels.filter((c) => c.enabled !== false);
+
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 /**
  * Канали звʼязку на /contact: панель «Відкрита до роботи», картки-посилання й кнопка «Скопіювати пошту».
- * 375 — картки одним списком з лініями; 768 — сітка в 2 колонки однакової висоти, остання картка на всю ширину; з 1024 — ліва колонка 304 (форма поруч вміщує кнопку в один рядок), з 1440 — 480, картки в стовпчик.
+ * 375 — картки одним списком з лініями; 768 — сітка в 2 колонки однакової висоти, 4 картки 2×2 (непарна остання — на всю ширину); з 1024 — ліва колонка 304 (форма поруч вміщує кнопку в один рядок), з 1440 — 480, картки в стовпчик.
  */
 export function ContactChannels() {
   return (
@@ -73,8 +76,8 @@ export function ContactChannels() {
         {channels.map(({ label, text, href, icon, textId }) => {
           const external = !href.startsWith("mailto:");
           return (
-            // 5 карток: на 768 в сітці 2 колонки остання (Behance) на всю ширину; з 1024 — стовпчик.
-            <li key={label} className="md:last:col-span-2 lg:last:col-span-1">
+            // Якщо карток непарна кількість, на 768 остання на всю ширину; з 1024 — стовпчик.
+            <li key={label} className="md:last:odd:col-span-2 lg:last:odd:col-span-1">
               <a
                 href={href}
                 {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
