@@ -7,8 +7,33 @@ export const workImages = {
   publicPath: "/images/work/",
 };
 
-const image = (label: string, description: string) =>
-  fields.image({ label, description, validation: { isRequired: true }, ...workImages });
+/** Відбиток вмісту файлу (FNV-1a), 8 знаків. */
+const contentHash = (data: Uint8Array) => {
+  let hash = 0x811c9dc5;
+  for (const byte of data) hash = Math.imul(hash ^ byte, 0x01000193);
+  return (hash >>> 0).toString(16).padStart(8, "0");
+};
+
+/**
+ * Картинку всередині тексту Keystatic зберігає під назвою завантаженого файлу, тож два різні
+ * `screen.png` в одному кейсі затирали б один одного. Додаємо до назви відбиток вмісту:
+ * `screen-1a2b3c4d.png`. Повторне збереження назву не змінює.
+ */
+const image = (label: string, description: string) => {
+  const field = fields.image({
+    label,
+    description,
+    validation: { isRequired: true },
+    ...workImages,
+  });
+  const serialize: typeof field.serialize = (value, args) => {
+    if (!value) return field.serialize(value, args);
+    const name = value.filename.replace(/\.[^.]*$/, "").replace(/-[0-9a-f]{8}$/, "");
+    const filename = `${name}-${contentHash(value.data)}.${value.extension}`;
+    return field.serialize({ ...value, filename }, args);
+  };
+  return { ...field, serialize };
+};
 
 const alt = (label = "Опис картинки (alt)") =>
   fields.text({

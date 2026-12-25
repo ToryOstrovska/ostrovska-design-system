@@ -136,7 +136,9 @@ export default config({
         content: fields.markdoc({
           label: "Текст кейсу",
           description: "Заголовки, абзаци, списки, картинки та вставні блоки.",
-          options: { image: workImages },
+          // Стандартну картинку редактора вимкнено: вона затирає файли з однаковою назвою
+          // й не вимагає alt. Картинки — лише блоками «Картинка» й «Повзунок».
+          options: { image: false },
           components: workComponents,
         }),
       },
