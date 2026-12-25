@@ -32,7 +32,7 @@ export function CaseRows({ items, lines = true }: { items: Row[]; lines?: boolea
           }`}
         >
           <dt className="text-body font-semibold text-balance md:w-55 md:shrink-0">{typeset(label)}</dt>
-          <dd className="min-w-0 flex-1 text-body whitespace-pre-line text-ink-muted md:text-lead">{typeset(text)}</dd>
+          <dd className="min-w-0 flex-1 text-body whitespace-pre-line text-ink-muted md:text-lead">{typeset(text, { wide: true })}</dd>
         </div>
       ))}
     </dl>
@@ -57,7 +57,7 @@ export function CaseCards({ items, bigNumbers, tint }: CaseCardsProps) {
               {title}
             </p>
           )}
-          {text && <p className="text-body whitespace-pre-line">{typeset(text)}</p>}
+          {text && <p className="text-body text-balance whitespace-pre-line">{typeset(text)}</p>}
         </li>
       ))}
     </ul>
@@ -129,7 +129,7 @@ function CaseFigure({ tint, caption, children }: { tint: string; caption?: strin
   return (
     <figure className="flex flex-col gap-3">
       <div className={`rounded-field border border-line p-3 md:p-8 ${tint}`}>{children}</div>
-      {caption && <figcaption className="text-small text-ink-muted">{typeset(caption)}</figcaption>}
+      {caption && <figcaption className="text-small text-ink-muted">{typeset(caption, { wide: true })}</figcaption>}
     </figure>
   );
 }
@@ -271,7 +271,7 @@ export function CaseSteps({ pathName, items, caption, tint }: CaseStepsProps) {
                   {typeset(step)}
                   {main && <span className="sr-only"> (головний крок)</span>}
                 </p>
-                {text && <p className="text-small whitespace-pre-line text-ink-muted">{typeset(text)}</p>}
+                {text && <p className="text-small text-balance whitespace-pre-line text-ink-muted">{typeset(text)}</p>}
               </div>
             </li>
           ))}

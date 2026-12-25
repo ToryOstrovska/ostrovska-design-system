@@ -46,7 +46,7 @@ const components = {
   Steps: CaseSteps,
   Contrast: CaseContrast,
   Accordion: ({ title, open, children }: { title: string; open?: boolean; children: React.ReactNode }) => (
-    <Accordion title={typeset(title)} defaultOpen={open} headingLevel={3}>
+    <Accordion title={typeset(title, { wide: true })} defaultOpen={open} headingLevel={3}>
       <div className="flex flex-col gap-4">{children}</div>
     </Accordion>
   ),
@@ -80,7 +80,7 @@ interface BeforeAfterAttributes {
 /** Вигляд тексту кейсу. Ключі `tags` — ті самі, що у `workComponents` (keystatic.components.ts). */
 const config: Config = {
   nodes: {
-    text: { attributes: { content: {} }, transform: (node) => typeset(node.attributes.content) },
+    text: { attributes: { content: {} }, transform: (node) => typeset(node.attributes.content, { wide: true }) },
     paragraph: { transform: (node, config) => tag("p", { className: text(config) }, node, config) },
     heading: {
       attributes: { level: {} },

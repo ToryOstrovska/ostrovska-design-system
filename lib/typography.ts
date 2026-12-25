@@ -4,20 +4,23 @@ const shortWords =
 
 const afterShortWord = new RegExp(`(?<![\\p{L}\\p{N}’ʼ'-])(${shortWords}) (?=\\S)`, "giu");
 
-/** Останні два слова довгого тексту: разом до 18 знаків (вужчі за найвужчу картку), перед ними ще хоча б слово. */
-const lastTwoWords = /^([\s\S]*\S\s)(\S+) (\S+)$/u;
-const keepTogether = 18;
+/** Кінець тексту: дві останні групи слів між звичайними пробілами, перед ними ще хоча б слово. */
+const lastTwoGroups = /^([\s\S]*\S[ \n])([^\s\u00a0][^ \n]*) ([^\s\u00a0]+)$/u;
+
+/** Скільки знаків разом можна тримати в останньому рядку. */
+const inNarrow = 18;
+const inWide = 30;
 
 /**
  * Українська типографіка для текстів із Keystatic: нерозривний пробіл після коротких слів
  * і перед тире, а також між двома останніми словами, щоб в останньому рядку не лишалося одне.
- * Довгі рядки браузер однаково переносить між рештою слів.
+ * `wide` — для тексту на всю колонку: там склеюємо й довші слова. У вузьких картках вони вилізли б за край.
  */
-export function typeset(text: string) {
+export function typeset(text: string, { wide = false } = {}) {
   return text
-    .replace(lastTwoWords, (all, start: string, first: string, last: string) =>
-      first.length + last.length < keepTogether ? `${start}${first}\u00a0${last}` : all,
-    )
     .replace(afterShortWord, "$1\u00a0")
-    .replace(/ (?=[—–] )/g, "\u00a0");
+    .replace(/ (?=[—–] )/g, "\u00a0")
+    .replace(lastTwoGroups, (all, start: string, first: string, last: string) =>
+      first.length + last.length < (wide ? inWide : inNarrow) ? `${start}${first}\u00a0${last}` : all,
+    );
 }

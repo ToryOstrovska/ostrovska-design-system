@@ -66,7 +66,7 @@ async function Case({ slug }: { slug: string }) {
   const ending = (
     <>
       <CaseLinks prototypeUrl={work.prototypeUrl} behanceUrl={work.behanceUrl} />
-      {work.disclaimer && <p className="text-small text-ink-muted">{typeset(work.disclaimer)}</p>}
+      {work.disclaimer && <p className="text-small text-ink-muted">{typeset(work.disclaimer, { wide: true })}</p>}
     </>
   );
   const facts = [
@@ -75,7 +75,9 @@ async function Case({ slug }: { slug: string }) {
     { label: "Платформа", value: platformLabel(work.platform) },
     { label: "Період", value: work.duration },
     { label: "Статус", value: statusLabel(work.status) },
-  ].filter(({ value }) => value);
+  ]
+    .filter(({ value }) => value)
+    .map(({ label, value }) => ({ label, value: typeset(value) }));
 
   return (
     // Поле довкола аркуша: 8 на телефоні, 32 на планшеті, 72 з lg.
