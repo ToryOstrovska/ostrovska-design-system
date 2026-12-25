@@ -1,0 +1,42 @@
+import { Meta, Canvas, Controls, Source } from "@storybook/addon-docs/blocks";
+import * as LinkCardStories from "./LinkCard.stories";
+
+<Meta of={LinkCardStories} />
+
+# Кнопка-картка (LinkCard)
+
+Велике посилання на інший сайт: назва, пояснення і стрілка ↗. Стоїть у кінці кейсу: «Відкрити прототип» і «Повний кейс».
+
+## Параметри
+
+- `title` — що відкриється.
+- `note` — де це і що там: «Figma · можна поклацати».
+- `href` — адреса. Відкривається в новій вкладці, скрінрідер про це каже.
+- `variant` — `primary` (заливка `action`) або `secondary` (`surface` з межею `ink`).
+
+## Стани
+
+- **hover** — тло `action` 85 % або `ink` 5 %, стрілка зсувається на 2 px (лише без `prefers-reduced-motion`).
+- **focus** — контур `accent` 2 px з відступом 2 px.
+
+Стану disabled немає: якщо посилання порожнє, картку не показуємо.
+
+## Коли використовувати
+
+Для одного-двох головних переходів на інший сайт. Для дії чи переходу всередині сайту бери `Button`.
+
+## Як брати в код
+
+<Source
+  language="tsx"
+  dark
+  code={`import { LinkCard } from "@/components/LinkCard/LinkCard";
+
+<LinkCard title="Повний кейс" note="Behance · усі екрани" href="https://www.behance.net/…" variant="secondary" />`}
+/>
+
+## Спробувати
+
+<Canvas of={LinkCardStories.Playground} />
+
+<Controls of={LinkCardStories.Playground} />

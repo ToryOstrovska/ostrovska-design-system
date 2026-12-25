@@ -132,7 +132,16 @@ export function CaseContent({ nodes, tint }: { nodes: Node[]; tint: string }) {
 }
 
 /** Розділ кейсу: рукописна назва зліва, головна думка справа, далі — текст і вставні блоки. */
-export function CaseSection({ section, tint }: { section: WorkSection; tint: string }) {
+export function CaseSection({
+  section,
+  tint,
+  children,
+}: {
+  section: WorkSection;
+  tint: string;
+  /** Після тексту: кнопки-картки в останньому розділі. */
+  children?: React.ReactNode;
+}) {
   const titleId = `${section.id}-title`;
 
   return (
@@ -147,6 +156,7 @@ export function CaseSection({ section, tint }: { section: WorkSection; tint: str
         )}
       </div>
       <CaseContent nodes={section.nodes} tint={tint} />
+      {children}
     </section>
   );
 }

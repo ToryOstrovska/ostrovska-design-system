@@ -4,11 +4,13 @@ import { cacheLife } from "next/cache";
 import { notFound } from "next/navigation";
 import { SketchbookSheet } from "@/components/SketchbookSheet/SketchbookSheet";
 import { typeset } from "@/lib/typography";
-import { getPublishedWork, getWork, platformLabel, statusLabel, tintClass, typeLabel, workCover } from "@/lib/work";
+import { getNextWork, getPublishedWork, getWork, platformLabel, statusLabel, tintClass, typeLabel, workCover } from "@/lib/work";
 import { splitSections } from "@/lib/work-sections";
 import { CaseContent, CaseSection } from "@/src/components/sections/CaseBody";
 import { CaseHeader } from "@/src/components/sections/CaseHeader";
+import { CaseLinks } from "@/src/components/sections/CaseLinks";
 import { CaseToc } from "@/src/components/sections/CaseToc";
+import { NextCase } from "@/src/components/sections/NextCase";
 import { pageContainer } from "@/src/components/sections/layout";
 
 /** Сторінки готові зі збірки, а зайві адреси відсікає next.config.ts (`rewrites`): заглушка на час завантаження не потрібна. */
@@ -55,11 +57,13 @@ async function Case({ slug }: { slug: string }) {
 
   const work = await getWork(slug);
   if (!work) return null;
+  const next = await getNextWork(slug);
 
   const { intro, sections } = splitSections(
     // Keystatic тримає власну копію @markdoc/markdoc: вузли ті самі, різняться лише типи версій.
     work.content.node as unknown as Node,
   );
+  const links = <CaseLinks prototypeUrl={work.prototypeUrl} behanceUrl={work.behanceUrl} />;
   const facts = [
     { label: "Роль", value: work.role },
     { label: "Команда", value: work.team },
@@ -94,11 +98,24 @@ async function Case({ slug }: { slug: string }) {
                   <CaseContent nodes={intro} tint={tintClass[work.tint]} />
                 </div>
               )}
-              {sections.map((section) => (
-                <CaseSection key={section.id} section={section} tint={tintClass[work.tint]} />
+              {sections.map((section, index) => (
+                <CaseSection key={section.id} section={section} tint={tintClass[work.tint]}>
+                  {index === sections.length - 1 && links}
+                </CaseSection>
               ))}
+              {sections.length === 0 && links}
             </div>
           </div>
+
+          {next && (
+            <NextCase
+              title={typeset(next.entry.title)}
+              summary={typeset(next.entry.summary)}
+              href={`/work/${next.slug}`}
+              cover={workCover(next.entry)}
+              tint={tintClass[next.entry.tint]}
+            />
+          )}
         </SketchbookSheet>
       </div>
     </main>

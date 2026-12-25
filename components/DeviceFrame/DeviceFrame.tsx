@@ -44,15 +44,17 @@ export interface DeviceMockupProps {
   phone?: DeviceScreen;
   sizes: { desktop: string; phone: string };
   preload?: boolean;
+  /** Для картки, яка обрізає мокап знизу («Наступний кейс»): телефон стоїть вище. */
+  cropped?: boolean;
 }
 
 /** Обкладинка кейсу: монітор, а поверх його правого нижнього кута — телефон. */
-export function DeviceMockup({ desktop, phone, sizes, preload }: DeviceMockupProps) {
+export function DeviceMockup({ desktop, phone, sizes, preload, cropped }: DeviceMockupProps) {
   const monitor = <DeviceFrame device="monitor" {...desktop} sizes={sizes.desktop} preload={preload} />;
   if (!phone) return monitor;
 
   return (
-    <div className="device-mockup">
+    <div className={`device-mockup ${cropped ? "device-mockup-cropped" : ""}`.trim()}>
       <div className="device-mockup-monitor">{monitor}</div>
       <div className="device-mockup-phone">
         <DeviceFrame device="phone" {...phone} sizes={sizes.phone} preload={preload} />

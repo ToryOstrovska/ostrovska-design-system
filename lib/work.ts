@@ -23,6 +23,18 @@ export async function getWork(slug: string) {
 
 export type Work = NonNullable<Awaited<ReturnType<typeof getWork>>>;
 
+/**
+ * Наступний опублікований кейс того самого напряму за полем «Порядок»; після останнього — перший.
+ * `null`, якщо кейс у напрямі один.
+ */
+export async function getNextWork(slug: string) {
+  const all = await getPublishedWork();
+  const current = all.find((work) => work.slug === slug);
+  if (!current) return null;
+  const siblings = all.filter(({ entry }) => entry.direction === current.entry.direction);
+  return siblings.length > 1 ? siblings[(siblings.indexOf(current) + 1) % siblings.length] : null;
+}
+
 /** Екрани обкладинки: компʼютер обовʼязковий, телефон — якщо доданий. */
 export const workCover = (work: Pick<Work, "coverDesktop" | "coverDesktopAlt" | "coverPhone" | "coverPhoneAlt">) => ({
   desktop: { src: work.coverDesktop, alt: work.coverDesktopAlt },

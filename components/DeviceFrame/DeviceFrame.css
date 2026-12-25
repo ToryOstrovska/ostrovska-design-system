@@ -108,3 +108,24 @@
     margin-top: 15%;
   }
 }
+
+/* «Наступний кейс»: низ мокапа обрізає картка, тож телефон вищий і більший (Figma 528:164336, 525:165059). */
+.device-mockup-cropped .device-mockup-monitor {
+  width: 93.75%;
+}
+
+.device-mockup-cropped .device-mockup-phone {
+  width: 36%;
+  margin-top: 12.5%;
+}
+
+@media (width >= 48rem) {
+  .device-mockup-cropped .device-mockup-monitor {
+    width: 88.4%;
+  }
+
+  .device-mockup-cropped .device-mockup-phone {
+    width: 23.8%;
+    margin-top: 8.2%;
+  }
+}
