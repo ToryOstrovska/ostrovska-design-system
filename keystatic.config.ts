@@ -1,10 +1,5 @@
 import { collection, config, fields } from "@keystatic/core";
-
-/** Картинки кейсу лежать у public/images/work/<slug>/, у тексті — адреса від кореня сайту. */
-const workImages = {
-  directory: "public/images/work",
-  publicPath: "/images/work/",
-};
+import { workComponents, workImages } from "./keystatic.components";
 
 export default config({
   storage: { kind: "local" },
@@ -142,6 +137,7 @@ export default config({
           label: "Текст кейсу",
           description: "Заголовки, абзаци, списки, картинки та вставні блоки.",
           options: { image: workImages },
+          components: workComponents,
         }),
       },
     }),
