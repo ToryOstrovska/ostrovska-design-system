@@ -59,6 +59,10 @@ export default config({
           multiline: true,
           validation: { isRequired: true },
         }),
+        cardNote: fields.text({
+          label: "Примітка на картці",
+          description: "Необовʼязково. Короткий рядок від руки на розвороті /work, без стрілки: її додає сайт.",
+        }),
         direction: fields.select({
           label: "Напрям",
           description: "Кейси з автоматизації матимуть окрему сторінку.",

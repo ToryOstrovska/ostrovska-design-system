@@ -8,6 +8,7 @@ const spread = (title: string, slug: string, tint: string): WorkSpread => ({
   href: `/work/${slug}`,
   summary: "Одне-два речення про те, що це за проєкт і для кого.",
   tags: ["Лендинг", "UX-дослідження", "UX/UI"],
+  note: "коротка примітка від руки",
   meta: "UX/UI-дизайнерка · 2026",
   cover: {
     desktop: { src: cover.src, alt: "Приклад екрана компʼютера" },
@@ -24,7 +25,7 @@ const meta = {
   args: {
     spreads: [
       spread("Перший кейс", "one", "bg-tint-blue"),
-      spread("Другий кейс", "two", "bg-tint-green"),
+      { ...spread("Другий кейс · без примітки", "two", "bg-tint-green"), note: undefined },
       spread("Третій кейс", "three", "bg-tint-cream"),
     ],
   },

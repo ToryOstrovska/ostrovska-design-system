@@ -17,6 +17,8 @@ export interface WorkSpread {
   href: string;
   summary: string;
   tags: string[];
+  /** Рядок від руки під описом: «фонд обрав мою концепцію з 17». */
+  note?: string;
   /** «UX/UI-дизайнерка · 2026». */
   meta: string;
   /** Та сама обкладинка, що в шапці кейсу. */
@@ -43,7 +45,7 @@ function PhotoCorners() {
 
 /** Розворот: до `md` — картка з кільцями вгорі, з `md` — дві сторінки з корінцем. Посилання одне, на назві; `::after` — на весь розворот. */
 function Spread({ spread, index }: { spread: WorkSpread; index: number }) {
-  const { title, href, summary, tags, meta, cover, tint } = spread;
+  const { title, href, summary, tags, note, meta, cover, tint } = spread;
 
   return (
     <article className="group relative flex h-full flex-col rounded-field border border-line bg-surface md:grid md:grid-cols-2">
@@ -102,6 +104,12 @@ function Spread({ spread, index }: { spread: WorkSpread; index: number }) {
           </ul>
         )}
         <p className="text-body text-pretty text-ink-muted">{summary}</p>
+        {note && (
+          <p className="font-hand text-hand text-balance text-accent">
+            <span aria-hidden="true">↳ </span>
+            {note}
+          </p>
+        )}
         <p className="mt-auto pt-2 text-small font-medium">{meta}</p>
         {/* Підказка для ока: скрінрідер уже чує посилання з назвою. */}
         <p aria-hidden="true" className="flex items-center gap-2 text-button text-accent">

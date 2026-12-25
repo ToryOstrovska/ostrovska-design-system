@@ -26,6 +26,7 @@ async function getSpreads(): Promise<WorkSpread[]> {
     href: `/work/${slug}`,
     summary: typeset(entry.summary),
     tags: entry.tags.map((tag) => tagNames[tag ?? ""]).filter(Boolean),
+    note: typeset(entry.cardNote),
     meta: [entry.role, entry.year].filter(Boolean).join(" · "),
     cover: workCover(entry),
     tint: tintClass[entry.tint],
