@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import NotFound from "@/app/not-found";
-import Play from "@/app/play/page";
+import Play from "@/app/(site)/play/page";
 import { StatusPage } from "@/src/components/sections/StatusPage";
 import { at, viewports } from "./viewports";
 

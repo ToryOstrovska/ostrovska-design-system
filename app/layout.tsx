@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { Navigation } from "@/components/Navigation/Navigation";
-import { Footer } from "@/src/components/sections/Footer";
 import { fontVariables } from "./fonts";
 import { foxLandingScript } from "./fox-landing";
 import { themeScript } from "./theme";
@@ -15,7 +13,8 @@ export const metadata: Metadata = {
 };
 
 /**
- * Спільне для всіх сторінок (docs/layout.md): шапка й футер. Тло сторінки — однотонний `canvas` (body);
+ * Кореневий layout: html, шрифти, тема. Шапка й футер (docs/layout.md) — у SiteShell (app/(site)/layout.tsx),
+ * щоб їх не було на /keystatic. Тло сторінки — однотонний `canvas` (body);
  * крапки дають самі зони з малим текстом (`tone="dots"` / `"dots-end"` у Section, StatusPage) і верх футера.
  * Сторінка дає лише `<main className="flex-1">`: на високому екрані футер притиснутий до низу.
  * Що залежить від адреси (якорі шапки, бульбашка гри), Navigation і Footer визначають самі через usePathname.
@@ -32,13 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body>
         <ThemeRestore />
-        <div className="flex min-h-dvh flex-col">
-          <Navigation />
-          <div className="flex flex-1 flex-col">
-            {children}
-            <Footer />
-          </div>
-        </div>
+        {children}
       </body>
     </html>
   );
