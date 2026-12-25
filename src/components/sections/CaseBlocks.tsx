@@ -53,7 +53,8 @@ export function CaseCards({ items, bigNumbers, tint }: CaseCardsProps) {
         <li key={index} className={`flex flex-col gap-2 rounded-field p-4 text-ink md:p-6 ${tint}`}>
           {title && (
             <p className={`text-balance ${bigNumbers ? "font-display text-heading" : "text-lead font-semibold"}`}>
-              {typeset(title)}
+              {/* Без нерозривних пробілів: у вузькій картці «Чи це про мене?» склеїлося б в один рядок. */}
+              {title}
             </p>
           )}
           {text && <p className="text-body whitespace-pre-line">{typeset(text)}</p>}
