@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ComponentProps } from "react";
 
-export type NavigationItemId = "services" | "about" | "process" | "contact";
+export type NavigationItemId = "work" | "services" | "about" | "process" | "contact";
 
 export interface NavigationItem {
   id: NavigationItemId;
@@ -13,6 +13,7 @@ export interface NavigationItem {
 
 /** Пункти меню: секції головної (`/#…`) і окремі сторінки. «Як я працюю» — лише в мобільному меню. */
 export const navigationItems: NavigationItem[] = [
+  { id: "work", label: "Роботи", href: "/work" },
   { id: "services", label: "Послуги", href: "/#services" },
   { id: "about", label: "Про мене", href: "/about" },
   { id: "process", label: "Як я працюю", href: "/#process", mobileOnly: true },

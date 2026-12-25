@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { DeviceMockup, type DeviceScreen } from "@/components/DeviceFrame/DeviceFrame";
 
 export interface CaseHeaderProps {
@@ -19,8 +20,14 @@ export function CaseHeader({ title, kicker, summary, facts, cover, tint }: CaseH
     <header className="flex flex-col gap-6 md:gap-8">
       <nav aria-label="Хлібні крихти">
         <ol className="flex flex-wrap gap-2 text-small text-ink-muted">
-          {/* Текст, а не посилання: сторінки /work (список кейсів) ще немає. */}
-          <li>Роботи</li>
+          <li>
+            <Link
+              href="/work"
+              className="inline-block min-h-6 underline decoration-1 underline-offset-4 hover:text-ink hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              Роботи
+            </Link>
+          </li>
           <li aria-hidden="true">/</li>
           <li aria-current="page">{title}</li>
         </ol>

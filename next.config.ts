@@ -32,6 +32,7 @@ const nextConfig: NextConfig = {
   },
   // Кейси читаються з файлів і після збірки, коли Next оновлює кеш сторінки. Картинки — заради їхніх розмірів.
   outputFileTracingIncludes: {
+    "/work": ["./src/content/**/*"],
     "/work/*": ["./src/content/**/*", "./public/images/work/**/*.{png,jpg,jpeg,webp}"],
   },
   // Захисні заголовки для всіх шляхів. SAMEORIGIN, а не DENY: Storybook

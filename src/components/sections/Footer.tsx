@@ -11,9 +11,10 @@ import { pageContainer, pageGutters } from "./layout";
 
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-canvas";
 
-/** Посилання на сторінки сайту, під соцмережами. Дві пари: коли рядок не вміщується (375), друга пара переходить униз цілою. */
+/** Посилання на сторінки сайту, під соцмережами. Дві групи: коли рядок не вміщується (телефон), Impressum і Datenschutz переходять униз разом. */
 const pageLinks: { label: string; href: string; lang?: "de" }[][] = [
   [
+    { label: "Роботи", href: "/work" },
     { label: "Про мене", href: "/about" },
     { label: "Контакти", href: "/contact" },
   ],

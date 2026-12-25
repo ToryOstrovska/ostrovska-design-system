@@ -44,14 +44,16 @@ export function useCarousel<T extends HTMLElement>(count: number, getLabel: (fir
     if (max <= 1) return;
 
     const items = Array.from(list.children) as HTMLElement[];
+    // Бічне поле стрічки (/work): перша картка починається з нього, а прокрутка — з нуля.
+    const origin = items[0]?.offsetLeft ?? 0;
     const next: CarouselStop[] = [];
     for (const item of items) {
       // Картка без `scroll-snap-align` не дає положення: галерея на 768 і 1024+ гортається сторінками по 2 і по 4 фото.
       if (getComputedStyle(item).scrollSnapAlign.startsWith("none")) continue;
-      const left = Math.min(item.offsetLeft, max);
+      const left = Math.min(item.offsetLeft - origin, max);
       if (next.some((stop) => Math.abs(stop.left - left) < 2)) continue;
       const visible = items
-        .map((card, i) => ({ i, start: card.offsetLeft, end: card.offsetLeft + card.offsetWidth }))
+        .map((card, i) => ({ i, start: card.offsetLeft - origin, end: card.offsetLeft - origin + card.offsetWidth }))
         .filter(({ start, end }) => start >= left - 1 && end <= left + list.clientWidth + 1)
         .map(({ i }) => i);
       next.push({ left, label: getLabel(visible[0], visible[visible.length - 1]) });

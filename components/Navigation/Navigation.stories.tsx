@@ -67,6 +67,7 @@ const onPage = (pathname: string) => ({ nextjs: { navigation: { pathname } } });
 export const Playground: Story = {};
 
 export const PageHome: Story = { name: "Сторінка / · жоден пункт не активний", globals: at("w1440", "light"), parameters: onPage("/") };
+export const PageWork: Story = { name: "Сторінка /work · активний «Роботи»", globals: at("w1440", "light"), parameters: onPage("/work") };
 export const PageAbout: Story = { name: "Сторінка /about · активний «Про мене»", globals: at("w1440", "light"), parameters: onPage("/about") };
 export const PageContact: Story = { name: "Сторінка /contact · активний «Контакти»", globals: at("w1440", "light"), parameters: onPage("/contact") };
 

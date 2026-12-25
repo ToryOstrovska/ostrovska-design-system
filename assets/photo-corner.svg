@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none">
+<!-- Кутик, у який вставлене фото в альбомі (макет: «Проріз · TL», 511:160746). Верхній лівий; решту повертає CSS. Лінія — currentColor, папір — змінна corner-paper (WorkSpreads.css). -->
+<g id="icon">
+<path fill="var(--corner-paper)" d="M3.7 3.6H34.3C28.3 18 18.1 28.2 3.7 34.2Z"/>
+<path fill="none" stroke="currentColor" stroke-width="1.125" stroke-linecap="round" d="M37.9 1.8C29.5 17.4 17.5 29.4 1.9 37.8"/>
+</g>
+</svg>

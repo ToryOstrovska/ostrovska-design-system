@@ -5,9 +5,9 @@ import type { CarouselStop } from "./useCarousel";
 
 export const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
-export function CarouselIcon({ href, viewBox = "0 0 20 20" }: { href: string; viewBox?: string }) {
+export function CarouselIcon({ href, viewBox = "0 0 20 20", className = "size-5" }: { href: string; viewBox?: string; className?: string }) {
   return (
-    <svg viewBox={viewBox} aria-hidden="true" className="size-5">
+    <svg viewBox={viewBox} aria-hidden="true" className={className}>
       <use href={`${href}#icon`} />
     </svg>
   );
@@ -80,10 +80,12 @@ export interface CarouselPawsProps {
   stops: CarouselStop[];
   active: number;
   onSelect: (index: number) => void;
+  /** Лапки 40×36 у кнопках 44×44: головне керування сторінки (/work). Без нього — 20 у кнопках 24. */
+  large?: boolean;
 }
 
 /** Лапки під стрічкою: 1 лапка = 1 положення прокрутки (useCarousel), поточна — `accent` і `aria-current`. */
-export function CarouselPaws({ listId, stops, active, onSelect }: CarouselPawsProps) {
+export function CarouselPaws({ listId, stops, active, onSelect, large }: CarouselPawsProps) {
   return (
     <ul className="flex items-center gap-2">
       {stops.map((stop, i) => (
@@ -94,11 +96,11 @@ export function CarouselPaws({ listId, stops, active, onSelect }: CarouselPawsPr
             aria-controls={listId}
             aria-current={i === active ? "step" : undefined}
             onClick={() => onSelect(i)}
-            className={`flex size-6 cursor-pointer items-center justify-center rounded-control ${
+            className={`flex ${large ? "size-11" : "size-6"} cursor-pointer items-center justify-center rounded-control ${
               i === active ? "text-accent" : "text-ink hover:bg-ink/5"
             } ${focusRing}`}
           >
-            <CarouselIcon href={pawIcon.src} viewBox="0 0 20 18" />
+            <CarouselIcon href={pawIcon.src} viewBox="0 0 20 18" className={large ? "h-9 w-10" : undefined} />
           </button>
         </li>
       ))}

@@ -15,6 +15,17 @@ export async function getPublishedWork() {
     );
 }
 
+/** Опубліковані кейси одного напряму, за «Порядком»: список на /work. */
+export async function getWorkList(direction: Work["direction"]) {
+  return (await getPublishedWork()).filter(({ entry }) => entry.direction === direction);
+}
+
+/** Назви тегів за адресою: кейс зберігає лише адресу. */
+export async function getTagNames(): Promise<Record<string, string>> {
+  const tags = await reader.collections.tags.all();
+  return Object.fromEntries(tags.map(({ slug, entry }) => [slug, entry.name]));
+}
+
 /** Кейс за адресою, або `null`: такого немає чи це чернетка. */
 export async function getWork(slug: string) {
   const entry = await reader.collections.work.read(slug, { resolveLinkedFiles: true });
@@ -28,11 +39,10 @@ export type Work = NonNullable<Awaited<ReturnType<typeof getWork>>>;
  * `null`, якщо кейс у напрямі один.
  */
 export async function getNextWork(slug: string) {
-  const all = await getPublishedWork();
-  const current = all.find((work) => work.slug === slug);
+  const current = (await getPublishedWork()).find((work) => work.slug === slug);
   if (!current) return null;
-  const siblings = all.filter(({ entry }) => entry.direction === current.entry.direction);
-  return siblings.length > 1 ? siblings[(siblings.indexOf(current) + 1) % siblings.length] : null;
+  const siblings = await getWorkList(current.entry.direction);
+  return siblings.length > 1 ? siblings[(siblings.findIndex((work) => work.slug === slug) + 1) % siblings.length] : null;
 }
 
 /** Екрани обкладинки: компʼютер обовʼязковий, телефон — якщо доданий. */
