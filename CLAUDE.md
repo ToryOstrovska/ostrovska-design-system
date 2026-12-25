@@ -11,6 +11,7 @@
 - Storybook 10 (`@storybook/nextjs-vite`, addon-a11y, addon-docs), конфіг у `.storybook/`
 - overrides glob ^14.0.6 для docgen-плагіна Storybook — закриває Dependabot #2 #3 #5 #8; прибрати, коли Storybook сам перейде на новий плагін
 - Шрифти через next/font у `app/fonts.ts` (latin + cyrillic). У зібраному Storybook файли шрифтів теж зі свого сервера: плагін `.storybook/self-hosted-fonts.ts` завантажує їх під час збірки; якщо в збірці лишається адреса Google Fonts, вона падає
+- Keystatic: адмінка `/keystatic` (`storage: local`), колекція `work` — `keystatic.config.ts`, вставні блоки — `keystatic.components.ts` (поки лише поля, без вигляду на сайті). Кейси — `src/content/work/<slug>/index.mdoc`, картинки — `public/images/work/<slug>/` (виняток із правила про `src/assets/`). Увага: у режимі `local` `/api/keystatic` відповідає без входу й у продакшені
 
 ## Робота з Git
 
