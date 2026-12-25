@@ -13,18 +13,23 @@ export const metadata: Metadata = {
 
 /**
  * Сторінка «Про мене»: секції в порядку з docs/about.md. Шапка й футер — в app/layout.tsx.
- * Крапки — лише вступ і заклик (далі вони переходять у верх футера); секції з довгим текстом однотонні, «Мови» — `surface`.
+ * Клітинка — під усіма секціями, крім «Мови» (`surface`). Фон дають дві обгортки, а не секції: так між секціями
+ * немає стиків, а низ сторінки переходить у верх футера.
  */
 export default function AboutPage() {
   return (
     <main className="flex-1">
-      <AboutIntro />
-      <AboutPath />
-      <AboutExperience />
+      <div className="bg-grid">
+        <AboutIntro />
+        <AboutPath />
+        <AboutExperience />
+      </div>
       <AboutLanguages />
-      <AboutLooking />
-      <AboutOutside />
-      <AboutCta />
+      <div className="bg-grid-end">
+        <AboutLooking />
+        <AboutOutside />
+        <AboutCta />
+      </div>
     </main>
   );
 }

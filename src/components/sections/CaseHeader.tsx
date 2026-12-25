@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { DeviceMockup, type DeviceScreen } from "@/components/DeviceFrame/DeviceFrame";
 
 export interface CaseHeaderProps {
   title: string;
@@ -7,14 +7,14 @@ export interface CaseHeaderProps {
   summary: string;
   /** Роль, Команда, Платформа, Період, Статус. Порожні поля сторінка сюди не передає. */
   facts: { label: string; value: string }[];
-  cover: string;
-  coverAlt: string;
+  /** Обкладинка: екран компʼютера і, якщо є, телефона. Рамки малює `DeviceMockup`. */
+  cover: { desktop: DeviceScreen; phone?: DeviceScreen };
   /** Клас підкладки обкладинки: `bg-tint-blue`, `bg-tint-green` або `bg-tint-cream`. */
   tint: string;
 }
 
 /** Шапка кейсу: хлібні крихти, назва, опис, поля проєкту й обкладинка на підкладці. */
-export function CaseHeader({ title, kicker, summary, facts, cover, coverAlt, tint }: CaseHeaderProps) {
+export function CaseHeader({ title, kicker, summary, facts, cover, tint }: CaseHeaderProps) {
   return (
     <header className="flex flex-col gap-6 md:gap-8">
       <nav aria-label="Хлібні крихти">
@@ -44,16 +44,16 @@ export function CaseHeader({ title, kicker, summary, facts, cover, coverAlt, tin
         ))}
       </dl>
 
-      {/* object-contain: обкладинку видно цілою, довкола — підкладка. */}
-      <div className={`rounded-field p-3 md:p-8 xl:p-12 ${tint}`}>
-        <div className="relative aspect-cover">
-          <Image
-            src={cover}
-            alt={coverAlt}
-            fill
+      {/* Поля довкола мокапа — з макета: 16 / 22 на телефоні, 110 / 50 на 1440. */}
+      <div className={`rounded-field px-4 py-6 md:px-12 md:py-8 xl:py-12 ${tint}`}>
+        <div className="mx-auto max-w-233">
+          <DeviceMockup
+            {...cover}
             preload
-            sizes="(min-width: 1440px) 1054px, 90vw"
-            className="object-contain"
+            sizes={{
+              desktop: "(min-width: 1440px) 800px, 80vw",
+              phone: "(min-width: 1440px) 206px, (min-width: 768px) 20vw, 28vw",
+            }}
           />
         </div>
       </div>

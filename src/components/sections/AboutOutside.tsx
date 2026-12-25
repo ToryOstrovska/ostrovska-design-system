@@ -16,7 +16,7 @@ export function AboutOutside() {
     <Section
       id="about-outside"
       labelledBy="about-outside-title"
-      tone="canvas"
+      tone="none"
       stars={stars}
       className="flex flex-col gap-6 md:gap-8"
     >

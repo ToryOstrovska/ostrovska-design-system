@@ -17,7 +17,7 @@ const stars = [
  */
 export function AboutCta() {
   return (
-    <Section id="about-cta" labelledBy="about-cta-title" tone="grid-end" stars={stars} className="flex flex-col gap-6 md:gap-8">
+    <Section id="about-cta" labelledBy="about-cta-title" tone="none" stars={stars} className="flex flex-col gap-6 md:gap-8">
       <SectionHeading id="about-cta-title">Давайте знайомитись</SectionHeading>
       <p className="max-w-240 text-body text-ink">
         Розкажіть про свій проєкт або задачу, відповім протягом двох робочих днів. Про дизайн, навчання і життя пишу в

@@ -3,6 +3,8 @@ import { pageContainer, pageGutters, sectionSpacing } from "./layout";
 import { StarLayer } from "./StarLayer";
 
 const tones = {
+  /** Без власного фону: його дає спільна обгортка кількох секцій (/about), щоб клітинка йшла без стиків. */
+  none: "",
   canvas: "bg-canvas",
   surface: "bg-surface",
   /** `canvas` у клітинку для першого екрана (hero, about-intro): утиліта `bg-grid` з app/globals.css. */
@@ -17,7 +19,7 @@ export interface SectionProps {
   labelledBy: string;
   /** Мова вмісту, якщо не українська (німецькі версії на /impressum і /datenschutz). */
   lang?: string;
-  /** Фон смуги на всю ширину екрана: `canvas` (як сторінка, під довгим текстом), `surface`, `grid` (перший екран) або `grid-end` (остання секція перед футером). */
+  /** Фон смуги на всю ширину екрана: `none` (фон дає обгортка), `canvas` (як сторінка, під довгим текстом), `surface`, `grid` (перший екран) або `grid-end` (остання секція перед футером). */
   tone?: keyof typeof tones;
   /** Класи на внутрішній контейнер 1296 px (розкладка вмісту секції). */
   className?: string;

@@ -24,7 +24,7 @@ export function AboutIntro() {
     <Section
       id="about-intro"
       labelledBy="about-intro-title"
-      tone="grid"
+      tone="none"
       stars={stars}
       className="flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:gap-24"
     >

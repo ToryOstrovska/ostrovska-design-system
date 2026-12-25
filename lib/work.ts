@@ -23,6 +23,12 @@ export async function getWork(slug: string) {
 
 export type Work = NonNullable<Awaited<ReturnType<typeof getWork>>>;
 
+/** Екрани обкладинки: компʼютер обовʼязковий, телефон — якщо доданий. */
+export const workCover = (work: Pick<Work, "coverDesktop" | "coverDesktopAlt" | "coverPhone" | "coverPhoneAlt">) => ({
+  desktop: { src: work.coverDesktop, alt: work.coverDesktopAlt },
+  phone: work.coverPhone ? { src: work.coverPhone, alt: work.coverPhoneAlt } : undefined,
+});
+
 /** Клас підкладки за полем `tint`. */
 export const tintClass: Record<Work["tint"], string> = {
   blue: "bg-tint-blue",

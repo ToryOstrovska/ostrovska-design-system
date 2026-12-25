@@ -1,0 +1,100 @@
+/*
+  Рамки «монітор» і «телефон»: єдине місце, де вони описані. Зміни тут видно в усіх кейсах —
+  в обкладинці, у блоці «Картинка» й у картці «Наступний кейс».
+  Розміри — у cqi (1cqi = 1 % ширини рамки), тож пропорції однакові на всіх ширинах.
+  Числа — з макета: монітор 800 px завширшки, телефон 260 px (Figma 525:164709, 525:164985).
+  Кольори корпусу однакові в обох темах і не токени: це малюнок пристрою, як лисичка.
+*/
+.device-frame {
+  --device-body: #2b2927; /* корпус */
+  --device-edge: #4a4641; /* тонкий кант корпусу */
+  --device-stand: #1f1d1b; /* ніжка й підставка монітора */
+  --device-shadow: rgb(31 26 20 / 0.2);
+
+  container-type: inline-size;
+  width: 100%;
+}
+
+.device-body {
+  border: 1px solid var(--device-edge);
+  background-color: var(--device-body);
+}
+
+.device-screen {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-surface);
+}
+
+/* Монітор */
+.device-monitor .device-body {
+  position: relative;
+  padding: 2.6cqi;
+  border-radius: 2cqi;
+  box-shadow: 0 1.25cqi 2.5cqi -1cqi var(--device-shadow);
+}
+
+.device-monitor .device-screen {
+  aspect-ratio: 752 / 452;
+  border-radius: 0.5cqi;
+}
+
+.device-neck,
+.device-base {
+  margin-inline: auto;
+  background-color: var(--device-stand);
+}
+
+.device-neck {
+  width: 13.75cqi;
+  height: 6cqi;
+}
+
+.device-base {
+  width: 32.5cqi;
+  height: 1.25cqi;
+  border-radius: 0.5cqi;
+}
+
+/* Телефон */
+.device-phone .device-body {
+  padding: 4.5cqi;
+  border-radius: 16cqi;
+  box-shadow: 0 5cqi 6cqi var(--device-shadow);
+}
+
+.device-phone .device-screen {
+  aspect-ratio: 390 / 844;
+  border-radius: 11.5cqi;
+}
+
+/* Мокап обкладинки: монітор, а телефон перекриває його правий нижній кут. */
+.device-mockup {
+  display: grid;
+}
+
+.device-mockup > * {
+  grid-area: 1 / 1;
+}
+
+.device-mockup-monitor {
+  width: 88.8%;
+}
+
+.device-mockup-phone {
+  z-index: 1;
+  justify-self: end;
+  width: 31.2%;
+  margin-top: 6.1%;
+}
+
+@media (width >= 48rem) {
+  .device-mockup-monitor {
+    width: 85.8%;
+  }
+
+  .device-mockup-phone {
+    width: 22.1%;
+    margin-top: 15%;
+  }
+}

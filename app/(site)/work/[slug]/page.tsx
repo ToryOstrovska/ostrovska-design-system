@@ -4,7 +4,7 @@ import { cacheLife } from "next/cache";
 import { notFound } from "next/navigation";
 import { SketchbookSheet } from "@/components/SketchbookSheet/SketchbookSheet";
 import { typeset } from "@/lib/typography";
-import { getPublishedWork, getWork, platformLabel, statusLabel, tintClass, typeLabel } from "@/lib/work";
+import { getPublishedWork, getWork, platformLabel, statusLabel, tintClass, typeLabel, workCover } from "@/lib/work";
 import { splitSections } from "@/lib/work-sections";
 import { CaseContent, CaseSection } from "@/src/components/sections/CaseBody";
 import { CaseHeader } from "@/src/components/sections/CaseHeader";
@@ -78,8 +78,7 @@ async function Case({ slug }: { slug: string }) {
             kicker={["Кейс", typeLabel(work.type), work.year].filter(Boolean).join(" · ")}
             summary={typeset(work.summary)}
             facts={facts}
-            cover={work.cover}
-            coverAlt={work.coverAlt}
+            cover={workCover(work)}
             tint={tintClass[work.tint]}
           />
 

@@ -19,15 +19,16 @@
 
 ## Клітинка
 
-Клітинка (лінії 1 px кольору `grid-line`, крок 24) — лише в зонах, де мало тексту. Під довгим текстом — однотонний `canvas`.
+Клітинка (лінії 1 px кольору `grid-line`, крок 24) — у зонах, де мало тексту, і на всій /about, крім «Мов». Під юридичними текстами — однотонний `canvas`.
 
 | Зона | Фон |
 | --- | --- |
-| Перший екран сторінки (`hero`, `about-intro`) | клітинка, `tone="grid"` |
-| Заклик або форма перед футером (`contact`, `about-cta`), уся сторінка /contact, 404, /play | клітинка, `tone="grid-end"` (`bg-grid-end`) |
+| Перший екран сторінки (`hero`) | клітинка, `tone="grid"` |
+| Заклик або форма перед футером (`contact`), уся сторінка /contact, 404, /play | клітинка, `tone="grid-end"` (`bg-grid-end`) |
+| /about: `about-intro`…`about-experience` і `about-looking`…`about-cta` | клітинка: дві обгортки в `page.tsx`, `bg-grid` і `bg-grid-end`; секції — `tone="none"` |
 | Верх футера | клітинка, `bg-grid`, продовжує зону над ним |
 | Поле довкола аркуша кейсу (`/work/[slug]`) | клітинка, `bg-grid-end`; сам аркуш — `canvas` |
-| Секції з довгим текстом (`about-path`, `about-experience`, `about-looking`, `about-outside`), уся /impressum і /datenschutz | `canvas` |
+| Уся /impressum і /datenschutz | `canvas` |
 | Секції на `surface` (`services`, `about`, `process`, `about-languages`) | `surface` |
 
 **Стик із футером чистий:** `bg-grid` рахує клітинки від верху, `bg-grid-end` — від низу, тому на межі зони й футера клітинка ціла.

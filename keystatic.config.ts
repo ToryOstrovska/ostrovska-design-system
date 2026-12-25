@@ -140,16 +140,26 @@ export default config({
           ],
           defaultValue: "blue",
         }),
-        cover: fields.image({
-          label: "Обкладинка",
-          description: "Головна картинка кейсу, найкраще 16:9.",
+        // Обкладинка: рамки монітора й телефона малює components/DeviceFrame.
+        coverDesktop: fields.image({
+          label: "Екран компʼютера",
+          description: "Для обкладинки: звичайний скрін без рамки, близько 5:3, напр. 1504×904.",
           validation: { isRequired: true },
           ...workImages,
         }),
-        coverAlt: fields.text({
-          label: "Опис обкладинки (alt)",
+        coverDesktopAlt: fields.text({
+          label: "Опис екрана компʼютера (alt)",
           description: "Що зображено: для скрінрідерів і пошуковиків.",
           validation: { isRequired: true },
+        }),
+        coverPhone: fields.image({
+          label: "Екран телефона",
+          description: "Необовʼязково: скрін без рамки, напр. 780×1688.",
+          ...workImages,
+        }),
+        coverPhoneAlt: fields.text({
+          label: "Опис екрана телефона (alt)",
+          description: "Заповніть, якщо додали екран телефона.",
         }),
         ogImage: fields.image({
           label: "Картинка для шерингу",

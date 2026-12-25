@@ -11,7 +11,7 @@ export function AboutExperience() {
     <Section
       id="about-experience"
       labelledBy="about-experience-title"
-      tone="canvas"
+      tone="none"
       stars={stars}
       className="flex flex-col gap-6 md:gap-8"
     >

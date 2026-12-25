@@ -20,8 +20,10 @@ const meta = {
       { label: "Період", value: "4 тижні" },
       { label: "Статус", value: "Концепція" },
     ],
-    cover: cover.src,
-    coverAlt: "Приклад обкладинки",
+    cover: {
+      desktop: { src: cover.src, alt: "Приклад екрана компʼютера" },
+      phone: { src: cover.src, alt: "Приклад екрана телефона" },
+    },
     tint: "bg-tint-blue",
   },
   decorators: [
