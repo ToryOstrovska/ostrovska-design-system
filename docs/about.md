@@ -22,8 +22,8 @@
 
 - Відступи секцій і бічні поля — токени розкладки, як на головній ([«Розкладка»](homepage.md#розкладка)).
 - Заголовки секцій — як `SectionHeading` на головній (H2). H1 — той самий стиль, що «Про мене» на головній.
-- Фон: `about-intro` і `about-cta` — з крапками; `about-path`, `about-experience`, `about-looking`, `about-outside` — однотонний `canvas`; `about-languages` — `surface`. Правило — [layout.md, «Крапки»](layout.md#крапки).
-- Піксельні зірочки — на полях і в порожніх місцях (`stars` у `Section`): [layout.md, «Зірочки»](layout.md#зірочки).
+- Фон: `about-intro` і `about-cta` — у клітинку; `about-path`, `about-experience`, `about-looking`, `about-outside` — однотонний `canvas`; `about-languages` — `surface`. Правило — [layout.md, «Клітинка»](layout.md#клітинка).
+- Піксельні зірочки (лише темна тема) — на полях і в порожніх місцях (`stars` у `Section`): [layout.md, «Зірочки»](layout.md#зірочки).
 - Колонка тексту 960 px. На 768 і 375 — уся ширина; на 1024 контент має 880 px, тож колонка теж на всю ширину.
 - Посилання на LinkedIn — https://www.linkedin.com/in/viktoriia-ostrovska-designer, у новій вкладці; скрінрідер чує «(відкривається в новій вкладці)», стрілка ↗ від нього схована.
 

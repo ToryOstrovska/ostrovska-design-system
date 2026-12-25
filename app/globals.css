@@ -25,6 +25,13 @@
   --color-action: #1e1b16; /* заливка основної кнопки, текст на ній — canvas */
   --color-scrim: #1e1b16; /* затемнення під шухлядою меню, однакове в обох темах: /45 у світлій, /60 у темній */
 
+  --color-grid-line: #e9e2d5; /* лінії клітинки на тлі (bg-grid) */
+
+  /* Підкладки кейсу (поле «Колір підкладки» в Keystatic): обкладинка, картки, картинки */
+  --color-tint-blue: #e3ebff;
+  --color-tint-green: #e3ecdf;
+  --color-tint-cream: #f3ede2;
+
   /* «Про мене»: мітки років і тло панелі; «Контакти»: піксель статусу й тло панелі */
   --color-decor-stone: #4a3b32;
   --color-decor-stone-soft: #ede2cc;
@@ -79,6 +86,12 @@
   --text-hand: 1.5rem; /* 24, разом із font-hand */
   --text-hand--line-height: 1.75rem; /* 28 */
   --text-hand--font-weight: 700;
+
+  --text-title-sm: 2.5rem; /* 40, разом із font-display: назва кейсу до xl */
+  --text-title-sm--line-height: 2.875rem; /* 46 */
+
+  --text-title: 5rem; /* 80, разом із font-display: назва кейсу з xl */
+  --text-title--line-height: 5.5rem; /* 88 */
 
   /* ---------- Радіуси ---------- */
   --radius-*: initial;
@@ -155,6 +168,11 @@
   --color-ink-muted: #c9bfae;
   --color-danger: #f07c84;
   --color-action: #f0894a;
+  /* Лінії клітинки й підкладки кейсу: значення світлої теми, приглушені наявним canvas. */
+  --color-grid-line: color-mix(in oklab, var(--color-line) 50%, var(--color-canvas));
+  --color-tint-blue: color-mix(in oklab, #e3ebff 16%, var(--color-canvas));
+  --color-tint-green: color-mix(in oklab, #e3ecdf 16%, var(--color-canvas));
+  --color-tint-cream: color-mix(in oklab, #f3ede2 16%, var(--color-canvas));
   --color-decor-stone: #d9c7a3;
   --color-decor-stone-soft: #3a352c;
   --color-decor-star-1: #fbf6ec;
@@ -178,6 +196,10 @@
   --color-ink-muted: #5e574c;
   --color-danger: #b0244a;
   --color-action: #1e1b16;
+  --color-grid-line: #e9e2d5;
+  --color-tint-blue: #e3ebff;
+  --color-tint-green: #e3ecdf;
+  --color-tint-cream: #f3ede2;
   --color-decor-stone: #4a3b32;
   --color-decor-stone-soft: #ede2cc;
   --color-decor-star-1: #e5dccb;
@@ -202,41 +224,25 @@
   transition-duration: var(--duration-flip);
 }
 
-/* Фон із крапками (макет: «Фон · крапки»): квадратні крапки 4×4 px у клітинці 32×32 px,
-   по центру клітинки. Лише з токенів: колір крапки — ink-muted, змішаний із canvas на 9 %:
-   крапки ще видно, але вони не сперечаються з текстом; у темній темі самі стають світлішими за фон.
-   Де: лише зони з малим текстом — перший екран, заклик / форма, 404, /play, верх футера (docs/layout.md, «Крапки»).
+/* Фон у клітинку (макет: «Фон · клітинка 24 px»): лінії 1 px кольору grid-line на canvas, крок 24 px.
+   Де: лише зони з малим текстом — перший екран, заклик / форма, 404, /play, верх футера, поле довкола аркуша кейсу
+   (docs/layout.md, «Клітинка»).
 
-   bg-dots — клітинки від верху елемента (перший екран, футер).
-   bg-dots-end — клітинки від низу (зона, що переходить у футер): на стику з футером обидві клітинки цілі, шва не видно.
-
-   Як це малюється (шари згори вниз):
-   1) смужка canvas на неповну клітинку з протилежного краю, mod(100%, 32px): межа зони не ріже крапок;
-   2) смуги canvas скрізь, крім рядків 14–18 px;
-   3) вертикальна смужка крапкового кольору в стовпчиках 14–18 px. Крапку видно лише на перетині 2 і 3.
-   Без підтримки mod() смужки немає: крапки ті самі, лише крайній рядок може бути обрізаний. */
-@utility bg-dots {
-  --dots-start: left top;
-  --dots-rest: left bottom;
-  --dots-color: color-mix(in oklab, var(--color-ink-muted) 9%, var(--color-canvas));
+   bg-grid — клітинки від верху елемента (перший екран, футер).
+   bg-grid-end — клітинки від низу (зона, що переходить у футер): на стику з футером клітинка ціла, шва не видно. */
+@utility bg-grid {
+  --grid-start: left top;
   background-color: var(--color-canvas);
   background-image:
-    linear-gradient(var(--color-canvas), var(--color-canvas)),
-    linear-gradient(to bottom, var(--color-canvas) 14px, transparent 14px 18px, var(--color-canvas) 18px),
-    linear-gradient(to right, transparent 14px, var(--dots-color) 14px 18px, transparent 18px);
-  background-position: var(--dots-rest), var(--dots-start), var(--dots-start);
-  background-repeat: no-repeat, repeat, repeat;
-  background-size: 0 0, 32px 32px, 32px 32px;
-
-  @supports (height: mod(100%, 32px)) {
-    background-size: 100% mod(100%, 32px), 32px 32px, 32px 32px;
-  }
+    linear-gradient(to right, var(--color-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-grid-line) 1px, transparent 1px);
+  background-position: var(--grid-start);
+  background-size: 24px 24px;
 }
 
-@utility bg-dots-end {
-  @apply bg-dots;
-  --dots-start: left bottom;
-  --dots-rest: left top;
+@utility bg-grid-end {
+  @apply bg-grid;
+  --grid-start: left bottom;
 }
 
 @layer base {

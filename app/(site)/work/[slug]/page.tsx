@@ -1,0 +1,107 @@
+import type { Node } from "@markdoc/markdoc";
+import type { Metadata } from "next";
+import { cacheLife } from "next/cache";
+import { notFound } from "next/navigation";
+import { SketchbookSheet } from "@/components/SketchbookSheet/SketchbookSheet";
+import { typeset } from "@/lib/typography";
+import { getPublishedWork, getWork, platformLabel, statusLabel, tintClass, typeLabel } from "@/lib/work";
+import { splitSections } from "@/lib/work-sections";
+import { CaseContent, CaseSection } from "@/src/components/sections/CaseBody";
+import { CaseHeader } from "@/src/components/sections/CaseHeader";
+import { CaseToc } from "@/src/components/sections/CaseToc";
+import { pageContainer } from "@/src/components/sections/layout";
+
+/** Сторінки готові зі збірки, а зайві адреси відсікає next.config.ts (`rewrites`): заглушка на час завантаження не потрібна. */
+export const instant = false;
+
+/** Next вимагає хоча б одну адресу. Поки опублікованих кейсів немає, це адреса, яка дає 404. */
+const PLACEHOLDER = "nemaie-keisiv";
+
+export async function generateStaticParams() {
+  const work = await getPublishedWork();
+  return work.length > 0 ? work.map(({ slug }) => ({ slug })) : [{ slug: PLACEHOLDER }];
+}
+
+/** Кейси змінюються лише зі збіркою. У dev кеш короткий: після збереження в Keystatic досить оновити сторінку. */
+function caseCacheLife() {
+  if (process.env.NODE_ENV === "development") cacheLife({ stale: 30, revalidate: 1, expire: 3600 });
+  else cacheLife("max");
+}
+
+/** Назва й опис для вкладки, або `null` для чернетки й неіснуючої адреси. */
+async function getCaseMeta(slug: string) {
+  "use cache";
+  caseCacheLife();
+  const work = await getWork(slug);
+  return work && { title: work.title, description: work.summary };
+}
+
+export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
+  const meta = await getCaseMeta((await params).slug);
+  if (!meta) return {};
+  return { title: `${meta.title} — Вікторія Островська`, description: meta.description };
+}
+
+export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
+  const { slug } = await params;
+  if (!(await getCaseMeta(slug))) notFound();
+  return <Case slug={slug} />;
+}
+
+/** Сторінка кейсу: аркуш скетчбука на клітинці, шапка, липкий зміст і розділи (docs/work.md). */
+async function Case({ slug }: { slug: string }) {
+  "use cache";
+  caseCacheLife();
+
+  const work = await getWork(slug);
+  if (!work) return null;
+
+  const { intro, sections } = splitSections(
+    // Keystatic тримає власну копію @markdoc/markdoc: вузли ті самі, різняться лише типи версій.
+    work.content.node as unknown as Node,
+  );
+  const facts = [
+    { label: "Роль", value: work.role },
+    { label: "Команда", value: work.team },
+    { label: "Платформа", value: platformLabel(work.platform) },
+    { label: "Період", value: work.duration },
+    { label: "Статус", value: statusLabel(work.status) },
+  ].filter(({ value }) => value);
+
+  return (
+    // Поле довкола аркуша: 8 на телефоні, 32 на планшеті, 72 з lg.
+    <main className="flex-1 bg-grid-end px-2 pt-6 pb-12 md:px-gutter-tablet lg:px-gutter lg:pt-10 lg:pb-section">
+      <div className={pageContainer}>
+        <SketchbookSheet className="flex flex-col gap-12 px-4 pt-10 pb-8 text-pretty md:px-8 md:pt-12 md:pb-section-tablet xl:gap-gutter xl:px-gutter xl:pb-gutter">
+          <CaseHeader
+            title={typeset(work.title)}
+            kicker={["Кейс", typeLabel(work.type), work.year].filter(Boolean).join(" · ")}
+            summary={typeset(work.summary)}
+            facts={facts}
+            cover={work.cover}
+            coverAlt={work.coverAlt}
+            tint={tintClass[work.tint]}
+          />
+
+          <div className="flex flex-col gap-10 lg:flex-row lg:gap-8 xl:gap-gutter">
+            {sections.length > 0 && (
+              <div className="lg:w-44 lg:shrink-0">
+                <CaseToc items={sections.map(({ id, title }) => ({ id, title }))} />
+              </div>
+            )}
+            <div className="flex min-w-0 flex-1 flex-col gap-18 xl:gap-30">
+              {intro.length > 0 && (
+                <div className="flex flex-col gap-8">
+                  <CaseContent nodes={intro} />
+                </div>
+              )}
+              {sections.map((section) => (
+                <CaseSection key={section.id} section={section} />
+              ))}
+            </div>
+          </div>
+        </SketchbookSheet>
+      </div>
+    </main>
+  );
+}

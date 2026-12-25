@@ -28,12 +28,12 @@ const stars = [
 
 /**
  * Сторінка «Контакти»: секції в порядку з docs/contact.md. Шапка й футер — в app/layout.tsx.
- * Фон — одна смуга `bg-dots-end`: тексту мало, а крапки переходять у верх футера без стику.
+ * Фон — одна смуга `bg-grid-end`: тексту мало, а клітинка переходить у верх футера без стику.
  * Канали й форма з 1024 стоять поруч, тож відступи й контейнер дає сторінка, а не `Section`.
  */
 export default function ContactPage() {
   return (
-    <main className={`flex-1 bg-dots-end ${pageGutters} ${sectionSpacing}`}>
+    <main className={`flex-1 bg-grid-end ${pageGutters} ${sectionSpacing}`}>
       <div className={`${pageContainer} relative flex flex-col gap-6 md:gap-8`}>
         <StarLayer items={stars} />
         <ContactIntro />

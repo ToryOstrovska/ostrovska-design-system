@@ -34,6 +34,8 @@
 | `danger` | текст помилки й межа поля в стані помилки (`text-danger`, `border-danger`) |
 | `action` | заливка основної кнопки (`bg-action`), текст на ній — `canvas` |
 | `scrim` | затемнення під шухлядою меню, однакове в обох темах: `bg-scrim/45`, у темній `bg-scrim/60` |
+| `grid-line` | лише лінії клітинки на тлі (утиліти `bg-grid`, `bg-grid-end`) |
+| `tint-blue`, `tint-green`, `tint-cream` | підкладки кейсу за полем `tint` (`bg-tint-blue`): обкладинка, картки, картинки |
 | `decor-stone`, `decor-stone-soft` | «Про мене»: мітки років (`text-decor-stone`) і тло панелі «Що я шукаю» (`bg-decor-stone-soft`); «Контакти»: піксель статусу (`bg-decor-stone`) і тло панелі «Відкрита до роботи» |
 | `decor-star-1`…`decor-star-4` | лише піксельні зірочки на тлі (`StarLayer`: `text-decor-star-1`…`4`), без прозорості |
 | `decor-olive`, `decor-olive-soft` | оливковий декор із Figma; поки ніде не використовується |
@@ -42,9 +44,9 @@
 
 Прозорість токена дозволена для станів: `hover:bg-action/85`, `hover:bg-ink/5`.
 
-**Фон із крапками** — утиліта `bg-dots` (у `globals.css`, лише з токенів: крапка — 9 % `ink-muted` у `canvas`). **Лише там, де мало тексту:** перший екран сторінки, заклик / форма, 404, /play. Під довгим текстом — однотонний `canvas`. Перший екран — `tone="dots"` у `Section`; остання зона перед футером (contact, about-cta, `StatusPage`, уся /contact) — `tone="dots-end"` / `bg-dots-end`: клітинки від низу, тож крапки переходять у верх футера (`bg-dots`) без стику. Неповну клітинку на іншому краї зони утиліта зафарбовує `canvas`: обрізаних крапок на межі немає. Обгортки з крапками в layout більше немає.
+**Фон у клітинку** — утиліта `bg-grid` (у `globals.css`: лінії 1 px `grid-line` на `canvas`, крок 24). **Лише там, де мало тексту:** перший екран сторінки, заклик / форма, 404, /play, поле довкола аркуша кейсу. Під довгим текстом — однотонний `canvas`. Перший екран — `tone="grid"` у `Section`; остання зона перед футером (contact, about-cta, `StatusPage`, уся /contact, кейс) — `tone="grid-end"` / `bg-grid-end`: клітинки від низу, тож клітинка переходить у верх футера (`bg-grid`) без стику.
 
-**Зірочки** — `StarLayer` (у `Section` — проп `stars`, відлік від країв контейнера). Ніколи на тексті, кнопці чи фото: лише поля й порожні місця; кольори змішані, `text-decor-star-1`…`4`. Кількість за ширинами — [docs/layout.md](docs/layout.md), «Зірочки».
+**Зірочки** — лише в темній темі: `StarLayer` (у `Section` — проп `stars`, відлік від країв контейнера). Ніколи на тексті, кнопці чи фото: лише поля й порожні місця; кольори змішані, `text-decor-star-1`…`4`. Кількість за ширинами — [docs/layout.md](docs/layout.md), «Зірочки».
 
 ## Типографіка
 
@@ -60,6 +62,8 @@
 | `text-display` | 48 / 60 | `font-display` |
 | `text-status` | 96 / 120 | `font-display` (лише «404» і «Скоро», з `md`) |
 | `text-status-sm` | 64 / 80 | `font-display` (те саме на 375) |
+| `text-title` | 80 / 88 | `font-display` (назва кейсу, з `xl`) |
+| `text-title-sm` | 40 / 46 | `font-display` (назва кейсу до `xl`) |
 | `text-button` | 16 / 20, жирність 600 | — |
 | `text-small` | 14 / 20 | — |
 | `text-hand` | 24 / 28, жирність 700 | `font-hand` |
@@ -108,11 +112,14 @@
 - **PixelFooterStrip** — [components/PixelFooterStrip/PixelFooterStrip.tsx](components/PixelFooterStrip/PixelFooterStrip.tsx). Піксельний край з лисичкою над смугою `bg-ink`, декор (`aria-hidden`); `variant="page"` (футер) або `"compact"` (мобільне меню); `tail` — піксельний хвостик бульбашки біля лисички.
 - **PolaroidCard** — [components/PolaroidCard/PolaroidCard.tsx](components/PolaroidCard/PolaroidCard.tsx). Поляроїд, що перевертається: лицьовий бік — фото (`photo`, `photoAlt`, `caption`), зворотний — стікер (`sticker`, `stickerAlt`, `backCaption`); обидві картинки `next/image`, `aspect-portrait`. `bg-surface`, рамка 1 px `line`, без радіуса, `rotate-4`; завжди світла — `data-theme="light"` на боках картки (світлий острівець у `globals.css`); ширину задає `className`, поля — container query (3 / `@3xs:` 4).
   Уся картка — одна `<button aria-pressed>`, `aria-label` починається з видимого підпису (WCAG 2.5.3): «це я :) — перевернути фото»; опис видимого боку — `aria-describedby`; усередині лише `span`. Значок `assets/icon-flip.svg` у куті — підказка (`aria-hidden`): `ink-muted`, hover картки — `ink` + `bg-ink/5`; focus — контур `accent` з відступом 4 навколо картки. Переворот `rotate-y-180` за `--duration-flip` (500 мс) лише в `motion-safe:`; невидимий бік `aria-hidden`.
+- **Accordion** — [components/Accordion/Accordion.tsx](components/Accordion/Accordion.tsx). Згорнутий блок: `<button aria-expanded>` і панель (`hidden`). `title`, `defaultOpen`, `headingLevel` (3 / 4 або без заголовка), `children` — вміст або `(close) => …`. `bg-surface`, межа `line`, `rounded-field`.
+- **SketchbookSheet** — [components/SketchbookSheet/SketchbookSheet.tsx](components/SketchbookSheet/SketchbookSheet.tsx). Аркуш скетчбука для кейсу: `bg-canvas`, рамка 1 `ink`, `rounded-card`, кільця вгорі (5 / 10 / 13 / 18 за ширинами, `aria-hidden`); відступи вмісту — `className`.
 
 Секції сторінок — у `src/components/sections/` (історії — `stories/`, «Sections/…»):
 
 - **Footer** — `showGame` (без значення — за адресою, `usePathname`: є всюди, крім /play): прямокутна бульбашка «Лисичка-бігунка» з посиланням «Грати» → `/play`. У мобільному меню бульбашки немає. Між соцмережами й «©» — `<nav aria-label="Сторінки сайту">`: «Про мене» → `/about`, «Контакти» → `/contact`, «Impressum» → `/impressum`, «Datenschutz» → `/datenschutz` (дві пари: на 375 — два ряди, з 383 — один; `next/link`, `linkClass` без іконок, 48 px до `lg`, 24 — з `lg`).
 - **StatusPage** — вміст службової сторінки (`<main>`: зірки, стікер Тоші з бульбашкою, `h1`, текст, кнопки на всю ширину блоку 520; шапка й футер — з layout): `sticker`, `stickerAlt`, `bubble`, `title`, `text`, `actions`. Використовують `app/not-found.tsx` (404) і `app/(site)/play/page.tsx` («Скоро», `noindex`).
+- **CaseHeader**, **CaseToc**, **CaseBody** — сторінка кейсу `/work/[slug]`: шапка, зміст (до `lg` згорнутий, з `lg` липкий), розділи. Правила тексту й розкладка — [docs/work.md](docs/work.md).
 - **SpeechBubble** — заокруглена бульбашка з хвостиком (hero, StatusPage, форма на /contact): завжди світла, кліків не ловить.
 
 ## Рух
@@ -178,10 +185,11 @@
 ## Посилання
 
 - План сайту (сторінки, адреси, призначення, що пізніше): [docs/plan.md](docs/plan.md)
-- Спільне для всіх сторінок (шапка, меню, футер, крапки, зірочки): [docs/layout.md](docs/layout.md)
+- Спільне для всіх сторінок (шапка, меню, футер, клітинка, зірочки): [docs/layout.md](docs/layout.md)
 - Головна сторінка (секції, поведінка на 375 / 768 / 1024 / 1440, тексти форми, розкладка): [docs/homepage.md](docs/homepage.md)
 - Сторінка «Про мене», `/about` (секції, тексти, поведінка на ширинах): [docs/about.md](docs/about.md)
 - Сторінка «Контакти», `/contact` (секції, тексти, поведінка на ширинах): [docs/contact.md](docs/contact.md)
+- Сторінка кейсу, `/work/[slug]` (як писати текст, публікація, розкладка): [docs/work.md](docs/work.md)
 - Impressum і Datenschutz, `/impressum` і `/datenschutz` (мови, секції, вигляд, коли оновлювати тексти): [docs/legal.md](docs/legal.md)
 - Рішення щодо токенів: [docs/tokens-draft.md](docs/tokens-draft.md)
 - Storybook: https://ostrovska-design-system.vercel.app/storybook/ (живий); локально `npm run storybook` → http://localhost:6006 (Docs кожного компонента, сторінка «Токени»); збірка — `npm run build-storybook`

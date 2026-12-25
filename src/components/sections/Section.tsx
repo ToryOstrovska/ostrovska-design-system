@@ -5,10 +5,10 @@ import { StarLayer } from "./StarLayer";
 const tones = {
   canvas: "bg-canvas",
   surface: "bg-surface",
-  /** `canvas` з крапками для першого екрана (hero, about-intro): утиліта `bg-dots` з app/globals.css. */
-  dots: "bg-dots",
-  /** Те саме для останньої секції (contact, about-cta): крапки переходять у верх футера без стику. */
-  "dots-end": "bg-dots-end",
+  /** `canvas` у клітинку для першого екрана (hero, about-intro): утиліта `bg-grid` з app/globals.css. */
+  grid: "bg-grid",
+  /** Те саме для останньої секції (contact, about-cta): клітинка переходить у верх футера без стику. */
+  "grid-end": "bg-grid-end",
 } as const;
 
 export interface SectionProps {
@@ -17,7 +17,7 @@ export interface SectionProps {
   labelledBy: string;
   /** Мова вмісту, якщо не українська (німецькі версії на /impressum і /datenschutz). */
   lang?: string;
-  /** Фон смуги на всю ширину екрана: `canvas` (як сторінка, під довгим текстом), `surface`, `dots` (перший екран) або `dots-end` (остання секція перед футером). */
+  /** Фон смуги на всю ширину екрана: `canvas` (як сторінка, під довгим текстом), `surface`, `grid` (перший екран) або `grid-end` (остання секція перед футером). */
   tone?: keyof typeof tones;
   /** Класи на внутрішній контейнер 1296 px (розкладка вмісту секції). */
   className?: string;

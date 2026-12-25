@@ -29,10 +29,10 @@ const meta = {
     sizes: "236px",
     className: "w-67",
   },
-  // Картка стоїть на фоні з крапками, як у першому екрані головної.
+  // Картка стоїть на фоні в клітинку, як у першому екрані головної.
   decorators: [
     (Story) => (
-      <div className="flex justify-center bg-dots p-8">
+      <div className="flex justify-center bg-grid p-8">
         <Story />
       </div>
     ),

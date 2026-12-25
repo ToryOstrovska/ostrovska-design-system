@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 /**
  * Кореневий layout: html, шрифти, тема. Шапка й футер (docs/layout.md) — у SiteShell (app/(site)/layout.tsx),
  * щоб їх не було на /keystatic. Тло сторінки — однотонний `canvas` (body);
- * крапки дають самі зони з малим текстом (`tone="dots"` / `"dots-end"` у Section, StatusPage) і верх футера.
+ * клітинку дають самі зони з малим текстом (`tone="grid"` / `"grid-end"` у Section, StatusPage) і верх футера.
  * Сторінка дає лише `<main className="flex-1">`: на високому екрані футер притиснутий до низу.
  * Що залежить від адреси (якорі шапки, бульбашка гри), Navigation і Footer визначають самі через usePathname.
  */

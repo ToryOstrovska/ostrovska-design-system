@@ -6,8 +6,8 @@ import { Services } from "@/src/components/sections/Services";
 
 /**
  * Головна: секції в порядку з docs/homepage.md — hero, services, about, process, contact. Шапка й футер — в app/layout.tsx.
- * Кожна секція сама дає фон на всю ширину й контейнер 1296 px. Крапки — в hero
- * й contact; з contact вони переходять у верх футера без стику (`dots-end`).
+ * Кожна секція сама дає фон на всю ширину й контейнер 1296 px. Клітинка — в hero
+ * й contact; з contact вона переходить у верх футера без стику (`grid-end`).
  */
 export default function Home() {
   return (

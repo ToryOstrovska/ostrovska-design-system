@@ -1,0 +1,43 @@
+import { Meta, Canvas, Controls, Source } from "@storybook/addon-docs/blocks";
+import * as SketchbookSheetStories from "./SketchbookSheet.stories";
+
+<Meta of={SketchbookSheetStories} />
+
+# Аркуш скетчбука (SketchbookSheet)
+
+Аркуш із рамкою й кільцями вгорі, на якому лежить сторінка кейсу. Довкола — клітинка `bg-grid-end`.
+
+## Параметри
+
+- `children` — вміст аркуша.
+- `className` — внутрішні відступи й розкладка вмісту. Відступ зверху — від 40 px, щоб кільця не лягли на текст.
+
+## Кільця
+
+Декор (`aria-hidden`), на однаковій відстані: 5 на телефоні, 10 з `md`, 13 з `lg`, 18 з `xl`.
+Виступають над аркушем на 16 px, тож над ним потрібно щонайменше 24 px вільного місця.
+
+## Стани
+
+Лише default: аркуш не інтерактивний.
+
+## Токени
+
+- Кольори: `canvas` (аркуш), `ink` (рамка, кільця), `line` (отвори).
+- Радіус: `rounded-card`; кільця й отвори — `rounded-control`.
+
+## Як брати в код
+
+<Source
+  language="tsx"
+  dark
+  code={`import { SketchbookSheet } from "@/components/SketchbookSheet/SketchbookSheet";
+
+<SketchbookSheet className="px-4 pt-10 pb-8">…</SketchbookSheet>`}
+/>
+
+## Спробувати
+
+<Canvas of={SketchbookSheetStories.Playground} />
+
+<Controls of={SketchbookSheetStories.Playground} />

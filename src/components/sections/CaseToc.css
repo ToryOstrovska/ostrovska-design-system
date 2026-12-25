@@ -1,0 +1,18 @@
+/* Зміст кейсу стоїть на місці під шапкою (80 px) з відступом 24 px. Довгий зміст на низькому екрані гортається сам. */
+.case-toc {
+  position: sticky;
+  top: calc(var(--spacing) * 26);
+  max-height: calc(100dvh - var(--spacing) * 32);
+  overflow-y: auto;
+  padding-bottom: calc(var(--spacing) * 2); /* рукописні літери виступають за рядок: без запасу зʼявлялася смуга прокрутки */
+}
+
+/* Стікер — лише коли вміщується цілим. */
+.case-toc-sticker {
+  display: none;
+}
+@media (height >= 50rem) {
+  .case-toc-sticker {
+    display: block;
+  }
+}

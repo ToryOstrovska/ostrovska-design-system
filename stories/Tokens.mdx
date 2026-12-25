@@ -19,11 +19,17 @@ import { Meta, ColorPalette, ColorItem, Typeset } from "@storybook/addon-docs/bl
   <ColorItem title="danger" subtitle="текст і межа помилки" colors={{ danger: "var(--color-danger)" }} />
   <ColorItem title="action" subtitle="bg-action · заливка основної кнопки" colors={{ action: "var(--color-action)" }} />
   <ColorItem title="scrim" subtitle="bg-scrim/45 · bg-scrim/60 у темній · затемнення під меню" colors={{ scrim: "var(--color-scrim)" }} />
+  <ColorItem title="grid-line" subtitle="лінії клітинки на тлі (bg-grid)" colors={{ "grid-line": "var(--color-grid-line)" }} />
+  <ColorItem
+    title="tint-blue · green · cream"
+    subtitle="bg-tint-blue · підкладки кейсу"
+    colors={{ blue: "var(--color-tint-blue)", green: "var(--color-tint-green)", cream: "var(--color-tint-cream)" }}
+  />
   <ColorItem title="decor-stone" subtitle="декор «Про мене» й «Контакти»" colors={{ "decor-stone": "var(--color-decor-stone)" }} />
   <ColorItem title="decor-stone-soft" subtitle="мʼяке тло декору" colors={{ "decor-stone-soft": "var(--color-decor-stone-soft)" }} />
   <ColorItem
     title="decor-star-1…4"
-    subtitle="text-decor-star-1 · піксельні зірочки на тлі, без прозорості"
+    subtitle="text-decor-star-1 · піксельні зірочки, лише темна тема"
     colors={{
       "star-1": "var(--color-decor-star-1)",
       "star-2": "var(--color-decor-star-2)",
@@ -49,7 +55,7 @@ import { Meta, ColorPalette, ColorItem, Typeset } from "@storybook/addon-docs/bl
 
 <Typeset
   fontFamily="var(--font-display)"
-  fontSizes={["var(--text-heading-sm)", "var(--text-heading)", "var(--text-display)", "var(--text-status-sm)", "var(--text-status)"]}
+  fontSizes={["var(--text-heading-sm)", "var(--text-heading)", "var(--text-title-sm)", "var(--text-display)", "var(--text-status-sm)", "var(--text-title)", "var(--text-status)"]}
   sampleText="Кейси й проєкти"
 />
 
@@ -81,12 +87,12 @@ import { Meta, ColorPalette, ColorItem, Typeset } from "@storybook/addon-docs/bl
   <p className="text-hand font-hand">text-hand · рукописний підпис</p>
 </div>
 
-## Фон із крапками
+## Фон у клітинку
 
-Утиліти `bg-dots` (перший екран сторінки, верх футера) і `bg-dots-end` (заклик або форма перед футером, 404, /play): `canvas` із квадратними крапками; колір крапки — `ink-muted`, змішаний із `canvas` на 9 %. Лише зони з малим текстом, під довгим текстом — однотонний `bg-canvas`. Нового кольору немає, у темній темі крапки перемикаються самі.
+Утиліти `bg-grid` (перший екран сторінки, верх футера) і `bg-grid-end` (заклик або форма перед футером, 404, /play, поле довкола аркуша кейсу): `canvas` із лініями 1 px кольору `grid-line`, крок 24 px. Лише зони з малим текстом, під довгим текстом — однотонний `bg-canvas`. У темній темі лінія — `line`, наполовину змішана з `canvas`.
 
-<div className="sb-unstyled bg-dots text-ink rounded-card border border-line p-8">
-  <p className="text-small">bg-dots · фон секції на всю ширину</p>
+<div className="sb-unstyled bg-grid text-ink rounded-card border border-line p-8">
+  <p className="text-small">bg-grid · фон секції на всю ширину</p>
 </div>
 
 ## Радіуси
