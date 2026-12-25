@@ -1,0 +1,236 @@
+import Image from "next/image";
+import type { ReactNode } from "react";
+import { Accordion } from "@/components/Accordion/Accordion";
+import { BeforeAfter, type BeforeAfterProps } from "@/components/BeforeAfter/BeforeAfter";
+import { DeviceFrame } from "@/components/DeviceFrame/DeviceFrame";
+import { VideoPlayer, type VideoPlayerProps } from "@/components/VideoPlayer/VideoPlayer";
+import { typeset } from "@/lib/typography";
+
+/*
+  Вигляд вставних блоків кейсу (поля — keystatic.components.ts, правила — docs/work.md).
+  `tint` — клас підкладки: `bg-tint-blue`, `bg-tint-green` або `bg-tint-cream`. Текст на ній — лише `ink`:
+  `accent` на блакитній і зеленій не дотягує до 4,5 : 1.
+*/
+
+export interface Row {
+  label: string;
+  text: string;
+}
+
+/** Ширина колонки з блоками без полів підкладки. */
+const mediaSizes = "(min-width: 1440px) 836px, (min-width: 1024px) 60vw, 86vw";
+
+/** Пари «підпис + текст»: з `md` підпис зліва 220 px, до `md` — один під одним. */
+export function CaseRows({ items, lines = true }: { items: Row[]; lines?: boolean }) {
+  return (
+    <dl className={lines ? "" : "flex flex-col gap-4 md:gap-6"}>
+      {items.map(({ label, text }, index) => (
+        <div
+          key={index}
+          className={`flex flex-col gap-1.5 md:flex-row md:items-baseline md:gap-6 ${
+            lines ? "border-t border-line py-5 last:pb-0" : ""
+          }`}
+        >
+          <dt className="text-body font-semibold text-balance md:w-55 md:shrink-0">{typeset(label)}</dt>
+          <dd className="min-w-0 flex-1 text-body whitespace-pre-line text-ink-muted md:text-lead">{typeset(text)}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+export interface CaseCardsProps {
+  items: { title: string; text: string }[];
+  bigNumbers?: boolean;
+  tint: string;
+}
+
+/** 2–3 картки в ряд, до `md` стовпчиком. */
+export function CaseCards({ items, bigNumbers, tint }: CaseCardsProps) {
+  return (
+    <ul role="list" className={`grid gap-3 md:gap-4 ${items.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
+      {items.map(({ title, text }, index) => (
+        <li key={index} className={`flex flex-col gap-2 rounded-field p-4 text-ink md:p-6 ${tint}`}>
+          {title && (
+            <p className={`text-balance ${bigNumbers ? "font-display text-heading" : "text-lead font-semibold"}`}>
+              {typeset(title)}
+            </p>
+          )}
+          {text && <p className="text-body whitespace-pre-line">{typeset(text)}</p>}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Рядок, який на телефоні видно одразу: «Що я зробила», «Що обрала». */
+const isMainRow = ({ label }: Row) => /^що\s+(я\s+)?(зробила|обрала)/i.test(label.trim());
+
+const lowerFirst = (text: string) => text.charAt(0).toLocaleLowerCase("uk") + text.slice(1);
+
+export interface CaseDecisionProps {
+  number?: number | null;
+  title: string;
+  rows: Row[];
+  /** Картинка, повзунок, акордеон. */
+  children?: ReactNode;
+}
+
+/**
+ * Рішення. З `md` видно всі рядки. До `md` — головний рядок і картинка, решта рядків в акордеоні
+ * з назвою із їхніх підписів («Чому, гіпотеза»). Якщо головного рядка немає, видно перший.
+ */
+export function CaseDecision({ number, title, rows, children }: CaseDecisionProps) {
+  const main = rows.find(isMainRow) ?? rows[0];
+  const rest = rows.filter((row) => row !== main);
+
+  return (
+    <div className="flex flex-col gap-6 border-t border-line pt-6">
+      <div className="flex flex-col gap-1.5 md:flex-row md:items-baseline md:gap-6">
+        {number != null && (
+          <p className="text-small font-semibold text-accent md:w-55 md:shrink-0">
+            Рішення {String(number).padStart(2, "0")}
+          </p>
+        )}
+        <h3 className="min-w-0 flex-1 font-display text-lead text-balance wrap-break-word xl:text-heading-sm">
+          {typeset(title)}
+        </h3>
+      </div>
+
+      {rows.length > 0 && (
+        <>
+          <div className="hidden md:block">
+            <CaseRows items={rows} lines={false} />
+          </div>
+          <div className="md:hidden">
+            <CaseRows items={[main]} lines={false} />
+          </div>
+        </>
+      )}
+
+      {children}
+
+      {rest.length > 0 && (
+        <Accordion
+          title={rest.map(({ label }, index) => (index === 0 ? label : lowerFirst(label))).join(", ")}
+          headingLevel={4}
+          className="md:hidden"
+        >
+          <CaseRows items={rest} lines={false} />
+        </Accordion>
+      )}
+    </div>
+  );
+}
+
+/** Підкладка з полями й підписом: спільна для картинки, повзунка й відео. */
+function CaseFigure({ tint, caption, children }: { tint: string; caption?: string; children: ReactNode }) {
+  return (
+    <figure className="flex flex-col gap-3">
+      <div className={`rounded-field border border-line p-3 md:p-8 ${tint}`}>{children}</div>
+      {caption && <figcaption className="text-small text-ink-muted">{typeset(caption)}</figcaption>}
+    </figure>
+  );
+}
+
+export interface CasePictureProps {
+  src: string;
+  alt: string;
+  caption?: string;
+  frame?: "none" | "monitor" | "phone";
+  width: number;
+  height: number;
+  tint: string;
+}
+
+/** Картинка на підкладці: у рамці монітора, телефона або без рамки. */
+export function CasePicture({ src, alt, caption, frame = "none", width, height, tint }: CasePictureProps) {
+  return (
+    <CaseFigure tint={tint} caption={caption}>
+      {frame === "none" ? (
+        <Image
+          src={src}
+          alt={alt}
+          width={width}
+          height={height}
+          sizes={mediaSizes}
+          className="mx-auto h-auto max-w-full rounded-field"
+        />
+      ) : (
+        <div className={`mx-auto ${frame === "phone" ? "max-w-50 md:max-w-65" : "max-w-184"}`}>
+          <DeviceFrame
+            device={frame}
+            src={src}
+            alt={alt}
+            sizes={frame === "phone" ? "(min-width: 768px) 260px, 200px" : mediaSizes}
+          />
+        </div>
+      )}
+    </CaseFigure>
+  );
+}
+
+export interface CaseBeforeAfterProps extends Omit<BeforeAfterProps, "sizes"> {
+  caption?: string;
+  tint: string;
+}
+
+/** Повзунок «було → стало» на підкладці. */
+export function CaseBeforeAfter({ caption, tint, ...props }: CaseBeforeAfterProps) {
+  return (
+    <CaseFigure tint={tint} caption={caption}>
+      <BeforeAfter {...props} sizes={mediaSizes} />
+    </CaseFigure>
+  );
+}
+
+export interface CaseVideoProps extends Omit<VideoPlayerProps, "sizes"> {
+  caption?: string;
+  tint: string;
+}
+
+/** Відео на підкладці. */
+export function CaseVideo({ caption, tint, ...props }: CaseVideoProps) {
+  return (
+    <CaseFigure tint={tint} caption={caption}>
+      <VideoPlayer {...props} sizes={mediaSizes} />
+    </CaseFigure>
+  );
+}
+
+export interface CaseStepsProps {
+  pathName: string;
+  items: { step: string; text: string; main?: boolean }[];
+  tint: string;
+}
+
+/** Шлях користувача: номери в колах, до `md` стовпчиком, з `md` 3 в ряд, з `xl` 5. */
+export function CaseSteps({ pathName, items, tint }: CaseStepsProps) {
+  return (
+    <div className={`rounded-field border border-line p-3 text-ink md:p-8 ${tint}`}>
+      <div className="flex flex-col gap-4 rounded-field bg-surface p-4 md:gap-6 md:p-6">
+        <h3 className="text-lead font-semibold text-balance">{typeset(pathName)}</h3>
+        <ol role="list" className="grid gap-4 md:grid-cols-3 md:gap-y-6 xl:grid-cols-5">
+          {items.map(({ step, text, main }, index) => (
+            <li key={index} className="flex gap-3 md:flex-col">
+              <span
+                className={`flex size-9 shrink-0 items-center justify-center rounded-control text-body font-semibold ${
+                  main ? "bg-ink text-canvas" : tint
+                }`}
+              >
+                {index + 1}
+              </span>
+              <div className="flex min-w-0 flex-col gap-1">
+                <p className="text-body font-semibold wrap-break-word">
+                  {typeset(step)}
+                  {main && <span className="sr-only"> (головний крок)</span>}
+                </p>
+                {text && <p className="text-small whitespace-pre-line text-ink-muted">{typeset(text)}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  );
+}

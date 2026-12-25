@@ -1,5 +1,6 @@
 import { fields } from "@keystatic/core";
 import { block, wrapper } from "@keystatic/core/content-components";
+import { videoUrlPattern } from "./lib/video-embed";
 
 /** Картинки кейсу лежать у public/images/work/<slug>/, у тексті — адреса від кореня сайту. */
 export const workImages = {
@@ -14,24 +15,29 @@ const contentHash = (data: Uint8Array) => {
   return (hash >>> 0).toString(16).padStart(8, "0");
 };
 
+type FileValue = { data: Uint8Array; extension: string; filename: string } | null;
+
 /**
- * Картинку всередині тексту Keystatic зберігає під назвою завантаженого файлу, тож два різні
+ * Файл усередині тексту Keystatic зберігає під назвою завантаженого файлу, тож два різні
  * `screen.png` в одному кейсі затирали б один одного. Додаємо до назви відбиток вмісту:
  * `screen-1a2b3c4d.png`. Повторне збереження назву не змінює.
  */
+const withHash = (value: FileValue) => {
+  if (!value) return value;
+  const name = value.filename.replace(/\.[^.]*$/, "").replace(/-[0-9a-f]{8}$/, "");
+  return { ...value, filename: `${name}-${contentHash(value.data)}.${value.extension}` };
+};
+
 const image = (label: string, description: string) => {
-  const field = fields.image({
-    label,
-    description,
-    validation: { isRequired: true },
-    ...workImages,
-  });
-  const serialize: typeof field.serialize = (value, args) => {
-    if (!value) return field.serialize(value, args);
-    const name = value.filename.replace(/\.[^.]*$/, "").replace(/-[0-9a-f]{8}$/, "");
-    const filename = `${name}-${contentHash(value.data)}.${value.extension}`;
-    return field.serialize({ ...value, filename }, args);
-  };
+  const field = fields.image({ label, description, validation: { isRequired: true }, ...workImages });
+  const serialize: typeof field.serialize = (value, args) =>
+    field.serialize(withHash(value) as typeof value, args);
+  return { ...field, serialize };
+};
+
+const file = (label: string, description: string) => {
+  const field = fields.file({ label, description, ...workImages });
+  const serialize: typeof field.serialize = (value, args) => field.serialize(withHash(value), args);
   return { ...field, serialize };
 };
 
@@ -55,8 +61,8 @@ const rows = fields.array(
 );
 
 /**
- * Вставні блоки тексту кейсу. Поки лише поля адмінки: вигляд на сайті — пізніше.
- * Назви ключів = назви тегів Markdoc у .mdoc.
+ * Вставні блоки тексту кейсу: поля адмінки. Вигляд на сайті — src/components/sections/CaseBlocks.tsx.
+ * Назви ключів = назви тегів Markdoc у .mdoc і ключі `tags` у CaseBody.tsx.
  */
 export const workComponents = {
   rows: block({
@@ -182,6 +188,23 @@ export const workComponents = {
           itemLabel: (props) => props.fields.step.value || "Крок",
         },
       ),
+    },
+  }),
+  video: block({
+    label: "Відео",
+    description: "Файл mp4 або посилання Vimeo чи Loom.",
+    schema: {
+      file: file("Файл mp4", "Коротке відео без звуку, до 10 МБ. Або залиште порожнім і вставте посилання."),
+      url: fields.text({
+        label: "Посилання Vimeo або Loom",
+        description: "Замість файлу. Плеєр завантажиться лише після натискання (GDPR).",
+        validation: {
+          pattern: { regex: videoUrlPattern, message: "Лише посилання Vimeo або Loom, з https://." },
+        },
+      }),
+      poster: image("Заставка", "Кадр із відео того самого розміру: видно, поки відео не грає."),
+      alt: alt("Опис відео"),
+      caption: fields.text({ label: "Підпис", description: "Під відео, необовʼязково." }),
     },
   }),
 };

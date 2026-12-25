@@ -1,0 +1,165 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import pauseIcon from "@/assets/icon-pause.svg";
+import playIcon from "@/assets/icon-play.svg";
+import { Button } from "@/components/Button/Button";
+import { parseVideoUrl, type VideoEmbed } from "@/lib/video-embed";
+
+export interface VideoPlayerProps {
+  /** Файл mp4 на цьому ж сайті. Якщо є і файл, і посилання, показуємо файл. */
+  file?: string | null;
+  /** Посилання Vimeo або Loom. */
+  url?: string | null;
+  poster: string;
+  /** Що видно у відео: для скрінрідерів. */
+  alt: string;
+  /** Розмір заставки: задає пропорцію блока. */
+  width: number;
+  height: number;
+  /** `sizes` для `next/image`. */
+  sizes: string;
+}
+
+const Icon = ({ href }: { href: string }) => (
+  <svg viewBox="0 0 20 20" aria-hidden="true" className="size-5">
+    <use href={`${href}#icon`} />
+  </svg>
+);
+
+const reducedMotion = "(prefers-reduced-motion: reduce)";
+
+type PlayerProps = Pick<VideoPlayerProps, "poster" | "alt" | "sizes">;
+
+/** Свій файл: без звуку, по колу. Грає, поки видно на екрані; із prefers-reduced-motion — лише після кнопки. */
+function FileVideo({ file, poster, alt, sizes }: PlayerProps & { file: string }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const pausedByUser = useRef(false);
+  const [playing, setPlaying] = useState(false);
+  const [started, setStarted] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const query = window.matchMedia(reducedMotion);
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) video.pause();
+        // catch: браузер може заборонити автозапуск (режим економії) — лишається кнопка.
+        else if (!pausedByUser.current && !query.matches) video.play().catch(() => {});
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(video);
+
+    const onPreference = () => query.matches && video.pause();
+    query.addEventListener("change", onPreference);
+    return () => {
+      observer.disconnect();
+      query.removeEventListener("change", onPreference);
+    };
+  }, []);
+
+  function toggle() {
+    const video = videoRef.current;
+    if (!video) return;
+    pausedByUser.current = !video.paused;
+    if (video.paused) video.play().catch(() => {});
+    else video.pause();
+  }
+
+  return (
+    <>
+      <p className="sr-only">Відео: {alt}</p>
+      <video
+        ref={videoRef}
+        src={file}
+        muted
+        loop
+        playsInline
+        preload="none"
+        onPlaying={() => {
+          setStarted(true);
+          setPlaying(true);
+        }}
+        onPause={() => setPlaying(false)}
+        className="absolute inset-0 size-full object-cover"
+      />
+      {/* Заставка — next/image, а не poster: стискається і вантажиться, лише коли до неї догортали. */}
+      {!started && <Image src={poster} alt="" fill sizes={sizes} className="object-cover" />}
+      <div className="absolute right-3 bottom-3">
+        <Button variant="secondary" onClick={toggle}>
+          <Icon href={playing ? pauseIcon.src : playIcon.src} />
+          {playing ? "Пауза" : "Відтворити"}
+        </Button>
+      </div>
+    </>
+  );
+}
+
+/** Vimeo або Loom: до натискання — лише заставка з нашого сервера, жодного запиту до сервісу (GDPR). */
+function EmbedVideo({ embed, poster, alt, sizes }: PlayerProps & { embed: VideoEmbed }) {
+  const [open, setOpen] = useState(false);
+  const frameRef = useRef<HTMLIFrameElement>(null);
+
+  // Кнопка зникла: фокус переходить на плеєр, а не губиться.
+  useEffect(() => {
+    if (open) frameRef.current?.focus();
+  }, [open]);
+
+  if (open) {
+    return (
+      <iframe
+        ref={frameRef}
+        src={embed.src}
+        title={alt}
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowFullScreen
+        className="absolute inset-0 size-full"
+      />
+    );
+  }
+
+  return (
+    <>
+      <Image src={poster} alt={alt} fill sizes={sizes} className="object-cover" />
+      <div className="absolute inset-0 flex items-center justify-center">
+        <Button variant="secondary" onClick={() => setOpen(true)}>
+          <Icon href={playIcon.src} />
+          Дивитися відео
+        </Button>
+      </div>
+    </>
+  );
+}
+
+/** Відео в кейсі: свій mp4 або Vimeo / Loom після натискання. Без файлу й посилання — лише заставка. */
+export function VideoPlayer({ file, url, width, height, ...player }: VideoPlayerProps) {
+  const embed = file ? null : parseVideoUrl(url);
+
+  return (
+    <>
+      <div
+        // Кнопка лежить на відео, тож однакова в обох темах.
+        data-theme="light"
+        className="relative overflow-hidden rounded-field bg-surface"
+        style={{ aspectRatio: `${width} / ${height}` }}
+      >
+        {file ? (
+          <FileVideo file={file} {...player} />
+        ) : embed ? (
+          <EmbedVideo embed={embed} {...player} />
+        ) : (
+          <Image src={player.poster} alt={player.alt} fill sizes={player.sizes} className="object-cover" />
+        )}
+      </div>
+      {embed && (
+        <p className="mt-3 text-small text-ink">
+          Плеєр {embed.service} завантажиться лише після натискання. Тоді {embed.service} отримає вашу IP-адресу.
+        </p>
+      )}
+    </>
+  );
+}

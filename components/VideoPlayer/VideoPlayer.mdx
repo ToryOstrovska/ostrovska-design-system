@@ -1,0 +1,56 @@
+import { Meta, Canvas, Controls, Source } from "@storybook/addon-docs/blocks";
+import * as VideoPlayerStories from "./VideoPlayer.stories";
+
+<Meta of={VideoPlayerStories} />
+
+# Відео (VideoPlayer)
+
+Свій файл mp4 або посилання Vimeo чи Loom. Стоїть у кейсі, вставний блок «Відео».
+
+## Параметри
+
+- `file` — mp4 на цьому ж сайті. Якщо є і файл, і посилання, показуємо файл.
+- `url` — посилання Vimeo або Loom. Інші адреси не відкриваються: лишається заставка.
+- `poster` — заставка, той самий розмір, що й відео.
+- `alt` — що видно у відео, для скрінрідерів.
+- `width`, `height` — розмір заставки, задає пропорцію блока.
+
+## Свій файл
+
+Без звуку, по колу. Грає, поки видно хоча б половину, і стає на паузу за межами екрана. Кнопка «Пауза» / «Відтворити» — завжди.
+Із `prefers-reduced-motion` само не запускається: видно заставку, грає лише після кнопки.
+
+## Vimeo і Loom
+
+До натискання на сторінці лише заставка з нашого сервера й кнопка «Дивитися відео»: жодного запиту до сервісу (GDPR).
+Після натискання завантажується плеєр, фокус переходить на нього. Перш ніж публікувати таке відео, додайте сервіс у /datenschutz.
+
+## Токени
+
+- Кнопки — `Button` `secondary` у світлому острівці: однакові в обох темах.
+- Радіус — `rounded-field`.
+
+## Як брати в код
+
+<Source
+  language="tsx"
+  dark
+  code={`import { VideoPlayer } from "@/components/VideoPlayer/VideoPlayer";
+
+<VideoPlayer
+  file="/images/work/fox-shop/demo.mp4"
+  poster="/images/work/fox-shop/demo.png"
+  alt="Кошик відкривається збоку"
+  width={1680}
+  height={1050}
+  sizes="836px"
+/>`}
+/>
+
+## Спробувати
+
+<Canvas of={VideoPlayerStories.Playground} />
+
+<Controls of={VideoPlayerStories.Playground} />
+
+<Canvas of={VideoPlayerStories.Vimeo} />

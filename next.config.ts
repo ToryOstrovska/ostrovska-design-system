@@ -30,8 +30,10 @@ const nextConfig: NextConfig = {
       fallback: [],
     };
   },
-  // Кейси читаються з файлів і після збірки, коли Next оновлює кеш сторінки.
-  outputFileTracingIncludes: { "/work/*": ["./src/content/**/*"] },
+  // Кейси читаються з файлів і після збірки, коли Next оновлює кеш сторінки. Картинки — заради їхніх розмірів.
+  outputFileTracingIncludes: {
+    "/work/*": ["./src/content/**/*", "./public/images/work/**/*.{png,jpg,jpeg,webp}"],
+  },
   // Захисні заголовки для всіх шляхів. SAMEORIGIN, а не DENY: Storybook
   // на /storybook/ відкривається в iframe того самого сайту.
   // CSP поки не додаємо.

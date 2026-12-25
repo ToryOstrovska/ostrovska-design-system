@@ -1,30 +1,92 @@
 import Markdoc, { type Config, type Node } from "@markdoc/markdoc";
 import React from "react";
 import { typeset } from "@/lib/typography";
+import { getImageSize } from "@/lib/image-size";
 import type { WorkSection } from "@/lib/work-sections";
+import { Accordion } from "@/components/Accordion/Accordion";
+import {
+  CaseBeforeAfter,
+  CaseCards,
+  CaseDecision,
+  CasePicture,
+  CaseRows,
+  CaseSteps,
+  CaseVideo,
+  type CaseVideoProps,
+} from "./CaseBlocks";
 
 /** Колонка тексту: з `md` підпис зліва 220 px і проміжок 24, текст — справа. */
 const textColumn = "md:ml-61";
 
-const paragraph = `text-body text-ink-muted md:text-lead ${textColumn}`;
+/** Текст у колонці, а всередині акордеона (`nested`) — на всю його ширину й дрібніше. */
+const text = (config: Config) =>
+  config.variables?.nested ? "text-body text-ink-muted" : `text-body text-ink-muted md:text-lead ${textColumn}`;
 const link =
   "text-accent underline decoration-1 underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 const tag = (name: string, attributes: Record<string, unknown>, node: Node, config: Config) =>
   new Markdoc.Tag(name, attributes, node.transformChildren(config));
 
-/** Вигляд тексту кейсу. Вставних блоків тут ще немає: Markdoc їх мовчки пропускає. */
+/** Вставний блок: атрибути з .mdoc і підкладка кейсу стають пропсами компонента. */
+const block = (name: string, variables?: Record<string, unknown>) => ({
+  transform: (node: Node, config: Config) =>
+    new Markdoc.Tag(
+      name,
+      { ...node.attributes, tint: config.variables?.tint },
+      node.transformChildren({ ...config, variables: { ...config.variables, ...variables } }),
+    ),
+});
+
+/** Компоненти вставних блоків. Картинкам і відео розмір читаємо з файлу: місце під них є ще до завантаження. */
+const components = {
+  Rows: ({ items = [] }: Partial<Parameters<typeof CaseRows>[0]>) => <CaseRows items={items} />,
+  Cards: CaseCards,
+  Decision: ({ rows = [], ...props }: Parameters<typeof CaseDecision>[0]) => <CaseDecision rows={rows} {...props} />,
+  Steps: CaseSteps,
+  Accordion: ({ title, open, children }: { title: string; open?: boolean; children: React.ReactNode }) => (
+    <Accordion title={typeset(title)} defaultOpen={open} headingLevel={3}>
+      <div className="flex flex-col gap-4">{children}</div>
+    </Accordion>
+  ),
+  Picture: async (props: Omit<Parameters<typeof CasePicture>[0], "width" | "height">) => (
+    <CasePicture {...props} {...await getImageSize(props.src)} />
+  ),
+  BeforeAfter: async ({ before, beforeAlt, after, afterAlt, ...props }: BeforeAfterAttributes) => (
+    <CaseBeforeAfter
+      {...props}
+      before={{ src: before, alt: beforeAlt }}
+      after={{ src: after, alt: afterAlt }}
+      {...await getImageSize(after)}
+    />
+  ),
+  Video: async (props: Omit<CaseVideoProps, "width" | "height">) => (
+    <CaseVideo {...props} {...await getImageSize(props.poster)} />
+  ),
+};
+
+interface BeforeAfterAttributes {
+  before: string;
+  beforeAlt: string;
+  after: string;
+  afterAlt: string;
+  beforeLabel?: string;
+  afterLabel?: string;
+  caption?: string;
+  tint: string;
+}
+
+/** Вигляд тексту кейсу. Ключі `tags` — ті самі, що у `workComponents` (keystatic.components.ts). */
 const config: Config = {
   nodes: {
     text: { attributes: { content: {} }, transform: (node) => typeset(node.attributes.content) },
-    paragraph: { transform: (node, config) => tag("p", { className: paragraph }, node, config) },
+    paragraph: { transform: (node, config) => tag("p", { className: text(config) }, node, config) },
     heading: {
       attributes: { level: {} },
       transform: (node, config) =>
         // h1 на сторінці один — назва кейсу.
         tag(
           `h${Math.max(3, node.attributes.level)}`,
-          { className: `text-body font-semibold text-balance text-ink md:text-lead ${textColumn}` },
+          { className: `${text(config)} font-semibold text-balance` },
           node,
           config,
         ),
@@ -35,7 +97,7 @@ const config: Config = {
         tag(
           node.attributes.ordered ? "ol" : "ul",
           {
-            className: `flex flex-col gap-2 pl-6 text-body text-ink-muted marker:text-accent md:text-lead ${textColumn} ${
+            className: `flex flex-col gap-2 pl-6 marker:text-accent ${text(config)} ${
               node.attributes.ordered ? "list-decimal" : "list-disc"
             }`,
           },
@@ -49,16 +111,28 @@ const config: Config = {
       transform: (node, config) => tag("a", { href: node.attributes.href, className: link }, node, config),
     },
   },
+  tags: {
+    rows: block("Rows"),
+    cards: block("Cards"),
+    decision: block("Decision"),
+    picture: block("Picture"),
+    beforeAfter: block("BeforeAfter"),
+    accordion: block("Accordion", { nested: true }),
+    steps: block("Steps"),
+    video: block("Video"),
+  },
 };
 
-export function CaseContent({ nodes }: { nodes: Node[] }) {
+/** `tint` — клас підкладки кейсу для вставних блоків. */
+export function CaseContent({ nodes, tint }: { nodes: Node[]; tint: string }) {
+  const withTint: Config = { ...config, variables: { tint } };
   return nodes.map((node, index) => (
-    <React.Fragment key={index}>{Markdoc.renderers.react(Markdoc.transform(node, config), React)}</React.Fragment>
+    <React.Fragment key={index}>{Markdoc.renderers.react(Markdoc.transform(node, withTint), React, { components })}</React.Fragment>
   ));
 }
 
 /** Розділ кейсу: рукописна назва зліва, головна думка справа, далі — текст і вставні блоки. */
-export function CaseSection({ section }: { section: WorkSection }) {
+export function CaseSection({ section, tint }: { section: WorkSection; tint: string }) {
   const titleId = `${section.id}-title`;
 
   return (
@@ -72,7 +146,7 @@ export function CaseSection({ section }: { section: WorkSection }) {
           <p className="min-w-0 flex-1 text-lead font-semibold text-balance xl:text-heading">{section.lead}</p>
         )}
       </div>
-      <CaseContent nodes={section.nodes} />
+      <CaseContent nodes={section.nodes} tint={tint} />
     </section>
   );
 }

@@ -1,0 +1,54 @@
+import { Meta, Canvas, Controls, Source } from "@storybook/addon-docs/blocks";
+import * as BeforeAfterStories from "./BeforeAfter.stories";
+
+<Meta of={BeforeAfterStories} />
+
+# Повзунок «було → стало» (BeforeAfter)
+
+Дві картинки одна над одною й ручка по центру. На телефоні під ним кнопка «На весь екран»: той самий повзунок, повернутий на 90°.
+
+## Параметри
+
+- `before`, `after` — `{ src, alt }`, картинки **однакового розміру**.
+- `beforeLabel`, `afterLabel` — мітки. За замовчуванням «Було» і «Стало».
+- `width`, `height` — розмір картинок, задає пропорцію блока.
+- `sizes` — ширина для `next/image`.
+
+## Поведінка
+
+- **Миша** — тягнути можна будь-де на картинці.
+- **Палець** — рух убік тягне ручку, рух угору чи вниз гортає сторінку (`touch-action: pan-y`), ручка при цьому не стрибає.
+- **Клавіатура** — Tab, потім стрілки (крок 1 %), Page Up / Page Down, Home, End.
+- **На весь екран** (до `md`) — закривають хрестик, Escape і «назад»; фокус повертається на кнопку, положення ручки спільне. Телефон повернули боком — картинка вже не повертається.
+
+## Доступність
+
+Усередині справжній `<input type="range">` (прозорий): скрінрідер чує «Порівняння: Було і Стало» і частку кожної картинки.
+Фокус видно на ручці. Обидві картинки мають `alt`.
+
+## Токени
+
+- Ручка — `surface`, мітки — `ink` і `canvas`, у світлому острівці: однакові в обох темах.
+- Тло на весь екран — `scrim`. Радіус — `rounded-field`.
+
+## Як брати в код
+
+<Source
+  language="tsx"
+  dark
+  code={`import { BeforeAfter } from "@/components/BeforeAfter/BeforeAfter";
+
+<BeforeAfter
+  before={{ src: "/images/work/fox-shop/old.png", alt: "Стара головна" }}
+  after={{ src: "/images/work/fox-shop/new.png", alt: "Нова головна" }}
+  width={1680}
+  height={1050}
+  sizes="836px"
+/>`}
+/>
+
+## Спробувати
+
+<Canvas of={BeforeAfterStories.Playground} />
+
+<Controls of={BeforeAfterStories.Playground} />

@@ -1,0 +1,60 @@
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import photo from "@/src/assets/about-page.jpg";
+import { CaseCards, CaseDecision, CasePicture, CaseRows, CaseSteps } from "@/src/components/sections/CaseBlocks";
+import { at, viewports } from "./viewports";
+
+const rows = [
+  { label: "Чому", text: "Коротке пояснення, чому виникла ця проблема і кого вона стосується." },
+  { label: "Що я зробила", text: "Одне-два речення про саме рішення." },
+  { label: "Гіпотеза", text: "Що має змінитися для людини." },
+];
+
+/** Вставні блоки сторінки кейсу. Повзунок і відео — окремі компоненти: BeforeAfter, VideoPlayer. */
+function Blocks({ tint }: { tint: string }) {
+  const picture = { src: photo.src, alt: "Приклад екрана", width: 1200, height: 750, tint };
+  return (
+    <div className="flex flex-col gap-8 bg-canvas p-4 text-ink md:p-8">
+      <CaseRows items={rows} />
+      <CaseCards
+        tint={tint}
+        bigNumbers
+        items={[
+          { title: "14 → 10", text: "блоків на головній" },
+          { title: "2", text: "аудиторії на одному сайті" },
+          { title: "12 : 1", text: "контраст кнопки" },
+        ]}
+      />
+      <CaseDecision number={1} title="Назва рішення" rows={rows}>
+        <CasePicture {...picture} frame="monitor" caption="Підпис під картинкою." />
+      </CaseDecision>
+      <CasePicture {...picture} frame="phone" />
+      <CasePicture {...picture} frame="none" />
+      <CaseSteps
+        tint={tint}
+        pathName="Готовий букет"
+        items={[
+          { step: "Каталог", text: "вибрати за квітами" },
+          { step: "Кошик", text: "перевірити вибране" },
+          { step: "Оформлення", text: "контакти й оплата", main: true },
+        ]}
+      />
+    </div>
+  );
+}
+
+const meta = {
+  title: "Sections/CaseBlocks",
+  component: Blocks,
+  parameters: { layout: "fullscreen", viewport: { options: viewports } },
+  argTypes: { tint: { control: "select", options: ["bg-tint-blue", "bg-tint-green", "bg-tint-cream"] } },
+  args: { tint: "bg-tint-blue" },
+} satisfies Meta<typeof Blocks>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const W375Light: Story = { name: "375 · світла", globals: at("w375", "light") };
+export const W375Dark: Story = { name: "375 · темна", globals: at("w375", "dark") };
+export const W768Light: Story = { name: "768 · світла", globals: at("w768", "light") };
+export const W1440Light: Story = { name: "1440 · світла", globals: at("w1440", "light") };
+export const W1440Dark: Story = { name: "1440 · темна", globals: at("w1440", "dark") };

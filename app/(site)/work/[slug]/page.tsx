@@ -91,11 +91,11 @@ async function Case({ slug }: { slug: string }) {
             <div className="flex min-w-0 flex-1 flex-col gap-18 xl:gap-30">
               {intro.length > 0 && (
                 <div className="flex flex-col gap-8">
-                  <CaseContent nodes={intro} />
+                  <CaseContent nodes={intro} tint={tintClass[work.tint]} />
                 </div>
               )}
               {sections.map((section) => (
-                <CaseSection key={section.id} section={section} />
+                <CaseSection key={section.id} section={section} tint={tintClass[work.tint]} />
               ))}
             </div>
           </div>
