@@ -178,6 +178,11 @@ export default config({
           label: "Посилання на Behance",
           description: "Необовʼязково.",
         }),
+        disclaimer: fields.text({
+          label: "Дрібний рядок у кінці",
+          description: "Необовʼязково. Застереження після кнопок, напр. «Навчальний проєкт, не повʼязаний із…».",
+          multiline: true,
+        }),
         order: fields.integer({
           label: "Порядок",
           description: "Ціле число: менше — вище в списку.",

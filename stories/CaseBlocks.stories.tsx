@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import photo from "@/src/assets/about-page.jpg";
-import { CaseCards, CaseDecision, CasePicture, CaseRows, CaseSteps } from "@/src/components/sections/CaseBlocks";
+import { CaseCards, CaseContrast, CaseDecision, CasePicture, CaseRows, CaseSteps } from "@/src/components/sections/CaseBlocks";
 import { at, viewports } from "./viewports";
 
 const rows = [
@@ -27,10 +27,20 @@ function Blocks({ tint }: { tint: string }) {
       <CaseDecision number={1} title="Назва рішення" rows={rows}>
         <CasePicture {...picture} frame="monitor" caption="Підпис під картинкою." />
       </CaseDecision>
+      <CasePicture {...picture} frame="monitor" phone={photo.src} phoneAlt="Приклад екрана телефона" />
       <CasePicture {...picture} frame="phone" />
       <CasePicture {...picture} frame="none" />
+      <CaseContrast
+        sample="Текст на зеленій смузі"
+        background="#9DB59A"
+        before="#FFFFFF"
+        beforeLabel="Було · 2,21 : 1"
+        after="#6B1D2F"
+        afterLabel="Стало · 5,16 : 1"
+      />
       <CaseSteps
         tint={tint}
+        caption="Підпис під кроками."
         pathName="Готовий букет"
         items={[
           { step: "Каталог", text: "вибрати за квітами" },

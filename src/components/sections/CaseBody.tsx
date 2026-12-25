@@ -7,6 +7,7 @@ import { Accordion } from "@/components/Accordion/Accordion";
 import {
   CaseBeforeAfter,
   CaseCards,
+  CaseContrast,
   CaseDecision,
   CasePicture,
   CaseRows,
@@ -43,6 +44,7 @@ const components = {
   Cards: CaseCards,
   Decision: ({ rows = [], ...props }: Parameters<typeof CaseDecision>[0]) => <CaseDecision rows={rows} {...props} />,
   Steps: CaseSteps,
+  Contrast: CaseContrast,
   Accordion: ({ title, open, children }: { title: string; open?: boolean; children: React.ReactNode }) => (
     <Accordion title={typeset(title)} defaultOpen={open} headingLevel={3}>
       <div className="flex flex-col gap-4">{children}</div>
@@ -119,6 +121,7 @@ const config: Config = {
     beforeAfter: block("BeforeAfter"),
     accordion: block("Accordion", { nested: true }),
     steps: block("Steps"),
+    contrast: block("Contrast"),
     video: block("Video"),
   },
 };

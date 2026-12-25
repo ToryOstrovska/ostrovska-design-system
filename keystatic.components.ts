@@ -28,8 +28,8 @@ const withHash = (value: FileValue) => {
   return { ...value, filename: `${name}-${contentHash(value.data)}.${value.extension}` };
 };
 
-const image = (label: string, description: string) => {
-  const field = fields.image({ label, description, validation: { isRequired: true }, ...workImages });
+const image = (label: string, description: string, isRequired = true) => {
+  const field = fields.image({ label, description, validation: { isRequired }, ...workImages });
   const serialize: typeof field.serialize = (value, args) =>
     field.serialize(withHash(value) as typeof value, args);
   return { ...field, serialize };
@@ -46,6 +46,13 @@ const alt = (label = "Опис картинки (alt)") =>
     label,
     description: "Що зображено: для скрінрідерів. Обовʼязково.",
     validation: { isRequired: true },
+  });
+
+const color = (label: string) =>
+  fields.text({
+    label,
+    description: "Колір із макета кейсу, напр. #9DB59A.",
+    validation: { pattern: { regex: /^#[0-9a-f]{6}$/i, message: "Решітка й 6 знаків, напр. #9DB59A." } },
   });
 
 const rows = fields.array(
@@ -122,6 +129,23 @@ export const workComponents = {
         ],
         defaultValue: "none",
       }),
+      phone: image("Екран телефона поруч", "Необовʼязково: лише з рамкою «Монітор».", false),
+      phoneAlt: fields.text({
+        label: "Опис екрана телефона (alt)",
+        description: "Заповніть, якщо додали екран телефона.",
+      }),
+    },
+  }),
+  contrast: block({
+    label: "Контраст «було і стало»",
+    description: "Той самий текст двома кольорами на одному тлі.",
+    schema: {
+      sample: fields.text({ label: "Текст", description: "Зразок, однаковий в обох." }),
+      background: color("Тло"),
+      before: color("Колір тексту «було»"),
+      beforeLabel: fields.text({ label: "Підпис «було»", description: "Напр. «Було · 2,21 : 1»." }),
+      after: color("Колір тексту «стало»"),
+      afterLabel: fields.text({ label: "Підпис «стало»", description: "Напр. «Стало · 5,16 : 1»." }),
     },
   }),
   beforeAfter: block({
@@ -188,6 +212,7 @@ export const workComponents = {
           itemLabel: (props) => props.fields.step.value || "Крок",
         },
       ),
+      caption: fields.text({ label: "Підпис під блоком", description: "Необовʼязково." }),
     },
   }),
   video: block({

@@ -139,13 +139,16 @@ export interface CasePictureProps {
   alt: string;
   caption?: string;
   frame?: "none" | "monitor" | "phone";
+  /** Екран телефона поруч із монітором (лише `frame="monitor"`). */
+  phone?: string;
+  phoneAlt?: string;
   width: number;
   height: number;
   tint: string;
 }
 
-/** Картинка на підкладці: у рамці монітора, телефона або без рамки. */
-export function CasePicture({ src, alt, caption, frame = "none", width, height, tint }: CasePictureProps) {
+/** Картинка на підкладці: у рамці монітора (можна з телефоном поруч), телефона або без рамки. */
+export function CasePicture({ src, alt, caption, frame = "none", phone, phoneAlt = "", width, height, tint }: CasePictureProps) {
   return (
     <CaseFigure tint={tint} caption={caption}>
       {frame === "none" ? (
@@ -157,6 +160,16 @@ export function CasePicture({ src, alt, caption, frame = "none", width, height, 
           sizes={mediaSizes}
           className="mx-auto h-auto max-w-full rounded-field"
         />
+      ) : frame === "monitor" && phone ? (
+        // До `md` телефон під монітором, з `md` — поруч.
+        <div className="flex flex-col items-center gap-6 md:flex-row md:gap-8">
+          <div className="w-full min-w-0 md:flex-1">
+            <DeviceFrame device="monitor" src={src} alt={alt} sizes="(min-width: 768px) 540px, 86vw" />
+          </div>
+          <div className="w-50 shrink-0 md:w-1/4">
+            <DeviceFrame device="phone" src={phone} alt={phoneAlt} sizes="220px" />
+          </div>
+        </div>
       ) : (
         <div className={`mx-auto ${frame === "phone" ? "max-w-50 md:max-w-65" : "max-w-184"}`}>
           <DeviceFrame
@@ -199,17 +212,49 @@ export function CaseVideo({ caption, tint, ...props }: CaseVideoProps) {
   );
 }
 
+export interface CaseContrastProps {
+  sample: string;
+  background: string;
+  before: string;
+  beforeLabel: string;
+  after: string;
+  afterLabel: string;
+}
+
+/**
+ * Контраст «було і стало»: той самий текст двома кольорами. Кольори — з макета кейсу (дані, не токени),
+ * тож тло однакове в обох темах, а підписи на ньому — `ink` світлої. «Було» навмисно не проходить AA.
+ */
+export function CaseContrast({ sample, background, before, beforeLabel, after, afterLabel }: CaseContrastProps) {
+  return (
+    <ul role="list" data-theme="light" className="grid gap-3 md:grid-cols-2 md:gap-4">
+      {[
+        { color: before, label: beforeLabel },
+        { color: after, label: afterLabel },
+      ].map(({ color, label }) => (
+        <li key={label} className="flex flex-col gap-3 rounded-field p-6 font-semibold" style={{ backgroundColor: background }}>
+          <p className="text-lead" style={{ color }}>
+            {sample}
+          </p>
+          <p className="text-body text-ink">{label}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export interface CaseStepsProps {
   pathName: string;
   items: { step: string; text: string; main?: boolean }[];
+  caption?: string;
   tint: string;
 }
 
 /** Шлях користувача: номери в колах, до `md` стовпчиком, з `md` 3 в ряд, з `xl` 5. */
-export function CaseSteps({ pathName, items, tint }: CaseStepsProps) {
+export function CaseSteps({ pathName, items, caption, tint }: CaseStepsProps) {
   return (
-    <div className={`rounded-field border border-line p-3 text-ink md:p-8 ${tint}`}>
-      <div className="flex flex-col gap-4 rounded-field bg-surface p-4 md:gap-6 md:p-6">
+    <CaseFigure tint={tint} caption={caption}>
+      <div className="flex flex-col gap-4 rounded-field bg-surface p-4 text-ink md:gap-6 md:p-6">
         <h3 className="text-lead font-semibold text-balance">{typeset(pathName)}</h3>
         <ol role="list" className="grid gap-4 md:grid-cols-3 md:gap-y-6 xl:grid-cols-5">
           {items.map(({ step, text, main }, index) => (
@@ -232,6 +277,6 @@ export function CaseSteps({ pathName, items, tint }: CaseStepsProps) {
           ))}
         </ol>
       </div>
-    </div>
+    </CaseFigure>
   );
 }

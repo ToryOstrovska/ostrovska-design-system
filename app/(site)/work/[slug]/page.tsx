@@ -63,7 +63,12 @@ async function Case({ slug }: { slug: string }) {
     // Keystatic тримає власну копію @markdoc/markdoc: вузли ті самі, різняться лише типи версій.
     work.content.node as unknown as Node,
   );
-  const links = <CaseLinks prototypeUrl={work.prototypeUrl} behanceUrl={work.behanceUrl} />;
+  const ending = (
+    <>
+      <CaseLinks prototypeUrl={work.prototypeUrl} behanceUrl={work.behanceUrl} />
+      {work.disclaimer && <p className="text-small text-ink-muted">{typeset(work.disclaimer)}</p>}
+    </>
+  );
   const facts = [
     { label: "Роль", value: work.role },
     { label: "Команда", value: work.team },
@@ -100,10 +105,10 @@ async function Case({ slug }: { slug: string }) {
               )}
               {sections.map((section, index) => (
                 <CaseSection key={section.id} section={section} tint={tintClass[work.tint]}>
-                  {index === sections.length - 1 && links}
+                  {index === sections.length - 1 && ending}
                 </CaseSection>
               ))}
-              {sections.length === 0 && links}
+              {sections.length === 0 && ending}
             </div>
           </div>
 
