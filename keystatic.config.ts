@@ -1,6 +1,38 @@
 import { collection, config, fields } from "@keystatic/core";
 import { workComponents, workImages } from "./keystatic.components";
 
+/** Адреса запису: латиницею, бо з неї складається назва файлу й посилання з кейсів. */
+const slugOptions = {
+  label: "Адреса (slug)",
+  validation: {
+    pattern: {
+      regex: /^[a-z0-9]+(-[a-z0-9]+)*$/,
+      message: "Лише малі латинські літери, цифри й дефіс.",
+    },
+  },
+};
+
+/** Довідник з однією назвою (теги, інструменти). Кейс зберігає адресу, а не назву. */
+const dictionary = (label: string, path: `${string}/*`) =>
+  collection({
+    label,
+    slugField: "name",
+    path,
+    schema: {
+      name: fields.slug({
+        name: {
+          label: "Назва",
+          description: "Можна перейменовувати: кейси памʼятають адресу, а не назву.",
+          validation: { isRequired: true },
+        },
+        slug: {
+          ...slugOptions,
+          description: "Не змінюйте після створення: кейси загублять звʼязок.",
+        },
+      }),
+    },
+  });
+
 export default config({
   storage: { kind: "local" },
   collections: {
@@ -19,22 +51,22 @@ export default config({
             description: "Назва кейсу, як вона буде на сайті.",
             validation: { isRequired: true },
           },
-          slug: {
-            label: "Адреса (slug)",
-            description: "Лише латиниця, цифри й дефіс, напр. fox-shop.",
-            validation: {
-              pattern: {
-                regex: /^[a-z0-9]+(-[a-z0-9]+)*$/,
-                message: "Лише малі латинські літери, цифри й дефіс.",
-              },
-            },
-          },
+          slug: { ...slugOptions, description: "Лише латиниця, цифри й дефіс, напр. fox-shop." },
         }),
         summary: fields.text({
           label: "Короткий опис",
-          description: "1–2 речення: для картки, вступу й пошуковиків.",
+          description: "1–2 речення. Показується на картці, у вступі кейсу й у Google.",
           multiline: true,
           validation: { isRequired: true },
+        }),
+        direction: fields.select({
+          label: "Напрям",
+          description: "Кейси з автоматизації матимуть окрему сторінку.",
+          options: [
+            { label: "Дизайн", value: "design" },
+            { label: "AI-автоматизація", value: "automation" },
+          ],
+          defaultValue: "design",
         }),
         type: fields.select({
           label: "Тип",
@@ -49,15 +81,23 @@ export default config({
         }),
         role: fields.text({
           label: "Роль",
-          description: "Що саме ви робили, напр. UX/UI дизайнерка.",
+          description: "Що саме ви робили, напр. UX/UI-дизайнерка.",
+          defaultValue: "UX/UI-дизайнерка",
         }),
         team: fields.text({
           label: "Команда",
-          description: "Хто ще брав участь, напр. самостійно.",
+          description: "Хто ще брав участь, напр. соло або з розробником.",
+          defaultValue: "Соло",
         }),
-        platform: fields.text({
+        platform: fields.multiselect({
           label: "Платформа",
-          description: "Напр. вебсайт або iOS та Android.",
+          description: "Необовʼязково: в автоматизації платформи немає.",
+          options: [
+            { label: "Адаптивний веб", value: "responsive-web" },
+            { label: "Десктоп", value: "desktop" },
+            { label: "iOS", value: "ios" },
+            { label: "Android", value: "android" },
+          ],
         }),
         duration: fields.text({
           label: "Тривалість",
@@ -78,17 +118,17 @@ export default config({
           label: "Рік",
           description: "Чотири цифри, напр. 2026.",
           validation: { min: 2000, max: 2100 },
+          defaultValue: 2026,
         }),
-        tags: fields.multiselect({
+        tags: fields.multiRelationship({
           label: "Теги",
-          description: "Позначте все, що підходить.",
-          options: [
-            { label: "Лендинг", value: "landing" },
-            { label: "Інтернет-магазин", value: "shop" },
-            { label: "Застосунок", value: "app" },
-            { label: "UX-дослідження", value: "ux-research" },
-            { label: "UX/UI", value: "ux-ui" },
-          ],
+          description: "Виберіть кілька. Новий тег створюється в колекції «Теги».",
+          collection: "tags",
+        }),
+        tools: fields.multiRelationship({
+          label: "Інструменти",
+          description: "Необовʼязково. Новий додається в колекції «Інструменти».",
+          collection: "tools",
         }),
         tint: fields.select({
           label: "Колір підкладки",
@@ -143,5 +183,7 @@ export default config({
         }),
       },
     }),
+    tags: dictionary("Теги", "src/content/tags/*"),
+    tools: dictionary("Інструменти", "src/content/tools/*"),
   },
 });
