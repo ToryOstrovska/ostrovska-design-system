@@ -168,11 +168,11 @@
   --color-ink-muted: #c9bfae;
   --color-danger: #f07c84;
   --color-action: #f0894a;
-  /* Лінії клітинки й підкладки кейсу: значення світлої теми, приглушені наявним canvas. */
+  /* Лінії клітинки: значення світлої теми, приглушене наявним canvas. */
   --color-grid-line: color-mix(in oklab, var(--color-line) 50%, var(--color-canvas));
-  --color-tint-blue: color-mix(in oklab, #e3ebff 16%, var(--color-canvas));
-  --color-tint-green: color-mix(in oklab, #e3ecdf 16%, var(--color-canvas));
-  --color-tint-cream: color-mix(in oklab, #f3ede2 16%, var(--color-canvas));
+  --color-tint-blue: #1f2a44;
+  --color-tint-green: #22332a;
+  --color-tint-cream: #332c22;
   --color-decor-stone: #d9c7a3;
   --color-decor-stone-soft: #3a352c;
   --color-decor-star-1: #fbf6ec;

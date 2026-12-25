@@ -4,6 +4,7 @@
   Розміри — у cqi (1cqi = 1 % ширини рамки), тож пропорції однакові на всіх ширинах.
   Числа — з макета: монітор 800 px завширшки, телефон 260 px (Figma 525:164709, 525:164985).
   Кольори корпусу однакові в обох темах і не токени: це малюнок пристрою, як лисичка.
+  Виняток — кант: на темних підкладках корпус зливається з тлом, тож кант світліший (ink-muted).
 */
 .device-frame {
   --device-body: #2b2927; /* корпус */
@@ -18,6 +19,15 @@
 .device-body {
   border: 1px solid var(--device-edge);
   background-color: var(--device-body);
+}
+
+[data-theme="dark"] .device-frame {
+  --device-edge: color-mix(in oklab, var(--color-ink-muted) 65%, var(--device-body));
+}
+
+[data-theme="dark"] :is(.device-neck, .device-base) {
+  outline: 1px solid var(--device-edge);
+  outline-offset: -1px;
 }
 
 .device-screen {
