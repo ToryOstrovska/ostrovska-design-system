@@ -5,6 +5,8 @@ import { CaseIntro, type CaseIntroProps } from "./CaseIntro";
 import { CoverScene, type Scene } from "./CoverScene";
 
 export interface CaseHeaderProps {
+  /** Перша хлібна крихта: «Роботи» → /work або «Автоматизації» → /automation. */
+  section: { label: string; href: string };
   title: string;
   /** Рядок над назвою: «Кейс · Концепція сайту · 2026». */
   kicker: string;
@@ -22,17 +24,17 @@ export interface CaseHeaderProps {
 }
 
 /** Шапка кейсу: хлібні крихти, назва, опис, поля проєкту й відео, обкладинка-сцена або екрани на підкладці. Без появи: усе видно одразу. */
-export function CaseHeader({ title, kicker, summary, facts, intro, scene, cover, tint }: CaseHeaderProps) {
+export function CaseHeader({ section, title, kicker, summary, facts, intro, scene, cover, tint }: CaseHeaderProps) {
   return (
     <header className="flex flex-col gap-6 md:gap-8">
       <nav aria-label={uiText.case.breadcrumbsLabel}>
         <ol className="flex flex-wrap gap-2 text-small text-ink-muted">
           <li>
             <Link
-              href="/work"
+              href={section.href}
               className="inline-block min-h-6 underline decoration-1 underline-offset-4 hover:text-ink hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
-              {uiText.case.breadcrumbsWork}
+              {section.label}
             </Link>
           </li>
           <li aria-hidden="true">/</li>

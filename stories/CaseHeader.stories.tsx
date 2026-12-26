@@ -10,6 +10,7 @@ const meta = {
   parameters: { layout: "fullscreen", viewport: { options: viewports } },
   argTypes: { tint: { control: "select", options: ["bg-tint-blue", "bg-tint-green", "bg-tint-cream"] } },
   args: {
+    section: { label: "Роботи", href: "/work" },
     title: "Назва кейсу",
     kicker: "Кейс · Концепція сайту · 2026",
     summary: "Одне-два речення про те, що це за проєкт і для кого.",

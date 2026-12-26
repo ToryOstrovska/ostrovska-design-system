@@ -28,10 +28,17 @@ export const uiText = {
     role: (role: string) => `Моя роль: ${role}`,
   },
 
-  /** Сторінка кейсу, /work/[slug]. */
+  /** Кейси з автоматизації, /automation. Рядок `note` стоїть на головній і на /work перед посиланням із `title`. */
+  automation: {
+    title: "Мої автоматизації",
+    note: "Ще я автоматизую рутину з n8n і AI.",
+  },
+
+  /** Сторінка кейсу, /work/[slug] і /automation/[slug]. */
   case: {
     breadcrumbsLabel: "Хлібні крихти",
-    breadcrumbsWork: "Роботи",
+    /** Ключі — поле «Напрям». */
+    breadcrumbs: { design: "Роботи", automation: "Автоматизації" },
     kicker: "Кейс",
     facts: {
       role: "Роль",

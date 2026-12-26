@@ -3,7 +3,7 @@ import { BackToTop } from "@/components/BackToTop/BackToTop";
 import { SketchbookSheet } from "@/components/SketchbookSheet/SketchbookSheet";
 import { typeset } from "@/lib/typography";
 import { uiText } from "@/lib/ui-text";
-import { platformLabel, statusLabel, tintClass, typeLabel, workCard, workCover, workIntro, workScene, type OtherWorkEntry, type Work } from "@/lib/work";
+import { platformLabel, sectionPath, statusLabel, tintClass, typeLabel, workCard, workCover, workIntro, workScene, type OtherWorkEntry, type Work } from "@/lib/work";
 import { splitSections } from "@/lib/work-sections";
 import { MotionMain } from "../motion/MotionMain";
 import { CaseContent, CaseSection } from "./CaseBody";
@@ -29,7 +29,7 @@ const stars = [
 
 /**
  * Вміст сторінки кейсу: аркуш скетчбука на клітинці, шапка, липкий зміст і розділи (docs/work.md).
- * Спільний для /work/[slug] і превʼю чернетки.
+ * Спільний для /work/[slug], /automation/[slug] і превʼю чернетки.
  */
 export function CaseView({
   work,
@@ -77,6 +77,7 @@ export function CaseView({
           <StarLayer items={stars} />
           <SketchbookSheet className="flex flex-col gap-12 px-4 pt-10 pb-8 text-pretty md:px-8 md:pt-12 md:pb-section-tablet xl:gap-gutter xl:px-gutter xl:pb-gutter">
             <CaseHeader
+              section={{ label: uiText.case.breadcrumbs[work.direction], href: sectionPath[work.direction] }}
               title={typeset(work.title)}
               kicker={[uiText.case.kicker, typeLabel(work.type), work.year].filter(Boolean).join(" · ")}
               summary={typeset(work.summary)}

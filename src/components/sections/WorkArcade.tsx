@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Fragment, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
+import { Fragment, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
 import arrowIcon from "@/assets/icon-arrow-right.svg";
 import pawIcon from "@/assets/icon-paw.svg";
 import "@/components/Button/Arrow.css";
@@ -43,13 +43,21 @@ const SWIPE = 48;
 /** Зсув, після якого це вже не клік: дрібне тремтіння руки кейс відкриває, а перетягування – ні. */
 const CLICK_SLOP = 6;
 
+export interface WorkArcadeProps {
+  /** Заголовок сторінки: «Мої роботи» або «Мої автоматизації». */
+  title: string;
+  cases: ArcadeCase[];
+  /** Рядок під рамкою: посилання на сусідню сторінку робіт. */
+  note?: ReactNode;
+}
+
 /**
- * «Мої роботи» — «Ігровий автомат»: рамка й сцена незмінні, вибір кейсу міняє екран. Опис — docs/work.md, «Список робіт».
+ * «Мої роботи» й «Мої автоматизації» — «Ігровий автомат»: рамка й сцена незмінні, вибір кейсу міняє екран. Опис — docs/work.md, «Список робіт».
  * Вкладки за WAI-ARIA: ряд кнопок і картка; сцену ще можна гортати свайпом чи мишкою. На краях далі не гортається.
  * Кожна вкладка – справжнє посилання на кейс: невибрана лише вибирає його, вибрана відкриває. Сцена теж відкриває вибраний.
  * З `lg` картка стоїть у списку одразу під своєю назвою, а весь стовпчик рівно такий заввишки, як сцена.
  */
-export function WorkArcade({ cases }: { cases: ArcadeCase[] }) {
+export function WorkArcade({ title, cases, note }: WorkArcadeProps) {
   const id = useId();
   const [active, setActive] = useState(0);
   const tabsRef = useRef<HTMLDivElement>(null);
@@ -129,7 +137,7 @@ export function WorkArcade({ cases }: { cases: ArcadeCase[] }) {
     <div className={pageGutters}>
       <div className={`${pageContainer} relative flex flex-col gap-4`}>
         <StarLayer items={stars} />
-        <h1 data-enter="title" className="font-hand text-display font-bold">{uiText.work.title}</h1>
+        <h1 data-enter="title" className="font-hand text-display font-bold">{title}</h1>
 
         {cases.length === 0 ? (
           <p data-enter="text" className="text-lead">{uiText.work.empty}</p>
@@ -258,6 +266,7 @@ export function WorkArcade({ cases }: { cases: ArcadeCase[] }) {
             </div>
           </div>
         )}
+        {note && <div data-enter="text">{note}</div>}
       </div>
     </div>
   );

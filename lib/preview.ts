@@ -12,13 +12,13 @@ const owner = "ToryOstrovska";
 const name = "ostrovska-design-system";
 
 const tokenCookie = "keystatic-gh-access-token";
-/** Гілка, відкрита в адмінці. За цією cookie next.config.ts веде /work/<slug> на сторінку превʼю. */
+/** Гілка, відкрита в адмінці. За цією cookie next.config.ts веде /work/<slug> і /automation/<slug> на сторінку превʼю. */
 export const branchCookie = "case-preview";
 
 const slugPattern = "[a-z0-9]+(?:-[a-z0-9]+)*";
 
-/** Адреса кейсу з `/work/<slug>`, або `null`: будь-яку іншу адресу, зокрема чужий сайт, не приймаємо. */
-export const slugFromPath = (path: string | null) => path?.match(new RegExp(`^/work/(${slugPattern})$`))?.[1] ?? null;
+/** Адреса кейсу з `/work/<slug>` чи `/automation/<slug>`, або `null`: будь-яку іншу адресу, зокрема чужий сайт, не приймаємо. */
+export const slugFromPath = (path: string | null) => path?.match(new RegExp(`^/(?:work|automation)/(${slugPattern})$`))?.[1] ?? null;
 
 export type PreviewProblem = "signedOut" | "forbidden" | "noBranch" | "notFound" | "broken" | "unavailable";
 

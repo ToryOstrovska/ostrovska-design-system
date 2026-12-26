@@ -28,7 +28,7 @@
 | /about: `about-intro`…`about-experience` і `about-looking`…`about-cta` | клітинка: дві обгортки в `page.tsx`, `bg-grid` і `bg-grid-end`; секції — `tone="none"` |
 | Шапка вгорі сторінки, якщо під нею клітинка | та сама клітинка, без стику (`under-header`); прокручено — `canvas` |
 | Верх футера | клітинка, `bg-grid`, продовжує зону над ним |
-| /work, уся сторінка | клітинка, `bg-grid-end` |
+| /work і /automation, уся сторінка | клітинка, `bg-grid-end` |
 | Поле довкола аркуша кейсу (`/work/[slug]`) | клітинка, `bg-grid-end`; сам аркуш — `canvas` |
 | Уся /impressum і /datenschutz | `canvas` |
 | Головна, «Мої роботи» (`work`) | `cabinet`, `tone="cabinet"` |

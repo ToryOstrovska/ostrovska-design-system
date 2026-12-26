@@ -93,7 +93,7 @@ export default config({
         }),
         direction: fields.select({
           label: "Напрям",
-          description: "Кейси з автоматизації матимуть окрему сторінку.",
+          description: "Дизайн — на «Моїх роботах» (/work), автоматизація — на окремій сторінці /automation.",
           options: [
             { label: "Дизайн", value: "design" },
             { label: "AI-автоматизація", value: "automation" },

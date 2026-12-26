@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import cover from "@/src/assets/about-page.jpg";
 import { WorkArcade, type ArcadeCase } from "@/src/components/sections/WorkArcade";
+import { AutomationNote } from "@/src/components/sections/WorkLink";
 import { at, viewports } from "./viewports";
 
 const item = (title: string, slug: string, tint: string, withScene = true): ArcadeCase => ({
@@ -23,6 +24,7 @@ const meta = {
   component: WorkArcade,
   parameters: { layout: "fullscreen", viewport: { options: viewports } },
   args: {
+    title: "Мої роботи",
     cases: [
       item("Перший кейс", "one", "bg-tint-blue"),
       item("Другий кейс", "two", "bg-tint-green"),
@@ -46,4 +48,9 @@ export const W375Dark: Story = { name: "375 · темна", globals: at("w375", 
 export const W768Light: Story = { name: "768 · світла", globals: at("w768", "light") };
 export const W1440Light: Story = { name: "1440 · світла", globals: at("w1440", "light") };
 export const W1440Dark: Story = { name: "1440 · темна", globals: at("w1440", "dark") };
+export const WithNote: Story = {
+  name: "Із посиланням на «Мої автоматизації»",
+  globals: at("w1440", "light"),
+  args: { note: <AutomationNote /> },
+};
 export const Empty: Story = { name: "Кейсів ще немає", globals: at("w1440", "light"), args: { cases: [] } };

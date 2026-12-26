@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { getPublishedWork } from "./lib/work";
+import { getWorkList, sectionPath } from "./lib/work";
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -25,16 +25,23 @@ const nextConfig: NextConfig = {
   // Режим превʼю (cookie `case-preview` ставить app/preview/start): та сама адреса показує сторінку превʼю,
   // а вона вже сама перевіряє доступ. Без cookie діють лише звичайні правила.
   async rewrites() {
-    const preview = {
-      source: "/work/:slug",
+    const preview = Object.values(sectionPath).map((path) => ({
+      source: `${path}/:slug`,
       has: [{ type: "cookie" as const, key: "case-preview" }],
-      destination: "/preview/work/:slug",
+      destination: `/preview${path}/:slug`,
+    }));
+    if (process.env.NODE_ENV === "development") return { beforeFiles: preview, afterFiles: [], fallback: [] };
+    // Кожен розділ знає лише кейси свого напряму, тож кейс автоматизації за адресою /work/<slug> — теж 404.
+    const missing = async (direction: keyof typeof sectionPath) => {
+      const slugs = (await getWorkList(direction)).map(({ slug }) => slug);
+      const published = slugs.length > 0 ? `(?!(?:${slugs.join("|")})(?:$|\\.))` : "";
+      const sources = [`${sectionPath[direction]}/:slug(${published}[^/]+)`];
+      // Немає кейсів автоматизації — немає й самої сторінки.
+      if (direction === "automation" && slugs.length === 0) sources.push(sectionPath.automation);
+      return sources.map((source) => ({ source, destination: "/nemaie-takoho-keisu" }));
     };
-    if (process.env.NODE_ENV === "development") return { beforeFiles: [preview], afterFiles: [], fallback: [] };
-    const slugs = (await getPublishedWork()).map(({ slug }) => slug);
-    const published = slugs.length > 0 ? `(?!(?:${slugs.join("|")})(?:$|\\.))` : "";
     return {
-      beforeFiles: [preview, { source: `/work/:slug(${published}[^/]+)`, destination: "/nemaie-takoho-keisu" }],
+      beforeFiles: [...preview, ...(await missing("design")), ...(await missing("automation"))],
       afterFiles: [],
       fallback: [],
     };
@@ -44,6 +51,9 @@ const nextConfig: NextConfig = {
     "/": ["./src/content/**/*"],
     "/work": ["./src/content/**/*"],
     "/work/*": ["./src/content/**/*", "./public/images/work/**/*.{png,jpg,jpeg,webp}"],
+    "/automation": ["./src/content/**/*"],
+    "/automation/*": ["./src/content/**/*", "./public/images/work/**/*.{png,jpg,jpeg,webp}"],
+    "/sitemap.xml": ["./src/content/**/*"],
   },
   // Захисні заголовки для всіх шляхів. SAMEORIGIN, а не DENY: Storybook
   // на /storybook/ відкривається в iframe того самого сайту.

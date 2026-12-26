@@ -23,7 +23,12 @@ export async function getPublishedWork(source: WorkSource = reader, previewSlug?
     );
 }
 
-/** Опубліковані кейси одного напряму, за «Порядком»: список на /work. */
+/** Розділ сайту за полем «Напрям». Кейс відкривається лише за адресою свого розділу. */
+export const sectionPath: Record<Work["direction"], string> = { design: "/work", automation: "/automation" };
+
+export const workHref = (direction: Work["direction"], slug: string) => `${sectionPath[direction]}/${slug}`;
+
+/** Опубліковані кейси одного напряму, за «Порядком»: списки на /work і /automation. */
 export async function getWorkList(direction: Work["direction"]) {
   return (await getPublishedWork()).filter(({ entry }) => entry.direction === direction);
 }
@@ -45,13 +50,15 @@ export const cardTags = (tags: Work["tags"], names: Record<string, string>) =>
     .filter(Boolean)
     .slice(0, 2);
 
-/** Кейс за адресою, або `null`: такого немає чи це чернетка. */
-export async function getWork(slug: string) {
-  const entry = await reader.collections.work.read(slug, { resolveLinkedFiles: true });
-  return entry && !entry.draft ? entry : null;
+const readWork = (slug: string) => reader.collections.work.read(slug, { resolveLinkedFiles: true });
+
+/** Кейс за адресою, або `null`: такого немає, це чернетка або інший напрям. */
+export async function getWork(slug: string, direction: Work["direction"]) {
+  const entry = await readWork(slug);
+  return entry && !entry.draft && entry.direction === direction ? entry : null;
 }
 
-export type Work = NonNullable<Awaited<ReturnType<typeof getWork>>>;
+export type Work = NonNullable<Awaited<ReturnType<typeof readWork>>>;
 
 /** «Інші роботи» в кінці кейсу: опубліковані кейси того самого напряму за «Порядком», починаючи з наступного; після останнього — перший. */
 export async function getOtherWork(slug: string, source?: WorkSource, previewSlug?: string) {
@@ -115,11 +122,11 @@ export const tintClass: Record<Work["tint"], string> = {
   cream: "bg-tint-cream",
 };
 
-/** Кейс для картки: головна, /work, «Інші роботи». */
+/** Кейс для картки: головна, /work, /automation, «Інші роботи». */
 export const workCard = ({ slug, entry }: OtherWorkEntry): CaseCardData => ({
   title: typeset(entry.title),
   summary: typeset(entry.summary),
-  href: `/work/${slug}`,
+  href: workHref(entry.direction, slug),
   scene: workScene(entry),
   cover: workCover(entry),
   tint: tintClass[entry.tint],

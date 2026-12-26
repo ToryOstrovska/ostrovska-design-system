@@ -1,9 +1,8 @@
-import Link from "next/link";
 import { WorkCard } from "@/components/WorkCard/WorkCard";
-import "@/components/Button/Arrow.css";
 import { uiText } from "@/lib/ui-text";
 import { CaseCover, type CaseCardData } from "./CaseCover";
 import { Section, SectionHeading } from "./Section";
+import { AutomationNote, WorkLink } from "./WorkLink";
 
 /** Ширина обкладинки в картці: 591 (1440), половина контенту (768, 1024), уся картка (375). */
 const sizes = {
@@ -13,11 +12,12 @@ const sizes = {
 };
 
 /**
- * Секція «Мої роботи» на головній (docs/homepage.md, `work`): перші два опубліковані дизайн-кейси й посилання на /work.
+ * Секція «Мої роботи» на головній (docs/homepage.md, `work`): перші два опубліковані дизайн-кейси й посилання на /work,
+ * а коли є кейси автоматизації (`automation`) – ще й рядок із посиланням на /automation.
  * 375 – картки одна під одною, з 768 – дві поруч; висота однакова всюди. Кейсів немає – немає й секції.
  * Обкладинки – lazy: вони нижче першого екрана й не мають його сповільнювати.
  */
-export function FeaturedWork({ cases }: { cases: CaseCardData[] }) {
+export function FeaturedWork({ cases, automation = false }: { cases: CaseCardData[]; automation?: boolean }) {
   if (cases.length === 0) return null;
 
   return (
@@ -38,15 +38,12 @@ export function FeaturedWork({ cases }: { cases: CaseCardData[] }) {
             </li>
           ))}
         </ul>
-        <p>
-          <Link
-            href="/work"
-            className="inline-flex min-h-11 items-center gap-2 text-button decoration-2 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            {uiText.work.all}
-            <span aria-hidden="true" className="arrow-nudge">→</span>
-          </Link>
-        </p>
+        <div>
+          <p>
+            <WorkLink href="/work">{uiText.work.all}</WorkLink>
+          </p>
+          {automation && <AutomationNote />}
+        </div>
       </div>
     </Section>
   );
