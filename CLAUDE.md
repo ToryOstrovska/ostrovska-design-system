@@ -125,7 +125,7 @@
 - **Footer** — `showGame` (без значення — за адресою, `usePathname`: є всюди, крім /play): прямокутна бульбашка «Лисичка-бігунка» з посиланням «Грати» → `/play`. У мобільному меню бульбашки немає. Між соцмережами й «©» — `<nav aria-label="Сторінки сайту">`: «Роботи» → `/work`, «Про мене» → `/about`, «Контакти» → `/contact`, «Impressum» → `/impressum`, «Datenschutz» → `/datenschutz` (дві групи: на 375 — два ряди; `next/link`, `linkClass` без іконок, 48 px до `lg`, 24 — з `lg`).
 - **StatusPage** — вміст службової сторінки (`<main>`: зірки, стікер Тоші з бульбашкою, `h1`, текст, кнопки на всю ширину блоку 520; шапка й футер — з layout): `sticker`, `stickerAlt`, `bubble`, `title`, `text`, `actions`. Використовують `app/not-found.tsx` (404) і `app/(site)/play/page.tsx` («Скоро», `noindex`).
 - **CaseHeader**, **CaseToc**, **CaseBody**, **CaseBlocks**, **CaseLinks**, **NextCase** — сторінка кейсу `/work/[slug]`: шапка, зміст (до `lg` згорнутий, з `lg` липкий), розділи, вставні блоки, кнопки-картки, «Наступний кейс». Правила тексту й розкладка — [docs/work.md](docs/work.md).
-- **WorkSpreads** — сторінка `/work` «Мої роботи»: розвороти скетчбука з нативною прокруткою (`scroll-snap`), лічильник, лапки `CarouselPaws large`. Опис — [docs/work.md](docs/work.md), «Список робіт».
+- **WorkSpreads** — сторінка `/work` «Мої роботи»: розвороти скетчбука з нативною прокруткою (`scroll-snap`), лічильник, стрілки й великі лапки (`CarouselControls large`), перетягування мишкою (`useMouseDrag.ts`). Опис — [docs/work.md](docs/work.md), «Список робіт».
 - **SpeechBubble** — заокруглена бульбашка з хвостиком (hero, StatusPage, форма на /contact): завжди світла, кліків не ловить.
 
 ## Рух

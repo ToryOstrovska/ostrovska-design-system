@@ -23,22 +23,25 @@ export interface CarouselControlsProps {
   nextLabel: string;
   /** Підпис групи керування. */
   groupLabel: string;
+  /** Великі лапки 40×36 і стрілки на всіх ширинах: головне керування сторінки (/work). */
+  large?: boolean;
   /** Класи групи: коли її ховати (`lg:hidden`) і відступи. */
   className?: string;
 }
 
 /**
- * Керування каруселлю: стрілки «назад» / «далі» (з `md`, на 375 їх немає) і лапки між ними.
- * Спільне для «Як я працюю» і галереї «Поза роботою». Крайню стрілку вимикає `aria-disabled`, не `disabled`.
+ * Керування каруселлю: стрілки «назад» / «далі» (з `md`, із `large` — на всіх ширинах) і лапки між ними.
+ * Спільне для «Як я працюю», галереї «Поза роботою» і /work. Крайню стрілку вимикає `aria-disabled`, не `disabled`.
  */
-export function CarouselControls({ listId, stops, active, goTo, prevLabel, nextLabel, groupLabel, className = "" }: CarouselControlsProps) {
+export function CarouselControls({ listId, stops, active, goTo, prevLabel, nextLabel, groupLabel, large, className = "" }: CarouselControlsProps) {
   const atStart = active === 0;
   const atEnd = active === stops.length - 1;
 
   const arrowClass = (disabled: boolean) =>
     [
-      // display задає `hidden md:flex` на кнопці: на 375 стрілок немає, як у макеті.
-      "hidden size-11 shrink-0 items-center justify-center rounded-control border-2 md:flex",
+      // Без `large` на 375 стрілок немає, як у макеті.
+      large ? "flex" : "hidden md:flex",
+      "size-11 shrink-0 items-center justify-center rounded-control border-2",
       disabled
         ? "cursor-not-allowed border-dashed border-ink-muted text-ink-muted"
         : "cursor-pointer border-ink-muted text-ink hover:border-ink hover:bg-ink/5",
@@ -58,7 +61,7 @@ export function CarouselControls({ listId, stops, active, goTo, prevLabel, nextL
         <CarouselIcon href={chevronLeft.src} />
       </button>
 
-      <CarouselPaws listId={listId} stops={stops} active={active} onSelect={goTo} />
+      <CarouselPaws listId={listId} stops={stops} active={active} onSelect={goTo} large={large} />
 
       <button
         type="button"

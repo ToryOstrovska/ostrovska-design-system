@@ -1,15 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useEffectEvent, useId } from "react";
+import { useEffect, useEffectEvent, useId, useRef, type MouseEvent } from "react";
 import iconArrow from "@/assets/icon-arrow-right.svg";
 import photoCorner from "@/assets/photo-corner.svg";
 import "@/components/Button/Arrow.css";
 import { DeviceMockup, type DeviceScreen } from "@/components/DeviceFrame/DeviceFrame";
 import { Icon } from "@/components/SocialLinks/SocialLinks";
-import { CarouselPaws } from "./CarouselPaws";
+import { CarouselControls } from "./CarouselPaws";
 import { pageContainer, pageGutters } from "./layout";
 import { useCarousel } from "./useCarousel";
+import { useMouseDrag } from "./useMouseDrag";
 import "./WorkSpreads.css";
 
 export interface WorkSpread {
@@ -43,12 +44,32 @@ function PhotoCorners() {
   );
 }
 
-/** Розворот: до `md` — картка з кільцями вгорі, з `md` — дві сторінки з корінцем. Посилання одне, на назві; `::after` — на весь розворот. */
+/** Текст над посиланням-накладкою: його можна виділити мишкою. */
+const selectable = "relative z-20";
+
+/**
+ * Розворот: до `md` — картка з кільцями вгорі, з `md` — дві сторінки з корінцем. Посилання одне, на назві; `::after` — на весь розворот.
+ * Текст лежить над ним, щоб виділявся, а простий клік по тексту передаємо посиланню.
+ */
 function Spread({ spread, index }: { spread: WorkSpread; index: number }) {
   const { title, href, summary, tags, note, meta, cover, tint } = spread;
+  const linkRef = useRef<HTMLAnchorElement>(null);
+  /** На початку натискання щось було виділено: такий клік лише знімає виділення. */
+  const hadSelection = useRef(false);
+
+  function onClick(event: MouseEvent) {
+    if (!(event.target as Element).closest("[data-selectable]")) return;
+    if (hadSelection.current || !document.getSelection()?.isCollapsed) return;
+    const { ctrlKey, metaKey, shiftKey } = event;
+    linkRef.current?.dispatchEvent(new window.MouseEvent("click", { bubbles: true, cancelable: true, ctrlKey, metaKey, shiftKey }));
+  }
 
   return (
-    <article className="group relative flex h-full flex-col rounded-field border border-line bg-surface md:grid md:grid-cols-2">
+    <article
+      onPointerDown={() => (hadSelection.current = document.getSelection()?.isCollapsed === false)}
+      onClick={onClick}
+      className="group isolate relative flex h-full flex-col rounded-field border border-line bg-surface md:grid md:grid-cols-2"
+    >
       {/* Кільця: на телефоні вгорі, з `md` — на корінці. */}
       <div aria-hidden="true" className="flex justify-around px-4 pt-2 md:hidden">
         {Array.from({ length: 9 }, (_, i) => (
@@ -88,6 +109,7 @@ function Spread({ spread, index }: { spread: WorkSpread; index: number }) {
         </p>
         <h2 className="text-lead font-bold text-balance wrap-break-word lg:text-heading">
           <Link
+            ref={linkRef}
             href={href}
             className="group-hover:underline after:absolute after:inset-0 after:z-10 after:rounded-field focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-accent"
           >
@@ -95,7 +117,7 @@ function Spread({ spread, index }: { spread: WorkSpread; index: number }) {
           </Link>
         </h2>
         {tags.length > 0 && (
-          <ul role="list" aria-label="Теги" className="flex flex-wrap gap-2">
+          <ul role="list" aria-label="Теги" data-selectable className={`${selectable} flex cursor-pointer flex-wrap gap-2`}>
             {tags.map((tag) => (
               <li key={tag} className="rounded-control border border-line px-3 py-1 text-caption font-medium">
                 {tag}
@@ -103,14 +125,18 @@ function Spread({ spread, index }: { spread: WorkSpread; index: number }) {
             ))}
           </ul>
         )}
-        <p className="text-body text-pretty text-ink-muted">{summary}</p>
+        <p data-selectable className={`${selectable} cursor-text text-body text-pretty text-ink-muted`}>
+          {summary}
+        </p>
         {note && (
-          <p className="font-hand text-hand text-balance text-accent">
+          <p data-selectable className={`${selectable} cursor-text font-hand text-hand text-balance text-accent`}>
             <span aria-hidden="true">↳ </span>
             {note}
           </p>
         )}
-        <p className="mt-auto pt-2 text-small font-medium">{meta}</p>
+        <p data-selectable className={`${selectable} mt-auto cursor-text pt-2 text-small font-medium`}>
+          {meta}
+        </p>
         {/* Підказка для ока: скрінрідер уже чує посилання з назвою. */}
         <p aria-hidden="true" className="flex items-center gap-2 text-button text-accent">
           Читати кейс
@@ -123,11 +149,12 @@ function Spread({ spread, index }: { spread: WorkSpread; index: number }) {
 
 /**
  * «Мої роботи» (Figma 511:160617, 486:155687): плашка із заголовком і лічильником, під нею — розвороти скетчбука.
- * Нативна прокрутка зі scroll-snap: свайп, трекпад, стрілки ← → і лапки. Опис — docs/work.md, «Список робіт».
+ * Нативна прокрутка зі scroll-snap: свайп, трекпад, стрілки ← →, кнопки зі стрілками, лапки й перетягування мишкою. Опис — docs/work.md, «Список робіт».
  */
 export function WorkSpreads({ spreads }: { spreads: WorkSpread[] }) {
   const listId = useId();
   const { listRef, stops, active, goTo } = useCarousel<HTMLUListElement>(spreads.length, spreadLabel);
+  const drag = useMouseDrag(listRef, stops, active, goTo);
 
   // Стрілки працюють одразу, без кліку по стрічці: іншої горизонтальної прокрутки на сторінці немає.
   const onArrow = useEffectEvent((event: KeyboardEvent) => {
@@ -167,6 +194,7 @@ export function WorkSpreads({ spreads }: { spreads: WorkSpread[] }) {
           ref={listRef}
           role="list"
           aria-label="Кейси"
+          {...drag}
           className="work-track relative flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain scrollbar-none md:gap-8"
         >
           {spreads.map((spread, index) => (
@@ -178,9 +206,17 @@ export function WorkSpreads({ spreads }: { spreads: WorkSpread[] }) {
       )}
 
       {spreads.length > 1 && (
-        <div role="group" aria-label="Гортання кейсів" className="work-needs-js flex justify-center">
-          <CarouselPaws listId={listId} stops={stops} active={active} onSelect={goTo} large />
-        </div>
+        <CarouselControls
+          listId={listId}
+          stops={stops}
+          active={active}
+          goTo={goTo}
+          prevLabel="Попередній кейс"
+          nextLabel="Наступний кейс"
+          groupLabel="Гортання кейсів"
+          large
+          className="work-needs-js"
+        />
       )}
     </div>
   );
