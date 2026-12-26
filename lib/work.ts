@@ -42,7 +42,7 @@ export async function getTagNames(): Promise<Record<string, string>> {
 /** Тег, який повторює роль: на картці /work його не показуємо. */
 const ROLE_TAG = "ux-ui";
 
-/** Теги для картки на /work: перші два за порядком в адмінці, без «UX/UI». */
+/** Теги для карток на /work і в «Інших роботах»: перші два за порядком в адмінці, без «UX/UI». */
 export const cardTags = (tags: Work["tags"], names: Record<string, string>) =>
   tags
     .filter((tag) => tag !== ROLE_TAG)
@@ -122,6 +122,13 @@ export const tintClass: Record<Work["tint"], string> = {
   cream: "bg-tint-cream",
 };
 
+/** Колір проєкту на обкладинці без тексту, за тим самим полем `tint`. */
+const coverColorClass: Record<Work["tint"], string> = {
+  blue: "bg-cover-blue",
+  green: "bg-cover-green",
+  cream: "bg-cover-cream",
+};
+
 /** Кейс для картки: головна, /work, /automation, «Інші роботи». */
 export const workCard = ({ slug, entry }: OtherWorkEntry): CaseCardData => ({
   title: typeset(entry.title),
@@ -130,7 +137,13 @@ export const workCard = ({ slug, entry }: OtherWorkEntry): CaseCardData => ({
   scene: workScene(entry),
   cover: workCover(entry),
   tint: tintClass[entry.tint],
+  coverColor: coverColorClass[entry.tint],
+  automation: entry.direction === "automation",
 });
+
+/** Рядок «2026 · Лендинг · UX-дослідження»: рік і теги. */
+export const workDetails = ({ entry }: OtherWorkEntry, tagNames: Record<string, string>) =>
+  [entry.year ? String(entry.year) : "", ...cardTags(entry.tags, tagNames)].filter(Boolean);
 
 /** Підписи полів-списків беремо з самої схеми Keystatic: вони записані лише там. */
 const { schema } = keystaticConfig.collections.work;

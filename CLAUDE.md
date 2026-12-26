@@ -35,8 +35,9 @@
 | `action` | заливка основної кнопки (`bg-action`), текст на ній — `canvas` |
 | `scrim` | затемнення під шухлядою меню, однакове в обох темах: `bg-scrim/45`, у темній `bg-scrim/60` |
 | `grid-line` | лише лінії клітинки на тлі (утиліти `bg-grid`, `bg-grid-end`) |
-| `cabinet`, `cabinet-line` | рамка «Ігрового автомата» на /work: заливка (`bg-cabinet`; вона ж — фон «Моїх робіт» на головній) і межа рамки та невибраних назв (`border-cabinet-line`) |
+| `cabinet`, `cabinet-line` | рамка «Ігрового автомата»: заливка (`bg-cabinet`) і межа (`border-cabinet-line`). /work, картки й смуга «Моїх робіт» на головній, «Інші роботи» |
 | `tint-blue`, `tint-green`, `tint-cream` | підкладки кейсу за полем `tint` (`bg-tint-blue`): обкладинка, картки, кроки, мокапи пристроїв; картинка без рамки й повзунок — без підкладки |
+| `cover-blue`, `cover-green`, `cover-cream` | колір проєкту на обкладинці без тексту (`ProjectCover`) за тим самим полем `tint` (`bg-cover-blue`); однаковий в обох темах, тексту на ньому немає |
 | `decor-stone`, `decor-stone-soft` | «Про мене»: тло панелі «Що я шукаю» й невибраних стікерів із роками (`bg-decor-stone-soft`); «Контакти»: піксель статусу (`bg-decor-stone`) і тло панелі «Відкрита до роботи» |
 | `decor-star-1`…`decor-star-4` | лише піксельні зірочки на тлі (`StarLayer`: `text-decor-star-1`…`4`), без прозорості; виняток — `bg-decor-star-2`: вибраний стікер із роком і його стрілка (`YearStickers`) |
 | `decor-olive`, `decor-olive-soft` | оливковий декор із Figma; поки ніде не використовується |
@@ -128,12 +129,13 @@
 - **StatusPage** — вміст службової сторінки (`<main>`: зірки, стікер Тоші з бульбашкою, `h1`, текст, кнопки на всю ширину блоку 520; шапка й футер — з layout): `sticker`, `stickerAlt`, `bubble`, `title`, `text`, `actions`. Використовують `app/not-found.tsx` (404) і `app/(site)/play/page.tsx` («Скоро», `noindex`).
 - **PreviewBanner** — плашка «Превʼю чернетки» з кнопкою виходу, лише на сторінці превʼю.
 - **CaseView** — уся сторінка кейсу, спільна для /work/[slug], /automation/[slug] (**CasePage**) і превʼю (**CasePreview**).
-- **CaseHeader**, **CaseToc**, **CaseBody**, **CaseBlocks**, **CaseLinks**, **OtherWork** — сторінка кейсу `/work/[slug]`: шапка (з відео **CaseIntro**, без нього — обкладинка-сцена **CoverScene**, без неї — `DeviceMockup`), зміст (до `lg` згорнутий, далі плаваюча кнопка **CaseTocButton**; з `lg` липкий), розділи, вставні блоки, кнопки-картки, «Інші роботи» (один кейс — велика картка, два й більше — ряд `WorkCard` з гортанням, `OtherWorkRow`). Правила тексту й розкладка — [docs/work.md](docs/work.md).
+- **CaseHeader**, **CaseToc**, **CaseBody**, **CaseBlocks**, **CaseLinks**, **OtherWork** — сторінка кейсу `/work/[slug]`: шапка (з відео **CaseIntro**, без нього — обкладинка-сцена **CoverScene**, без неї — `DeviceMockup`), зміст (до `lg` згорнутий, далі плаваюча кнопка **CaseTocButton**; з `lg` липкий), розділи, вставні блоки, кнопки-картки, «Інші роботи» (один блок-автомат, кейси гортаються в ньому по одному, `OtherWorkDeck`). Правила тексту й розкладка — [docs/work.md](docs/work.md).
 - **WorkArcade** — сторінки `/work` «Мої роботи» й `/automation` «Мої автоматизації», «Ігровий автомат»: рамка, список кейсів і сцена; вкладки WAI-ARIA. До 640 px рамка на всю ширину екрана (медіазапит у `WorkArcade.css`, єдиний виняток із ширин). Опис — [docs/work.md](docs/work.md), «Список робіт».
-- **FeaturedWork** — «Мої роботи» на головній: два перші дизайн-кейси з Keystatic (`WorkCard` + `CaseCover`) і «Усі роботи» → /work. Опис — [docs/homepage.md](docs/homepage.md), `work`.
+- **FeaturedWork** — «Мої роботи» на головній: два перші дизайн-кейси з Keystatic у рамках «Ігрового автомата» (`ProjectCover`), «Усі роботи» → /work (число — коли кейсів більше двох) і смуга «Мої автоматизації»: без опублікованих кейсів автоматизації веде в Notion, з ними — на /automation. Опис — [docs/homepage.md](docs/homepage.md), `work`.
+- **ProjectCover** — обкладинка кейсу без тексту: екрани компʼютера й телефона на `cover-*`, 16:9; в автоматизації — обкладинка-сцена. Головна й «Інші роботи»; на /work і в кейсі — `CaseCover` / `DeviceMockup`.
 - **YearStickers** — /about, «Мій шлях»: три стікери з роками (вкладки WAI-ARIA) й опис вибраного. Опис — [docs/about.md](docs/about.md), `about-path`.
 - **AboutGallery** — /about, «Поза роботою»: 8 фото-поляроїдів із підписом від руки, завжди світлих; клік — `GalleryViewer`. Опис — [docs/about.md](docs/about.md), `about-outside`.
-- **WorkLink**, **AutomationNote** — рядки-посилання під роботами: «Усі роботи →», «… Мої автоматизації →».
+- **WorkLink**, **AutomationNote** — рядки-посилання біля робіт: «Усі роботи →» (`external` — нова вкладка, ↗); `AutomationNote` — лише на /work.
 - **SpeechBubble** — заокруглена бульбашка з хвостиком (hero, StatusPage, форма на /contact): завжди світла, кліків не ловить.
 
 ## Рух

@@ -1,0 +1,45 @@
+/*
+  Обкладинка без тексту (ProjectCover): екран компʼютера й телефон поверх нього праворуч, на кольорі проєкту.
+  Усі розміри — частки кадру 16:9, тож вигляд однаковий на всіх ширинах. Телефон завжди видно цілим.
+*/
+.project-cover-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--aspect-cover);
+}
+
+.project-cover-desktop,
+.project-cover-phone {
+  position: absolute;
+  overflow: hidden;
+  border: 1px solid var(--color-ink);
+  background-color: var(--color-surface);
+}
+
+.project-cover-desktop {
+  top: 11%;
+  left: 6%;
+  width: 76%;
+  aspect-ratio: 5 / 3;
+  border-radius: calc(var(--spacing) * 2);
+}
+
+/* Без телефона екран компʼютера стоїть посередині. */
+.project-cover-desktop:only-child {
+  left: 12%;
+}
+
+.project-cover-phone {
+  right: 6%;
+  bottom: 7%;
+  width: 19.5%;
+  aspect-ratio: 390 / 844;
+  border-radius: calc(var(--spacing) * 2);
+}
+
+@media (width >= 80rem) {
+  .project-cover-desktop,
+  .project-cover-phone {
+    border-radius: calc(var(--spacing) * 3);
+  }
+}

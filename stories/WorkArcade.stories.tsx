@@ -16,6 +16,7 @@ const item = (title: string, slug: string, tint: string, withScene = true): Arca
     phone: { src: cover.src, alt: "Приклад екрана телефона" },
   },
   tint,
+  coverColor: tint.replace("tint", "cover"),
 });
 
 /** «Мої роботи», сторінка /work: «Ігровий автомат». На сайті кейси — з Keystatic, тут — приклад. */

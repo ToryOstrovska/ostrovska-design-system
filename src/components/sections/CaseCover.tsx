@@ -11,6 +11,10 @@ export interface CaseCardData {
   cover: { desktop: DeviceScreen; phone?: DeviceScreen };
   /** Клас підкладки: `bg-tint-blue`. */
   tint: string;
+  /** Клас кольору проєкту для обкладинки без тексту (`ProjectCover`): `bg-cover-blue`. */
+  coverColor: string;
+  /** Кейс автоматизації: замість екранів на такій обкладинці — сцена. */
+  automation?: boolean;
 }
 
 export interface CaseCoverProps extends Pick<CaseCardData, "scene" | "cover" | "tint"> {

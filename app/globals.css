@@ -36,6 +36,11 @@
   --color-tint-green: #e3ecdf;
   --color-tint-cream: #f3ede2;
 
+  /* Колір проєкту на обкладинці без тексту (ProjectCover) за тим самим полем; однаковий в обох темах */
+  --color-cover-blue: #141f52;
+  --color-cover-green: #23402f;
+  --color-cover-cream: #3a2f24;
+
   /* «Контакти»: піксель статусу й тло панелі; «Про мене» (soft): тло панелі й невибрані стікери з роками */
   --color-decor-stone: #4a3b32;
   --color-decor-stone-soft: #ede2cc;
