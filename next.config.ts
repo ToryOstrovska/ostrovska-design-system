@@ -22,12 +22,19 @@ const nextConfig: NextConfig = {
   // Чернетка й неіснуючий кейс — справжній 404. Сама сторінка з cacheComponents віддала б код 200:
   // Next починає відповідь ще до notFound(). Список адрес — на момент збірки; у dev вистачає notFound().
   // «.» після адреси — службові запити Next (/work/<slug>.rsc).
+  // Режим превʼю (cookie `case-preview` ставить app/preview/start): та сама адреса показує сторінку превʼю,
+  // а вона вже сама перевіряє доступ. Без cookie діють лише звичайні правила.
   async rewrites() {
-    if (process.env.NODE_ENV === "development") return [];
+    const preview = {
+      source: "/work/:slug",
+      has: [{ type: "cookie" as const, key: "case-preview" }],
+      destination: "/preview/work/:slug",
+    };
+    if (process.env.NODE_ENV === "development") return { beforeFiles: [preview], afterFiles: [], fallback: [] };
     const slugs = (await getPublishedWork()).map(({ slug }) => slug);
     const published = slugs.length > 0 ? `(?!(?:${slugs.join("|")})(?:$|\\.))` : "";
     return {
-      beforeFiles: [{ source: `/work/:slug(${published}[^/]+)`, destination: "/nemaie-takoho-keisu" }],
+      beforeFiles: [preview, { source: `/work/:slug(${published}[^/]+)`, destination: "/nemaie-takoho-keisu" }],
       afterFiles: [],
       fallback: [],
     };
@@ -42,6 +49,7 @@ const nextConfig: NextConfig = {
   // CSP поки не додаємо.
   headers() {
     return [
+      { source: "/preview/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       {
         source: "/:path*",
         headers: [

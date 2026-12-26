@@ -45,6 +45,8 @@ export default config({
       path: "src/content/work/*/",
       format: { contentField: "content" },
       entryLayout: "content",
+      // Кнопка превʼю біля кейсу (app/preview/start). Дані читаються з гілки на GitHub, тож у режимі local кнопки немає.
+      previewUrl: isGitHubMode ? "/preview/start?branch={branch}&to=/work/{slug}" : undefined,
       columns: ["title", "status", "order"],
       // Порядок ключів = порядок полів збоку в адмінці.
       schema: {

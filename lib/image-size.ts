@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { readPreviewFileHead } from "./preview";
 
 export interface ImageSize {
   width: number;
@@ -43,6 +44,9 @@ const fallback: ImageSize = { width: 1600, height: 1000 };
 /** Розмір картинки кейсу за її адресою на сайті (`/images/work/…`): без нього сторінка стрибала б під час завантаження. */
 export async function getImageSize(src: string): Promise<ImageSize> {
   try {
+    // Превʼю чернетки: файл лежить у гілці на GitHub, а не на диску.
+    const previewHead = await readPreviewFileHead(src);
+    if (previewHead) return parseImageSize(previewHead) ?? fallback;
     const name = path.posix.normalize(src).replace(/^\/images\/work\//, "");
     return parseImageSize(await readFile(path.join(process.cwd(), "public/images/work", name))) ?? fallback;
   } catch {

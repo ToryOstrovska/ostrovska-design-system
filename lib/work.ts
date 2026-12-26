@@ -4,11 +4,17 @@ import keystaticConfig from "../keystatic.config";
 /** Читає src/content/ під час збірки (сторінки кейсів статичні). */
 const reader = createReader(process.cwd(), keystaticConfig);
 
-/** Опубліковані кейси за полем «Порядок»; без порядку — в кінці. Чернетки сюди не потрапляють. */
-export async function getPublishedWork() {
-  const all = await reader.collections.work.all();
+/** Звідки читати кейси: файли збірки або гілка на GitHub (превʼю, lib/preview.ts). */
+type WorkSource = Pick<typeof reader, "collections">;
+
+/**
+ * Опубліковані кейси за полем «Порядок»; без порядку — в кінці. Чернетки сюди не потрапляють,
+ * крім однієї, `previewSlug`, — у її власному превʼю.
+ */
+export async function getPublishedWork(source: WorkSource = reader, previewSlug?: string) {
+  const all = await source.collections.work.all();
   return all
-    .filter(({ entry }) => !entry.draft)
+    .filter(({ slug, entry }) => !entry.draft || slug === previewSlug)
     .sort(
       (a, b) =>
         (a.entry.order ?? Infinity) - (b.entry.order ?? Infinity) || a.slug.localeCompare(b.slug),
@@ -38,12 +44,15 @@ export type Work = NonNullable<Awaited<ReturnType<typeof getWork>>>;
  * Наступний опублікований кейс того самого напряму за полем «Порядок»; після останнього — перший.
  * `null`, якщо кейс у напрямі один.
  */
-export async function getNextWork(slug: string) {
-  const current = (await getPublishedWork()).find((work) => work.slug === slug);
+export async function getNextWork(slug: string, source?: WorkSource, previewSlug?: string) {
+  const published = await getPublishedWork(source, previewSlug);
+  const current = published.find((work) => work.slug === slug);
   if (!current) return null;
-  const siblings = await getWorkList(current.entry.direction);
-  return siblings.length > 1 ? siblings[(siblings.findIndex((work) => work.slug === slug) + 1) % siblings.length] : null;
+  const siblings = published.filter(({ entry }) => entry.direction === current.entry.direction);
+  return siblings.length > 1 ? siblings[(siblings.indexOf(current) + 1) % siblings.length] : null;
 }
+
+export type NextWork = NonNullable<Awaited<ReturnType<typeof getNextWork>>>;
 
 /** Екрани обкладинки: компʼютер обовʼязковий, телефон — якщо доданий. */
 export const workCover = (work: Pick<Work, "coverDesktop" | "coverDesktopAlt" | "coverPhone" | "coverPhoneAlt">) => ({
