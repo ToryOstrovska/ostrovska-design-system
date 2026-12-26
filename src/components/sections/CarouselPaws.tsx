@@ -23,25 +23,22 @@ export interface CarouselControlsProps {
   nextLabel: string;
   /** Підпис групи керування. */
   groupLabel: string;
-  /** Великі лапки 40×36 і стрілки на всіх ширинах: головне керування сторінки (/work). */
-  large?: boolean;
   /** Класи групи: коли її ховати (`lg:hidden`) і відступи. */
   className?: string;
 }
 
 /**
- * Керування каруселлю: стрілки «назад» / «далі» (з `md`, із `large` — на всіх ширинах) і лапки між ними.
- * Спільне для «Як я працюю», галереї «Поза роботою» і /work. Крайню стрілку вимикає `aria-disabled`, не `disabled`.
+ * Керування каруселлю: стрілки «назад» / «далі» (з `md`) і лапки між ними.
+ * Спільне для «Як я працюю» і галереї «Поза роботою». Крайню стрілку вимикає `aria-disabled`, не `disabled`.
  */
-export function CarouselControls({ listId, stops, active, goTo, prevLabel, nextLabel, groupLabel, large, className = "" }: CarouselControlsProps) {
+export function CarouselControls({ listId, stops, active, goTo, prevLabel, nextLabel, groupLabel, className = "" }: CarouselControlsProps) {
   const atStart = active === 0;
   const atEnd = active === stops.length - 1;
 
   const arrowClass = (disabled: boolean) =>
     [
-      // Без `large` на 375 стрілок немає, як у макеті.
-      large ? "flex" : "hidden md:flex",
-      "size-11 shrink-0 items-center justify-center rounded-control border-2",
+      // На 375 стрілок немає, як у макеті.
+      "hidden md:flex size-11 shrink-0 items-center justify-center rounded-control border-2",
       disabled
         ? "cursor-not-allowed border-dashed border-ink-muted text-ink-muted"
         : "cursor-pointer border-ink-muted text-ink hover:border-ink hover:bg-ink/5",
@@ -61,7 +58,7 @@ export function CarouselControls({ listId, stops, active, goTo, prevLabel, nextL
         <CarouselIcon href={chevronLeft.src} />
       </button>
 
-      <CarouselPaws listId={listId} stops={stops} active={active} onSelect={goTo} large={large} />
+      <CarouselPaws listId={listId} stops={stops} active={active} onSelect={goTo} />
 
       <button
         type="button"
@@ -83,12 +80,10 @@ export interface CarouselPawsProps {
   stops: CarouselStop[];
   active: number;
   onSelect: (index: number) => void;
-  /** Лапки 40×36 у кнопках 44×44: головне керування сторінки (/work). Без нього — 20 у кнопках 24. */
-  large?: boolean;
 }
 
 /** Лапки під стрічкою: 1 лапка = 1 положення прокрутки (useCarousel), поточна — `accent` і `aria-current`. */
-export function CarouselPaws({ listId, stops, active, onSelect, large }: CarouselPawsProps) {
+export function CarouselPaws({ listId, stops, active, onSelect }: CarouselPawsProps) {
   return (
     <ul className="flex items-center gap-2">
       {stops.map((stop, i) => (
@@ -99,11 +94,11 @@ export function CarouselPaws({ listId, stops, active, onSelect, large }: Carouse
             aria-controls={listId}
             aria-current={i === active ? "step" : undefined}
             onClick={() => onSelect(i)}
-            className={`flex ${large ? "size-11" : "size-6"} cursor-pointer items-center justify-center rounded-control ${
+            className={`flex size-6 cursor-pointer items-center justify-center rounded-control ${
               i === active ? "text-accent" : "text-ink hover:bg-ink/5"
             } ${focusRing}`}
           >
-            <CarouselIcon href={pawIcon.src} viewBox="0 0 20 18" className={large ? "h-9 w-10" : undefined} />
+            <CarouselIcon href={pawIcon.src} viewBox="0 0 20 18" />
           </button>
         </li>
       ))}

@@ -60,6 +60,20 @@ export const workCover = (work: Pick<Work, "coverDesktop" | "coverDesktopAlt" | 
   phone: work.coverPhone ? { src: work.coverPhone, alt: work.coverPhoneAlt } : undefined,
 });
 
+/**
+ * Сцена на /work: готовий мокап для обох тем і, якщо є, кадр телефона для вузького екрана.
+ * `undefined` — полів немає, тоді екрани кейсу стоять у рамках пристроїв (`workCover`).
+ */
+export const workScene = ({ coverScene, introVideo }: Pick<Work, "coverScene" | "introVideo">) => {
+  const day = coverScene.day ?? coverScene.night;
+  if (!day) return undefined;
+  const phoneDay = introVideo.phoneDay.still ?? introVideo.phoneNight.still ?? undefined;
+  return {
+    day: { wide: day, phone: phoneDay },
+    night: { wide: coverScene.night ?? day, phone: introVideo.phoneNight.still ?? phoneDay },
+  };
+};
+
 /** Клас підкладки за полем `tint`. */
 export const tintClass: Record<Work["tint"], string> = {
   blue: "bg-tint-blue",

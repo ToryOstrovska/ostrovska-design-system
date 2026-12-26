@@ -1,15 +1,15 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import cover from "@/src/assets/about-page.jpg";
-import { WorkSpreads, type WorkSpread } from "@/src/components/sections/WorkSpreads";
+import { WorkArcade, type ArcadeCase } from "@/src/components/sections/WorkArcade";
 import { at, viewports } from "./viewports";
 
-const spread = (title: string, slug: string, tint: string): WorkSpread => ({
+const item = (title: string, slug: string, tint: string, withScene = true): ArcadeCase => ({
   title,
   href: `/work/${slug}`,
-  summary: "Одне-два речення про те, що це за проєкт і для кого.",
+  summary: "Одне-два речення про те, що це за проєкт, для кого він і що змінилося для людей.",
   tags: ["Лендинг", "UX-дослідження", "UX/UI"],
-  note: "коротка примітка від руки",
   meta: "UX/UI-дизайнерка · 2026",
+  scene: withScene ? { day: { wide: cover.src }, night: { wide: cover.src } } : undefined,
   cover: {
     desktop: { src: cover.src, alt: "Приклад екрана компʼютера" },
     phone: { src: cover.src, alt: "Приклад екрана телефона" },
@@ -17,16 +17,16 @@ const spread = (title: string, slug: string, tint: string): WorkSpread => ({
   tint,
 });
 
-/** «Мої роботи», сторінка /work: розвороти скетчбука. На сайті кейси — з Keystatic, тут — приклад. */
+/** «Мої роботи», сторінка /work: «Ігровий автомат». На сайті кейси — з Keystatic, тут — приклад. */
 const meta = {
-  title: "Sections/WorkSpreads",
-  component: WorkSpreads,
+  title: "Sections/WorkArcade",
+  component: WorkArcade,
   parameters: { layout: "fullscreen", viewport: { options: viewports } },
   args: {
-    spreads: [
-      spread("Перший кейс", "one", "bg-tint-blue"),
-      { ...spread("Другий кейс · без примітки", "two", "bg-tint-green"), note: undefined },
-      spread("Третій кейс", "three", "bg-tint-cream"),
+    cases: [
+      item("Перший кейс", "one", "bg-tint-blue"),
+      item("Другий кейс", "two", "bg-tint-green"),
+      item("Третій кейс із довгою назвою, без обкладинки-сцени", "three", "bg-tint-cream", false),
     ],
   },
   decorators: [
@@ -36,7 +36,7 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta<typeof WorkSpreads>;
+} satisfies Meta<typeof WorkArcade>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -46,9 +46,4 @@ export const W375Dark: Story = { name: "375 · темна", globals: at("w375", 
 export const W768Light: Story = { name: "768 · світла", globals: at("w768", "light") };
 export const W1440Light: Story = { name: "1440 · світла", globals: at("w1440", "light") };
 export const W1440Dark: Story = { name: "1440 · темна", globals: at("w1440", "dark") };
-export const One: Story = {
-  name: "Один кейс · без лапок",
-  globals: at("w1440", "light"),
-  args: { spreads: [spread("Єдиний кейс", "one", "bg-tint-blue")] },
-};
-export const Empty: Story = { name: "Кейсів ще немає", globals: at("w1440", "light"), args: { spreads: [] } };
+export const Empty: Story = { name: "Кейсів ще немає", globals: at("w1440", "light"), args: { cases: [] } };

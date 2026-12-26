@@ -27,6 +27,10 @@
 
   --color-grid-line: #e9e2d5; /* лінії клітинки на тлі (bg-grid) */
 
+  /* «Ігровий автомат» на /work (WorkArcade): рамка довкола списку кейсів і сцени */
+  --color-cabinet: #ede3d0;
+  --color-cabinet-line: #cfc1a8;
+
   /* Підкладки кейсу (поле «Колір підкладки» в Keystatic): обкладинка, картки, картинки */
   --color-tint-blue: #e3ebff;
   --color-tint-green: #e3ecdf;
@@ -170,6 +174,8 @@
   --color-action: #f0894a;
   /* Лінії клітинки: значення світлої теми, приглушене наявним canvas. */
   --color-grid-line: color-mix(in oklab, var(--color-line) 50%, var(--color-canvas));
+  --color-cabinet: #38322c;
+  --color-cabinet-line: #5a5148;
   --color-tint-blue: #1f2a44;
   --color-tint-green: #22332a;
   --color-tint-cream: #332c22;
@@ -197,6 +203,8 @@
   --color-danger: #b0244a;
   --color-action: #1e1b16;
   --color-grid-line: #e9e2d5;
+  --color-cabinet: #ede3d0;
+  --color-cabinet-line: #cfc1a8;
   --color-tint-blue: #e3ebff;
   --color-tint-green: #e3ecdf;
   --color-tint-cream: #f3ede2;

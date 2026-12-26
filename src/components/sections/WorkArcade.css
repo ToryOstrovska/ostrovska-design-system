@@ -1,0 +1,84 @@
+/*
+  «Ігровий автомат» на /work. Тут лише те, чого не роблять класи Tailwind: межа 640 px (повноекранна рамка на телефоні),
+  порядок списку й проява сцени. 640 — виняток із ширин проєкту, лише для цієї секції.
+*/
+.arcade {
+  --arcade-pad: calc(var(--spacing) * 4);
+
+  padding: var(--arcade-pad);
+}
+
+/* Ряд назв: до краю рамки, а на телефоні — до краю екрана. Поля всередині, тож перша назва стоїть рівно зі сценою. */
+.arcade-tabs {
+  margin-inline: calc(var(--arcade-pad) * -1);
+  padding-inline: var(--arcade-pad);
+}
+
+@media (width < 40rem) {
+  .arcade {
+    margin-inline: calc(var(--spacing-gutter-mobile) * -1);
+    border-inline-width: 0;
+    border-radius: 0;
+  }
+
+  /* Кадр телефона 16:9, обрізаний з боків: телефон на весь зріст сцени. */
+  .arcade-stage {
+    aspect-ratio: 8 / 7;
+  }
+}
+
+@media (width >= 64rem) {
+  .arcade {
+    grid-template-columns: calc(var(--spacing) * 75) minmax(0, 1fr);
+  }
+
+  /* Кнопки й картка — один стовпчик: картка (order непарний) стає одразу під своєю назвою. */
+  .arcade-tabs {
+    display: contents;
+  }
+}
+
+@media (64rem <= width < 80rem) {
+  .arcade {
+    grid-template-columns: calc(var(--spacing) * 66) minmax(0, 1fr);
+  }
+}
+
+/* Нова сцена проявляється поверх попередньої; попередня зникає, коли нова вже повністю видна. */
+.arcade-scene {
+  opacity: 0;
+}
+
+.arcade-scene[data-active] {
+  z-index: 1;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .arcade-tabs {
+    scroll-behavior: smooth;
+  }
+
+  .arcade-scene {
+    transition: opacity 0s var(--duration-base);
+  }
+
+  .arcade-scene[data-active] {
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+}
+
+/* Без JavaScript вибір не працює: замість кнопок показуємо картки всіх кейсів. */
+@media (scripting: none) {
+  .arcade-tabs {
+    display: none;
+  }
+
+  .arcade-panel[hidden] {
+    display: block;
+  }
+
+  .arcade-panel + .arcade-panel {
+    margin-top: calc(var(--spacing) * 3);
+  }
+}

@@ -19,15 +19,8 @@ export const uiText = {
   work: {
     title: "Мої роботи",
     empty: "Перші кейси вже готуються. Скоро вони зʼявляться тут.",
-    /** Лічильник «1 з 2»; `counterPrefix` чує лише скрінрідер. */
-    counterPrefix: "Кейс ",
-    counter: (current: number, total: number) => `${current} з ${total}`,
     listLabel: "Кейси",
     tagsLabel: "Теги",
-    previousCase: "Попередній кейс",
-    controlsLabel: "Гортання кейсів",
-    /** Підпис лапки. */
-    showCase: (number: number) => `Показати кейс ${number}`,
   },
 
   /** Сторінка кейсу, /work/[slug]. */
