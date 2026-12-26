@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { cacheLife } from "next/cache";
 import { notFound } from "next/navigation";
 import { SketchbookSheet } from "@/components/SketchbookSheet/SketchbookSheet";
+import { getImageSize } from "@/lib/image-size";
+import { pageMetadata } from "@/lib/seo";
 import { typeset } from "@/lib/typography";
 import { uiText } from "@/lib/ui-text";
 import { getNextWork, getPublishedWork, getWork, platformLabel, statusLabel, tintClass, typeLabel, workCover } from "@/lib/work";
@@ -31,18 +33,23 @@ function caseCacheLife() {
   else cacheLife("max");
 }
 
-/** Назва й опис для вкладки, або `null` для чернетки й неіснуючої адреси. */
+/** Назва, опис і картинка для вкладки й шерингу, або `null` для чернетки й неіснуючої адреси. */
 async function getCaseMeta(slug: string) {
   "use cache";
   caseCacheLife();
   const work = await getWork(slug);
-  return work && { title: work.title, description: work.summary };
+  if (!work) return null;
+  return {
+    title: `${work.title} — Вікторія Островська`,
+    description: work.summary,
+    // Без власної картинки — спільна (lib/seo.ts).
+    image: work.ogImage ? { url: work.ogImage, ...(await getImageSize(work.ogImage)), alt: `Кейс «${work.title}»` } : undefined,
+  };
 }
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const meta = await getCaseMeta((await params).slug);
-  if (!meta) return {};
-  return { title: `${meta.title} — Вікторія Островська`, description: meta.description };
+  return meta ? pageMetadata(meta) : {};
 }
 
 export default async function CasePage({ params }: PageProps<"/work/[slug]">) {

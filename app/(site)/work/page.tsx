@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { cacheLife } from "next/cache";
 import { typeset } from "@/lib/typography";
 import { getTagNames, getWorkList, tintClass, workCover } from "@/lib/work";
 import { WorkSpreads, type WorkSpread } from "@/src/components/sections/WorkSpreads";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Мої роботи — Вікторія Островська",
-  description: "Кейси Вікторії Островської, UX/UI-дизайнерки: сайти й застосунки.",
-};
+  description:
+    "Кейси Вікторії Островської, UX/UI-дизайнерки: сайти й застосунки.",
+});
 
 /** Список готовий зі збірки: заглушка на час завантаження не потрібна (як на сторінці кейсу). */
 export const instant = false;

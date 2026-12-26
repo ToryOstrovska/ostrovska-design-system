@@ -4,11 +4,13 @@ import { Button } from "@/components/Button/Button";
 import { NewTabHint } from "@/components/SocialLinks/SocialLinks";
 import stickerOhno from "@/src/assets/fox-sticker-ohno.png";
 import { StatusPage } from "@/src/components/sections/StatusPage";
+import { pageMetadata } from "@/lib/seo";
 import { SiteShell } from "./SiteShell";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Сторінку не знайдено — Вікторія Островська",
-};
+  description: "Такої сторінки немає або вона переїхала.",
+});
 
 /** 404 для будь-якої неіснуючої адреси. noindex Next додає сам. */
 export default function NotFound() {

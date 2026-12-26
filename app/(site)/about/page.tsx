@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { AboutCta } from "@/src/components/sections/AboutCta";
 import { AboutExperience } from "@/src/components/sections/AboutExperience";
 import { AboutIntro } from "@/src/components/sections/AboutIntro";
@@ -7,9 +8,11 @@ import { AboutLooking } from "@/src/components/sections/AboutLooking";
 import { AboutOutside } from "@/src/components/sections/AboutOutside";
 import { AboutPath } from "@/src/components/sections/AboutPath";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Про мене — Вікторія Островська",
-};
+  description:
+    "UX/UI дизайнерка з 8 роками досвіду в підтримці клієнтів. Мій шлях до дизайну, мови, досвід і робота, яку я шукаю.",
+});
 
 /**
  * Сторінка «Про мене»: секції в порядку з docs/about.md. Шапка й футер — в app/layout.tsx.

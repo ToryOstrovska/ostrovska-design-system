@@ -153,6 +153,7 @@
 - **Нових кольорів не додавай.** Потрібен новий — спитай мене й спершу онови `docs/tokens-draft.md`.
 - **Логотип і піксельні краї — лише SVG** з `shape-rendering="crispEdges"`, один `<path>` на фігуру (`pixelPath` у `lib/pixel-path.ts`), без масштабування. Не окремі `div` чи `rect` на піксель і не `<pattern>`: на телефонах (DPR 2.6–3) між ними видно світлі лінії.
 - **Кольори ілюстрацій маскота не токенізуються.** Лисичка в SVG (`assets/fox-pixel.svg`) має власні кольори пікселів; токени — лише для інтерфейсу (плита логотипа — `ink`).
+- **Title, description і og** кожна сторінка задає через `pageMetadata` ([lib/seo.ts](lib/seo.ts)). Картинка за замовчуванням — `public/og-default.jpg`, у кейсу — його `ogImage`.
 - **Написи інтерфейсу** на /work і сторінці кейсу (видимі й aria-label, разом зі спільними компонентами, як-от FullscreenView) — лише в [lib/ui-text.ts](lib/ui-text.ts), не в компонентах: згодом сайт матиме EN і DE.
 - **Готові компоненти** (Button, FormField, ErrorSummary, FormMessage, WorkCard, InfoCard, Navigation, SocialLinks, PixelFooterStrip, PolaroidCard) використовуй замість нових. Посилання у вигляді кнопки — `Button` з `href`.
 - **Стани.** Кожен інтерактивний елемент має default, hover, focus (`focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`) і disabled; поле форми — ще й помилку.

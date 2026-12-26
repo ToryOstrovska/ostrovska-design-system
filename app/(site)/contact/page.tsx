@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { ContactChannels } from "@/src/components/sections/ContactChannels";
 import { ContactFormSection } from "@/src/components/sections/ContactFormSection";
 import { ContactIntro } from "@/src/components/sections/ContactIntro";
 import { pageContainer, pageGutters, sectionSpacing } from "@/src/components/sections/layout";
 import { StarLayer } from "@/src/components/sections/StarLayer";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Контакти — Вікторія Островська",
-};
+  description:
+    "Напишіть мені українською, англійською чи німецькою: форма, пошта, LinkedIn або Telegram. Відповідаю протягом двох робочих днів.",
+});
 
 /** Зірочки на полях і в порожніх місцях (docs/layout.md, «Зірочки»). Відлік від країв контейнера. */
 const stars = [

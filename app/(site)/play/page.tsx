@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Button } from "@/components/Button/Button";
 import stickerMuhehehe from "@/src/assets/fox-sticker-muhehehe.png";
 import { StatusPage } from "@/src/components/sections/StatusPage";
 
 export const metadata: Metadata = {
-  title: "Лисичка-бігунка — скоро",
+  ...pageMetadata({
+    title: "Лисичка-бігунка — скоро",
+    description: "Невелика гра з піксельною лисичкою на сайті Вікторії Островської. Скоро тут.",
+  }),
   robots: { index: false },
 };
 

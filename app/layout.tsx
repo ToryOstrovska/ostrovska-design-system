@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
+import { pageMetadata, siteUrl } from "@/lib/seo";
 import { fontVariables } from "./fonts";
 import { foxLandingScript } from "./fox-landing";
 import { themeScript } from "./theme";
 import { ThemeRestore } from "./ThemeRestore";
 import "./globals.css";
 
-// Title — для головної, інші сторінки мають свій; description спільний для всіх.
+// Title, description і og — для головної; інші сторінки мають свої (lib/seo.ts).
 export const metadata: Metadata = {
-  title: "Вікторія Островська — UX/UI дизайнерка",
-  description:
-    "UX/UI дизайнерка в Німеччині. Проєктую сайти й застосунки для e-commerce-команд: від дослідження до мобільної версії з усіма станами.",
+  metadataBase: new URL(siteUrl),
+  ...pageMetadata({
+    title: "Вікторія Островська — UX/UI дизайнерка",
+    description:
+      "UX/UI дизайнерка в Німеччині. Проєктую сайти й застосунки для e-commerce-команд: від дослідження до мобільної версії з усіма станами.",
+  }),
 };
 
 /**
