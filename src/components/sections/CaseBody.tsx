@@ -50,8 +50,12 @@ const components = {
       <div className="flex flex-col gap-4">{children}</div>
     </Accordion>
   ),
-  Picture: async (props: Omit<Parameters<typeof CasePicture>[0], "width" | "height">) => (
-    <CasePicture {...props} {...await getImageSize(props.src)} />
+  Picture: async (props: Omit<Parameters<typeof CasePicture>[0], "width" | "height" | "phoneSize">) => (
+    <CasePicture
+      {...props}
+      {...await getImageSize(props.src)}
+      phoneSize={props.phone ? await getImageSize(props.phone) : undefined}
+    />
   ),
   BeforeAfter: async ({ before, beforeAlt, after, afterAlt, beforeLabel, afterLabel, caption }: BeforeAfterAttributes) => (
     <CaseBeforeAfter

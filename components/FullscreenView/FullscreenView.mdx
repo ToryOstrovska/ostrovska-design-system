@@ -1,0 +1,50 @@
+import { Meta, Canvas, Controls, Source } from "@storybook/addon-docs/blocks";
+import * as FullscreenViewStories from "./FullscreenView.stories";
+
+<Meta of={FullscreenViewStories} />
+
+# На весь екран (FullscreenView)
+
+Обгортка для картинки або повзунка: під ними кнопка «На весь екран», вміст відкривається у вікні на весь екран.
+
+## Параметри
+
+- `children` — звичайний вигляд на сторінці.
+- `content` — те, що показати на весь екран (`w-full`).
+- `ratio` — ширина / висота вмісту.
+- `label` — що саме відкривається. Видно лише скрінрідеру: «На весь екран: стара головна».
+- `openOnClick` — клік по картинці теж відкриває. Для повзунка не вмикай: там клік рухає ручку.
+
+## Поведінка
+
+- **Закривають** хрестик, Escape, «назад» на Android і клік поза картинкою. Повзунок, який потягли й відпустили за краєм, вікно не закриває.
+- **Фокус** після відкриття — на хрестику, після закриття — на кнопці «На весь екран».
+- **Телефон вертикально** — широка картинка повернута на 90°, щоб була більшою. Телефон повернули боком — повороту немає. На планшеті й компʼютері картинка не повертається.
+- Сторінка під вікном не прокручується.
+
+## Токени
+
+- Тло — `scrim`, хрестик — `canvas` і `ink` у світлому острівці: однакові в обох темах.
+
+## Як брати в код
+
+<Source
+  language="tsx"
+  dark
+  code={`import { FullscreenView } from "@/components/FullscreenView/FullscreenView";
+
+<FullscreenView
+  openOnClick
+  label="форма донату"
+  ratio={1216 / 608}
+  content={<Image src={src} alt={alt} width={1216} height={608} sizes="100vw" className="h-auto w-full" />}
+>
+  <Image src={src} alt={alt} width={1216} height={608} sizes="900px" className="h-auto w-full rounded-field" />
+</FullscreenView>`}
+/>
+
+## Спробувати
+
+<Canvas of={FullscreenViewStories.Playground} />
+
+<Controls of={FullscreenViewStories.Playground} />

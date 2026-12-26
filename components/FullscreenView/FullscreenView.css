@@ -1,0 +1,26 @@
+/*
+  Вміст на весь екран по центру. 9.5rem — місце під хрестик з обох боків, щоб вміст стояв рівно посередині:
+  на широкому екрані — ліворуч і праворуч, на високому — вгорі й унизу.
+*/
+.fullscreen-fit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(100vw - 9.5rem, (100dvh - 2rem) * var(--ratio));
+  translate: -50% -50%;
+}
+
+@media (orientation: portrait) {
+  .fullscreen-fit {
+    width: min(100vw - 2rem, (100dvh - 9.5rem) * var(--ratio));
+  }
+}
+
+/* Телефон тримають вертикально, а картинка широка: повертаємо на 90° за годинниковою стрілкою.
+   Телефон повернули боком — повороту немає. */
+@media (orientation: portrait) and (width < 48rem) {
+  .fullscreen-fit[data-wide] {
+    width: min(100dvh - 9.5rem, (100vw - 2rem) * var(--ratio));
+    rotate: 90deg;
+  }
+}

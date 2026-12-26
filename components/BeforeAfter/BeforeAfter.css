@@ -1,6 +1,6 @@
 /*
   Повзунок «було → стало». Положення ручки — змінна --split (0–100 %), її ставить BeforeAfter.tsx.
-  Звичайний CSS, бо clip-path і поворот не мають утиліт із токенів.
+  Звичайний CSS, бо clip-path не має утиліт із токенів.
 */
 .comparison-before {
   clip-path: inset(0 calc(100% - var(--split)) 0 0);
@@ -15,26 +15,7 @@
   touch-action: pan-y;
 }
 
-/*
-  На весь екран. Телефон тримають вертикально — повзунок повернуто на 90° за годинниковою стрілкою.
-  Телефон повернули боком — повороту немає. 9.5rem — місце під хрестик з обох боків, щоб повзунок стояв по центру.
-*/
-.comparison-full {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: min(100dvh - 9.5rem, (100vw - 2rem) * var(--ratio));
-  translate: -50% -50%;
-  rotate: 90deg;
-}
-
-.comparison-full .comparison {
+/* На весь екран (FullscreenView) гортати нічого: рух пальця — лише повзунку. */
+.fullscreen-fit .comparison {
   touch-action: none;
-}
-
-@media (orientation: landscape) {
-  .comparison-full {
-    width: min(100vw - 9.5rem, (100dvh - 2rem) * var(--ratio));
-    rotate: none;
-  }
 }

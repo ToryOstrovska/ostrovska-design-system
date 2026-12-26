@@ -4,6 +4,7 @@ import { Accordion } from "@/components/Accordion/Accordion";
 import { BeforeAfter, type BeforeAfterProps } from "@/components/BeforeAfter/BeforeAfter";
 import { DeviceFrame } from "@/components/DeviceFrame/DeviceFrame";
 import { VideoPlayer, type VideoPlayerProps } from "@/components/VideoPlayer/VideoPlayer";
+import { FullscreenView } from "@/components/FullscreenView/FullscreenView";
 import { typeset } from "@/lib/typography";
 
 /*
@@ -137,6 +138,39 @@ function CaseFigure({ tint, caption, children }: { tint?: string; caption?: stri
   );
 }
 
+/** Екран телефона без відомого розміру файлу (історії Storybook). */
+const phoneScreen = { width: 390, height: 844 };
+
+interface ImageSize {
+  width: number;
+  height: number;
+}
+
+/** Картинка з кнопкою «На весь екран»; там — увесь скрін, без рамки пристрою. */
+function Zoomable({ src, alt, width, height, children }: ImageSize & { src: string; alt: string; children: ReactNode }) {
+  return (
+    <FullscreenView
+      openOnClick
+      label={alt}
+      ratio={width / height}
+      content={
+        <Image
+          src={src}
+          alt={alt}
+          width={width}
+          height={height}
+          // Широка картинка на телефоні повернута й довша за ширину екрана; висока вужча за половину висоти екрана.
+          sizes={width > height ? "max(100vw, 100vh)" : "60vh"}
+          loading="eager"
+          className="h-auto w-full"
+        />
+      }
+    >
+      {children}
+    </FullscreenView>
+  );
+}
+
 export interface CasePictureProps {
   src: string;
   alt: string;
@@ -145,42 +179,51 @@ export interface CasePictureProps {
   /** Екран телефона поруч із монітором (лише `frame="monitor"`). */
   phone?: string;
   phoneAlt?: string;
+  phoneSize?: ImageSize;
   width: number;
   height: number;
   tint: string;
 }
 
 /** Картинка: у рамці монітора (можна з телефоном поруч) чи телефона — на підкладці, без рамки пристрою — на всю ширину колонки. */
-export function CasePicture({ src, alt, caption, frame = "none", phone, phoneAlt = "", width, height, tint }: CasePictureProps) {
+export function CasePicture({ src, alt, caption, frame = "none", phone, phoneAlt = "", phoneSize, width, height, tint }: CasePictureProps) {
+  const screen = { src, alt, width, height };
+
   return (
     <CaseFigure tint={frame === "none" ? undefined : tint} caption={caption}>
       {frame === "none" ? (
-        <Image
-          src={src}
-          alt={alt}
-          width={width}
-          height={height}
-          sizes={wideSizes}
-          className="h-auto w-full rounded-field border border-ink-muted/40"
-        />
+        <Zoomable {...screen}>
+          <Image
+            {...screen}
+            alt={alt}
+            sizes={wideSizes}
+            className="h-auto w-full rounded-field border border-ink-muted/40"
+          />
+        </Zoomable>
       ) : frame === "monitor" && phone ? (
         // До `md` телефон під монітором, з `md` — поруч.
         <div className="flex flex-col items-center gap-6 md:flex-row md:gap-8">
           <div className="w-full min-w-0 md:flex-1">
-            <DeviceFrame device="monitor" src={src} alt={alt} sizes="(min-width: 768px) 540px, 86vw" />
+            <Zoomable {...screen}>
+              <DeviceFrame device="monitor" src={src} alt={alt} sizes="(min-width: 768px) 540px, 86vw" />
+            </Zoomable>
           </div>
           <div className="w-50 shrink-0 md:w-1/4">
-            <DeviceFrame device="phone" src={phone} alt={phoneAlt} sizes="220px" />
+            <Zoomable src={phone} alt={phoneAlt} {...(phoneSize ?? phoneScreen)}>
+              <DeviceFrame device="phone" src={phone} alt={phoneAlt} sizes="220px" />
+            </Zoomable>
           </div>
         </div>
       ) : (
         <div className={`mx-auto ${frame === "phone" ? "max-w-50 md:max-w-65" : "max-w-184"}`}>
-          <DeviceFrame
-            device={frame}
-            src={src}
-            alt={alt}
-            sizes={frame === "phone" ? "(min-width: 768px) 260px, 200px" : mediaSizes}
-          />
+          <Zoomable {...screen}>
+            <DeviceFrame
+              device={frame}
+              src={src}
+              alt={alt}
+              sizes={frame === "phone" ? "(min-width: 768px) 260px, 200px" : mediaSizes}
+            />
+          </Zoomable>
         </div>
       )}
     </CaseFigure>
