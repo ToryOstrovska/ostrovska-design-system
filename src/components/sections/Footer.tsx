@@ -34,12 +34,12 @@ function Icon({ src, className = "" }: { src: string; className?: string }) {
 
 /**
  * Бульбашка «Лисичка-бігунка» (макет 329:49768): прямокутна, без радіуса. Стоїть над піксельним краєм
- * і заходить на нього відʼємним відступом, щоб торкнутися піксельного «хвостика» біля лисички.
+ * (до `md` над нею більший відступ: там біля верху футера спиняється «Нагору») і заходить на край відʼємним відступом, щоб торкнутися піксельного «хвостика» біля лисички.
  */
 function GameBubble() {
   return (
     <div className={pageGutters}>
-      <div className={`flex justify-end pt-2 ${pageContainer}`}>
+      <div className={`flex justify-end pt-8 md:pt-2 ${pageContainer}`}>
         <div className="relative z-10 mr-2 -mb-3.5 border-2 border-ink bg-canvas px-4 pt-2 md:mr-11 md:-mb-1.5 xl:mr-17">
           <p className="font-hand text-hand">Лисичка-бігунка</p>
           <p className="text-small">Гра скоро буде тут</p>
@@ -84,9 +84,9 @@ export function Footer({ showGame: showGameProp }: FooterProps) {
         <div className={`flex flex-col items-center gap-2 text-center md:items-start md:gap-3 md:text-left ${pageContainer}`}>
           <SocialLinks />
           {/* 48 px на дотикових ширинах (375, 768), 24 — з lg. */}
-          <nav aria-label="Сторінки сайту" className="flex flex-wrap justify-center gap-x-2 md:gap-x-6">
+          <nav aria-label="Сторінки сайту" className="flex flex-wrap justify-center gap-x-6">
             {pageLinks.map((pair) => (
-              <ul key={pair[0].href} className="flex gap-2 md:gap-6">
+              <ul key={pair[0].href} className="flex gap-6">
                 {pair.map(({ label, href, lang }) => (
                   <li key={href}>
                     <Link href={href} lang={lang} className={`${linkClass} lg:min-h-6 focus-visible:outline-canvas`}>
