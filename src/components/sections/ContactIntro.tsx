@@ -10,7 +10,8 @@ export function ContactIntro() {
       <SectionHeading id="contact-intro-title" headingLevel={1}>
         Контакти
       </SectionHeading>
-      <p data-enter="text" className="max-w-190 text-lead text-ink lg:max-w-160 xl:max-w-190">
+      {/* Без data-enter: найбільший текст першого екрана видно одразу (docs/motion.md, «Перший екран»). */}
+      <p className="max-w-190 text-lead text-ink lg:max-w-160 xl:max-w-190">
         Пишіть українською, англійською чи німецькою. Відповідаю протягом двох робочих днів.
       </p>
     </section>

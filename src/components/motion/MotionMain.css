@@ -1,10 +1,59 @@
 /*
-  Що сховано до появи (docs/motion.md, «Поява через GSAP»). Лише на екрані (не для друку) і лише за міткою на <html>
-  (app/motion.ts). Сам рух робить GSAP у MotionMain.tsx: він ставить data-shown (data-drawn) і знімає його,
-  коли сторінку закрито.
+  Перший екран (data-enter): заголовок → текст → фото. CSS, а не GSAP: анімація стартує з першим кадром і не чекає,
+  доки телефон завантажить JavaScript (docs/motion.md, «Перший екран»). Next ховає попередню сторінку через display: none,
+  тож після повернення анімація сама грає знову.
 */
 @media screen {
-  html:is([data-motion="wait"], [data-motion="on"]) [data-motion-scope] :is([data-enter], [data-reveal]):not([data-shown]) {
+  html[data-motion] [data-motion-scope] [data-enter]:not([data-below]) {
+    animation: enter-fade var(--duration-enter) var(--ease-enter) var(--enter-delay, 0ms) backwards;
+  }
+
+  [data-enter="text"],
+  [data-enter="item"],
+  [data-enter="panel"] {
+    --enter-delay: var(--duration-enter-step);
+  }
+
+  [data-enter="photo"] {
+    --enter-delay: calc(var(--duration-enter-step) * 2);
+  }
+
+  /* Назви на /work — по черзі, через півкроку; від третьої — разом. */
+  [data-enter="item"]:nth-child(2) {
+    --enter-delay: calc(var(--duration-enter-step) * 1.5);
+  }
+
+  [data-enter="item"]:nth-child(n + 3) {
+    --enter-delay: calc(var(--duration-enter-step) * 2);
+  }
+}
+
+/* Зсув — лише якщо людина не просила зменшити рух. Назви й картка на /work стоять у рамці: зсув відірвав би їх від неї. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  html[data-motion] [data-motion-scope] :is([data-enter="title"], [data-enter="text"], [data-enter="photo"]):not([data-below]) {
+    animation-name: enter-fade, enter-rise;
+  }
+}
+
+@keyframes enter-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes enter-rise {
+  from {
+    translate: 0 calc(var(--spacing) * 3);
+  }
+}
+
+/*
+  Що сховано до появи при гортанні (docs/motion.md, «Поява при гортанні»). Лише на екрані (не для друку) і лише за міткою
+  на <html> (app/motion.ts). Сам рух робить GSAP у MotionMain.tsx: він ставить data-shown (data-drawn) і знімає його,
+  коли сторінку закрито. data-below — блок першого екрана, який не вліз і чекає на гортання.
+*/
+@media screen {
+  html:is([data-motion="wait"], [data-motion="on"]) [data-motion-scope] :is([data-below], [data-reveal]):not([data-shown]) {
     opacity: 0;
   }
 

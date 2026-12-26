@@ -32,7 +32,8 @@ export function AboutIntro() {
         <SectionHeading id="about-intro-title" headingLevel={1}>
           Про мене
         </SectionHeading>
-        <div data-enter="text" className="flex flex-col gap-6">
+        {/* Без data-enter: найбільший текст першого екрана видно одразу (docs/motion.md, «Перший екран»). */}
+        <div className="flex flex-col gap-6">
           <p className="text-lead text-ink">
             Я Вікторія, для друзів Торі. UX/UI дизайнерка: проєктую сайти й застосунки для{" "}
             {/* Без розриву рядка після «e-». */}

@@ -50,7 +50,7 @@ function ScenePicture({
     width: 1920,
     height: 1080,
     sizes: sizes.wide,
-    loading: eager ? "eager" : "lazy",
+    loading: eager || first ? "eager" : "lazy",
     fetchPriority: first ? "high" : undefined,
   });
 
@@ -79,6 +79,7 @@ export interface CoverSceneProps extends SceneOptions {
  * Мокап-сцена за темою сайту: заповнює батька (`relative`). Тему міняє CSS, тож обидві версії плавно
  * переходять одна в одну разом зі сторінкою (кросфейд «Пекмена»), без власної анімації.
  * Друга тема (`display: none` + lazy) завантажується згодом, коли сцена вже поруч: перемикач не покаже порожнє місце.
+ * З `first` обидві теми завантажуються одразу: lazy браузер бере лише після стилів, і головна картинка запізнюється (LCP).
  */
 export function CoverScene({ scene, still, alt, first, ...options }: CoverSceneProps) {
   const [warm, setWarm] = useState(false);
