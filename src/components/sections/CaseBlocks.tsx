@@ -184,24 +184,54 @@ export interface CasePictureProps {
   width: number;
   height: number;
   tint: string;
+  /** Малювати рамки пристроїв. `false` — ті самі скріни чисті, без рамок і підкладки: кейс з обкладинкою-сценою. */
+  frames?: boolean;
+}
+
+/** Чистий скрін: на всю ширину колонки; екран телефона (`narrow`) — по центру, не ширший за справжній екран (390 px). */
+function CleanScreen({ narrow, ...screen }: ImageSize & { src: string; alt: string; narrow?: boolean }) {
+  return (
+    <div className={narrow ? "mx-auto w-full max-w-97.5" : undefined}>
+      <Zoomable {...screen}>
+        <Image
+          {...screen}
+          alt={screen.alt}
+          sizes={narrow ? "(min-width: 768px) 390px, 92vw" : wideSizes}
+          className="h-auto w-full rounded-field border border-ink-muted/40"
+        />
+      </Zoomable>
+    </div>
+  );
 }
 
 /** Картинка: у рамці монітора (можна з телефоном поруч) чи телефона — на підкладці, без рамки пристрою — на всю ширину колонки. */
-export function CasePicture({ src, alt, caption, frame = "none", phone, phoneAlt = "", phoneSize, width, height, tint }: CasePictureProps) {
+export function CasePicture({
+  src,
+  alt,
+  caption,
+  frame = "none",
+  phone,
+  phoneAlt = "",
+  phoneSize,
+  width,
+  height,
+  tint,
+  frames = true,
+}: CasePictureProps) {
   const screen = { src, alt, width, height };
 
+  if (!frames || frame === "none") {
+    return (
+      <CaseFigure caption={caption}>
+        <CleanScreen {...screen} narrow={frame === "phone"} />
+        {frame === "monitor" && phone && <CleanScreen src={phone} alt={phoneAlt} {...(phoneSize ?? phoneScreen)} narrow />}
+      </CaseFigure>
+    );
+  }
+
   return (
-    <CaseFigure tint={frame === "none" ? undefined : tint} caption={caption}>
-      {frame === "none" ? (
-        <Zoomable {...screen}>
-          <Image
-            {...screen}
-            alt={alt}
-            sizes={wideSizes}
-            className="h-auto w-full rounded-field border border-ink-muted/40"
-          />
-        </Zoomable>
-      ) : frame === "monitor" && phone ? (
+    <CaseFigure tint={tint} caption={caption}>
+      {frame === "monitor" && phone ? (
         // До `md` телефон під монітором, з `md` — поруч.
         <div className="flex flex-col items-center gap-6 md:flex-row md:gap-8">
           <div className="w-full min-w-0 md:flex-1">

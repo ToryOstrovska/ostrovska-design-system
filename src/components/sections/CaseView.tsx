@@ -20,6 +20,10 @@ export function CaseView({ work, others }: { work: Work; others: OtherWorkEntry[
     // Keystatic тримає власну копію @markdoc/markdoc: вузли ті самі, різняться лише типи версій.
     work.content.node as unknown as Node,
   );
+  const tint = tintClass[work.tint];
+  const scene = workScene(work);
+  // Є обкладинка-сцена — мокап уже на початку, тож у тексті скріни чисті.
+  const look = { tint, frames: !scene };
   const ending = (
     <>
       <CaseLinks prototypeUrl={work.prototypeUrl} behanceUrl={work.behanceUrl} />
@@ -47,9 +51,9 @@ export function CaseView({ work, others }: { work: Work; others: OtherWorkEntry[
             summary={typeset(work.summary)}
             facts={facts}
             intro={workIntro(work)}
-            scene={workScene(work)}
+            scene={scene}
             cover={workCover(work)}
-            tint={tintClass[work.tint]}
+            tint={tint}
           />
 
           <div className="flex flex-col gap-10 lg:flex-row lg:gap-8 xl:gap-gutter">
@@ -61,11 +65,11 @@ export function CaseView({ work, others }: { work: Work; others: OtherWorkEntry[
             <div className="flex min-w-0 flex-1 flex-col gap-18 xl:gap-30">
               {intro.length > 0 && (
                 <div className="flex flex-col gap-8">
-                  <CaseContent nodes={intro} tint={tintClass[work.tint]} />
+                  <CaseContent nodes={intro} look={look} />
                 </div>
               )}
               {sections.map((section, index) => (
-                <CaseSection key={section.id} section={section} tint={tintClass[work.tint]}>
+                <CaseSection key={section.id} section={section} look={look}>
                   {index === sections.length - 1 && ending}
                 </CaseSection>
               ))}

@@ -28,12 +28,20 @@ const link =
 const tag = (name: string, attributes: Record<string, unknown>, node: Node, config: Config) =>
   new Markdoc.Tag(name, attributes, node.transformChildren(config));
 
-/** Вставний блок: атрибути з .mdoc і підкладка кейсу стають пропсами компонента. */
+/** Вигляд кейсу для вставних блоків. */
+export interface CaseLook {
+  /** Клас підкладки. */
+  tint: string;
+  /** Рамки монітора й телефона навколо скрінів (`CasePicture`). */
+  frames: boolean;
+}
+
+/** Вставний блок: атрибути з .mdoc і вигляд кейсу (`CaseLook`) стають пропсами компонента. */
 const block = (name: string, variables?: Record<string, unknown>) => ({
   transform: (node: Node, config: Config) =>
     new Markdoc.Tag(
       name,
-      { ...node.attributes, tint: config.variables?.tint },
+      { ...node.attributes, tint: config.variables?.tint, frames: config.variables?.frames },
       node.transformChildren({ ...config, variables: { ...config.variables, ...variables } }),
     ),
 });
@@ -131,22 +139,21 @@ const config: Config = {
   },
 };
 
-/** `tint` — клас підкладки кейсу для вставних блоків. */
-export function CaseContent({ nodes, tint }: { nodes: Node[]; tint: string }) {
-  const withTint: Config = { ...config, variables: { tint } };
+export function CaseContent({ nodes, look }: { nodes: Node[]; look: CaseLook }) {
+  const withLook: Config = { ...config, variables: { ...look } };
   return nodes.map((node, index) => (
-    <React.Fragment key={index}>{Markdoc.renderers.react(Markdoc.transform(node, withTint), React, { components })}</React.Fragment>
+    <React.Fragment key={index}>{Markdoc.renderers.react(Markdoc.transform(node, withLook), React, { components })}</React.Fragment>
   ));
 }
 
 /** Розділ кейсу: рукописна назва зліва, головна думка справа, далі — текст і вставні блоки. */
 export function CaseSection({
   section,
-  tint,
+  look,
   children,
 }: {
   section: WorkSection;
-  tint: string;
+  look: CaseLook;
   /** Після тексту: кнопки-картки в останньому розділі. */
   children?: React.ReactNode;
 }) {
@@ -163,7 +170,7 @@ export function CaseSection({
           <p className="min-w-0 flex-1 text-lead font-semibold text-balance xl:text-heading">{section.lead}</p>
         )}
       </div>
-      <CaseContent nodes={section.nodes} tint={tint} />
+      <CaseContent nodes={section.nodes} look={look} />
       {children}
     </section>
   );

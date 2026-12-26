@@ -30,6 +30,14 @@ function Blocks({ tint }: { tint: string }) {
       <CasePicture {...picture} frame="monitor" phone={photo.src} phoneAlt="Приклад екрана телефона" />
       <CasePicture {...picture} frame="phone" />
       <CasePicture {...picture} frame="none" />
+      <CasePicture
+        {...picture}
+        frame="monitor"
+        phone={photo.src}
+        phoneAlt="Приклад екрана телефона"
+        frames={false}
+        caption="Ті самі скріни в кейсі з обкладинкою-сценою: без рамок і підкладки."
+      />
       <CaseContrast
         sample="Текст на зеленій смузі"
         background="#9DB59A"

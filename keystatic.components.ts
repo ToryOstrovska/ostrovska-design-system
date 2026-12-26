@@ -121,7 +121,7 @@ export const workComponents = {
       caption: fields.text({ label: "Підпис", description: "Під картинкою, необовʼязково." }),
       frame: fields.select({
         label: "Рамка",
-        description: "Чим обрамити картинку.",
+        description: "Чим обрамити картинку. У кейсі з обкладинкою-сценою рамки не показуємо: лише скрін.",
         options: [
           { label: "Без рамки", value: "none" },
           { label: "Монітор", value: "monitor" },
