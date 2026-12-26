@@ -1,3 +1,4 @@
+import { SiteBackToTop } from "@/components/BackToTop/SiteBackToTop";
 import { Navigation } from "@/components/Navigation/Navigation";
 import { Footer } from "@/src/components/sections/Footer";
 
@@ -11,6 +12,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <Navigation />
       <div className="flex flex-1 flex-col">
         {children}
+        <SiteBackToTop />
         <Footer />
       </div>
     </div>

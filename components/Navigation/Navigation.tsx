@@ -83,11 +83,13 @@ export function Navigation({ className }: NavigationProps) {
           data-theme під час «Пекмена» закріплює стару тему шапки (див. вище); сам шар «Пекмена» — останній нащадок. */}
       <header
         id="nav"
+        // Сюди переходить фокус після «Нагору» (components/BackToTop).
+        tabIndex={-1}
         data-scrolled={scrolled || undefined}
         data-theme={pekmen?.from}
         style={pekmen ? ({ "--header-grid-y": `${pekmen.gridY ?? 0}px` } as CSSProperties) : undefined}
         className={[
-          `site-header sticky top-0 z-20 ${barClass}`,
+          `site-header sticky top-0 z-20 outline-none ${barClass}`,
           // Під час «Пекмена» шапка непрозора: сторінка під нею вже міняє тему.
           pekmen && (pekmen.gridY === null ? "bg-canvas" : "header-grid bg-grid"),
           "before:pointer-events-none before:absolute before:inset-0 before:opacity-0 before:shadow-header data-scrolled:before:opacity-100",

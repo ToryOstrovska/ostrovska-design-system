@@ -1,0 +1,48 @@
+/*
+  Панель змісту знизу (до lg). Рух — лише transform і opacity, токени --duration-* і --ease-*.
+  Закриття теж суто в CSS: display і overlay чекають кінця переходу (allow-discrete). Браузер цього не знає — панель зникає одразу.
+  З prefers-reduced-motion: reduce переходів немає.
+*/
+.toc-sheet {
+  max-height: 80dvh;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toc-sheet {
+    transform: translateY(100%);
+    transition:
+      transform var(--duration-closing) var(--ease-in),
+      display var(--duration-closing) allow-discrete,
+      overlay var(--duration-closing) allow-discrete;
+  }
+
+  .toc-sheet::backdrop {
+    opacity: 0;
+    transition:
+      opacity var(--duration-closing) var(--ease-in),
+      display var(--duration-closing) allow-discrete,
+      overlay var(--duration-closing) allow-discrete;
+  }
+
+  .toc-sheet[open] {
+    transform: none;
+    transition-duration: var(--duration-slower);
+    transition-timing-function: var(--ease-out);
+  }
+
+  .toc-sheet[open]::backdrop {
+    opacity: 1;
+    transition-duration: var(--duration-slower);
+    transition-timing-function: var(--ease-out);
+  }
+
+  @starting-style {
+    .toc-sheet[open] {
+      transform: translateY(100%);
+    }
+
+    .toc-sheet[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}

@@ -48,7 +48,7 @@ export function FullscreenView({ children, content, ratio, label, openOnClick }:
         children
       )}
 
-      <div ref={openerRef} className="mt-3 flex justify-center">
+      <div ref={openerRef} data-keep-clear="" className="mx-auto mt-3 w-fit">
         <Button variant="secondary" aria-haspopup="dialog" onClick={() => setOpen(true)}>
           <span className="whitespace-nowrap">
             {uiText.fullscreen.open}

@@ -1,4 +1,5 @@
 import type { Node } from "@markdoc/markdoc";
+import { BackToTop } from "@/components/BackToTop/BackToTop";
 import { SketchbookSheet } from "@/components/SketchbookSheet/SketchbookSheet";
 import { typeset } from "@/lib/typography";
 import { uiText } from "@/lib/ui-text";
@@ -9,6 +10,7 @@ import { CaseContent, CaseSection } from "./CaseBody";
 import { CaseHeader } from "./CaseHeader";
 import { CaseLinks } from "./CaseLinks";
 import { CaseToc } from "./CaseToc";
+import { CaseTocButton } from "./CaseTocButton";
 import { OtherWork } from "./OtherWork";
 import { pageContainer } from "./layout";
 import { StarLayer } from "./StarLayer";
@@ -53,6 +55,7 @@ export function CaseView({
       {work.disclaimer && <p className="text-small text-ink-muted">{typeset(work.disclaimer, { wide: true })}</p>}
     </>
   );
+  const tocItems = sections.map(({ id, title }) => ({ id, title }));
   const facts = [
     { label: uiText.case.facts.role, value: work.role },
     { label: uiText.case.facts.team, value: work.team },
@@ -64,58 +67,63 @@ export function CaseView({
     .map(({ label, value }) => ({ label, value: typeset(value) }));
 
   return (
-    // Поле довкола аркуша: 8 на телефоні, 32 на планшеті, 72 з lg.
-    <MotionMain
-      pace="fast"
-      className={`flex-1 bg-grid-end px-2 pt-6 pb-12 md:px-gutter-tablet lg:px-gutter lg:pt-10 lg:pb-section ${underHeader ? "under-header" : ""}`}
-    >
-      <div className={`${pageContainer} relative`}>
-        <StarLayer items={stars} />
-        <SketchbookSheet className="flex flex-col gap-12 px-4 pt-10 pb-8 text-pretty md:px-8 md:pt-12 md:pb-section-tablet xl:gap-gutter xl:px-gutter xl:pb-gutter">
-          <CaseHeader
-            title={typeset(work.title)}
-            kicker={[uiText.case.kicker, typeLabel(work.type), work.year].filter(Boolean).join(" · ")}
-            summary={typeset(work.summary)}
-            facts={facts}
-            intro={workIntro(work)}
-            scene={scene}
-            cover={workCover(work)}
-            tint={tint}
-          />
+    <>
+      {/* Поле довкола аркуша: 8 на телефоні, 32 на планшеті, 72 з lg. */}
+      <MotionMain
+        pace="fast"
+        className={`flex-1 bg-grid-end px-2 pt-6 pb-12 md:px-gutter-tablet lg:px-gutter lg:pt-10 lg:pb-section ${underHeader ? "under-header" : ""}`}
+      >
+        <div className={`${pageContainer} relative`}>
+          <StarLayer items={stars} />
+          <SketchbookSheet className="flex flex-col gap-12 px-4 pt-10 pb-8 text-pretty md:px-8 md:pt-12 md:pb-section-tablet xl:gap-gutter xl:px-gutter xl:pb-gutter">
+            <CaseHeader
+              title={typeset(work.title)}
+              kicker={[uiText.case.kicker, typeLabel(work.type), work.year].filter(Boolean).join(" · ")}
+              summary={typeset(work.summary)}
+              facts={facts}
+              intro={workIntro(work)}
+              scene={scene}
+              cover={workCover(work)}
+              tint={tint}
+            />
 
-          <div className="flex flex-col gap-10 lg:flex-row lg:gap-8 xl:gap-gutter">
-            {sections.length > 0 && (
-              <div className="lg:w-44 lg:shrink-0">
-                <CaseToc items={sections.map(({ id, title }) => ({ id, title }))} />
-              </div>
-            )}
-            <div className="flex min-w-0 flex-1 flex-col gap-18 xl:gap-30">
-              {intro.length > 0 && (
-                <div className="flex flex-col gap-8">
-                  <CaseContent nodes={intro} look={look} />
+            {/* data-toc-end: де скінчився цей рядок, там плаваюча кнопка вже не «Зміст», а «Нагору». */}
+            <div data-toc-end="" className="flex flex-col gap-10 lg:flex-row lg:gap-8 xl:gap-gutter">
+              {sections.length > 0 && (
+                <div className="lg:w-44 lg:shrink-0">
+                  <CaseToc items={tocItems} />
                 </div>
               )}
-              {sections.map((section, index) => (
-                <CaseSection key={section.id} section={section} look={look}>
-                  {index === sections.length - 1 && ending}
-                </CaseSection>
-              ))}
-              {sections.length === 0 && ending}
+              <div className="flex min-w-0 flex-1 flex-col gap-18 xl:gap-30">
+                {intro.length > 0 && (
+                  <div className="flex flex-col gap-8">
+                    <CaseContent nodes={intro} look={look} />
+                  </div>
+                )}
+                {sections.map((section, index) => (
+                  <CaseSection key={section.id} section={section} look={look}>
+                    {index === sections.length - 1 && ending}
+                  </CaseSection>
+                ))}
+                {sections.length === 0 && ending}
+              </div>
             </div>
-          </div>
 
-          <OtherWork
-            items={others.map(({ slug, entry }) => ({
-              title: typeset(entry.title),
-              summary: typeset(entry.summary),
-              href: `/work/${slug}`,
-              scene: workScene(entry),
-              cover: workCover(entry),
-              tint: tintClass[entry.tint],
-            }))}
-          />
-        </SketchbookSheet>
-      </div>
-    </MotionMain>
+            <OtherWork
+              items={others.map(({ slug, entry }) => ({
+                title: typeset(entry.title),
+                summary: typeset(entry.summary),
+                href: `/work/${slug}`,
+                scene: workScene(entry),
+                cover: workCover(entry),
+                tint: tintClass[entry.tint],
+              }))}
+            />
+          </SketchbookSheet>
+        </div>
+      </MotionMain>
+      {/* Одразу після <main>: кнопка шукає зміст у ньому, а спиняється над футером. */}
+      {tocItems.length > 0 ? <CaseTocButton items={tocItems} /> : <BackToTop />}
+    </>
   );
 }

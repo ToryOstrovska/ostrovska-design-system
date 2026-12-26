@@ -1,0 +1,34 @@
+/*
+  Місце плаваючої кнопки внизу справа. Липне до низу екрана, а стоїть у розмітці перед футером і висоти не має:
+  догортали до футера — кнопка спиняється над ним, тож ні футера, ні бульбашки гри не закриває.
+*/
+.floating-slot-box {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.floating-slot[data-visible] .floating-slot-box {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Під кнопкою саме проходить «Пауза» чи «На весь екран»: поступаємося. Кнопку у фокусі не ховаємо. */
+.floating-slot[data-blocked] .floating-slot-box:not(:focus-within) {
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* Відкрито меню, перегляд на весь екран або панель змісту. Лише opacity: натиснути її й так не можна (inert),
+   а прихованій через visibility браузер не повернув би фокус після закриття панелі. */
+html:has(dialog:modal) .floating-slot .floating-slot-box {
+  opacity: 0;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .floating-slot-box {
+    transition-property: opacity, visibility;
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--ease-out);
+  }
+}

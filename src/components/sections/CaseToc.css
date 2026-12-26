@@ -11,7 +11,7 @@
 .case-toc-sticker {
   display: none;
 }
-@media (height >= 50rem) {
+@media (height >= 53rem) {
   .case-toc-sticker {
     display: block;
   }

@@ -90,7 +90,7 @@ function FileVideo({ file, poster, alt, sizes }: PlayerProps & { file: string })
       />
       {/* Заставка — next/image, а не poster: стискається і вантажиться, лише коли до неї догортали. */}
       {!started && <Image src={poster} alt="" fill sizes={sizes} className="object-cover" />}
-      <div className="absolute right-3 bottom-3">
+      <div data-keep-clear="" className="absolute right-3 bottom-3">
         <Button variant="secondary" onClick={toggle}>
           <Icon href={playing ? pauseIcon.src : playIcon.src} />
           {playing ? uiText.video.pause : uiText.video.play}

@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import arrowUp from "@/assets/icon-arrow-up.svg";
 import { Accordion } from "@/components/Accordion/Accordion";
+import { focusPageTop } from "@/components/BackToTop/TopLink";
 import { uiText } from "@/lib/ui-text";
 import sticker from "@/src/assets/fox-sticker-interezant.png";
 import "./CaseToc.css";
@@ -13,7 +15,7 @@ export interface CaseTocProps {
 }
 
 /** Розділ, який зараз читають: перетинає лінію на 30 % висоти екрана. Між розділами лишається попередній. */
-function useActiveSection(items: CaseTocProps["items"]) {
+export function useActiveSection(items: CaseTocProps["items"]) {
   const [active, setActive] = useState(items[0]?.id);
 
   useEffect(() => {
@@ -34,7 +36,27 @@ function useActiveSection(items: CaseTocProps["items"]) {
   return active;
 }
 
-function TocLinks({ items, active, onSelect }: CaseTocProps & { active?: string; onSelect?: () => void }) {
+const linkClass =
+  "group flex min-h-11 items-center gap-2 rounded-field py-2 text-body transition-fade hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent lg:min-h-10";
+
+/** «Нагору» у змісті: під списком з `lg` і першим рядком панелі до `lg`. */
+export function TocTopLink({ onSelect }: { onSelect?: () => void }) {
+  function onClick() {
+    onSelect?.();
+    focusPageTop();
+  }
+
+  return (
+    <a href="#top" onClick={onClick} className={`${linkClass} text-ink-muted`}>
+      <svg viewBox="0 0 20 20" aria-hidden="true" className="-mx-1 size-4 shrink-0">
+        <use href={`${arrowUp.src}#icon`} />
+      </svg>
+      <span className="decoration-2 underline-offset-4 group-hover:underline">{uiText.common.toTop}</span>
+    </a>
+  );
+}
+
+export function TocLinks({ items, active, onSelect }: CaseTocProps & { active?: string; onSelect?: () => void }) {
   return (
     <ol className="flex flex-col">
       {items.map(({ id, title }) => {
@@ -45,7 +67,7 @@ function TocLinks({ items, active, onSelect }: CaseTocProps & { active?: string;
               href={`#${id}`}
               onClick={onSelect}
               aria-current={isActive ? "true" : undefined}
-              className={`group flex items-center gap-2 rounded-field py-2 text-body transition-fade hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent ${
+              className={`${linkClass} ${
                 isActive ? "font-semibold text-ink" : "text-ink-muted"
               }`}
             >
@@ -64,26 +86,28 @@ function TocLinks({ items, active, onSelect }: CaseTocProps & { active?: string;
 
 /**
  * Зміст кейсу. До `lg` — згорнутий рядок над текстом, після вибору розділу згортається.
- * З `lg` — липка колонка зліва з активним розділом, написом і стікером.
+ * З `lg` — липка колонка зліва з активним розділом, посиланням «Нагору», написом і стікером.
+ * Рядок зник з екрана — зміст під рукою тримає `CaseTocButton` (шукає його за `data-toc`).
  */
 export function CaseToc({ items }: CaseTocProps) {
   const active = useActiveSection(items);
 
   return (
     <>
-      <nav aria-label={uiText.toc.label} className="lg:hidden">
+      <nav data-toc="row" aria-label={uiText.toc.label} className="lg:hidden">
         <Accordion title={uiText.toc.summary(items.length)}>
           {(close) => <TocLinks items={items} active={active} onSelect={close} />}
         </Accordion>
       </nav>
 
       <div className="hidden h-full lg:block">
-        <div className="case-toc flex flex-col gap-3">
+        <div data-toc="column" className="case-toc flex flex-col gap-3">
           <nav aria-label={uiText.toc.label}>
             <p aria-hidden="true" className="pb-3 font-hand text-heading font-bold">
               {uiText.toc.heading}
             </p>
             <TocLinks items={items} active={active} />
+            <TocTopLink />
           </nav>
           <p className="pt-6 font-hand text-hand text-accent">
             {uiText.toc.note[0]}

@@ -185,7 +185,7 @@ export function CaseIntro({ files, start, still, alt }: CaseIntroProps) {
         />
       ))}
       {/* Кнопка лежить на відео, тож однакова в обох темах; підкладка — щоб при наведенні не просвічувало відео. */}
-      <div data-theme="light" className="intro-control absolute right-3 bottom-3 rounded-control bg-canvas">
+      <div data-theme="light" data-keep-clear="" className="intro-control absolute right-3 bottom-3 rounded-control bg-canvas">
         <Button variant="secondary" onClick={onClick}>
           <svg viewBox="0 0 20 20" aria-hidden="true" className="size-5">
             <use href={`${phase === "playing" ? pauseIcon.src : playIcon.src}#icon`} />

@@ -1,0 +1,42 @@
+import { Meta, Canvas, Source } from "@storybook/addon-docs/blocks";
+import * as BackToTopStories from "./BackToTop.stories";
+
+<Meta of={BackToTopStories} />
+
+# Кнопка «Нагору» (BackToTop)
+
+Кругла «↑» внизу справа, 48×48. Зʼявляється після першого екрана на сторінках, довших за два екрани.
+
+## Як поводиться
+
+- Стоїть у `app/SiteShell.tsx` перед футером (`SiteBackToTop`), сторінки її не додають. Прилипає до низу екрана й спиняється над футером, тож бульбашки гри не закриває.
+- У кейсі замість неї `CaseTocButton`: «Зміст», а після розділів — «Нагору».
+- Це посилання `#top`. Плавна прокрутка — лише з `globals.css`; з «зменшити рух» перехід миттєвий.
+- Ховається під відкритим меню чи переглядом на весь екран і поки під нею проходить елемент з атрибутом `data-keep-clear` («Пауза», «На весь екран»). Нову кнопку поверх картинки чи відео познач так само.
+
+## Стани
+
+- **поява** — лише прозорість, `--duration-base`.
+- **hover** — межа `ink`, тло `ink` 5 % на підкладці `canvas`.
+- **focus** — контур `accent` 2 px з відступом 2 px.
+
+Стану disabled немає: коли кнопка не потрібна, її не видно.
+
+## Доступність
+
+Скрінрідер чує «Нагору». Прихована кнопка (`visibility: hidden`) не бере фокус.
+
+## Частини
+
+- `FloatingSlot` — місце внизу справа: поява, футер, `data-keep-clear`.
+- `TopLink` — саме посилання; `labelled` — з видимим підписом до `lg`.
+
+## Як брати в код
+
+<Source language="tsx" dark code={`import { BackToTop } from "@/components/BackToTop/BackToTop";
+
+<BackToTop />`} />
+
+## Спробувати
+
+<Canvas of={BackToTopStories.Playground} />
