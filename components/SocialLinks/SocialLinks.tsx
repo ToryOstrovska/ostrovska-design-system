@@ -5,6 +5,7 @@ import iconLinkedIn from "@/assets/icon-linkedin.svg";
 import iconMail from "@/assets/icon-mail.svg";
 import iconTelegram from "@/assets/icon-telegram.svg";
 import iconWhatsapp from "@/assets/icon-whatsapp.svg";
+import { uiText } from "@/lib/ui-text";
 
 /** Адреси — з docs/layout.md, розділ footer. */
 /** `enabled: false` — канал сховано з усіх місць. WhatsApp вимкнено до активації імені користувача. */
@@ -55,7 +56,7 @@ export function Icon({ src, size, className = "" }: { src: string; size: 16 | 20
 
 /** Підказка для скрінрідера в посиланнях із `target="_blank"`. */
 export function NewTabHint() {
-  return <span className="sr-only"> (відкривається в новій вкладці)</span>;
+  return <span className="sr-only">{uiText.common.newTab}</span>;
 }
 
 /**

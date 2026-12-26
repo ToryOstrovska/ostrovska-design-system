@@ -5,6 +5,7 @@ import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerE
 import chevronLeft from "@/assets/icon-chevron-left.svg";
 import chevronRight from "@/assets/icon-chevron-right.svg";
 import { FullscreenView } from "@/components/FullscreenView/FullscreenView";
+import { uiText } from "@/lib/ui-text";
 import "./BeforeAfter.css";
 
 export interface BeforeAfterProps {
@@ -40,8 +41,8 @@ const label = "absolute bottom-3 rounded-control bg-ink px-3 py-1 text-small fon
 function Comparison({
   before,
   after,
-  beforeLabel = "Було",
-  afterLabel = "Стало",
+  beforeLabel = uiText.beforeAfter.before,
+  afterLabel = uiText.beforeAfter.after,
   width,
   height,
   sizes,
@@ -119,8 +120,8 @@ function Comparison({
         value={value}
         onChange={(event) => onChange(Number(event.target.value))}
         onKeyDown={onKeyDown}
-        aria-label={`Порівняння: ${beforeLabel} і ${afterLabel}`}
-        aria-valuetext={`${beforeLabel}: ${value} %, ${afterLabel}: ${100 - value} %`}
+        aria-label={uiText.beforeAfter.sliderLabel(beforeLabel, afterLabel)}
+        aria-valuetext={uiText.beforeAfter.sliderValue(beforeLabel, afterLabel, value)}
         className="peer pointer-events-none absolute inset-0 size-full opacity-0"
       />
       <span
@@ -144,12 +145,12 @@ function Comparison({
 /** Повзунок «було → стало» з кнопкою «На весь екран». Там той самий повзунок: положення ручки спільне. */
 export function BeforeAfter(props: BeforeAfterProps) {
   const [value, setValue] = useState(50);
-  const { beforeLabel = "Було", afterLabel = "Стало", width, height } = props;
+  const { beforeLabel = uiText.beforeAfter.before, afterLabel = uiText.beforeAfter.after, width, height } = props;
 
   return (
     <FullscreenView
       ratio={width / height}
-      label={`порівняння «${beforeLabel}» і «${afterLabel}»`}
+      label={uiText.beforeAfter.fullscreenLabel(beforeLabel, afterLabel)}
       content={<Comparison {...props} sizes={fullscreenSizes} value={value} onChange={setValue} />}
     >
       {/* Рамка поза світлим острівцем повзунка: у темній темі вона світла. */}

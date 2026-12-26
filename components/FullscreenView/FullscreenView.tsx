@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import closeIcon from "@/assets/icon-close.svg";
 import { Button } from "@/components/Button/Button";
+import { uiText } from "@/lib/ui-text";
 import "./FullscreenView.css";
 
 export interface FullscreenViewProps {
@@ -50,7 +51,8 @@ export function FullscreenView({ children, content, ratio, label, openOnClick }:
       <div ref={openerRef} className="mt-3 flex justify-center">
         <Button variant="secondary" aria-haspopup="dialog" onClick={() => setOpen(true)}>
           <span className="whitespace-nowrap">
-            На весь екран<span className="sr-only">: {label}</span>
+            {uiText.fullscreen.open}
+            <span className="sr-only">: {label}</span>
           </span>
         </Button>
       </div>
@@ -58,7 +60,7 @@ export function FullscreenView({ children, content, ratio, label, openOnClick }:
       {/* Вікно займає весь екран, тож затемнення (`::backdrop`) під ним не видно і `closedby="any"` не спрацював би. */}
       <dialog
         ref={dialogRef}
-        aria-label={`На весь екран: ${label}`}
+        aria-label={`${uiText.fullscreen.open}: ${label}`}
         onPointerDown={(event) => (pressedOutside.current = isOutside(event.target))}
         onClick={(event) => {
           if (pressedOutside.current && isOutside(event.target)) dialogRef.current?.close();
@@ -73,7 +75,7 @@ export function FullscreenView({ children, content, ratio, label, openOnClick }:
           <>
             <button
               type="button"
-              aria-label="Закрити"
+              aria-label={uiText.common.close}
               data-theme="light"
               onClick={() => dialogRef.current?.close()}
               className="absolute top-4 right-4 z-10 flex size-11 cursor-pointer items-center justify-center rounded-control bg-canvas text-ink transition-fade hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-canvas"

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import pauseIcon from "@/assets/icon-pause.svg";
 import playIcon from "@/assets/icon-play.svg";
 import { Button } from "@/components/Button/Button";
+import { uiText } from "@/lib/ui-text";
 import { parseVideoUrl, type VideoEmbed } from "@/lib/video-embed";
 
 export interface VideoPlayerProps {
@@ -72,7 +73,7 @@ function FileVideo({ file, poster, alt, sizes }: PlayerProps & { file: string })
 
   return (
     <>
-      <p className="sr-only">Відео: {alt}</p>
+      <p className="sr-only">{uiText.video.description(alt)}</p>
       <video
         ref={videoRef}
         src={file}
@@ -92,7 +93,7 @@ function FileVideo({ file, poster, alt, sizes }: PlayerProps & { file: string })
       <div className="absolute right-3 bottom-3">
         <Button variant="secondary" onClick={toggle}>
           <Icon href={playing ? pauseIcon.src : playIcon.src} />
-          {playing ? "Пауза" : "Відтворити"}
+          {playing ? uiText.video.pause : uiText.video.play}
         </Button>
       </div>
     </>
@@ -128,7 +129,7 @@ function EmbedVideo({ embed, poster, alt, sizes }: PlayerProps & { embed: VideoE
       <div className="absolute inset-0 flex items-center justify-center">
         <Button variant="secondary" onClick={() => setOpen(true)}>
           <Icon href={playIcon.src} />
-          Дивитися відео
+          {uiText.video.watch}
         </Button>
       </div>
     </>
@@ -157,7 +158,7 @@ export function VideoPlayer({ file, url, width, height, ...player }: VideoPlayer
       </div>
       {embed && (
         <p className="mt-3 text-small text-ink">
-          Плеєр {embed.service} завантажиться лише після натискання. Тоді {embed.service} отримає вашу IP-адресу.
+          {uiText.video.privacy(embed.service)}
         </p>
       )}
     </>

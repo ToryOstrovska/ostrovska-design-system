@@ -6,6 +6,7 @@ import { DeviceFrame } from "@/components/DeviceFrame/DeviceFrame";
 import { VideoPlayer, type VideoPlayerProps } from "@/components/VideoPlayer/VideoPlayer";
 import { FullscreenView } from "@/components/FullscreenView/FullscreenView";
 import { typeset } from "@/lib/typography";
+import { uiText } from "@/lib/ui-text";
 
 /*
   Вигляд вставних блоків кейсу (поля — keystatic.components.ts, правила — docs/work.md).
@@ -94,7 +95,7 @@ export function CaseDecision({ number, title, rows, children }: CaseDecisionProp
       <div className="flex flex-col gap-1.5 md:flex-row md:items-baseline md:gap-6">
         {number != null && (
           <p className="text-small font-semibold text-accent md:w-55 md:shrink-0">
-            Рішення {String(number).padStart(2, "0")}
+            {uiText.case.decision(number)}
           </p>
         )}
         <h3 className="min-w-0 flex-1 font-display text-lead text-balance wrap-break-word xl:text-heading-sm">
@@ -314,7 +315,7 @@ export function CaseSteps({ pathName, items, caption, tint }: CaseStepsProps) {
               <div className="flex min-w-0 flex-col gap-1">
                 <p className="text-body font-semibold wrap-break-word">
                   {typeset(step)}
-                  {main && <span className="sr-only"> (головний крок)</span>}
+                  {main && <span className="sr-only">{uiText.case.mainStep}</span>}
                 </p>
                 {text && <p className="text-small text-balance whitespace-pre-line text-ink-muted">{typeset(text)}</p>}
               </div>

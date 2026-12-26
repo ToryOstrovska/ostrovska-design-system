@@ -3,6 +3,7 @@ import iconArrow from "@/assets/icon-arrow-right.svg";
 import "@/components/Button/Arrow.css";
 import { DeviceMockup, type DeviceScreen } from "@/components/DeviceFrame/DeviceFrame";
 import { Icon } from "@/components/SocialLinks/SocialLinks";
+import { uiText } from "@/lib/ui-text";
 
 export interface NextCaseProps {
   title: string;
@@ -17,12 +18,12 @@ export interface NextCaseProps {
 /** «Наступний кейс»: велика картка в кінці сторінки. Посилання одне, на назві; його `::after` — на всю картку. */
 export function NextCase({ title, summary, href, cover, tint }: NextCaseProps) {
   return (
-    <aside aria-label="Наступний кейс" className="border-t border-line pt-8 md:pt-12">
+    <aside aria-label={uiText.common.nextCase} className="border-t border-line pt-8 md:pt-12">
       <div
         className={`group relative flex flex-col gap-6 overflow-hidden rounded-field px-4 pt-6 lg:min-h-85 lg:flex-row lg:items-stretch lg:gap-12 lg:py-0 lg:pr-8 lg:pl-12 ${tint}`}
       >
         <div className="flex flex-col gap-3 lg:w-2/5 lg:justify-center lg:py-12">
-          <p className="text-body text-ink-muted">Наступний кейс</p>
+          <p className="text-body text-ink-muted">{uiText.common.nextCase}</p>
           <h2 className="font-display text-heading-sm text-balance wrap-break-word xl:text-title-sm">
             <Link
               href={href}
@@ -34,7 +35,7 @@ export function NextCase({ title, summary, href, cover, tint }: NextCaseProps) {
           <p className="line-clamp-3 text-body md:text-lead">{summary}</p>
           {/* Підказка для ока: скрінрідер уже чує посилання з назвою. ink, а не accent: на підкладці accent менше 4,5 : 1. */}
           <p aria-hidden="true" className="flex items-center gap-2 text-button">
-            Читати кейс
+            {uiText.common.readCase}
             <Icon src={iconArrow.src} size={20} className="arrow-nudge" />
           </p>
         </div>

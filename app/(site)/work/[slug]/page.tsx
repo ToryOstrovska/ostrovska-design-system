@@ -4,6 +4,7 @@ import { cacheLife } from "next/cache";
 import { notFound } from "next/navigation";
 import { SketchbookSheet } from "@/components/SketchbookSheet/SketchbookSheet";
 import { typeset } from "@/lib/typography";
+import { uiText } from "@/lib/ui-text";
 import { getNextWork, getPublishedWork, getWork, platformLabel, statusLabel, tintClass, typeLabel, workCover } from "@/lib/work";
 import { splitSections } from "@/lib/work-sections";
 import { CaseContent, CaseSection } from "@/src/components/sections/CaseBody";
@@ -70,11 +71,11 @@ async function Case({ slug }: { slug: string }) {
     </>
   );
   const facts = [
-    { label: "Роль", value: work.role },
-    { label: "Команда", value: work.team },
-    { label: "Платформа", value: platformLabel(work.platform) },
-    { label: "Період", value: work.duration },
-    { label: "Статус", value: statusLabel(work.status) },
+    { label: uiText.case.facts.role, value: work.role },
+    { label: uiText.case.facts.team, value: work.team },
+    { label: uiText.case.facts.platform, value: platformLabel(work.platform) },
+    { label: uiText.case.facts.duration, value: work.duration },
+    { label: uiText.case.facts.status, value: statusLabel(work.status) },
   ]
     .filter(({ value }) => value)
     .map(({ label, value }) => ({ label, value: typeset(value) }));
@@ -86,7 +87,7 @@ async function Case({ slug }: { slug: string }) {
         <SketchbookSheet className="flex flex-col gap-12 px-4 pt-10 pb-8 text-pretty md:px-8 md:pt-12 md:pb-section-tablet xl:gap-gutter xl:px-gutter xl:pb-gutter">
           <CaseHeader
             title={typeset(work.title)}
-            kicker={["Кейс", typeLabel(work.type), work.year].filter(Boolean).join(" · ")}
+            kicker={[uiText.case.kicker, typeLabel(work.type), work.year].filter(Boolean).join(" · ")}
             summary={typeset(work.summary)}
             facts={facts}
             cover={workCover(work)}

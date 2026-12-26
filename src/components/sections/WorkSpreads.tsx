@@ -7,6 +7,7 @@ import photoCorner from "@/assets/photo-corner.svg";
 import "@/components/Button/Arrow.css";
 import { DeviceMockup, type DeviceScreen } from "@/components/DeviceFrame/DeviceFrame";
 import { Icon } from "@/components/SocialLinks/SocialLinks";
+import { uiText } from "@/lib/ui-text";
 import { CarouselControls } from "./CarouselPaws";
 import { pageContainer, pageGutters } from "./layout";
 import { useCarousel } from "./useCarousel";
@@ -29,7 +30,7 @@ export interface WorkSpread {
 }
 
 /** Підпис лапки: положення прокрутки = розворот. */
-const spreadLabel = (first: number) => `Показати кейс ${first + 1}`;
+const spreadLabel = (first: number) => uiText.work.showCase(first + 1);
 
 const ring = "size-3 shrink-0 rounded-control border-2 border-ink-muted/50 bg-canvas";
 
@@ -117,7 +118,7 @@ function Spread({ spread, index }: { spread: WorkSpread; index: number }) {
           </Link>
         </h2>
         {tags.length > 0 && (
-          <ul role="list" aria-label="Теги" data-selectable className={`${selectable} flex cursor-pointer flex-wrap gap-2`}>
+          <ul role="list" aria-label={uiText.work.tagsLabel} data-selectable className={`${selectable} flex cursor-pointer flex-wrap gap-2`}>
             {tags.map((tag) => (
               <li key={tag} className="rounded-control border border-line px-3 py-1 text-caption font-medium">
                 {tag}
@@ -139,7 +140,7 @@ function Spread({ spread, index }: { spread: WorkSpread; index: number }) {
         </p>
         {/* Підказка для ока: скрінрідер уже чує посилання з назвою. */}
         <p aria-hidden="true" className="flex items-center gap-2 text-button text-accent">
-          Читати кейс
+          {uiText.common.readCase}
           <Icon src={iconArrow.src} size={20} className="arrow-nudge" />
         </p>
       </div>
@@ -174,11 +175,11 @@ export function WorkSpreads({ spreads }: { spreads: WorkSpread[] }) {
     <div className="flex flex-col gap-6 md:gap-8">
       <div className={pageGutters}>
         <header className={`${pageContainer} flex items-center justify-between gap-4 rounded-field border border-line bg-surface px-4 py-2 md:px-6`}>
-          <h1 className="font-hand text-display font-bold">Мої роботи</h1>
+          <h1 className="font-hand text-display font-bold">{uiText.work.title}</h1>
           {spreads.length > 0 && (
             <p role="status" className="work-needs-js shrink-0 font-display text-lead">
-              <span className="sr-only">Кейс </span>
-              {active + 1} з {spreads.length}
+              <span className="sr-only">{uiText.work.counterPrefix}</span>
+              {uiText.work.counter(active + 1, spreads.length)}
             </p>
           )}
         </header>
@@ -186,14 +187,14 @@ export function WorkSpreads({ spreads }: { spreads: WorkSpread[] }) {
 
       {spreads.length === 0 ? (
         <div className={pageGutters}>
-          <p className={`${pageContainer} text-lead`}>Перші кейси вже готуються. Скоро вони зʼявляться тут.</p>
+          <p className={`${pageContainer} text-lead`}>{uiText.work.empty}</p>
         </div>
       ) : (
         <ul
           id={listId}
           ref={listRef}
           role="list"
-          aria-label="Кейси"
+          aria-label={uiText.work.listLabel}
           {...drag}
           className="work-track relative flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain scrollbar-none md:gap-8"
         >
@@ -211,9 +212,9 @@ export function WorkSpreads({ spreads }: { spreads: WorkSpread[] }) {
           stops={stops}
           active={active}
           goTo={goTo}
-          prevLabel="Попередній кейс"
-          nextLabel="Наступний кейс"
-          groupLabel="Гортання кейсів"
+          prevLabel={uiText.work.previousCase}
+          nextLabel={uiText.common.nextCase}
+          groupLabel={uiText.work.controlsLabel}
           large
           className="work-needs-js"
         />

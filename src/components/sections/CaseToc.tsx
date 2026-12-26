@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Accordion } from "@/components/Accordion/Accordion";
+import { uiText } from "@/lib/ui-text";
 import sticker from "@/src/assets/fox-sticker-interezant.png";
 import "./CaseToc.css";
 
@@ -61,11 +62,6 @@ function TocLinks({ items, active, onSelect }: CaseTocProps & { active?: string;
   );
 }
 
-/** «9 розділів», «2 розділи», «1 розділ». */
-const plural = new Intl.PluralRules("uk");
-const sectionsLabel = (count: number) =>
-  `${count} ${{ one: "розділ", few: "розділи" }[plural.select(count) as "one" | "few"] ?? "розділів"}`;
-
 /**
  * Зміст кейсу. До `lg` — згорнутий рядок над текстом, після вибору розділу згортається.
  * З `lg` — липка колонка зліва з активним розділом, написом і стікером.
@@ -75,24 +71,24 @@ export function CaseToc({ items }: CaseTocProps) {
 
   return (
     <>
-      <nav aria-label="Зміст кейсу" className="lg:hidden">
-        <Accordion title={`Зміст · ${sectionsLabel(items.length)}`}>
+      <nav aria-label={uiText.toc.label} className="lg:hidden">
+        <Accordion title={uiText.toc.summary(items.length)}>
           {(close) => <TocLinks items={items} active={active} onSelect={close} />}
         </Accordion>
       </nav>
 
       <div className="hidden h-full lg:block">
         <div className="case-toc flex flex-col gap-3">
-          <nav aria-label="Зміст кейсу">
+          <nav aria-label={uiText.toc.label}>
             <p aria-hidden="true" className="pb-3 font-hand text-heading font-bold">
-              зміст
+              {uiText.toc.heading}
             </p>
             <TocLinks items={items} active={active} />
           </nav>
           <p className="pt-6 font-hand text-hand text-accent">
-            гортайте,
+            {uiText.toc.note[0]}
             <br />
-            тут недовго :)
+            {uiText.toc.note[1]}
           </p>
           <Image src={sticker} alt="" sizes="150px" className="case-toc-sticker w-37.5" />
         </div>
