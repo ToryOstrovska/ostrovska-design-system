@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import "./YearStickers.css";
 
 export interface YearStep {
@@ -20,11 +20,15 @@ export interface YearStickersProps {
   defaultIndex?: number;
 }
 
+/** Скільки px провести пальцем убік, щоб змінився рік: як на сцені /work. */
+const SWIPE = 48;
+
 /** Нахил невибраних стікерів, як у макеті. Вибраний стоїть рівно. */
 const tilts = ["-rotate-4", "rotate-3", "-rotate-3"];
 
 /**
  * Стікери з роками й опис вибраного року – вкладки за WAI-ARIA: клік, ← →, Home, End, опис міняється одразу.
+ * На сенсорному екрані рік міняє ще й свайп по опису: вліво – наступний, вправо – попередній, на краях нічого.
  * Вибраний – помаранчевий, більший, зі стрілкою до опису. Стікери світлі й у темній темі, як поляроїд.
  * Без JavaScript і для друку стікери сховано, а описи всіх років стоять один під одним (YearStickers.css).
  */
@@ -32,6 +36,29 @@ export function YearStickers({ steps, label, defaultIndex = steps.length - 1 }: 
   const id = useId();
   const [active, setActive] = useState(defaultIndex);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  /** Де палець торкнувся опису; `null` – не ведемо або цей рух уже змінив рік. */
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
+
+  // `touch-pan-y` лишає браузеру вертикальне гортання сторінки: воно скасовує рух (`pointercancel`).
+  function onPointerDown(event: PointerEvent) {
+    // Другий палець – це масштаб, а не свайп. Мишею опис виділяють, тож вона рік не міняє.
+    swipeStart.current = event.isPrimary && event.pointerType === "touch" ? { x: event.clientX, y: event.clientY } : null;
+  }
+
+  function onPointerMove(event: PointerEvent) {
+    const start = swipeStart.current;
+    if (!start || !event.isPrimary) return;
+    const x = event.clientX - start.x;
+    if (Math.abs(x) < SWIPE || Math.abs(x) < Math.abs(event.clientY - start.y)) return;
+    swipeStart.current = null;
+    const next = active + (x < 0 ? 1 : -1);
+    if (steps[next]) setActive(next);
+  }
+
+  const endSwipe = () => {
+    swipeStart.current = null;
+  };
 
   function onKeyDown(event: KeyboardEvent) {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -99,7 +126,13 @@ export function YearStickers({ steps, label, defaultIndex = steps.length - 1 }: 
         })}
       </div>
 
-      <div className="flex flex-col gap-4">
+      <div
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endSwipe}
+        onPointerCancel={endSwipe}
+        className="flex touch-pan-y touch-pinch-zoom flex-col gap-4"
+      >
         {steps.map((step, index) => (
           <div
             key={step.label}

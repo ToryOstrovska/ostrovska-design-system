@@ -42,8 +42,8 @@ export function Accordion({ title, defaultOpen = false, headingLevel, variant = 
           aria-controls={panelId}
           onClick={() => setOpen(!open)}
           className={`flex w-full cursor-pointer items-center gap-3 text-left text-body font-semibold transition-fade hover:bg-ink/5 active:bg-ink/10 focus-visible:outline-2 focus-visible:outline-accent ${
-            // У спільній картці контур фокусу — всередину: її кути обрізають усе, що виходить за край.
-            row ? "px-6 py-4 focus-visible:-outline-offset-2" : "accordion-button px-4 py-3 focus-visible:outline-offset-2 md:px-6 md:py-4"
+            // У спільній картці контур фокусу — всередину й з її радіусом: інакше кути картки його зрізають.
+            row ? "px-6 py-4 focus-visible:rounded-card focus-visible:-outline-offset-2" : "accordion-button px-4 py-3 focus-visible:outline-offset-2 md:px-6 md:py-4"
           }`}
         >
           {number && <span className="w-5 shrink-0 text-small font-semibold text-accent">{number}</span>}
