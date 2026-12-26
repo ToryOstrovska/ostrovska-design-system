@@ -30,7 +30,7 @@ export function Services() {
       <SectionHeading id="services-title">З чим допомагаю</SectionHeading>
       <ul className="grid gap-4 lg:grid-cols-3 lg:gap-6">
         {services.map((service) => (
-          <li key={service.number} className="flex">
+          <li key={service.number} data-reveal="card" className="flex">
             <InfoCard {...service} className="w-full" />
           </li>
         ))}

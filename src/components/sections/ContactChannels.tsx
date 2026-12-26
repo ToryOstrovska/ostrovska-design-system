@@ -51,7 +51,7 @@ export function ContactChannels() {
         Канали зв’язку
       </h2>
 
-      <div className="flex flex-col items-start gap-2 rounded-card bg-decor-stone-soft p-6 lg:p-4 xl:p-6">
+      <div data-reveal="card" className="flex flex-col items-start gap-2 rounded-card bg-decor-stone-soft p-6 lg:p-4 xl:p-6">
         <h3 className="flex items-center gap-2 text-body font-semibold text-ink">
           <span aria-hidden="true" className="size-2.5 shrink-0 bg-decor-stone" />
           Відкрита до роботи й проєктів
@@ -77,7 +77,7 @@ export function ContactChannels() {
           const external = !href.startsWith("mailto:");
           return (
             // Якщо карток непарна кількість, на 768 остання на всю ширину; з 1024 — стовпчик.
-            <li key={label} className="md:last:odd:col-span-2 lg:last:odd:col-span-1">
+            <li key={label} data-reveal="card" className="md:last:odd:col-span-2 lg:last:odd:col-span-1">
               <a
                 href={href}
                 {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
@@ -104,7 +104,9 @@ export function ContactChannels() {
         })}
       </ul>
 
-      <CopyEmailButton email={EMAIL} addressId={ADDRESS_ID} />
+      <div data-reveal="actions" className="flex flex-col">
+        <CopyEmailButton email={EMAIL} addressId={ADDRESS_ID} />
+      </div>
     </section>
   );
 }

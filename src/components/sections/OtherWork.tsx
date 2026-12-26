@@ -73,13 +73,13 @@ export function OtherWork({ items }: { items: OtherWorkItem[] }) {
   if (items.length === 0) return null;
 
   return (
-    <aside aria-labelledby="other-work-title" className="flex flex-col gap-6 border-t border-line pt-8 md:gap-8 md:pt-12">
-      <h2 id="other-work-title" className="font-hand text-heading font-bold">
+    <aside aria-labelledby="other-work-title" data-line="top" className="flex flex-col gap-6 border-t border-line pt-8 md:gap-8 md:pt-12">
+      <h2 id="other-work-title" data-reveal="title" className="font-hand text-heading font-bold">
         {uiText.case.otherWork}
       </h2>
       <ul role="list" className="flex flex-col gap-4 md:gap-6">
         {items.map((item) => (
-          <li key={item.href}>
+          <li key={item.href} data-reveal="card">
             <OtherWorkCard {...item} />
           </li>
         ))}

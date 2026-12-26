@@ -16,10 +16,12 @@ export function ContactFormSection() {
       <h2 id="contact-form-title" className="sr-only">
         Форма заявки
       </h2>
-      <SpeechBubble className="lg:absolute lg:right-6 lg:bottom-full lg:z-10 lg:-mb-6">
-        {"Або напишіть\nпросто тут"}
-      </SpeechBubble>
-      <ContactForm fill />
+      <div data-reveal="text" className="pointer-events-none lg:absolute lg:right-6 lg:bottom-full lg:z-10 lg:-mb-6">
+        <SpeechBubble>{"Або напишіть\nпросто тут"}</SpeechBubble>
+      </div>
+      <div data-reveal="card" className="flex flex-col lg:flex-1">
+        <ContactForm fill />
+      </div>
     </section>
   );
 }

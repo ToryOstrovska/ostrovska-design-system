@@ -163,7 +163,7 @@ export function CaseSection({
     // tabIndex: після переходу зі змісту клавіатура продовжує з розділу, а не з початку сторінки.
     <section id={section.id} aria-labelledby={titleId} tabIndex={-1} className="flex flex-col gap-8 outline-none">
       <div className="flex flex-col gap-2 md:flex-row md:items-baseline md:gap-6">
-        <h2 id={titleId} className="font-hand text-heading font-bold text-balance md:w-55 md:shrink-0">
+        <h2 id={titleId} data-reveal="title" className="font-hand text-heading font-bold text-balance md:w-55 md:shrink-0">
           {section.title}
         </h2>
         {section.lead && (

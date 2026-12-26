@@ -55,12 +55,13 @@ export function Process() {
         <ol
           id={listId}
           ref={listRef}
+          data-reveal-row=""
           aria-label="Кроки роботи"
           tabIndex={scrollable ? 0 : undefined}
           className={`relative flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scrollbar-none md:gap-6 lg:grid lg:grid-cols-2 lg:overflow-visible xl:grid-cols-4 ${focusRing}`}
         >
           {steps.map((step) => (
-            <li key={step.number} className="flex w-70 shrink-0 snap-start md:w-80 lg:w-auto">
+            <li key={step.number} data-reveal="card" className="flex w-70 shrink-0 snap-start md:w-80 lg:w-auto">
               <InfoCard {...step} className="w-full" />
             </li>
           ))}

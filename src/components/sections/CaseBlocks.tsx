@@ -55,7 +55,7 @@ export function CaseCards({ items, bigNumbers, tint }: CaseCardsProps) {
   return (
     <ul role="list" className={`grid gap-3 md:gap-4 ${items.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
       {items.map(({ title, text }, index) => (
-        <li key={index} className={`flex flex-col gap-2 rounded-field p-4 text-ink md:p-6 ${tint}`}>
+        <li key={index} data-reveal="card" className={`flex flex-col gap-2 rounded-field p-4 text-ink md:p-6 ${tint}`}>
           {title && (
             <p className={`text-balance ${bigNumbers ? "font-display text-heading" : "text-lead font-semibold"}`}>
               {/* Без нерозривних пробілів: у вузькій картці «Чи це про мене?» склеїлося б в один рядок. */}
@@ -129,11 +129,24 @@ export function CaseDecision({ number, title, rows, children }: CaseDecisionProp
   );
 }
 
-/** Блок із підписом: спільний для картинки, повзунка, кроків і відео. З `tint` — на підкладці з полями, без нього — на всю ширину. */
-function CaseFigure({ tint, caption, children }: { tint?: string; caption?: string; children: ReactNode }) {
+/** Блок із підписом: спільний для картинки, повзунка, кроків (`reveal="card"`) і відео. З `tint` — на підкладці з полями, без нього — на всю ширину. */
+function CaseFigure({
+  tint,
+  caption,
+  reveal = "photo",
+  children,
+}: {
+  tint?: string;
+  caption?: string;
+  /** Як зʼявляється блок (docs/motion.md, «Поява через GSAP»). */
+  reveal?: "photo" | "card";
+  children: ReactNode;
+}) {
   return (
     <figure className="flex flex-col gap-3">
-      {tint ? <div className={`rounded-field border border-line p-3 md:p-8 ${tint}`}>{children}</div> : children}
+      <div data-reveal={reveal} className={tint ? `rounded-field border border-line p-3 md:p-8 ${tint}` : "flex flex-col gap-3"}>
+        {children}
+      </div>
       {caption && <figcaption className="text-small text-ink-muted">{typeset(caption, { wide: true })}</figcaption>}
     </figure>
   );
@@ -308,7 +321,7 @@ export function CaseContrast({ sample, background, before, beforeLabel, after, a
         { color: before, label: beforeLabel },
         { color: after, label: afterLabel },
       ].map(({ color, label }) => (
-        <li key={label} className="flex flex-col gap-3 rounded-field p-6 font-semibold" style={{ backgroundColor: background }}>
+        <li key={label} data-reveal="card" className="flex flex-col gap-3 rounded-field p-6 font-semibold" style={{ backgroundColor: background }}>
           <p className="text-lead" style={{ color }}>
             {sample}
           </p>
@@ -329,7 +342,7 @@ export interface CaseStepsProps {
 /** Шлях користувача: номери в колах, до `md` стовпчиком, з `md` 3 в ряд, з `xl` 5. */
 export function CaseSteps({ pathName, items, caption, tint }: CaseStepsProps) {
   return (
-    <CaseFigure tint={tint} caption={caption}>
+    <CaseFigure tint={tint} caption={caption} reveal="card">
       <div className="flex flex-col gap-4 rounded-field bg-surface p-4 text-ink md:gap-6 md:p-6">
         <h3 className="text-lead font-semibold text-balance">{typeset(pathName)}</h3>
         <ol role="list" className="grid gap-4 md:grid-cols-3 md:gap-y-6 xl:grid-cols-5">

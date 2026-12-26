@@ -12,11 +12,11 @@ export function Contact() {
   return (
     <Section id="contact" labelledBy="contact-title" tone="grid-end" className="flex flex-col items-center gap-8 text-center">
       <SectionHeading id="contact-title">Розкажіть про свій проєкт</SectionHeading>
-      <div className="mx-auto w-full max-w-form text-left">
+      <div data-reveal="card" className="mx-auto w-full max-w-form text-left">
         <ContactForm />
       </div>
       {/* Рядок — у секції, не у формі: та сама форма стоїть і на /contact. */}
-      <p className="text-body text-ink-muted">
+      <p data-reveal="text" className="text-body text-ink-muted">
         Інші способи зв’язку –{" "}
         <Link
           href="/contact"

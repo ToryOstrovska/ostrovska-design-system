@@ -19,11 +19,11 @@ export function AboutCta() {
   return (
     <Section id="about-cta" labelledBy="about-cta-title" tone="none" stars={stars} className="flex flex-col gap-6 md:gap-8">
       <SectionHeading id="about-cta-title">Давайте знайомитись</SectionHeading>
-      <p className="max-w-240 text-body text-ink">
+      <p data-reveal="text" className="max-w-240 text-body text-ink">
         Розкажіть про свій проєкт або задачу, відповім протягом двох робочих днів. Про дизайн, навчання і життя пишу в
         LinkedIn.
       </p>
-      <div className="flex flex-col gap-4 md:flex-row md:flex-wrap">
+      <div data-reveal="actions" className="flex flex-col gap-4 md:flex-row md:flex-wrap">
         <Button size="lg" href="/contact" className="w-full md:w-auto">
           Написати мені
         </Button>

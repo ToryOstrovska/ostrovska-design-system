@@ -6,10 +6,10 @@ import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import "./MotionMain.css";
 
 /* Тривалості й кроки в секундах (правила — docs/motion.md, «Поява через GSAP»). */
-const EASE = "power3.out";
+const EASE = "power2.out";
 /** Підйом елемента, px. */
 const RISE = 24;
-const DURATION = { text: 0.6, photo: 0.8, line: 0.8, fade: 0.5 };
+const DURATION = { text: 0.7, words: 0.55, photo: 0.8, line: 0.8, fade: 0.6 };
 /** Слова заголовка: крок і межа, щоб довгий заголовок не затягувався. */
 const WORDS = { each: 0.06, most: 0.25 };
 /** Перший екран: крок між елементами й межа для всіх разом. Найпізніший старт + 0,8 с = до 1,5 с. */
@@ -18,6 +18,8 @@ const ENTER = { calm: { step: 0.12, most: 0.6 }, fast: { step: 0.05, most: 0.3 }
 const REVEAL = { step: 0.08, most: 0.32 };
 /** Блоки, які видно вже на першому екрані, ідуть слідом за ним. */
 const AFTER_ENTER = 0.3;
+/** Гортають швидше за це (px/мс) — поява вдвічі коротша й без черги: блок не має проїхати порожнім. */
+const HURRY = { speed: 1.8, scale: 2 };
 /**
  * Коли стартує блок: `calm` — трохи зайшов в екран, `fast` — ще до появи, щоб устигнути за швидким гортанням.
  * Величезний верхній відступ: усе, що вище екрана (якір, стрибок), теж вважається показаним.
@@ -44,6 +46,9 @@ function startMotion(main: HTMLElement, pace: Pace, contextSafe: ContextSafe) {
   const all = (selector: string) => [...main.querySelectorAll<HTMLElement>(selector)];
   const running = new Set<gsap.core.Tween>();
 
+  /** Прискорення для нових появ: 1 або HURRY.scale. */
+  let pacing = 1;
+
   function run(targets: gsap.TweenTarget, from: gsap.TweenVars, to: gsap.TweenVars, onDone?: () => void) {
     // lazy: false — початковий стан записується одразу, а не з наступним кадром: інакше елемент міг би блимнути.
     const tween = gsap.fromTo(targets, from, {
@@ -54,6 +59,7 @@ function startMotion(main: HTMLElement, pace: Pace, contextSafe: ContextSafe) {
         onDone?.();
       },
     });
+    tween.timeScale(pacing);
     running.add(tween);
   }
 
@@ -84,7 +90,7 @@ function startMotion(main: HTMLElement, pace: Pace, contextSafe: ContextSafe) {
       run(
         split.words,
         { opacity: 0, y: RISE },
-        { opacity: 1, y: 0, duration: DURATION.text - 0.05, delay, ease: EASE, stagger: { amount } },
+        { opacity: 1, y: 0, duration: DURATION.words, delay, ease: EASE, stagger: { amount } },
         () => split.revert(),
       );
     } else if (kind === "photo") {
@@ -92,7 +98,7 @@ function startMotion(main: HTMLElement, pace: Pace, contextSafe: ContextSafe) {
       run(
         element,
         { clipPath: "inset(-12% -12% 100% -12%)" },
-        { clipPath: "inset(-12% -12% -12% -12%)", duration: DURATION.photo, delay, ease: "power2.out", clearProps: "clipPath" },
+        { clipPath: "inset(-12% -12% -12% -12%)", duration: DURATION.photo, delay, ease: "power1.inOut", clearProps: "clipPath" },
       );
     } else {
       run(
@@ -125,10 +131,20 @@ function startMotion(main: HTMLElement, pace: Pace, contextSafe: ContextSafe) {
   const step = Math.min(enter.step, enter.most / Math.max(first.length - 1, 1));
   first.forEach((element, index) => play(element, index * step));
 
+  let speed = 0;
+  let last = { y: window.scrollY, time: performance.now() };
+  const onScroll = () => {
+    const time = performance.now();
+    speed = Math.abs(window.scrollY - last.y) / Math.max(time - last.time, 1);
+    last = { y: window.scrollY, time };
+  };
+
   let lead = first.length > 0 ? AFTER_ENTER : 0;
   const observer = new IntersectionObserver(
     contextSafe((entries: IntersectionObserverEntry[]) => {
       let order = 0;
+      const hurry = lead === 0 && speed > HURRY.speed && performance.now() - last.time < 150;
+      pacing = hurry ? HURRY.scale : 1;
       for (const { isIntersecting, boundingClientRect, target } of entries) {
         if (!isIntersecting) continue;
         observer.unobserve(target);
@@ -136,10 +152,11 @@ function startMotion(main: HTMLElement, pace: Pace, contextSafe: ContextSafe) {
         const row = "revealRow" in element.dataset;
         for (const item of row ? element.querySelectorAll<HTMLElement>("[data-reveal]") : [element]) {
           if (boundingClientRect.bottom <= 0) show(item);
-          else play(item, lead + Math.min(order++ * REVEAL.step, REVEAL.most));
+          else play(item, hurry ? 0 : lead + Math.min(order++ * REVEAL.step, REVEAL.most));
         }
       }
       lead = 0;
+      pacing = 1;
     }),
     { rootMargin: MARGIN[pace] },
   );
@@ -162,12 +179,14 @@ function startMotion(main: HTMLElement, pace: Pace, contextSafe: ContextSafe) {
   });
   // Решту для друку показує CSS (`@media screen`), а розпочатий рух доводимо до кінця.
   const onPrint = () => [...running].forEach((tween) => tween.progress(1));
+  window.addEventListener("scroll", onScroll, { passive: true });
   main.addEventListener("focusin", onFocus);
   window.addEventListener("beforeprint", onPrint);
 
   // Next ховає попередню сторінку, а не видаляє її: мітки знімаємо, щоб після повернення все зʼявилося знову.
   return () => {
     observer.disconnect();
+    window.removeEventListener("scroll", onScroll);
     main.removeEventListener("focusin", onFocus);
     window.removeEventListener("beforeprint", onPrint);
     for (const element of all("[data-shown], [data-drawn]")) {
