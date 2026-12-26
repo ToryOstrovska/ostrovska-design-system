@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { DeviceMockup, type DeviceScreen } from "@/components/DeviceFrame/DeviceFrame";
 import { uiText } from "@/lib/ui-text";
+import { CaseIntro, type CaseIntroProps } from "./CaseIntro";
+import { CoverScene, type Scene } from "./CoverScene";
 
 export interface CaseHeaderProps {
   title: string;
@@ -9,14 +11,18 @@ export interface CaseHeaderProps {
   summary: string;
   /** Роль, Команда, Платформа, Період, Статус. Порожні поля сторінка сюди не передає. */
   facts: { label: string; value: string }[];
+  /** Відео на початку. Немає — показуємо `scene`, немає й її — `cover`. */
+  intro?: Omit<CaseIntroProps, "alt">;
+  /** Обкладинка-сцена за темою. */
+  scene?: Scene;
   /** Обкладинка: екран компʼютера і, якщо є, телефона. Рамки малює `DeviceMockup`. */
   cover: { desktop: DeviceScreen; phone?: DeviceScreen };
   /** Клас підкладки обкладинки: `bg-tint-blue`, `bg-tint-green` або `bg-tint-cream`. */
   tint: string;
 }
 
-/** Шапка кейсу: хлібні крихти, назва, опис, поля проєкту й обкладинка на підкладці. */
-export function CaseHeader({ title, kicker, summary, facts, cover, tint }: CaseHeaderProps) {
+/** Шапка кейсу: хлібні крихти, назва, опис, поля проєкту й відео, обкладинка-сцена або екрани на підкладці. */
+export function CaseHeader({ title, kicker, summary, facts, intro, scene, cover, tint }: CaseHeaderProps) {
   return (
     <header className="flex flex-col gap-6 md:gap-8">
       <nav aria-label={uiText.case.breadcrumbsLabel}>
@@ -52,19 +58,32 @@ export function CaseHeader({ title, kicker, summary, facts, cover, tint }: CaseH
         ))}
       </dl>
 
-      {/* Поля довкола мокапа — з макета: 16 / 22 на телефоні, 110 / 50 на 1440. */}
-      <div className={`rounded-field px-4 py-6 md:px-12 md:py-8 xl:py-12 ${tint}`}>
-        <div className="mx-auto max-w-233">
-          <DeviceMockup
-            {...cover}
-            preload
-            sizes={{
-              desktop: "(min-width: 1440px) 800px, 80vw",
-              phone: "(min-width: 1440px) 206px, (min-width: 768px) 20vw, 28vw",
-            }}
+      {intro ? (
+        <CaseIntro {...intro} alt={cover.desktop.alt} />
+      ) : scene ? (
+        <div className="scene-stage relative overflow-hidden rounded-field">
+          <CoverScene
+            scene={scene}
+            alt={cover.desktop.alt}
+            sizes={{ wide: "(min-width: 1440px) 1152px, (min-width: 640px) 90vw, 135vw", phone: "135vw" }}
+            first
           />
         </div>
-      </div>
+      ) : (
+        // Поля довкола мокапа — з макета: 16 / 22 на телефоні, 110 / 50 на 1440.
+        <div className={`rounded-field px-4 py-6 md:px-12 md:py-8 xl:py-12 ${tint}`}>
+          <div className="mx-auto max-w-233">
+            <DeviceMockup
+              {...cover}
+              preload
+              sizes={{
+                desktop: "(min-width: 1440px) 800px, 80vw",
+                phone: "(min-width: 1440px) 206px, (min-width: 768px) 20vw, 28vw",
+              }}
+            />
+          </div>
+        </div>
+      )}
     </header>
   );
 }

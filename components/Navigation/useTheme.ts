@@ -147,3 +147,8 @@ export function toggleTheme() {
 export function useIsDark() {
   return useSyncExternalStore(subscribeTheme, isDark, () => false);
 }
+
+/** `true`, коли темна тема вже на сторінці: під час «Пекмена» міняється на секунду пізніше за `useIsDark`. */
+export function useIsDarkOnPage() {
+  return useSyncExternalStore(subscribeTheme, isDarkOnPage, () => false);
+}

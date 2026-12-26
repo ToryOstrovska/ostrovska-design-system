@@ -72,6 +72,29 @@ export const workScene = ({ coverScene, introVideo }: Pick<Work, "coverScene" | 
   };
 };
 
+/**
+ * Відео на початку кейсу. Бракує версії — беремо ту саму для іншої теми, далі для іншого пристрою.
+ * `undefined` — жодної повної версії (файл і перший кадр), тоді на початку обкладинка-сцена.
+ */
+export const workIntro = ({ introVideo }: Pick<Work, "introVideo">) => {
+  const { laptopDay, laptopNight, phoneDay, phoneNight } = introVideo;
+  const pick = (...versions: (typeof laptopDay)[]) => {
+    for (const { file, start, still } of versions) if (file && start) return { file, start, still: still ?? start };
+  };
+  const wideDay = pick(laptopDay, laptopNight, phoneDay, phoneNight);
+  if (!wideDay) return undefined;
+  const day = { wide: wideDay, phone: pick(phoneDay, phoneNight) ?? wideDay };
+  const night = {
+    wide: pick(laptopNight, laptopDay, phoneNight, phoneDay) ?? wideDay,
+    phone: pick(phoneNight, phoneDay, laptopNight) ?? wideDay,
+  };
+  const only = (key: "file" | "start" | "still") => ({
+    day: { wide: day.wide[key], phone: day.phone[key] },
+    night: { wide: night.wide[key], phone: night.phone[key] },
+  });
+  return { files: only("file"), start: only("start"), still: only("still") };
+};
+
 /** Клас підкладки за полем `tint`. */
 export const tintClass: Record<Work["tint"], string> = {
   blue: "bg-tint-blue",

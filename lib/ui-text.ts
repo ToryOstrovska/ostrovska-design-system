@@ -113,6 +113,10 @@ export const uiText = {
     description: (alt: string) => `Відео: ${alt}`,
     play: "Відтворити",
     pause: "Пауза",
+    /** Відео на початку кейсу. */
+    introLabel: "Відео проєкту",
+    playVideo: "Відтворити відео",
+    replay: "Переглянути ще раз",
     watch: "Дивитися відео",
     privacy: (service: string) =>
       `Плеєр ${service} завантажиться лише після натискання. Тоді ${service} отримає вашу IP-адресу.`,

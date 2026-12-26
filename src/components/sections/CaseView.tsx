@@ -2,7 +2,7 @@ import type { Node } from "@markdoc/markdoc";
 import { SketchbookSheet } from "@/components/SketchbookSheet/SketchbookSheet";
 import { typeset } from "@/lib/typography";
 import { uiText } from "@/lib/ui-text";
-import { platformLabel, statusLabel, tintClass, typeLabel, workCover, workScene, type OtherWorkEntry, type Work } from "@/lib/work";
+import { platformLabel, statusLabel, tintClass, typeLabel, workCover, workIntro, workScene, type OtherWorkEntry, type Work } from "@/lib/work";
 import { splitSections } from "@/lib/work-sections";
 import { CaseContent, CaseSection } from "./CaseBody";
 import { CaseHeader } from "./CaseHeader";
@@ -46,6 +46,8 @@ export function CaseView({ work, others }: { work: Work; others: OtherWorkEntry[
             kicker={[uiText.case.kicker, typeLabel(work.type), work.year].filter(Boolean).join(" · ")}
             summary={typeset(work.summary)}
             facts={facts}
+            intro={workIntro(work)}
+            scene={workScene(work)}
             cover={workCover(work)}
             tint={tintClass[work.tint]}
           />

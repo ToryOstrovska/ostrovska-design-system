@@ -1,0 +1,21 @@
+/* Відео проявляється поверх кадру чи версії іншої теми: лише прозорість. */
+.intro-video {
+  opacity: 0;
+}
+
+.intro-video[data-visible] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro-video {
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+}
+
+/* Без JavaScript відео не запустити: лишається кадр. */
+@media (scripting: none) {
+  .intro-control {
+    display: none;
+  }
+}
