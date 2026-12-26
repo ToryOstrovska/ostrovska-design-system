@@ -20,7 +20,7 @@ const photos = [
   { src: recordsPhoto, alt: "Моя колекція вінілу" },
   { src: vyshyvankyPhoto, alt: "Ми з чоловіком у вишиванках" },
   { src: lokiPhoto, alt: "Наш кіт Локі в саду" },
-  { src: cheesecakePhoto, alt: "Чізкейк з горішками — спекла сама" },
+  { src: cheesecakePhoto, alt: "Чізкейк з горішками – спекла сама" },
   { src: animePhoto, alt: "Моя невелика колекція фігурок" },
   { src: fantasyBooksPhoto, alt: "Моя книжкова полиця: фентезі й не тільки" },
   { src: harryPotterPhoto, alt: "Полиця з «Гаррі Поттером» українською й німецькою" },

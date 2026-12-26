@@ -17,7 +17,7 @@ export function Contact() {
       </div>
       {/* Рядок — у секції, не у формі: та сама форма стоїть і на /contact. */}
       <p className="text-body text-ink-muted">
-        Інші способи звʼязку —{" "}
+        Інші способи зв’язку –{" "}
         <Link
           href="/contact"
           className="inline-block min-h-6 text-ink underline decoration-1 underline-offset-2 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"

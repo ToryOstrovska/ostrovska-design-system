@@ -129,7 +129,7 @@ export function Hero() {
           photoAlt="Вікторія Островська"
           caption="це я :)"
           sticker={foxSticker}
-          stickerAlt="Лисичка — мій маскот, малюнок Тоші"
+          stickerAlt="Лисичка – мій маскот, малюнок Тоші"
           // Ширина картинки = ширина картки мінус поля й рамка: 222 / 234 / 174 / 234 px.
           sizes="(min-width: 1280px) 234px, (min-width: 1024px) 174px, (min-width: 768px) 234px, 222px"
           preload

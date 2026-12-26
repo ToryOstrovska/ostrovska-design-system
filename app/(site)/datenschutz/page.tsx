@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 import { DatenschutzDe, DatenschutzUk } from "@/src/components/sections/Datenschutz";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Datenschutz — Вікторія Островська",
+  title: "Datenschutz – Вікторія Островська",
   description:
     "Політика конфіденційності сайту-портфоліо Вікторії Островської: які дані обробляє сайт і які ви маєте права. Українською та німецькою.",
 });

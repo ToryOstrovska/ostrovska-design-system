@@ -42,12 +42,12 @@ export function ImpressumUk() {
       headingLevel={2}
       title={
         <>
-          <span lang="de">Impressum</span> — відомості про власницю сайту
+          <span lang="de">Impressum</span> – відомості про власницю сайту
         </>
       }
     >
       <p>
-        Обовʼязкові дані за §&nbsp;5 DDG (закон Німеччини про цифрові сервіси). Юридично чинна — німецька версія вище.
+        Обов’язкові дані за §&nbsp;5 DDG (закон Німеччини про цифрові сервіси). Юридично чинна – німецька версія вище.
       </p>
       <address className="not-italic">
         Вікторія Островська (Viktoriia Ostrovska)

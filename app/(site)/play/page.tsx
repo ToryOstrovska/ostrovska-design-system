@@ -6,7 +6,7 @@ import { StatusPage } from "@/src/components/sections/StatusPage";
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: "Лисичка-бігунка — скоро",
+    title: "Лисичка-бігунка – скоро",
     description: "Невелика гра з піксельною лисичкою на сайті Вікторії Островської. Скоро тут.",
   }),
   robots: { index: false },
@@ -20,7 +20,7 @@ export default function Play() {
       stickerAlt="Лисичка хитро всміхається, малюнок Тоші"
       bubble={"Тсс… гру ще\nдопилюю!"}
       title="Скоро"
-      text="Лисичка-бігунка ще вчиться бігати. Загляньте трохи згодом — тут буде гра й рейтинг."
+      text="Лисичка-бігунка ще вчиться бігати. Загляньте трохи згодом – тут буде гра й рейтинг."
       actions={
         <Button size="lg" href="/">
           На головну

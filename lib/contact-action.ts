@@ -56,7 +56,7 @@ export async function submitContact(formData: FormData): Promise<ContactSubmitRe
   // Переноси рядків у темі листа недопустимі: зводимо будь-які пробіли до одного.
   const subjectName = values.name.replace(/\s+/g, " ");
   const text = [
-    `Імʼя: ${values.name}`,
+    `Ім’я: ${values.name}`,
     `Пошта: ${values.email}`,
     `Надіслано: ${formatSentAt(new Date())} (${TIME_ZONE})`,
     "",

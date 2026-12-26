@@ -31,7 +31,7 @@ export const TRAP_AUTOCOMPLETE = "fox-snack-ignore";
 
 /** Тексти помилок (docs/homepage.md). */
 export const CONTACT_ERRORS = {
-  nameEmpty: "Введіть імʼя",
+  nameEmpty: "Введіть ім’я",
   emailEmpty: "Введіть свою пошту",
   emailFormat: "Введіть пошту у форматі name@example.com",
   messageEmpty: "Напишіть, з чим вам допомогти",

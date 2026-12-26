@@ -7,7 +7,7 @@ import { pageContainer, pageGutters, sectionSpacing } from "@/src/components/sec
 import { StarLayer } from "@/src/components/sections/StarLayer";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Контакти — Вікторія Островська",
+  title: "Контакти – Вікторія Островська",
   description:
     "Напишіть мені українською або англійською: форма, пошта, LinkedIn або Telegram. Відповідаю протягом двох робочих днів.",
 });

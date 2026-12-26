@@ -48,7 +48,7 @@ export function ContactChannels() {
       className="flex flex-col gap-6 lg:w-76 lg:shrink-0 lg:gap-4 xl:w-120"
     >
       <h2 id="contact-channels-title" className="sr-only">
-        Канали звʼязку
+        Канали зв’язку
       </h2>
 
       <div className="flex flex-col items-start gap-2 rounded-card bg-decor-stone-soft p-6 lg:p-4 xl:p-6">

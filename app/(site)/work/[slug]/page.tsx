@@ -30,7 +30,7 @@ async function getCaseMeta(slug: string) {
   const work = await getWork(slug);
   if (!work) return null;
   return {
-    title: `${work.title} — Вікторія Островська`,
+    title: `${work.title} – Вікторія Островська`,
     description: work.summary,
     // Без власної картинки — спільна (lib/seo.ts).
     image: work.ogImage ? { url: work.ogImage, ...(await getImageSize(work.ogImage)), alt: `Кейс «${work.title}»` } : undefined,

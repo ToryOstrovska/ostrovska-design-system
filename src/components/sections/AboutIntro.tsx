@@ -68,7 +68,7 @@ export function AboutIntro() {
       <div className="relative aspect-photo w-full shrink-0 overflow-hidden rounded-card bg-surface md:w-90 lg:w-100">
         <Image
           src={aboutPagePhoto}
-          alt="Вікторія Островська в солом'яному капелюсі"
+          alt="Вікторія Островська в солом’яному капелюсі"
           fill
           // Ширина рамки: контейнер мінус поля (375), 360 (768), 400 (з 1024).
           sizes="(min-width: 1024px) 400px, (min-width: 768px) 360px, calc(100vw - 32px)"

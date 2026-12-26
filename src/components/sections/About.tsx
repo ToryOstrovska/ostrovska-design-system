@@ -61,7 +61,7 @@ export function About() {
             <span className="whitespace-nowrap">з-поміж</span> робіт 17 учасників, і тепер ми разом його доробляємо.
           </p>
           <p className="text-small text-ink-muted">
-            Лисичка — мій маскот. Її намалювала художниця Тоша (
+            Лисичка – мій маскот. Її намалювала художниця Тоша (
             <ExternalLink
               href="https://nomotakitoga.straw.page"
               className="text-ink underline decoration-1 underline-offset-2 hover:decoration-2"

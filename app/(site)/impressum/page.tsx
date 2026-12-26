@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 import { ImpressumDe, ImpressumUk } from "@/src/components/sections/Impressum";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Impressum — Вікторія Островська",
+  title: "Impressum – Вікторія Островська",
   description:
     "Impressum сайту-портфоліо Вікторії Островської: дані власниці сайту за § 5 DDG, німецькою та українською.",
 });

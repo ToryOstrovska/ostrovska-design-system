@@ -9,7 +9,7 @@ import { AboutOutside } from "@/src/components/sections/AboutOutside";
 import { AboutPath } from "@/src/components/sections/AboutPath";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Про мене — Вікторія Островська",
+  title: "Про мене – Вікторія Островська",
   description:
     "UX/UI дизайнерка з 8 роками досвіду в підтримці клієнтів. Мій шлях до дизайну, мови, досвід і робота, яку я шукаю.",
 });

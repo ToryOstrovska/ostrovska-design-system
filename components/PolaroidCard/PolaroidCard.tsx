@@ -59,7 +59,7 @@ export function PolaroidCard({
     <div className={["@container relative rotate-4", className].filter(Boolean).join(" ")}>
       <button
         type="button"
-        aria-label={`${visibleCaption} — перевернути фото`}
+        aria-label={`${visibleCaption} – перевернути фото`}
         aria-pressed={flipped}
         aria-describedby={descriptionId}
         onClick={() => setFlipped((value) => !value)}

@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 import { SiteShell } from "./SiteShell";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Сторінку не знайдено — Вікторія Островська",
+  title: "Сторінку не знайдено – Вікторія Островська",
   description: "Такої сторінки немає або вона переїхала.",
 });
 
@@ -24,7 +24,7 @@ export default function NotFound() {
           stickerAlt="Лисичка схопилася за голову, малюнок Тоші"
           bubble={"Ой! Цю сторінку\nхтось сховав у лісі"}
           title="404"
-          text="Такої сторінки немає або вона переїхала. Кейси поки що — на Behance."
+          text="Такої сторінки немає або вона переїхала. Кейси поки що – на Behance."
           actions={
             <>
               <Button size="lg" href="/">

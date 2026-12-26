@@ -6,7 +6,7 @@ import { getTagNames, getWorkList, tintClass, workCover, workScene } from "@/lib
 import { WorkArcade, type ArcadeCase } from "@/src/components/sections/WorkArcade";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Мої роботи — Вікторія Островська",
+  title: "Мої роботи – Вікторія Островська",
   description:
     "Кейси UX/UI дизайнерки Вікторії Островської: що не працювало, що я змінила і чому.",
 });
