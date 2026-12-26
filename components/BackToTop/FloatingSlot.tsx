@@ -22,6 +22,8 @@ export function FloatingSlot({ visible, children, ref }: { visible: boolean; chi
     // Стежимо лише за клаптиком екрана, де стоїть кнопка. Змінився її розмір чи екран — клаптик рахуємо знову.
     const watch = () => {
       observer?.disconnect();
+      // Кнопку прибрали разом зі сторінкою: місця вже немає, рахувати нічого (інакше відступ — NaN і помилка в консолі).
+      if (box.getClientRects().length === 0) return;
       const { clientWidth, clientHeight } = document.documentElement;
       const { left, right, height } = box.getBoundingClientRect();
       const gap = Number.parseFloat(getComputedStyle(box).bottom);
