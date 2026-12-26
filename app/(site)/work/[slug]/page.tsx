@@ -3,7 +3,7 @@ import { cacheLife } from "next/cache";
 import { notFound } from "next/navigation";
 import { getImageSize } from "@/lib/image-size";
 import { pageMetadata } from "@/lib/seo";
-import { getNextWork, getPublishedWork, getWork } from "@/lib/work";
+import { getOtherWork, getPublishedWork, getWork } from "@/lib/work";
 import { CaseView } from "@/src/components/sections/CaseView";
 
 /** Сторінки готові зі збірки, а зайві адреси відсікає next.config.ts (`rewrites`): заглушка на час завантаження не потрібна. */
@@ -54,5 +54,5 @@ async function Case({ slug }: { slug: string }) {
 
   const work = await getWork(slug);
   if (!work) return null;
-  return <CaseView work={work} next={await getNextWork(slug)} />;
+  return <CaseView work={work} others={await getOtherWork(slug)} />;
 }

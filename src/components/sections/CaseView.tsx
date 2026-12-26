@@ -2,20 +2,20 @@ import type { Node } from "@markdoc/markdoc";
 import { SketchbookSheet } from "@/components/SketchbookSheet/SketchbookSheet";
 import { typeset } from "@/lib/typography";
 import { uiText } from "@/lib/ui-text";
-import { platformLabel, statusLabel, tintClass, typeLabel, workCover, type NextWork, type Work } from "@/lib/work";
+import { platformLabel, statusLabel, tintClass, typeLabel, workCover, workScene, type OtherWorkEntry, type Work } from "@/lib/work";
 import { splitSections } from "@/lib/work-sections";
 import { CaseContent, CaseSection } from "./CaseBody";
 import { CaseHeader } from "./CaseHeader";
 import { CaseLinks } from "./CaseLinks";
 import { CaseToc } from "./CaseToc";
-import { NextCase } from "./NextCase";
+import { OtherWork } from "./OtherWork";
 import { pageContainer } from "./layout";
 
 /**
  * Вміст сторінки кейсу: аркуш скетчбука на клітинці, шапка, липкий зміст і розділи (docs/work.md).
  * Спільний для /work/[slug] і превʼю чернетки.
  */
-export function CaseView({ work, next }: { work: Work; next: NextWork | null }) {
+export function CaseView({ work, others }: { work: Work; others: OtherWorkEntry[] }) {
   const { intro, sections } = splitSections(
     // Keystatic тримає власну копію @markdoc/markdoc: вузли ті самі, різняться лише типи версій.
     work.content.node as unknown as Node,
@@ -71,15 +71,16 @@ export function CaseView({ work, next }: { work: Work; next: NextWork | null }) 
             </div>
           </div>
 
-          {next && (
-            <NextCase
-              title={typeset(next.entry.title)}
-              summary={typeset(next.entry.summary)}
-              href={`/work/${next.slug}`}
-              cover={workCover(next.entry)}
-              tint={tintClass[next.entry.tint]}
-            />
-          )}
+          <OtherWork
+            items={others.map(({ slug, entry }) => ({
+              title: typeset(entry.title),
+              summary: typeset(entry.summary),
+              href: `/work/${slug}`,
+              scene: workScene(entry),
+              cover: workCover(entry),
+              tint: tintClass[entry.tint],
+            }))}
+          />
         </SketchbookSheet>
       </div>
     </main>

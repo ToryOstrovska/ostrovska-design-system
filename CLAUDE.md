@@ -127,7 +127,7 @@
 - **StatusPage** — вміст службової сторінки (`<main>`: зірки, стікер Тоші з бульбашкою, `h1`, текст, кнопки на всю ширину блоку 520; шапка й футер — з layout): `sticker`, `stickerAlt`, `bubble`, `title`, `text`, `actions`. Використовують `app/not-found.tsx` (404) і `app/(site)/play/page.tsx` («Скоро», `noindex`).
 - **PreviewBanner** — плашка «Превʼю чернетки» з кнопкою виходу, лише на сторінці превʼю.
 - **CaseView** — уся сторінка кейсу, спільна для /work/[slug] і превʼю.
-- **CaseHeader**, **CaseToc**, **CaseBody**, **CaseBlocks**, **CaseLinks**, **NextCase** — сторінка кейсу `/work/[slug]`: шапка, зміст (до `lg` згорнутий, з `lg` липкий), розділи, вставні блоки, кнопки-картки, «Наступний кейс». Правила тексту й розкладка — [docs/work.md](docs/work.md).
+- **CaseHeader**, **CaseToc**, **CaseBody**, **CaseBlocks**, **CaseLinks**, **OtherWork** — сторінка кейсу `/work/[slug]`: шапка, зміст (до `lg` згорнутий, з `lg` липкий), розділи, вставні блоки, кнопки-картки, «Інші роботи». Правила тексту й розкладка — [docs/work.md](docs/work.md).
 - **WorkArcade** — сторінка `/work` «Мої роботи», «Ігровий автомат»: рамка, список кейсів і сцена; вкладки WAI-ARIA. До 640 px рамка на всю ширину екрана (медіазапит у `WorkArcade.css`, єдиний виняток із ширин). Опис — [docs/work.md](docs/work.md), «Список робіт».
 - **SpeechBubble** — заокруглена бульбашка з хвостиком (hero, StatusPage, форма на /contact): завжди світла, кліків не ловить.
 

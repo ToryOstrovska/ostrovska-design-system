@@ -44,7 +44,7 @@ export interface DeviceMockupProps {
   phone?: DeviceScreen;
   sizes: { desktop: string; phone: string };
   preload?: boolean;
-  /** Для картки, яка обрізає мокап знизу («Наступний кейс»): телефон стоїть вище. */
+  /** Для картки, яка обрізає мокап знизу («Інші роботи»): телефон стоїть вище. */
   cropped?: boolean;
 }
 

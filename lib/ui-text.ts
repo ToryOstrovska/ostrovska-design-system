@@ -12,7 +12,6 @@ export const uiText = {
     newTab: " (відкривається в новій вкладці)",
     close: "Закрити",
     readCase: "Читати кейс",
-    nextCase: "Наступний кейс",
   },
 
   /** Список робіт, /work. */
@@ -37,6 +36,8 @@ export const uiText = {
     },
     decision: (number: number) => `Рішення ${String(number).padStart(2, "0")}`,
     mainStep: " (головний крок)",
+    /** Заголовок блоку в кінці кейсу. */
+    otherWork: "Інші роботи",
   },
 
   /** Превʼю чернетки: плашка й сторінка «чому не видно». */

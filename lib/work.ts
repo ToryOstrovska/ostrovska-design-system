@@ -40,19 +40,17 @@ export async function getWork(slug: string) {
 
 export type Work = NonNullable<Awaited<ReturnType<typeof getWork>>>;
 
-/**
- * Наступний опублікований кейс того самого напряму за полем «Порядок»; після останнього — перший.
- * `null`, якщо кейс у напрямі один.
- */
-export async function getNextWork(slug: string, source?: WorkSource, previewSlug?: string) {
+/** «Інші роботи» в кінці кейсу: опубліковані кейси того самого напряму за «Порядком», починаючи з наступного; після останнього — перший. */
+export async function getOtherWork(slug: string, source?: WorkSource, previewSlug?: string) {
   const published = await getPublishedWork(source, previewSlug);
   const current = published.find((work) => work.slug === slug);
-  if (!current) return null;
+  if (!current) return [];
   const siblings = published.filter(({ entry }) => entry.direction === current.entry.direction);
-  return siblings.length > 1 ? siblings[(siblings.indexOf(current) + 1) % siblings.length] : null;
+  const index = siblings.indexOf(current);
+  return [...siblings.slice(index + 1), ...siblings.slice(0, index)].slice(0, 2);
 }
 
-export type NextWork = NonNullable<Awaited<ReturnType<typeof getNextWork>>>;
+export type OtherWorkEntry = Awaited<ReturnType<typeof getOtherWork>>[number];
 
 /** Екрани обкладинки: компʼютер обовʼязковий, телефон — якщо доданий. */
 export const workCover = (work: Pick<Work, "coverDesktop" | "coverDesktopAlt" | "coverPhone" | "coverPhoneAlt">) => ({

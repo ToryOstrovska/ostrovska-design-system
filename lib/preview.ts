@@ -1,7 +1,7 @@
 import { createGitHubReader } from "@keystatic/core/reader/github";
 import { cookies } from "next/headers";
 import keystaticConfig from "../keystatic.config";
-import { getNextWork, type Work } from "./work";
+import { getOtherWork, type Work } from "./work";
 
 /**
  * Превʼю чернеток (docs/work.md, «Превʼю»). Лише на сервері.
@@ -64,7 +64,7 @@ export async function getPreviewAccess(branch?: string) {
   return { token, branch: name, ...(await checkAccess(token, name)) };
 }
 
-/** Кейс (і чернетка) з гілки на GitHub разом із «Наступним кейсом», або причина, чому його не показати. */
+/** Кейс (і чернетка) з гілки на GitHub разом з «Іншими роботами», або причина, чому його не показати. */
 export async function getPreviewWork(slug: string) {
   const access = await getPreviewAccess();
   if ("problem" in access) return { problem: access.problem };
@@ -76,8 +76,12 @@ export async function getPreviewWork(slug: string) {
     const work = await source.collections.work.read(slug, { resolveLinkedFiles: true });
     if (!work) return { problem: "notFound" as const };
     // Інший кейс із помилкою не має ламати превʼю цього.
-    const next = await getNextWork(slug, source, slug).catch(() => null);
-    return { branch, work: withPreviewFiles(work, sha), next: next && { ...next, entry: withPreviewFiles(next.entry, sha) } };
+    const others = await getOtherWork(slug, source, slug).catch(() => []);
+    return {
+      branch,
+      work: withPreviewFiles(work, sha),
+      others: others.map((other) => ({ ...other, entry: withPreviewFiles(other.entry, sha) })),
+    };
   } catch (error) {
     // Напр. порожнє обовʼязкове поле: Keystatic такого запису не читає.
     console.error("[preview] кейс не прочитано:", error instanceof Error ? error.message : "невідома помилка");
@@ -105,15 +109,18 @@ function replaceFiles<T>(value: T, sha: string): T {
   return value;
 }
 
-function withPreviewFiles<T extends Pick<Work, "coverDesktop" | "coverPhone" | "content">>(work: T, sha: string): T;
-function withPreviewFiles<T extends Pick<Work, "coverDesktop" | "coverPhone">>(work: T, sha: string): T;
-function withPreviewFiles<T extends Pick<Work, "coverDesktop" | "coverPhone"> & { content?: unknown }>(work: T, sha: string): T {
-  // У «Наступного кейсу» `content` — функція: тексту там не читаємо.
+type WorkFiles = Pick<Work, "coverDesktop" | "coverPhone" | "coverScene" | "introVideo">;
+
+function withPreviewFiles<T extends WorkFiles & Pick<Work, "content">>(work: T, sha: string): T;
+function withPreviewFiles<T extends WorkFiles>(work: T, sha: string): T;
+function withPreviewFiles<T extends WorkFiles & { content?: unknown }>(work: T, sha: string): T {
+  // В «Інших роботах» `content` — функція: тексту там не читаємо.
   if (work.content && typeof work.content === "object") {
     const { node } = work.content as Work["content"];
     for (const child of [node, ...node.walk()]) child.attributes = replaceFiles(child.attributes, sha);
   }
-  return { ...work, coverDesktop: replaceFiles(work.coverDesktop, sha), coverPhone: replaceFiles(work.coverPhone, sha) };
+  const { coverDesktop, coverPhone, coverScene, introVideo } = work;
+  return { ...work, ...replaceFiles({ coverDesktop, coverPhone, coverScene, introVideo }, sha) };
 }
 
 const fileTypes: Record<string, string> = {

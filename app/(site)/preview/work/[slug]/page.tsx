@@ -46,7 +46,7 @@ export default async function PreviewPage({ params }: PageProps<"/preview/work/[
   return (
     <>
       <PreviewBanner branch={result.branch} />
-      <CaseView work={result.work} next={result.next} />
+      <CaseView work={result.work} others={result.others} />
     </>
   );
 }
