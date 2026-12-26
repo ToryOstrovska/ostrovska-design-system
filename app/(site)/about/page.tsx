@@ -9,6 +9,7 @@ import { AboutLanguages } from "@/src/components/sections/AboutLanguages";
 import { AboutLooking } from "@/src/components/sections/AboutLooking";
 import { AboutOutside } from "@/src/components/sections/AboutOutside";
 import { AboutPath } from "@/src/components/sections/AboutPath";
+import { AboutTools } from "@/src/components/sections/AboutTools";
 
 export const metadata: Metadata = pageMetadata({
   title: "Про мене – Вікторія Островська",
@@ -32,6 +33,7 @@ export default async function AboutPage() {
         <AboutIntro />
         <AboutPath />
         <AboutExperience automation={automation} />
+        <AboutTools />
       </div>
       <AboutLanguages />
       <div className="bg-grid-end">

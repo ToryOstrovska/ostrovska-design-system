@@ -1,0 +1,34 @@
+/*
+  «Інструменти» без JavaScript і для друку: гортати нічим, тож групи стоять одна під одною, а лапок і стрілок немає.
+  З 1024 стрічка — сітка (клас `lg:grid`), і напрямок flex на неї не діє.
+*/
+@media (scripting: none) {
+  .tools-strip {
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .tools-strip > li {
+    width: auto;
+  }
+
+  .tools-controls {
+    display: none;
+  }
+}
+
+@media print {
+  .tools-strip {
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .tools-strip > li {
+    width: auto;
+    break-inside: avoid;
+  }
+
+  .tools-controls {
+    display: none;
+  }
+}

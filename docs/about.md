@@ -13,6 +13,7 @@
 | 1 | Вступ | `about-intro` | `AboutIntro` |
 | 2 | Мій шлях | `about-path` | `AboutPath` |
 | 2а | З чим я працювала | `about-experience` | `AboutExperience` |
+| 2б | Інструменти | `about-tools` | `AboutTools` |
 | 3 | Мови | `about-languages` | `AboutLanguages` |
 | 4 | Що я шукаю | `about-looking` | `AboutLooking` |
 | 5 | Поза роботою | `about-outside` | `AboutOutside` |
@@ -80,6 +81,40 @@
 Посилання — `AutomationLink`, спільне з головною: немає опублікованих кейсів автоматизації — портфоліо в Notion, нова вкладка, ↗; є хоч один — `/automation`, →. Адреса Notion — лише в `WorkLink.tsx`.
 
 Колонка 960; на 768 і 375 — уся ширина.
+
+### about-tools
+
+Заголовок «Інструменти», три групи по пʼять карток (`AboutTools`): значок, назва, коротке пояснення. Під групами рядок: «Також працюю з ChatGPT, NotebookLM, Telegram Bot API, Google Sheets і OpenRouter.»
+
+| Група | Назва | Пояснення | Значок (Tabler, `assets/icon-*.svg`) |
+| --- | --- | --- | --- |
+| Дизайн | Figma | Макети, прототипи й дизайн-системи | `ballpen` |
+| | FigJam | Дослідження, user flow, структура | `note` |
+| | Photoshop | Обробка фото й графіки | `photo` |
+| | Notion | Кейси й нотатки | `notebook` |
+| | Claude і Gemini | Дослідження й нотатки | `message-circle` |
+| Сайти | Claude Code | Збираю сайт за своїм макетом | `terminal-2` |
+| | GitHub | Зберігаю код | `git-branch` |
+| | Vercel | Публікую сайт | `rocket` |
+| | Storybook | Бібліотека компонентів | `layout-grid-add` |
+| | Webflow і WordPress | Сайти без коду | `template` |
+| AI-автоматизація | n8n | З’єдную сервіси й AI-агентів | `route-square-2` |
+| | OpenAI | Оцінює заявки, малює картинки | `zoom-scan` |
+| | AssemblyAI | Розшифровує дзвінки | `waveform` |
+| | Google AI Studio | Озвучує тестові дзвінки | `microphone` |
+| | Zoho CRM і Klaviyo | Картки клієнтів і розсилки | `address-book` |
+
+| Ширина | Поведінка |
+| --- | --- |
+| 375 | Групи гортаються вбік, стрічка йде до країв екрана, видно край наступної. Під нею три лапки. |
+| 768 | Так само: дві групи й край третьої, лапки (одна на положення, тож дві) і стрілки. |
+| 1024, 1440 | Три групи в ряд, однакової висоти. |
+
+- **Кольори:** група й плитка значка — `tint-cream`, рамка групи — `line`, картка — `surface`.
+- **Гортання** — `useCarousel` і `CarouselControls`, як у «Як я працюю». Стрічка у фокусі гортається стрілками клавіатури.
+- **Значки** — за змістом дії, не логотипи; від скрінрідера сховані. Картки не натискаються, тож без наведення.
+- **Слова з дефісом** («AI-агентів», «дизайн-системи») не рвуться: `whitespace-nowrap`, не U+2011.
+- **Без JavaScript і для друку** групи стоять одна під одною, лапок і стрілок немає (`AboutTools.css`).
 
 ### about-languages
 

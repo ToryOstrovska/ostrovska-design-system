@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+<!-- Tabler Icons (outline): zoom-scan — «OpenAI» у секції «Інструменти» на /about. Колір — currentColor від тексту. -->
+<g id="icon" transform="scale(0.83333)" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/>
+<path d="M16 16l-2.5 -2.5"/>
+<path d="M3 7v-2a2 2 0 0 1 2 -2h2"/>
+<path d="M3 17v2a2 2 0 0 0 2 2h2"/>
+<path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+<path d="M17 21h2a2 2 0 0 0 2 -2v-2"/>
+</g>
+</svg>
