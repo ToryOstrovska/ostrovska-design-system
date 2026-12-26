@@ -138,7 +138,7 @@
 
 ## Прокрутка до якорів
 
-- Плавна прокрутка — лише в `globals.css`: `@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }`. JS-прокрутки немає.
+- Плавна прокрутка — лише в `globals.css`: `@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }`. JS-прокрутки немає. `data-scroll-behavior="smooth"` на `<html>` (`app/layout.tsx`) вимикає її на час переходу між сторінками: нова сторінка одразу відкривається зверху.
 - `scroll-padding-top` на `<html>` (і на `dialog` меню) = висота шапки, 76 / 80 (`@layer base` у `globals.css`): заголовок секції за якорем не ховається під нею, а Next після переходу за `Link` прокручує нову сторінку до верху. Змінюєш висоту шапки — міняй і це. `scroll-mt-*` на секціях не додавай: відступи складуться. Той самий відступ діє й на елементи у фокусі (WCAG 2.4.11).
 
 ## Правила

@@ -22,7 +22,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // suppressHydrationWarning: скрипти в <head> міняють data-theme і data-fox-landing на <html> ще до React, і це очікувано.
-    <html lang="uk" className={fontVariables} suppressHydrationWarning>
+    // data-scroll-behavior: під час переходу між сторінками Next вимикає плавну прокрутку з globals.css, і нова сторінка
+    // відкривається одразу зверху. Якорі в межах сторінки лишаються плавними.
+    <html lang="uk" data-scroll-behavior="smooth" className={fontVariables} suppressHydrationWarning>
       <head>
         {/* Збережена тема ставиться до першого показу сторінки — без блимання. */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
