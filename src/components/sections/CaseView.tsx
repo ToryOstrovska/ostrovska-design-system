@@ -11,6 +11,19 @@ import { CaseLinks } from "./CaseLinks";
 import { CaseToc } from "./CaseToc";
 import { OtherWork } from "./OtherWork";
 import { pageContainer } from "./layout";
+import { StarLayer } from "./StarLayer";
+
+/** Зірочки в полі довкола аркуша (docs/layout.md, «Зірочки»): до `md` — лише над і під ним, далі — по всій висоті. */
+const stars = [
+  "md:hidden right-3 -top-4 size-1.5 text-decor-star-2",
+  "md:hidden left-3 -bottom-7 size-1.5 text-decor-star-3",
+  "hidden md:block -left-5 top-24 size-1.5 text-decor-star-4 lg:-left-11 lg:size-3",
+  "hidden md:block -right-5 top-1/6 size-3 text-decor-star-2 lg:-right-10 lg:size-3.75",
+  "hidden md:block -left-5 top-1/3 size-3 text-decor-star-3 lg:-left-12",
+  "hidden md:block -right-4 top-1/2 size-1.5 text-decor-star-1 lg:-right-11 lg:size-3",
+  "hidden md:block -left-4 top-2/3 size-1.5 text-decor-star-2 lg:-left-9",
+  "hidden md:block -right-5 top-5/6 size-3 text-decor-star-4 lg:-right-12",
+];
 
 /**
  * Вміст сторінки кейсу: аркуш скетчбука на клітинці, шапка, липкий зміст і розділи (docs/work.md).
@@ -44,7 +57,8 @@ export function CaseView({ work, others }: { work: Work; others: OtherWorkEntry[
   return (
     // Поле довкола аркуша: 8 на телефоні, 32 на планшеті, 72 з lg.
     <MotionMain pace="fast" className="flex-1 bg-grid-end px-2 pt-6 pb-12 md:px-gutter-tablet lg:px-gutter lg:pt-10 lg:pb-section">
-      <div className={pageContainer}>
+      <div className={`${pageContainer} relative`}>
+        <StarLayer items={stars} />
         <SketchbookSheet className="flex flex-col gap-12 px-4 pt-10 pb-8 text-pretty md:px-8 md:pt-12 md:pb-section-tablet xl:gap-gutter xl:px-gutter xl:pb-gutter">
           <CaseHeader
             title={typeset(work.title)}

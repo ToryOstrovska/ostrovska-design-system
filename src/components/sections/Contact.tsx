@@ -2,15 +2,27 @@ import Link from "next/link";
 import { ContactForm } from "./ContactForm";
 import { Section, SectionHeading } from "./Section";
 
+/** Зірочки на полях (docs/layout.md, «Зірочки»): до `lg` — над заголовком і під формою, з `lg` — обабіч форми. */
+const stars = [
+  "md:hidden left-1 -top-7 size-1.5 text-decor-star-3",
+  "md:hidden right-1 -bottom-7 size-1.5 text-decor-star-2",
+  "hidden md:block lg:hidden left-6 -top-7 size-3 text-decor-star-2",
+  "hidden md:block lg:hidden right-16 -top-8 size-1.5 text-decor-star-4",
+  "hidden md:block lg:hidden right-8 -bottom-8 size-3 text-decor-star-3",
+  "hidden lg:block -left-8 top-40 size-3 text-decor-star-3 xl:left-24",
+  "hidden lg:block -left-3 bottom-32 size-1.5 text-decor-star-2 xl:left-40",
+  "hidden lg:block -right-10 top-24 size-1.5 text-decor-star-4 xl:right-36",
+  "hidden lg:block -right-6 bottom-48 size-3.75 text-decor-star-2 xl:right-20",
+];
+
 /**
  * Секція заявки: заголовок по центру, форма й рядок з посиланням на /contact (docs/homepage.md, розділ contact).
- * Фон у клітинку, без зірочок (як у макеті 353:76858): `grid-end`, тож клітинка
- * переходять у верх футера без стику.
+ * Фон у клітинку із зірочками на полях: `grid-end`, тож клітинка переходить у верх футера без стику.
  * Форма — `w-full max-w-form mx-auto`: на 375 і 768 на всю ширину контенту, з 1024 — 760 px по центру.
  */
 export function Contact() {
   return (
-    <Section id="contact" labelledBy="contact-title" tone="grid-end" className="flex flex-col items-center gap-8 text-center">
+    <Section id="contact" labelledBy="contact-title" tone="grid-end" stars={stars} className="flex flex-col items-center gap-8 text-center">
       <SectionHeading id="contact-title">Розкажіть про свій проєкт</SectionHeading>
       <div data-reveal="text" className="flex w-full flex-col items-center gap-8">
         <div className="mx-auto w-full max-w-form text-left">

@@ -11,7 +11,7 @@ import { StarLayer } from "./StarLayer";
 /**
  * Декоративні піксельні зірки першого екрана (макет, шар «Фон · піксельні зірки»).
  * Розміри S 6 / M 12 / L 15 px, кольори — `decor-star-1`…`4`.
- * 375 — без зірок; 768 — довкола поляроїда (відлік від низу секції, шар на всю секцію);
+ * 375 — три маленькі: у кутку над підписом і обабіч поляроїда (`phoneStars`); 768 — довкола поляроїда (відлік від низу секції, шар на всю секцію);
  * 1024 — на полях (`gutterStars`) і праворуч від поляроїда (`besidePolaroidStars`).
  * 1440 — координати макета, але відлік не від секції, а від вмісту: ліва й праві — від країв
  * контейнера (`containerStars`), дві в проміжку між текстом і поляроїдом — від лівого краю
@@ -23,6 +23,13 @@ const stars = [
   "hidden md:block lg:hidden left-3/20 bottom-38 size-3 text-decor-star-3",
   "hidden md:block lg:hidden left-9/11 bottom-60 size-3.75 text-decor-star-2",
   "hidden md:block lg:hidden left-11/12 bottom-26 size-3 text-decor-star-1",
+];
+
+/** 375: від країв контейнера. */
+const phoneStars = [
+  "right-1 -top-7 size-1.5 text-decor-star-2",
+  "left-1 bottom-52 size-1.5 text-decor-star-3",
+  "right-1 bottom-16 size-1.5 text-decor-star-4",
 ];
 
 /** 1024: ліве поле, від краю контейнера. */
@@ -71,6 +78,7 @@ export function Hero() {
       decor={<Stars />}
       className="flex flex-col items-center gap-8 lg:flex-row lg:gap-section-mobile xl:gap-24 xl:pl-16"
     >
+      <StarLayer items={phoneStars} className="md:hidden" />
       <StarLayer items={gutterStars} className="hidden lg:block xl:hidden" />
       <StarLayer items={containerStars} className="hidden xl:block" />
 

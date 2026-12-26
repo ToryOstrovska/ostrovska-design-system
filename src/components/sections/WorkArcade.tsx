@@ -8,6 +8,7 @@ import { uiText } from "@/lib/ui-text";
 import { CarouselIcon } from "./CarouselPaws";
 import { CoverScene, type Scene } from "./CoverScene";
 import { pageContainer, pageGutters } from "./layout";
+import { StarLayer } from "./StarLayer";
 import "./WorkArcade.css";
 
 export interface ArcadeCase {
@@ -27,6 +28,15 @@ export interface ArcadeCase {
 const wideSizes = "(min-width: 1440px) 930px, (min-width: 1024px) calc(100vw - 456px), calc(100vw - 64px)";
 /** Кадр 16:9 у сцені 8:7 ширший за неї: видно лише середину. */
 const sceneSizes = { wide: wideSizes, phone: "145vw" };
+
+/** Зірочки (docs/layout.md, «Зірочки»): рядок заголовка, місце під рамкою, з `lg` — ще й бічні поля. */
+const stars = [
+  "right-1 top-3 size-1.5 text-decor-star-2 md:right-12 md:size-3",
+  "hidden md:block right-40 top-9 size-1.5 text-decor-star-3",
+  "left-1 -bottom-7 size-1.5 text-decor-star-3 md:left-10 md:-bottom-9 md:size-3 md:text-decor-star-4",
+  "hidden lg:block -left-11 top-1/3 size-3 text-decor-star-3",
+  "hidden lg:block -right-10 top-2/3 size-3.75 text-decor-star-2",
+];
 
 /** Скільки px протягнути сцену вбік, щоб перейти до сусіднього кейсу. */
 const SWIPE = 48;
@@ -111,7 +121,8 @@ export function WorkArcade({ cases }: { cases: ArcadeCase[] }) {
 
   return (
     <div className={pageGutters}>
-      <div className={`${pageContainer} flex flex-col gap-4`}>
+      <div className={`${pageContainer} relative flex flex-col gap-4`}>
+        <StarLayer items={stars} />
         <h1 data-enter="title" className="font-hand text-display font-bold">{uiText.work.title}</h1>
 
         {cases.length === 0 ? (
