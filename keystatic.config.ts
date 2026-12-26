@@ -34,6 +34,29 @@ const dictionary = (label: string, path: `${string}/*`) =>
     },
   });
 
+/** Відео на початку кейсу для одного пристрою й однієї теми: файл і два його кадри. */
+const introVideo = (label: string) =>
+  fields.object(
+    {
+      file: fields.file({
+        label: "Відео (mp4)",
+        description: "1280×720, без звуку, до 10 МБ.",
+        ...workImages,
+      }),
+      start: fields.image({
+        label: "Перший кадр",
+        description: "Видно, поки відео завантажується. Той самий розмір, що й відео.",
+        ...workImages,
+      }),
+      still: fields.image({
+        label: "Кадр з увімкненим екраном",
+        description: "Видно замість відео, якщо людина вимкнула анімації. Той самий розмір, що й відео.",
+        ...workImages,
+      }),
+    },
+    { label },
+  );
+
 export default config({
   storage: isGitHubMode
     ? { kind: "github", repo: "ToryOstrovska/ostrovska-design-system" }
@@ -66,7 +89,7 @@ export default config({
         }),
         cardNote: fields.text({
           label: "Примітка на картці",
-          description: "Необовʼязково. Короткий рядок від руки на розвороті /work, без стрілки: її додає сайт.",
+          description: "Необовʼязково. Короткий рядок від руки. Зараз на сайті не показується.",
         }),
         direction: fields.select({
           label: "Напрям",
@@ -170,6 +193,38 @@ export default config({
           label: "Опис екрана телефона (alt)",
           description: "Заповніть, якщо додали екран телефона.",
         }),
+        // Файли груп лежать у теках із назвою ключа: public/images/work/<slug>/coverScene/day.webp.
+        coverScene: fields.object(
+          {
+            day: fields.image({
+              label: "Обкладинка, світла тема",
+              description: "Мокап 1920×1080.",
+              ...workImages,
+            }),
+            night: fields.image({
+              label: "Обкладинка, темна тема",
+              description: "Мокап 1920×1080. Якщо порожньо, в обох темах буде світла.",
+              ...workImages,
+            }),
+          },
+          {
+            label: "Обкладинка-сцена",
+            description: "Необовʼязково. Готовий мокап для сторінки «Мої роботи». Без нього там екран компʼютера в рамці.",
+          },
+        ),
+        introVideo: fields.object(
+          {
+            laptopDay: introVideo("Ноутбук, світла тема"),
+            laptopNight: introVideo("Ноутбук, темна тема"),
+            phoneDay: introVideo("Телефон, світла тема"),
+            phoneNight: introVideo("Телефон, темна тема"),
+          },
+          {
+            label: "Відео на початку",
+            description:
+              "Необовʼязково. Кадр телефона з увімкненим екраном також видно на «Моїх роботах», якщо відкрити їх на телефоні.",
+          },
+        ),
         ogImage: fields.image({
           label: "Картинка для шерингу",
           description: "1200×630, JPG або PNG: видно, коли діляться посиланням.",
