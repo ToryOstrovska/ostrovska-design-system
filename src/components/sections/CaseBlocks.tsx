@@ -17,8 +17,11 @@ export interface Row {
   text: string;
 }
 
-/** Ширина колонки з блоками без полів підкладки. */
+/** Ширина колонки з блоками без полів підкладки: мокап пристрою й відео. */
 const mediaSizes = "(min-width: 1440px) 836px, (min-width: 1024px) 60vw, 86vw";
+
+/** Картинка без рамки й повзунок — на всю ширину колонки. */
+const wideSizes = "(min-width: 1440px) 900px, (min-width: 1024px) 66vw, 92vw";
 
 /** Пари «підпис + текст»: з `md` підпис зліва 220 px, до `md` — один під одним. */
 export function CaseRows({ items, lines = true }: { items: Row[]; lines?: boolean }) {
@@ -124,11 +127,11 @@ export function CaseDecision({ number, title, rows, children }: CaseDecisionProp
   );
 }
 
-/** Підкладка з полями й підписом: спільна для картинки, повзунка й відео. */
-function CaseFigure({ tint, caption, children }: { tint: string; caption?: string; children: ReactNode }) {
+/** Блок із підписом: спільний для картинки, повзунка, кроків і відео. З `tint` — на підкладці з полями, без нього — на всю ширину. */
+function CaseFigure({ tint, caption, children }: { tint?: string; caption?: string; children: ReactNode }) {
   return (
     <figure className="flex flex-col gap-3">
-      <div className={`rounded-field border border-line p-3 md:p-8 ${tint}`}>{children}</div>
+      {tint ? <div className={`rounded-field border border-line p-3 md:p-8 ${tint}`}>{children}</div> : children}
       {caption && <figcaption className="text-small text-ink-muted">{typeset(caption, { wide: true })}</figcaption>}
     </figure>
   );
@@ -147,18 +150,18 @@ export interface CasePictureProps {
   tint: string;
 }
 
-/** Картинка на підкладці: у рамці монітора (можна з телефоном поруч), телефона або без рамки. */
+/** Картинка: у рамці монітора (можна з телефоном поруч) чи телефона — на підкладці, без рамки пристрою — на всю ширину колонки. */
 export function CasePicture({ src, alt, caption, frame = "none", phone, phoneAlt = "", width, height, tint }: CasePictureProps) {
   return (
-    <CaseFigure tint={tint} caption={caption}>
+    <CaseFigure tint={frame === "none" ? undefined : tint} caption={caption}>
       {frame === "none" ? (
         <Image
           src={src}
           alt={alt}
           width={width}
           height={height}
-          sizes={mediaSizes}
-          className="mx-auto h-auto max-w-full rounded-field"
+          sizes={wideSizes}
+          className="h-auto w-full rounded-field border border-ink-muted/40"
         />
       ) : frame === "monitor" && phone ? (
         // До `md` телефон під монітором, з `md` — поруч.
@@ -186,14 +189,13 @@ export function CasePicture({ src, alt, caption, frame = "none", phone, phoneAlt
 
 export interface CaseBeforeAfterProps extends Omit<BeforeAfterProps, "sizes"> {
   caption?: string;
-  tint: string;
 }
 
-/** Повзунок «було → стало» на підкладці. */
-export function CaseBeforeAfter({ caption, tint, ...props }: CaseBeforeAfterProps) {
+/** Повзунок «було → стало» на всю ширину колонки. */
+export function CaseBeforeAfter({ caption, ...props }: CaseBeforeAfterProps) {
   return (
-    <CaseFigure tint={tint} caption={caption}>
-      <BeforeAfter {...props} sizes={mediaSizes} />
+    <CaseFigure caption={caption}>
+      <BeforeAfter {...props} sizes={wideSizes} />
     </CaseFigure>
   );
 }

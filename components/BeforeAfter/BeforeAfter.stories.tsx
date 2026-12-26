@@ -24,13 +24,6 @@ const meta = {
     height: 1050,
     sizes: "836px",
   },
-  decorators: [
-    (Story) => (
-      <div className="rounded-field bg-tint-blue p-3 md:p-8">
-        <Story />
-      </div>
-    ),
-  ],
 } satisfies Meta<typeof BeforeAfter>;
 
 export default meta;

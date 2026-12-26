@@ -95,7 +95,7 @@ function Comparison({
         dragging.current = false;
       }}
       onPointerCancel={() => (dragging.current = false)}
-      className="comparison relative w-full cursor-ew-resize overflow-hidden rounded-field bg-surface select-none"
+      className="comparison relative w-full cursor-ew-resize overflow-hidden bg-surface select-none"
       style={{ aspectRatio: `${width} / ${height}`, "--split": `${value}%` } as CSSProperties}
     >
       <Image src={after.src} alt={after.alt} fill sizes={sizes} draggable={false} className={image} />
@@ -155,7 +155,10 @@ export function BeforeAfter(props: BeforeAfterProps) {
 
   return (
     <>
-      <Comparison {...props} value={value} onChange={setValue} />
+      {/* Рамка поза світлим острівцем повзунка: у темній темі вона світла. */}
+      <div className="overflow-hidden rounded-field border border-ink-muted/40">
+        <Comparison {...props} value={value} onChange={setValue} />
+      </div>
 
       <div ref={openerRef} className="mt-3 flex justify-center md:hidden">
         <Button variant="secondary" onClick={() => setOpen(true)}>

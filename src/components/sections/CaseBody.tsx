@@ -53,9 +53,11 @@ const components = {
   Picture: async (props: Omit<Parameters<typeof CasePicture>[0], "width" | "height">) => (
     <CasePicture {...props} {...await getImageSize(props.src)} />
   ),
-  BeforeAfter: async ({ before, beforeAlt, after, afterAlt, ...props }: BeforeAfterAttributes) => (
+  BeforeAfter: async ({ before, beforeAlt, after, afterAlt, beforeLabel, afterLabel, caption }: BeforeAfterAttributes) => (
     <CaseBeforeAfter
-      {...props}
+      caption={caption}
+      beforeLabel={beforeLabel}
+      afterLabel={afterLabel}
       before={{ src: before, alt: beforeAlt }}
       after={{ src: after, alt: afterAlt }}
       {...await getImageSize(after)}
@@ -74,7 +76,6 @@ interface BeforeAfterAttributes {
   beforeLabel?: string;
   afterLabel?: string;
   caption?: string;
-  tint: string;
 }
 
 /** Вигляд тексту кейсу. Ключі `tags` — ті самі, що у `workComponents` (keystatic.components.ts). */

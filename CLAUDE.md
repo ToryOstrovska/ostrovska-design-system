@@ -35,7 +35,7 @@
 | `action` | заливка основної кнопки (`bg-action`), текст на ній — `canvas` |
 | `scrim` | затемнення під шухлядою меню, однакове в обох темах: `bg-scrim/45`, у темній `bg-scrim/60` |
 | `grid-line` | лише лінії клітинки на тлі (утиліти `bg-grid`, `bg-grid-end`) |
-| `tint-blue`, `tint-green`, `tint-cream` | підкладки кейсу за полем `tint` (`bg-tint-blue`): обкладинка, картки, картинки |
+| `tint-blue`, `tint-green`, `tint-cream` | підкладки кейсу за полем `tint` (`bg-tint-blue`): обкладинка, картки, кроки, мокапи пристроїв; картинка без рамки й повзунок — без підкладки |
 | `decor-stone`, `decor-stone-soft` | «Про мене»: мітки років (`text-decor-stone`) і тло панелі «Що я шукаю» (`bg-decor-stone-soft`); «Контакти»: піксель статусу (`bg-decor-stone`) і тло панелі «Відкрита до роботи» |
 | `decor-star-1`…`decor-star-4` | лише піксельні зірочки на тлі (`StarLayer`: `text-decor-star-1`…`4`), без прозорості |
 | `decor-olive`, `decor-olive-soft` | оливковий декор із Figma; поки ніде не використовується |
