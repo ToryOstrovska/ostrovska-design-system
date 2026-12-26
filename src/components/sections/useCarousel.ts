@@ -8,8 +8,8 @@ export interface CarouselStop {
 
 /**
  * Стрічка карток із нативною прокруткою і scroll-snap: положення прокрутки, поточне положення й перехід до нього.
- * Спільна логіка «Як я працюю» (Process) і галереї «Поза роботою» (AboutGallery); стрілки й лапки малює CarouselControls.
- * Положення дають лише картки зі `scroll-snap-align` (не `none`): так галерея гортається сторінками.
+ * Логіка «Як я працюю» (Process); стрілки й лапки малює CarouselControls.
+ * Положення дають лише картки зі `scroll-snap-align` (не `none`).
  *
  * `listRef` — на стрічку (`relative`, картки — її прямі діти).
  * `getLabel(перша, остання)` — підпис положення за індексами видимих карток; функція має бути сталою (поза компонентом).
@@ -48,7 +48,7 @@ export function useCarousel<T extends HTMLElement>(count: number, getLabel: (fir
     const origin = items[0]?.offsetLeft ?? 0;
     const next: CarouselStop[] = [];
     for (const item of items) {
-      // Картка без `scroll-snap-align` не дає положення: галерея на 768 і 1024+ гортається сторінками по 2 і по 4 фото.
+      // Картка без `scroll-snap-align` не дає положення.
       if (getComputedStyle(item).scrollSnapAlign.startsWith("none")) continue;
       const left = Math.min(item.offsetLeft - origin, max);
       if (next.some((stop) => Math.abs(stop.left - left) < 2)) continue;

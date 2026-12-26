@@ -82,7 +82,7 @@
   - бічні поля: `px-gutter-mobile` (16) → `md:px-gutter-tablet` (32) → `lg:px-gutter` (72).
 - **Радіуси — лише три** (`--radius-*: initial`): `rounded-control` (999px: кнопки, перемикач, чипи), `rounded-card` (24px: картки, бульбашка, повідомлення про успіх), `rounded-field` (12px, змінна `radius/field` в UI-Kit: усі поля форми — однорядкові й багаторядкові, зведення помилок, повідомлення про збій; кнопка теми, бургер, хрестик і пункти мобільного меню). Поляроїд — без радіуса.
 - **Тінь:** `shadow-header` — лише шапка, коли сторінку прокручено.
-- **Пропорції:** `aspect-cover` (16/9, обкладинка кейсу), `aspect-portrait` (7/8, фото в поляроїді), `aspect-photo` (5/6, фото в «Про мене»), `aspect-gallery` (4/5, галерея «Поза роботою»).
+- **Пропорції:** `aspect-cover` (16/9, обкладинка кейсу), `aspect-portrait` (7/8, фото в поляроїді), `aspect-photo` (5/6, фото в «Про мене»), `aspect-gallery` (4/5, поляроїди «Поза роботою»).
 
 ## Ширини
 
@@ -132,6 +132,7 @@
 - **WorkArcade** — сторінки `/work` «Мої роботи» й `/automation` «Мої автоматизації», «Ігровий автомат»: рамка, список кейсів і сцена; вкладки WAI-ARIA. До 640 px рамка на всю ширину екрана (медіазапит у `WorkArcade.css`, єдиний виняток із ширин). Опис — [docs/work.md](docs/work.md), «Список робіт».
 - **FeaturedWork** — «Мої роботи» на головній: два перші дизайн-кейси з Keystatic (`WorkCard` + `CaseCover`) і «Усі роботи» → /work. Опис — [docs/homepage.md](docs/homepage.md), `work`.
 - **YearStickers** — /about, «Мій шлях»: три стікери з роками (вкладки WAI-ARIA) й опис вибраного. Опис — [docs/about.md](docs/about.md), `about-path`.
+- **AboutGallery** — /about, «Поза роботою»: 8 фото-поляроїдів із підписом від руки, завжди світлих; клік — `GalleryViewer`. Опис — [docs/about.md](docs/about.md), `about-outside`.
 - **WorkLink**, **AutomationNote** — рядки-посилання під роботами: «Усі роботи →», «… Мої автоматизації →».
 - **SpeechBubble** — заокруглена бульбашка з хвостиком (hero, StatusPage, форма на /contact): завжди світла, кліків не ловить.
 

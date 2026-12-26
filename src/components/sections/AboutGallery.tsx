@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useId, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import recordsPhoto from "@/src/assets/gallery-1-plativky.jpg";
 import vyshyvankyPhoto from "@/src/assets/gallery-2-vyshyvanky.jpg";
 import lokiPhoto from "@/src/assets/gallery-3-loki-sad.jpg";
@@ -10,10 +10,7 @@ import animePhoto from "@/src/assets/gallery-5-anime-polytsia.jpg";
 import fantasyBooksPhoto from "@/src/assets/gallery-6-fentezi-knyhy.jpg";
 import harryPotterPhoto from "@/src/assets/gallery-7-harry-potter.jpg";
 import elfPhoto from "@/src/assets/gallery-8-elf.jpg";
-import "./AboutGallery.css";
-import { CarouselControls } from "./CarouselPaws";
 import { GalleryViewer } from "./GalleryViewer";
-import { useCarousel } from "./useCarousel";
 
 /** Підписи — дослівно з docs/about.md, розділ about-outside. */
 const photos = [
@@ -27,32 +24,23 @@ const photos = [
   { src: elfPhoto, alt: "Я в образі ельфійки" },
 ];
 
-const photoLabel = (first: number, last: number) =>
-  first === last ? `Фото ${first + 1} з ${photos.length}` : `Фото ${first + 1}–${last + 1} з ${photos.length}`;
+/** Нахил поляроїдів, по черзі: сусіди в ряду й у стовпчику завжди нахилені по-різному. */
+const tilts = ["-rotate-3", "rotate-2", "-rotate-2", "rotate-3", "rotate-2", "-rotate-3", "rotate-3", "-rotate-2"];
 
 /**
- * Галерея секції «Поза роботою»: 8 фото 4:5, карусель на всіх ширинах.
- *
- * Нативна прокрутка зі scroll-snap, як «Як я працюю» (useCarousel, CarouselControls): 375 — по одному фото (видно край
- * наступного), лапки без стрілок; 768 — по 2 фото; 1024 і 1440 — по 4 в ряд; стрілки «назад» / «далі» з 768. Ширину фото
- * і положення прокрутки задає AboutGallery.css. Фото — кнопка: клік відкриває перегляд на весь екран (GalleryViewer).
+ * Галерея секції «Поза роботою»: 8 фото-поляроїдів із підписом від руки. 375 – по одному (у два ряди підписи були б
+ * задрібні), 768 – 2 в ряд, з 1024 – 4. Поляроїд – кнопка: клік відкриває перегляд на весь екран (GalleryViewer).
+ * Рамка світла й у темній темі (`data-theme="light"`), як у `PolaroidCard`; контур фокусу – з теми сторінки.
  */
 export function AboutGallery() {
-  const listId = useId();
-  const { listRef, stops, active, goTo } = useCarousel<HTMLUListElement>(photos.length, photoLabel);
   const [viewing, setViewing] = useState<number | null>(null);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
 
   return (
-    <div data-reveal="photo" className="flex flex-col gap-6">
-      <ul
-        id={listId}
-        ref={listRef}
-        aria-label="Фото поза роботою"
-        className="relative flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scrollbar-none md:gap-6"
-      >
+    <div data-reveal="photo">
+      <ul role="list" aria-label="Фото поза роботою" className="grid gap-8 md:grid-cols-2 lg:grid-cols-4 lg:gap-4 xl:gap-6">
         {photos.map(({ src, alt }, i) => (
-          <li key={alt} className="gallery-item relative aspect-gallery w-70 shrink-0 overflow-hidden rounded-card bg-surface">
+          <li key={alt} className="mx-auto w-full max-w-80">
             <button
               type="button"
               ref={(node) => {
@@ -61,32 +49,28 @@ export function AboutGallery() {
               aria-label={`Відкрити фото на весь екран: ${alt}`}
               aria-haspopup="dialog"
               onClick={() => setViewing(i)}
-              // Контур всередині фото: рамку стрічки обрізає overflow.
-              className="absolute inset-0 block size-full cursor-zoom-in rounded-card focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-accent"
+              className={`block size-full cursor-zoom-in text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${tilts[i % tilts.length]}`}
             >
-              <Image
-                src={src}
-                alt=""
-                fill
-                // 306 (1440), чверть контенту (1024), половина (768), 280 (375).
-                sizes="(min-width: 1440px) 306px, (min-width: 1024px) calc(25vw - 54px), (min-width: 768px) calc(50vw - 44px), 280px"
-                placeholder="blur"
-                className="object-cover"
-              />
+              {/* Усередині кнопки – лише span: figure й div у <button> заборонені. */}
+              <span data-theme="light" className="flex size-full flex-col gap-3 border border-line bg-surface p-4 shadow-md lg:p-3 xl:p-4">
+                <span className="relative block aspect-gallery w-full overflow-hidden bg-canvas">
+                  <Image
+                    src={src}
+                    alt=""
+                    fill
+                    // Ширина картки мінус рамка: 272 (1440), чверть контенту (1024), 286 (768 і 375).
+                    sizes="(min-width: 1440px) 272px, (min-width: 1024px) calc(25vw - 80px), 286px"
+                    placeholder="blur"
+                    className="object-cover"
+                  />
+                </span>
+                {/* Місце на два рядки, щоб рамки в ряду були однакові. На 1024 картка вузька: дрібніше, зате теж у два рядки. */}
+                <span className="block min-h-14 font-hand text-hand text-ink lg:min-h-12 lg:text-body lg:font-bold xl:min-h-14 xl:text-hand">{alt}</span>
+              </span>
             </button>
           </li>
         ))}
       </ul>
-
-      <CarouselControls
-        listId={listId}
-        stops={stops}
-        active={active}
-        goTo={goTo}
-        prevLabel="Попередні фото"
-        nextLabel="Наступні фото"
-        groupLabel="Гортання фото"
-      />
 
       <GalleryViewer
         photos={photos}

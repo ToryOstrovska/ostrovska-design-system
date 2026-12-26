@@ -29,7 +29,7 @@ export interface CarouselControlsProps {
 
 /**
  * Керування каруселлю: стрілки «назад» / «далі» (з `md`) і лапки між ними.
- * Спільне для «Як я працюю» і галереї «Поза роботою». Крайню стрілку вимикає `aria-disabled`, не `disabled`.
+ * Стоїть у «Як я працюю». Крайню стрілку вимикає `aria-disabled`, не `disabled`.
  */
 export function CarouselControls({ listId, stops, active, goTo, prevLabel, nextLabel, groupLabel, className = "" }: CarouselControlsProps) {
   const atStart = active === 0;
