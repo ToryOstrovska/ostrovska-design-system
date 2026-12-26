@@ -136,6 +136,7 @@
   --duration-fast: 150ms; /* наведення, натискання, стрілки, фейд теми при відкритому меню й reduced-motion */
   --duration-base: 200ms; /* закриття меню 375, шапка «прокручено» */
   --duration-slow: 280ms; /* відкриття меню 375 */
+  --duration-page: 250ms; /* кросфейд між сторінками */
   --duration-closing: 240ms; /* закриття шухляди 768 і затемнення */
   --duration-slower: 360ms; /* відкриття шухляди 768 і затемнення */
   --duration-flip: 500ms; /* переворот поляроїда (виняток) */
@@ -328,6 +329,14 @@
   html {
     scroll-behavior: smooth;
   }
+}
+
+/* Кросфейд між сторінками (PageTransition): два знімки екрана цілком, лише opacity. Шапка на обох однакова й стоїть
+   на місці, тож її не видно взагалі. «Пекмен» і фейд теми мають свій час (Pekmen.css): там сильніші селектори. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--duration-page);
+  animation-timing-function: var(--ease-linear);
 }
 
 /* Поки відкрите модальне вікно (мобільне меню), сторінка під ним не прокручується.

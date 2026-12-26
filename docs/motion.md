@@ -8,7 +8,7 @@
 - **Увесь рух, крім появи через GSAP, — усередині `@media (prefers-reduced-motion: no-preference)`.** Без нього — миттєво, без очікування. Для появи — див. «Поява через GSAP».
 - **Рух лише у відповідь на дію** (винятки — поява через GSAP, приземлення лисички, mp4 у кейсі: `VideoPlayer`, і відео на початку кейсу: `CaseIntro`, грає один раз; обидва з кнопкою паузи): без автозапуску, циклів, паралаксу, анімації фокус-обвідки й підйому карток.
 - **Тривалості й easing — лише токени** (`@theme` у `globals.css`):
-  - `--duration-instant` 100, `--duration-fast` 150, `--duration-base` 200, `--duration-closing` 240, `--duration-slow` 280, `--duration-slower` 360, `--duration-pekmen` 1500, `--duration-pekmen-wide` 2000 мс;
+  - `--duration-instant` 100, `--duration-fast` 150, `--duration-base` 200, `--duration-closing` 240, `--duration-page` 250, `--duration-slow` 280, `--duration-slower` 360, `--duration-pekmen` 1500, `--duration-pekmen-wide` 2000 мс;
   - `--ease-out` (поява), `--ease-in` (зникнення), `--ease-linear`, `--ease-pixel` (`steps(2)`).
 - **Утиліти:** `ease-out`, `ease-in`, `ease-linear`, `ease-pixel` є; для `--duration-*` Tailwind їх не робить. Тому переходи пишемо в CSS поруч із компонентом (`MobileMenu.css`, `Navigation.css`) через `var(--duration-…)`, з унікальним класом (`mobile-menu`, `site-header`). Не `.module.css`: правило `*.css` у `next.config.ts` робить із модулів звичайні стилі, і `styles.назва` — `undefined`.
 - **«Пекмен»** (зміна теми, `pekmen-run.ts` + `Pekmen.tsx` + `Pekmen.css`, історії «Шапка · Пекмен»): шар у `<header>`, `aria-hidden`, `inert`, `pointer-events: none`; до 1023 px `--duration-pekmen`, від 1024 px `--duration-pekmen-wide`; `aria-pressed` і збереження теми — одразу після кліку, `data-theme` на `<html>` — у 1000 (1330) мс через `startViewTransition`; повторний клік і зміна ширини вікна — одразу кінець; останній клік перемагає (`latestClick` у `useTheme.ts`): тема на сторінці, `aria-pressed` і збережена завжди збігаються; відкрите меню і `reduce` — без «Пекмена», лише фейд кольорів `--duration-fast` (150 мс, `opacity`, View Transitions, мітка `data-theme-fade` на `<html>`, `fadeTheme` у `useTheme.ts`).
@@ -26,6 +26,17 @@
   - `transition-tint` — лише фон, для кнопок шапки: плавні текст і межа відставали б від «Пекмена», коли він міняє тему шапки.
   - Картки не піднімаються: при наведенні темнішає рамка (`ink-muted`), при натисканні ще трохи (`ink`). **Контур фокусу — одразу**, тому `outline-color` у переходах немає.
 - **Переворот поляроїда — виняток:** власний токен `--duration-flip` 500 мс (утиліта `flip-duration`, easing лишається `ease-in-out`). Це рух (`transform`), тож лише `motion-safe:`; з reduce боки просто міняються, як і було.
+
+## Перехід між сторінками
+
+- **Кросфейд усього екрана**, лише `opacity`, 250 мс (`--duration-page`, лінійно). Код — `PageTransition` (`src/components/motion/`, стоїть у `SiteShell`), `<ViewTransition>` із React; тривалість — у `globals.css` (`::view-transition-old(root)`, `new(root)`).
+- **Чому невидима смужка, а не обгортка сторінки:** React робить знімок усього екрана, лише коли всередині `<ViewTransition>` щось змінило розмір. Обгорнута сторінка їхала б: у старої й нової різні висота й прокрутка. Не «спрощуй» це.
+- **Шапка** однакова на обох знімках і стоїть на місці, тож не блимає; окремого імені їй не давай (`pekmen-header` — лише для «Пекмена»).
+- **Перший екран** нової сторінки ще схований, коли починається кросфейд, і проявляється один раз, разом із ним.
+- **Прокрутка:** нова сторінка — згори, посилання з якорем — одразу на розділі. Якір на тій самій сторінці — без кросфейду. «Назад» — миттєво, на те саме місце.
+- **«Пекмен»** має свій `startViewTransition` і свою тривалість (`html[data-pekmen]`). Перехід посеред «Пекмена» нічого не ламає: тема однаково доходить до кінця.
+- **Немає підтримки** — звичайний перехід. В адмінці `/keystatic` цього коду немає.
+- На першому заході на сторінку React може зачекати на картинку першого екрана, але не довше за 500 мс.
 
 ## Поява через GSAP
 
