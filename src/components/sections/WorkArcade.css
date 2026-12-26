@@ -23,11 +23,9 @@
 
 }
 
-/* До `lg` картки всіх кейсів лежать в одній клітинці, видно одну: висота рамки однакова для кожного кейсу. */
-@media (width < 64rem) {
-  .arcade-panel[data-inactive] {
-    visibility: hidden;
-  }
+/* Картки всіх кейсів лежать в одній клітинці, видно одну: висота рамки однакова для кожного кейсу. */
+.arcade-panel[data-inactive] {
+  visibility: hidden;
 }
 
 @media (width >= 64rem) {
@@ -35,19 +33,39 @@
     grid-template-columns: calc(var(--spacing) * 75) minmax(0, 1fr);
   }
 
-  /* Кнопки й картка — один стовпчик: картка (order непарний) стає одразу під своєю назвою. */
+  /* Кнопки й картка — один стовпчик, рівно такий заввишки, як сцена. Картка стоїть одразу під своєю назвою
+     й забирає вільну висоту. */
+  .arcade-side {
+    grid-template-rows: repeat(var(--active), auto) 1fr;
+  }
+
   .arcade-tabs {
     display: contents;
   }
 
-  .arcade-panel[data-inactive] {
-    display: none;
+  .arcade-tab {
+    grid-row: var(--row);
   }
-}
 
-@media (64rem <= width < 80rem) {
-  .arcade {
-    grid-template-columns: calc(var(--spacing) * 66) minmax(0, 1fr);
+  .arcade-panel {
+    grid-row: calc(var(--active) + 1);
+  }
+
+  /* На 1024 список буває вищий за кадр 16:9: сцена підростає разом із ним, а картинку обрізає лише збоку.
+     Ноутбук і телефон у мокапі стоять ближче до правого краю, тож ріжемо здебільшого зліва. */
+  .arcade .scene-stage {
+    aspect-ratio: auto;
+  }
+
+  /* Найменша висота — кадр 16:9. Пропорція тут, а не на самій сцені: інакше вища сцена ставала б і ширшою. */
+  .arcade .scene-stage::before {
+    content: "";
+    display: block;
+    aspect-ratio: var(--aspect-cover);
+  }
+
+  .arcade-scene img {
+    object-position: 90% center;
   }
 }
 

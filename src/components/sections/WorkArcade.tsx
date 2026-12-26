@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useId, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import pawIcon from "@/assets/icon-paw.svg";
 import { Button } from "@/components/Button/Button";
 import { DeviceMockup, type DeviceScreen } from "@/components/DeviceFrame/DeviceFrame";
@@ -25,7 +25,7 @@ export interface ArcadeCase {
   tint: string;
 }
 
-const wideSizes = "(min-width: 1440px) 930px, (min-width: 1024px) calc(100vw - 456px), calc(100vw - 64px)";
+const wideSizes = "(min-width: 1440px) 930px, (min-width: 1024px) 720px, calc(100vw - 64px)";
 /** Кадр 16:9 у сцені 8:7 ширший за неї: видно лише середину. */
 const sceneSizes = { wide: wideSizes, phone: "145vw" };
 
@@ -60,7 +60,7 @@ function ArcadeScene({ item, first }: { item: ArcadeCase; first: boolean }) {
 /**
  * «Мої роботи» — «Ігровий автомат»: рамка й сцена незмінні, вибір кейсу міняє екран. Опис — docs/work.md, «Список робіт».
  * Вкладки за WAI-ARIA: ряд кнопок і картка; сцену ще можна гортати свайпом чи мишкою. На краях далі не гортається.
- * З `lg` картка стоїть у списку одразу під своєю назвою.
+ * З `lg` картка стоїть у списку одразу під своєю назвою, а весь стовпчик рівно такий заввишки, як сцена.
  */
 export function WorkArcade({ cases }: { cases: ArcadeCase[] }) {
   const id = useId();
@@ -128,7 +128,7 @@ export function WorkArcade({ cases }: { cases: ArcadeCase[] }) {
         {cases.length === 0 ? (
           <p data-enter="text" className="text-lead">{uiText.work.empty}</p>
         ) : (
-          <div className="arcade grid items-start gap-4 rounded-card border border-cabinet-line bg-cabinet">
+          <div className="arcade grid items-start gap-4 lg:items-stretch rounded-card border border-cabinet-line bg-cabinet">
             <div
               onPointerDown={onPointerDown}
               onPointerMove={onPointerMove}
@@ -148,7 +148,7 @@ export function WorkArcade({ cases }: { cases: ArcadeCase[] }) {
               ))}
             </div>
 
-            <div data-enter="text" className="flex min-w-0 flex-col gap-3 lg:gap-0">
+            <div data-enter="text" className="arcade-side flex min-w-0 flex-col gap-3 lg:grid lg:gap-0" style={{ "--active": active + 1 } as CSSProperties}>
               <div
                 ref={tabsRef}
                 role="tablist"
@@ -167,18 +167,18 @@ export function WorkArcade({ cases }: { cases: ArcadeCase[] }) {
                       aria-selected={selected}
                       tabIndex={selected ? 0 : -1}
                       onClick={() => select(index)}
-                      style={{ order: index * 2 }}
+                      style={{ "--row": index <= active ? index + 1 : index + 2 } as CSSProperties}
                       className={[
-                        "flex shrink-0 cursor-pointer items-start gap-2 rounded-field border px-4 py-3 text-left text-button whitespace-nowrap transition-fade",
+                        "arcade-tab flex shrink-0 cursor-pointer items-start gap-2 rounded-field border px-4 py-3 text-left text-button whitespace-nowrap transition-fade",
                         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                         "lg:whitespace-normal lg:not-first:mt-3",
                         selected
-                          ? "border-ink bg-surface theme-dark:bg-canvas lg:rounded-b-none lg:border-transparent lg:pt-4 lg:pb-2 lg:text-lead lg:font-bold"
+                          ? "border-ink bg-surface theme-dark:bg-canvas lg:rounded-b-none lg:border-transparent lg:pt-4 lg:pb-2 lg:font-bold xl:text-lead"
                           : "border-cabinet-line hover:border-ink hover:bg-ink/5",
                       ].join(" ")}
                     >
                       {selected && (
-                        <CarouselIcon href={pawIcon.src} viewBox="0 0 20 18" className="mt-1.5 hidden h-4.5 w-5 shrink-0 text-accent lg:block" />
+                        <CarouselIcon href={pawIcon.src} viewBox="0 0 20 18" className="hidden h-4.5 w-5 shrink-0 text-accent lg:block xl:mt-1.5" />
                       )}
                       <span className="min-w-0 wrap-break-word">{title}</span>
                     </button>
@@ -194,7 +194,6 @@ export function WorkArcade({ cases }: { cases: ArcadeCase[] }) {
                     aria-labelledby={`${id}-tab-${index}`}
                     // Не `hidden`: Tailwind ставить йому `display: none !important`, а ховає картку WorkArcade.css.
                     data-inactive={index !== active || undefined}
-                    style={{ order: index * 2 + 1 }}
                     className="arcade-panel col-start-1 row-start-1 lg:-mt-px"
                   >
                     <div className="flex h-full flex-col gap-3 rounded-field bg-surface p-4 theme-dark:bg-canvas md:p-6 lg:rounded-t-none lg:p-4 lg:pt-0">
