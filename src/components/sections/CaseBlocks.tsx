@@ -138,7 +138,7 @@ function CaseFigure({
 }: {
   tint?: string;
   caption?: string;
-  /** Проявляється при гортанні (docs/motion.md, «Поява через GSAP»): картинки, повзунок і відео. */
+  /** Проявляється при гортанні (docs/motion.md, «Поява при гортанні»): картинки, повзунок і відео. */
   reveal?: boolean;
   children: ReactNode;
 }) {

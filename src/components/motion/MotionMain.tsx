@@ -5,7 +5,7 @@ import { MOTION_ATTRIBUTE } from "@/app/motion";
 import { gsap, useGSAP } from "@/lib/gsap";
 import "./MotionMain.css";
 
-/* Тривалості й кроки в секундах (правила — docs/motion.md, «Поява через GSAP»). */
+/* Тривалості й кроки в секундах (правила — docs/motion.md, «Поява при гортанні»). */
 const EASE = "power2.out";
 const DURATION = { block: 0.5, line: 0.6 };
 /** При гортанні: вміст і фото — трохи після заголовка, якщо зʼявилися разом із ним. */
@@ -183,7 +183,7 @@ export interface MotionMainProps {
 
 /**
  * `<main>` сторінки, вміст якої тихо зʼявляється: перший екран (`data-enter`) — через CSS, без очікування на цей код,
- * блоки при гортанні (`data-reveal`, `data-line`) — через GSAP. Значення атрибутів і правила — docs/motion.md, «Поява через GSAP».
+ * блоки при гортанні (`data-reveal`, `data-line`) — через GSAP. Значення атрибутів і правила — docs/motion.md, «Поява при гортанні».
  * Вміст лишається серверним: обгортка лише знаходить у ньому атрибути.
  */
 export function MotionMain({ className, pace = "calm", children }: MotionMainProps) {

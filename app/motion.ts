@@ -1,6 +1,6 @@
 /*
-  Поява вмісту через GSAP (docs/motion.md, «Поява через GSAP»). Поки обгортка MotionMain не запустилась, її елементи
-  ховає CSS (src/components/motion/MotionMain.css), і лише за міткою на <html>. Мітку ставить скрипт у <head> до першого
+  Поява вмісту (docs/motion.md, «Перший екран» і «Поява при гортанні»). Поки обгортка MotionMain не запустилась, блоки
+  data-reveal ховає CSS (src/components/motion/MotionMain.css), і лише за міткою на <html>. Мітку ставить скрипт у <head> до першого
   кадру: блимання немає, а без JavaScript немає й мітки, тож усе видно.
 */
 

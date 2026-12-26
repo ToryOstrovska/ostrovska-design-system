@@ -187,14 +187,15 @@ import { Meta, ColorPalette, ColorItem, Typeset } from "@storybook/addon-docs/bl
 | `--duration-base` | 200ms | Закриття меню 375; шапка «прокручено» |
 | `--duration-slow` | 280ms | Відкриття меню 375 |
 | `--duration-page` | 250ms | Кросфейд між сторінками |
-| `--duration-enter` | 500ms | Поява на 404, /impressum і /datenschutz |
-| `--duration-enter-step` | 240ms | Там само: пауза між заголовком і текстом |
+| `--duration-enter` | 500ms | Поява першого екрана, а також 404, /impressum і /datenschutz |
+| `--duration-enter-step` | 240ms | Там само: пауза між кроками |
 | `--duration-closing` | 240ms | Закриття шухляди 768 і затемнення |
 | `--duration-slower` | 360ms | Відкриття шухляди 768 і затемнення |
 | `--duration-flip` | 500ms | Переворот поляроїда (виняток) |
 | `--duration-pekmen` | 1500ms | «Пекмен» до 1023 |
 | `--duration-pekmen-wide` | 2000ms | «Пекмен» від 1024 |
 | `--ease-out` | `cubic-bezier(0.2, 0, 0, 1)` | Поява, відкриття, наведення |
+| `--ease-enter` | `cubic-bezier(0.215, 0.61, 0.355, 1)` | Перший екран (та сама крива, що power2.out у GSAP) |
 | `--ease-in` | `cubic-bezier(0.4, 0, 1, 1)` | Закриття, зникнення |
 | `--ease-linear` | `linear` | Біг лисички, «ніч» |
 | `--ease-pixel` | `steps(2)` | Ніжки спрайта, зменшення / збільшення лисички |
