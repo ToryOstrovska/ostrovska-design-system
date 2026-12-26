@@ -7,12 +7,32 @@
   padding-bottom: calc(var(--spacing) * 2); /* рукописні літери виступають за рядок: без запасу зʼявлялася смуга прокрутки */
 }
 
-/* Стікер — лише коли вміщується цілим. */
-.case-toc-sticker {
-  display: none;
+/* На низькому екрані пункти щільніші (28 px): місце лишається для стікера. */
+@media (width >= 64rem) and (height < 50rem) {
+  .case-toc nav a {
+    min-height: calc(var(--spacing) * 7);
+    padding-block: calc(var(--spacing) * 0.5);
+  }
 }
-@media (height >= 53rem) {
-  .case-toc-sticker {
-    display: block;
+
+/*
+  Стікер — квадрат 150 px. Місце під ним стискається першим, коли змісту бракує висоти, і стікер меншає разом із ним.
+  Не вміщується й 100 px — ховаємо, місце тоді зникає до нуля: смуга прокрутки можлива лише від самого змісту.
+*/
+.case-toc-sticker {
+  flex: 0 1 calc(var(--spacing) * 37.5);
+  min-height: 0;
+  overflow: hidden;
+  container-type: size;
+}
+
+.case-toc-sticker img {
+  width: auto;
+  height: 100cqh;
+}
+
+@container (height < 6.25rem) {
+  .case-toc-sticker img {
+    display: none;
   }
 }

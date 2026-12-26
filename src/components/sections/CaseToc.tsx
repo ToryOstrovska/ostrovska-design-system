@@ -37,7 +37,7 @@ export function useActiveSection(items: CaseTocProps["items"]) {
 }
 
 const linkClass =
-  "group flex min-h-11 items-center gap-2 rounded-field py-2 text-body transition-fade hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent lg:min-h-10";
+  "group flex min-h-11 items-center gap-2 rounded-field py-2 text-body transition-fade hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent lg:min-h-8 lg:py-1";
 
 /** «Нагору» у змісті: під списком з `lg` і першим рядком панелі до `lg`. */
 export function TocTopLink({ onSelect }: { onSelect?: () => void }) {
@@ -102,19 +102,21 @@ export function CaseToc({ items }: CaseTocProps) {
 
       <div className="hidden h-full lg:block">
         <div data-toc="column" className="case-toc flex flex-col gap-3">
-          <nav aria-label={uiText.toc.label}>
+          <nav aria-label={uiText.toc.label} className="shrink-0">
             <p aria-hidden="true" className="pb-3 font-hand text-heading font-bold">
               {uiText.toc.heading}
             </p>
             <TocLinks items={items} active={active} />
             <TocTopLink />
           </nav>
-          <p className="pt-6 font-hand text-hand text-accent">
+          <p className="shrink-0 pt-3 font-hand text-hand text-accent">
             {uiText.toc.note[0]}
             <br />
             {uiText.toc.note[1]}
           </p>
-          <Image src={sticker} alt="" sizes="150px" className="case-toc-sticker w-37.5" />
+          <div className="case-toc-sticker">
+            <Image src={sticker} alt="" sizes="150px" />
+          </div>
         </div>
       </div>
     </>
