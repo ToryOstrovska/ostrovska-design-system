@@ -9,10 +9,7 @@ import { CarouselIcon } from "./CarouselPaws";
 import type { CaseCardData } from "./CaseCover";
 import { ProjectCover } from "./ProjectCover";
 import { Section, SectionHeading } from "./Section";
-import { WorkLink } from "./WorkLink";
-
-/** Поки кейсів автоматизації на сайті немає, посилання веде в портфоліо на Notion. */
-const AUTOMATION_PORTFOLIO = "https://ostrovska-portfolio.notion.site/Portfolio-AI-Automator-UA-40affa1116e281bfaed1e92f96241b09";
+import { AutomationLink, WorkLink } from "./WorkLink";
 
 /** Обкладинка в картці: 602 (1440), 394 (1024), 306 (768), 309 (375). */
 const sizes = {
@@ -98,11 +95,7 @@ export function FeaturedWork({ cases, total = cases.length, automation = false }
           <div className="md:hidden">{allWork}</div>
           <div className={`flex flex-col gap-x-6 px-4 py-3 text-body md:flex-row md:items-center md:justify-between md:px-6 ${frame}`}>
             <p>{uiText.automation.note}</p>
-            {automation ? (
-              <WorkLink href="/automation">{uiText.automation.title}</WorkLink>
-            ) : (
-              <WorkLink href={AUTOMATION_PORTFOLIO} external>{uiText.automation.title}</WorkLink>
-            )}
+            <AutomationLink published={automation} />
           </div>
         </div>
       </div>

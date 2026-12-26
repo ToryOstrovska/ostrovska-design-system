@@ -3,6 +3,9 @@ import "@/components/Button/Arrow.css";
 import { NewTabHint } from "@/components/SocialLinks/SocialLinks";
 import { uiText } from "@/lib/ui-text";
 
+/** Поки кейсів автоматизації на сайті немає, посилання веде в портфоліо на Notion. */
+const AUTOMATION_PORTFOLIO = "https://ostrovska-portfolio.notion.site/Portfolio-AI-Automator-UA-40affa1116e281bfaed1e92f96241b09";
+
 const linkClass =
   "inline-flex min-h-11 items-center gap-2 text-button decoration-2 underline-offset-4 underline-reveal hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
@@ -25,6 +28,18 @@ export function WorkLink({ href, external = false, children }: { href: string; e
       {children}
       <span aria-hidden="true" className="arrow-nudge">→</span>
     </Link>
+  );
+}
+
+/**
+ * «Мої автоматизації»: головна (FeaturedWork) і /about (AboutExperience). `published` – чи є опублікований кейс
+ * автоматизації (`hasAutomation`): тоді веде на /automation, інакше – у портфоліо на Notion, у новій вкладці.
+ */
+export function AutomationLink({ published }: { published: boolean }) {
+  return published ? (
+    <WorkLink href="/automation">{uiText.automation.title}</WorkLink>
+  ) : (
+    <WorkLink href={AUTOMATION_PORTFOLIO} external>{uiText.automation.title}</WorkLink>
   );
 }
 
