@@ -37,8 +37,8 @@
 | `grid-line` | лише лінії клітинки на тлі (утиліти `bg-grid`, `bg-grid-end`) |
 | `cabinet`, `cabinet-line` | рамка «Ігрового автомата» на /work: заливка (`bg-cabinet`; вона ж — фон «Моїх робіт» на головній) і межа рамки та невибраних назв (`border-cabinet-line`) |
 | `tint-blue`, `tint-green`, `tint-cream` | підкладки кейсу за полем `tint` (`bg-tint-blue`): обкладинка, картки, кроки, мокапи пристроїв; картинка без рамки й повзунок — без підкладки |
-| `decor-stone`, `decor-stone-soft` | «Про мене»: мітки років (`text-decor-stone`) і тло панелі «Що я шукаю» (`bg-decor-stone-soft`); «Контакти»: піксель статусу (`bg-decor-stone`) і тло панелі «Відкрита до роботи» |
-| `decor-star-1`…`decor-star-4` | лише піксельні зірочки на тлі (`StarLayer`: `text-decor-star-1`…`4`), без прозорості |
+| `decor-stone`, `decor-stone-soft` | «Про мене»: тло панелі «Що я шукаю» й невибраних стікерів із роками (`bg-decor-stone-soft`); «Контакти»: піксель статусу (`bg-decor-stone`) і тло панелі «Відкрита до роботи» |
+| `decor-star-1`…`decor-star-4` | лише піксельні зірочки на тлі (`StarLayer`: `text-decor-star-1`…`4`), без прозорості; виняток — `bg-decor-star-2`: вибраний стікер із роком і його стрілка (`YearStickers`) |
 | `decor-olive`, `decor-olive-soft` | оливковий декор із Figma; поки ніде не використовується |
 
 **Темна тема.** У `@theme` — значення світлої теми. Темна вмикається атрибутом `data-theme="dark"` на `<html>`: селектор `[data-theme="dark"]` у `globals.css` перевизначає ті самі `--color-*`. Класи лишаються ті самі (`bg-canvas`, `text-ink`), `dark:` не потрібен. Якщо в темній темі має бути інша прозорість — варіант `theme-dark:` (`@custom-variant` від `data-theme`; зараз лише `theme-dark:backdrop:bg-scrim/60`). Елемент із `data-theme="light"` лишається світлим і в темній темі (так зроблено поляроїд і бульбашку «Привіт» у hero). Перемикає кнопка теми (`ThemeButton`) або клік по лисичці в Navigation (`toggleTheme` у `components/Navigation/useTheme.ts`); збережений вибір (або тему системи) ставить скрипт у `<head>` layout (`app/theme.ts`, `themeScript`), `app/ThemeRestore.tsx` повторює це після dev-перемонтування Strict Mode.
@@ -131,6 +131,7 @@
 - **CaseHeader**, **CaseToc**, **CaseBody**, **CaseBlocks**, **CaseLinks**, **OtherWork** — сторінка кейсу `/work/[slug]`: шапка (з відео **CaseIntro**, без нього — обкладинка-сцена **CoverScene**, без неї — `DeviceMockup`), зміст (до `lg` згорнутий, далі плаваюча кнопка **CaseTocButton**; з `lg` липкий), розділи, вставні блоки, кнопки-картки, «Інші роботи». Правила тексту й розкладка — [docs/work.md](docs/work.md).
 - **WorkArcade** — сторінки `/work` «Мої роботи» й `/automation` «Мої автоматизації», «Ігровий автомат»: рамка, список кейсів і сцена; вкладки WAI-ARIA. До 640 px рамка на всю ширину екрана (медіазапит у `WorkArcade.css`, єдиний виняток із ширин). Опис — [docs/work.md](docs/work.md), «Список робіт».
 - **FeaturedWork** — «Мої роботи» на головній: два перші дизайн-кейси з Keystatic (`WorkCard` + `CaseCover`) і «Усі роботи» → /work. Опис — [docs/homepage.md](docs/homepage.md), `work`.
+- **YearStickers** — /about, «Мій шлях»: три стікери з роками (вкладки WAI-ARIA) й опис вибраного. Опис — [docs/about.md](docs/about.md), `about-path`.
 - **WorkLink**, **AutomationNote** — рядки-посилання під роботами: «Усі роботи →», «… Мої автоматизації →».
 - **SpeechBubble** — заокруглена бульбашка з хвостиком (hero, StatusPage, форма на /contact): завжди світла, кліків не ловить.
 

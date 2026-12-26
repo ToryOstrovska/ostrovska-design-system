@@ -36,13 +36,13 @@
   --color-tint-green: #e3ecdf;
   --color-tint-cream: #f3ede2;
 
-  /* «Про мене»: мітки років і тло панелі; «Контакти»: піксель статусу й тло панелі */
+  /* «Контакти»: піксель статусу й тло панелі; «Про мене» (soft): тло панелі й невибрані стікери з роками */
   --color-decor-stone: #4a3b32;
   --color-decor-stone-soft: #ede2cc;
 
   /* Піксельні зірочки на тлі (StarLayer), без прозорості. У коментарі — змінна Figma: світла / темна */
   --color-decor-star-1: #e5dccb; /* sand/200 / cream/50 */
-  --color-decor-star-2: #e8742a; /* orange/500, однаковий в обох темах */
+  --color-decor-star-2: #e8742a; /* orange/500, однаковий в обох темах; ще вибраний стікер із роком на /about */
   --color-decor-star-3: #a9b57a; /* olive/300, однаковий в обох темах */
   --color-decor-star-4: #4a3b32; /* stone/700 / sand/300 */
 

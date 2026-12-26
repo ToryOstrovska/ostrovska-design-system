@@ -1,0 +1,26 @@
+/*
+  Описи років у «Мій шлях»: на екрані видно лише вибраний. Не атрибут `hidden`: Tailwind ставить йому
+  `display: none !important`, а без JavaScript і для друку потрібні всі описи.
+*/
+@media screen {
+  .year-panel[data-inactive] {
+    display: none;
+  }
+}
+
+/* Без JavaScript вкладки не перемикаються, а на папері тим паче: стікери ховаємо, рік є в кожному описі. */
+@media (scripting: none) {
+  .year-stickers {
+    display: none;
+  }
+
+  .year-panel[data-inactive] {
+    display: flex;
+  }
+}
+
+@media print {
+  .year-stickers {
+    display: none;
+  }
+}
