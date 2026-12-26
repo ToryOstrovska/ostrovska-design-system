@@ -169,7 +169,8 @@ export function CaseIntro({ files, start, still, alt }: CaseIntroProps) {
           src={src}
           muted
           playsInline
-          preload="auto"
+          // До першого показу файл вантажить лише play(): браузер заборонив автозапуск — нічого не завантажено.
+          preload={shown ? "auto" : "none"}
           width={1280}
           height={720}
           // Опис дає картинка під відео.
