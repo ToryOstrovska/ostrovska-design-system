@@ -38,7 +38,7 @@ export function CarouselControls({ listId, stops, active, goTo, prevLabel, nextL
   const arrowClass = (disabled: boolean) =>
     [
       // На 375 стрілок немає, як у макеті.
-      "hidden md:flex size-11 shrink-0 items-center justify-center rounded-control border-2",
+      "hidden md:flex size-11 shrink-0 items-center justify-center rounded-control border-2 transition-press",
       disabled
         ? "cursor-not-allowed border-dashed border-ink-muted text-ink-muted"
         : "cursor-pointer border-ink-muted text-ink hover:border-ink hover:bg-ink/5",
@@ -94,8 +94,8 @@ export function CarouselPaws({ listId, stops, active, onSelect }: CarouselPawsPr
             aria-controls={listId}
             aria-current={i === active ? "step" : undefined}
             onClick={() => onSelect(i)}
-            className={`flex size-6 cursor-pointer items-center justify-center rounded-control ${
-              i === active ? "text-accent" : "text-ink hover:bg-ink/5"
+            className={`flex size-6 cursor-pointer items-center justify-center rounded-control transition-fade ${
+              i === active ? "text-accent" : "text-ink hover:bg-ink/5 active:bg-ink/10"
             } ${focusRing}`}
           >
             <CarouselIcon href={pawIcon.src} viewBox="0 0 20 18" />

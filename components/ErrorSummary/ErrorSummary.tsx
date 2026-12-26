@@ -67,7 +67,7 @@ export function ErrorSummary({ title, errors, headingLevel = 3, ref, className }
               href={`#${fieldId}`}
               onClick={(event) => focusField(event, fieldId)}
               className={
-                "text-small underline hover:decoration-2 " +
+                "text-small underline underline-fade decoration-1 hover:decoration-2 " +
                 "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               }
             >

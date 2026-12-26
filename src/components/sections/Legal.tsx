@@ -5,7 +5,7 @@ import { Section, SectionHeading } from "./Section";
 const EMAIL = "viktoriiaostrovskade@gmail.com";
 
 const linkStyle =
-  "text-ink wrap-anywhere underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "text-ink wrap-anywhere underline underline-fade decoration-1 underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 /**
  * Одна мовна версія юридичної сторінки (/impressum, /datenschutz): заголовок як на /about і колонка тексту до 760.

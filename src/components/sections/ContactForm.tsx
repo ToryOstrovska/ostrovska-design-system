@@ -50,7 +50,7 @@ const BEHANCE = "https://www.behance.net/viktoriiaostrovska";
 const FIELD_IDS = { name: "contact-name", email: "contact-email", message: "contact-message" } as const;
 
 const linkStyle =
-  "underline hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "underline underline-fade decoration-1 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 type Status = "idle" | "sending" | "success" | "error";
 type FocusTarget = "summary" | "failure" | "success";
@@ -168,7 +168,7 @@ export function ContactForm({ simulateFailure = false, defaultValues, fill = fal
               href={BEHANCE}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-small font-semibold text-accent decoration-2 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="inline-flex items-center gap-2 text-small font-semibold text-accent decoration-2 underline-offset-4 underline-reveal hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               {TEXT.successLink}
               <svg viewBox="0 0 16 16" className="arrow-nudge size-4 shrink-0" aria-hidden="true">

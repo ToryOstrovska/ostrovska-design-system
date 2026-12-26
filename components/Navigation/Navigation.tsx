@@ -106,7 +106,7 @@ export function Navigation({ className }: NavigationProps) {
             href="/"
             pathname={pathname}
             aria-label={`Вікторія Островська – ${pathname === "/" ? "на початок сторінки" : "на головну"}`}
-            className={`${nameClass} decoration-2 underline-offset-8 hover:underline ${focusRing}`}
+            className={`${nameClass} decoration-2 underline-offset-8 underline-reveal hover:decoration-current ${focusRing}`}
           >
             Вікторія Островська
           </NavigationLink>

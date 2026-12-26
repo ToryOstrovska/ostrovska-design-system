@@ -51,7 +51,7 @@ export function TocTopLink({ onSelect }: { onSelect?: () => void }) {
       <svg viewBox="0 0 20 20" aria-hidden="true" className="-mx-1 size-4 shrink-0">
         <use href={`${arrowUp.src}#icon`} />
       </svg>
-      <span className="decoration-2 underline-offset-4 group-hover:underline">{uiText.common.toTop}</span>
+      <span className="decoration-2 underline-offset-4 underline-reveal group-hover:decoration-current">{uiText.common.toTop}</span>
     </a>
   );
 }
@@ -75,7 +75,7 @@ export function TocLinks({ items, active, onSelect }: CaseTocProps & { active?: 
                 aria-hidden="true"
                 className={`size-2 shrink-0 rounded-control ${isActive ? "bg-accent" : "bg-line"}`}
               />
-              <span className="min-w-0 decoration-2 underline-offset-4 group-hover:underline">{title}</span>
+              <span className="min-w-0 decoration-2 underline-offset-4 underline-reveal group-hover:decoration-current">{title}</span>
             </a>
           </li>
         );

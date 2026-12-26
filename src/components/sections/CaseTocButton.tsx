@@ -131,7 +131,7 @@ export function CaseTocButton({ items }: CaseTocProps) {
             type="button"
             aria-label={uiText.common.close}
             onClick={close}
-            className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-field border-2 border-ink hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-field border-2 border-ink transition-fade hover:bg-ink/5 active:bg-ink/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <svg viewBox="0 0 20 20" aria-hidden="true" className="size-5">
               <use href={`${closeIcon.src}#icon`} />

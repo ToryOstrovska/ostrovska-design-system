@@ -23,7 +23,7 @@ const textColumn = "md:ml-61";
 const text = (config: Config) =>
   config.variables?.nested ? "text-body text-ink-muted" : `text-body text-ink-muted md:text-lead ${textColumn}`;
 const link =
-  "text-accent underline decoration-1 underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "text-accent underline underline-fade decoration-1 underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 const tag = (name: string, attributes: Record<string, unknown>, node: Node, config: Config) =>
   new Markdoc.Tag(name, attributes, node.transformChildren(config));

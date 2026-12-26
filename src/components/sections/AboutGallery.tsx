@@ -49,10 +49,10 @@ export function AboutGallery() {
               aria-label={`Відкрити фото на весь екран: ${alt}`}
               aria-haspopup="dialog"
               onClick={() => setViewing(i)}
-              className={`block size-full cursor-zoom-in text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${tilts[i % tilts.length]}`}
+              className={`group block size-full cursor-zoom-in text-left transition-press focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${tilts[i % tilts.length]}`}
             >
               {/* Усередині кнопки – лише span: figure й div у <button> заборонені. */}
-              <span data-theme="light" className="flex size-full flex-col gap-3 border border-line bg-surface p-4 shadow-md lg:p-3 xl:p-4">
+              <span data-theme="light" className="flex size-full flex-col gap-3 border border-line bg-surface transition-fade group-hover:border-ink-muted p-4 shadow-md lg:p-3 xl:p-4">
                 <span className="relative block aspect-gallery w-full overflow-hidden bg-canvas">
                   <Image
                     src={src}

@@ -9,7 +9,7 @@ const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-
 
 /** Окреме посилання-рядок: «Більше про мене» (головне, `text-accent`) і «Мої кейси на Behance» (другорядне, `text-ink`). */
 const actionLink =
-  "inline-flex min-h-6 items-center gap-2 text-button decoration-2 underline-offset-4 hover:underline";
+  "inline-flex min-h-6 items-center gap-2 text-button decoration-2 underline-offset-4 underline-reveal hover:decoration-current";
 
 /** Зовнішнє посилання в новій вкладці; скрінрідер чує про це в кінці підпису. */
 function ExternalLink({ href, className, children }: { href: string; className: string; children: ReactNode }) {
@@ -64,7 +64,7 @@ export function About() {
             Лисичка – мій маскот. Її намалювала художниця Тоша (
             <ExternalLink
               href="https://nomotakitoga.straw.page"
-              className="text-ink underline decoration-1 underline-offset-2 hover:decoration-2"
+              className="text-ink underline underline-fade decoration-1 underline-offset-2 hover:decoration-2"
             >
               nomotakitoga.straw.page
             </ExternalLink>

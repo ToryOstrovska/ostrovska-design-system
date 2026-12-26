@@ -33,7 +33,7 @@ export function Accordion({ title, defaultOpen = false, headingLevel, children, 
           aria-expanded={open}
           aria-controls={panelId}
           onClick={() => setOpen(!open)}
-          className="accordion-button flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-left text-body font-semibold transition-fade hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:px-6 md:py-4"
+          className="accordion-button flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-left text-body font-semibold transition-fade hover:bg-ink/5 active:bg-ink/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:px-6 md:py-4"
         >
           <span className="min-w-0 flex-1 text-balance">{title}</span>
           <svg viewBox="0 0 18 18" aria-hidden="true" className={`size-5 shrink-0 ${open ? "rotate-180" : ""}`}>

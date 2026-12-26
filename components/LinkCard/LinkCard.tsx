@@ -28,7 +28,7 @@ export function LinkCard({ title, note, href, variant = "primary" }: LinkCardPro
       target="_blank"
       rel="noopener noreferrer"
       className={
-        "flex items-center gap-4 rounded-field border p-4 transition-fade md:p-6 " +
+        "flex items-center gap-4 rounded-field border p-4 transition-press md:p-6 " +
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent " +
         style.card
       }

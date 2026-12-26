@@ -41,7 +41,8 @@ export const Loading: Story = {
 export const LoadingDark: Story = { ...Loading, globals: { theme: "dark" } };
 
 /**
- * Стан hover: колір змінюється плавно (`--duration-fast`). Тут його показано примусово класами, щоб було видно
+ * Стан hover: заливка й межа змінюються плавно, 150 мс (`--duration-fast`), лише CSS. Кнопка не підіймається.
+ * Із «зменшити рух» — так само: зміна кольору не є рухом. Тут стан показано примусово класами, щоб було видно
  * без миші; справжній hover — наведи курсор на кнопку у Playground.
  */
 export const Hover: Story = {
@@ -58,8 +59,25 @@ export const Hover: Story = {
 };
 
 /**
- * Стан active (натискання): `scale` 1 → 0.98 за `--duration-instant`, лише з prefers-reduced-motion: no-preference.
- * Показано примусово (`scale-98`); справжнє натискання — затисни кнопку мишею у Playground.
+ * Стан focus (з клавіатури): контур `accent` 2 px з відступом 2 px. Зʼявляється одразу, без переходу: людина має бачити,
+ * де вона, без затримки. Показано примусово; справжній фокус — натисни Tab у Playground.
+ */
+export const Focus: Story = {
+  render: (args) => (
+    <div className="flex flex-wrap items-center gap-4">
+      <Button {...args} variant="primary" className="outline-2 outline-offset-2 outline-accent">
+        Написати мені
+      </Button>
+      <Button {...args} variant="secondary" className="outline-2 outline-offset-2 outline-accent">
+        Дивитись кейси
+      </Button>
+    </div>
+  ),
+};
+
+/**
+ * Стан active (натискання): `scale` 1 → 0.98 за 150 мс (`--duration-fast`) і так само назад. Із «зменшити рух» кнопка
+ * не стискається, вимкнена й loading — теж ні. Показано примусово (`scale-98`); справжнє натискання — затисни кнопку мишею у Playground.
  */
 export const Active: Story = {
   render: (args) => (

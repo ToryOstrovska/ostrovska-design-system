@@ -32,7 +32,7 @@ export function CaseHeader({ section, title, kicker, summary, facts, intro, scen
           <li>
             <Link
               href={section.href}
-              className="inline-block min-h-6 underline decoration-1 underline-offset-4 hover:text-ink hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="inline-block min-h-6 underline transition-fade decoration-1 underline-offset-4 hover:text-ink hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               {section.label}
             </Link>

@@ -63,7 +63,7 @@ export function GalleryViewer({ photos, index, onIndexChange, onClose }: Gallery
   }
 
   const buttonClass =
-    "flex min-h-11 items-center justify-center rounded-control border-2 bg-canvas text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-canvas";
+    "flex min-h-11 items-center justify-center rounded-control border-2 bg-canvas text-ink transition-press focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-canvas";
   const arrowClass = (disabled: boolean) =>
     `${buttonClass} size-11 shrink-0 ${
       disabled ? "cursor-not-allowed border-dashed border-ink-muted text-ink-muted" : "cursor-pointer border-ink-muted hover:border-ink"

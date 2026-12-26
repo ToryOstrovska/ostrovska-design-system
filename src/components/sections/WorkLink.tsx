@@ -7,7 +7,7 @@ export function WorkLink({ href, children }: { href: string; children: string })
   return (
     <Link
       href={href}
-      className="inline-flex min-h-11 items-center gap-2 text-button decoration-2 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      className="inline-flex min-h-11 items-center gap-2 text-button decoration-2 underline-offset-4 underline-reveal hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
       {children}
       <span aria-hidden="true" className="arrow-nudge">→</span>

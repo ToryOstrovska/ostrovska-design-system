@@ -49,11 +49,11 @@ export const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2
 
 /** Текст пункту меню: активний — `accent` з підкресленням, решта — `ink`, підкреслення при hover. */
 export function itemClass(active: boolean) {
-  return `text-button underline-offset-8 decoration-2 ${focusRing} ${active ? "text-accent underline" : "text-ink hover:underline"}`;
+  return `text-button underline-offset-8 decoration-2 ${focusRing} ${active ? "text-accent underline" : "text-ink underline-reveal hover:decoration-current"}`;
 }
 
 /** Кнопка теми, бургер і хрестик: 44×44, `rounded-field`, межа `ink` (Figma: border/strong, radius/field). */
-export const iconButtonClass = `flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-field border-2 border-ink text-ink hover:bg-ink/5 ${focusRing}`;
+export const iconButtonClass = `flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-field border-2 border-ink text-ink transition-tint hover:bg-ink/5 active:bg-ink/10 ${focusRing}`;
 
 /** Іконка бургера або хрестика, `size-5`. */
 export function MenuIcon({ name }: { name: "burger" | "close" }) {

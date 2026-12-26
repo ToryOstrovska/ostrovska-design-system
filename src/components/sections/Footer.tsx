@@ -45,7 +45,7 @@ function GameBubble() {
           <p className="text-small">Виборіть перше місце в рейтингу</p>
           <Link
             href="/play"
-            className="mb-1 inline-flex min-h-11 items-center gap-2 text-button decoration-2 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="mb-1 inline-flex min-h-11 items-center gap-2 text-button decoration-2 underline-offset-4 underline-reveal hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <Icon src={iconGamepad.src} />
             Грати
@@ -106,7 +106,7 @@ export function Footer({ showGame: showGameProp }: FooterProps) {
               href="https://nomotakitoga.straw.page"
               target="_blank"
               rel="noopener noreferrer"
-              className={`underline decoration-1 underline-offset-2 hover:decoration-2 ${focusRing}`}
+              className={`underline underline-fade decoration-1 underline-offset-2 hover:decoration-2 ${focusRing}`}
             >
               Tosha
               <NewTabHint />

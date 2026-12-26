@@ -67,15 +67,15 @@ export function YearStickers({ steps, label, defaultIndex = steps.length - 1 }: 
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(index)}
               className={[
-                "relative min-w-0 cursor-pointer rounded-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:flex-none",
+                "group relative min-w-0 cursor-pointer rounded-card transition-press focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:flex-none",
                 selected ? "h-full flex-6 md:w-60 lg:w-68" : `h-16 flex-5 md:h-26 md:w-50 lg:h-28 lg:w-56 ${tilts[index % tilts.length]}`,
               ].join(" ")}
             >
               <span
                 data-theme="light"
                 className={[
-                  "flex size-full flex-col items-center justify-center rounded-card border-4 border-surface whitespace-nowrap md:border-8",
-                  selected ? "bg-decor-star-2 text-ink shadow-md" : "bg-decor-stone-soft text-ink-muted shadow-sm",
+                  "flex size-full flex-col items-center justify-center rounded-card border-4 border-surface whitespace-nowrap transition-fade md:border-8",
+                  selected ? "bg-decor-star-2 text-ink shadow-md" : "bg-decor-stone-soft text-ink-muted shadow-sm group-hover:text-ink",
                 ].join(" ")}
               >
                 <span className={`font-display ${selected ? "text-body md:text-heading lg:text-title-sm" : "text-small md:text-lead lg:text-heading-sm"}`}>

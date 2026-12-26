@@ -33,7 +33,7 @@ export function Contact() {
           Інші способи зв’язку –{" "}
           <Link
             href="/contact"
-            className="inline-block min-h-6 text-ink underline decoration-1 underline-offset-2 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="inline-block min-h-6 text-ink underline underline-fade decoration-1 underline-offset-2 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             на сторінці «Контакти»
           </Link>

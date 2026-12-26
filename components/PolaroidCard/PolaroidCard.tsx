@@ -63,7 +63,7 @@ export function PolaroidCard({
         aria-pressed={flipped}
         aria-describedby={descriptionId}
         onClick={() => setFlipped((value) => !value)}
-        className="group relative block w-full cursor-pointer text-left perspective-distant focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        className="group relative block w-full cursor-pointer text-left perspective-distant transition-press focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
         {/* Усередині кнопки — лише span: figure й div у <button> заборонені.
             Обидва боки в одній клітинці сітки: картка завжди заввишки з більший бік. */}
@@ -104,7 +104,7 @@ export function PolaroidCard({
           className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-end p-3 @3xs:p-4"
         >
           <span className="flex h-7 items-center">
-            <span className="flex size-6 items-center justify-center rounded-control text-ink-muted group-hover:bg-ink/5 group-hover:text-ink">
+            <span className="flex size-6 items-center justify-center rounded-control text-ink-muted transition-fade group-hover:bg-ink/5 group-hover:text-ink">
               <svg viewBox="0 0 20 20" width="20" height="20" className="size-5">
                 <use href={`${flipIcon.src}#icon`} />
               </svg>

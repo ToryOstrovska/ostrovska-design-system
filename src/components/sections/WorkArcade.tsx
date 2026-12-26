@@ -200,7 +200,7 @@ export function WorkArcade({ title, cases, note }: WorkArcadeProps) {
                         "lg:whitespace-normal lg:not-first:mt-3",
                         selected
                           ? "border-ink bg-surface theme-dark:bg-canvas lg:rounded-b-none lg:border-transparent lg:pt-4 lg:pb-2 lg:font-bold xl:text-lead"
-                          : "border-cabinet-line hover:border-ink hover:bg-ink/5",
+                          : "border-cabinet-line hover:border-ink hover:bg-ink/5 active:bg-ink/10",
                       ].join(" ")}
                     >
                       {selected && (

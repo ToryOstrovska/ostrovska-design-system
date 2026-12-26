@@ -62,8 +62,8 @@ export function WorkCard({
       className={[
         // relative — щоб шар посилання ::after накрив усю картку.
         "group relative flex flex-col gap-6 rounded-card border border-line bg-surface p-6",
-        // hover: окремого токена немає, декоративна рамка line темнішає до ink-muted.
-        "transition-fade hover:border-ink-muted",
+        // hover: окремого токена немає, декоративна рамка line темнішає до ink-muted, при натисканні — до ink.
+        "transition-fade hover:border-ink-muted active:border-ink",
         className,
       ]
         .filter(Boolean)
@@ -92,7 +92,7 @@ export function WorkCard({
               "focus-visible:outline-none focus-visible:after:outline-2 " +
               "focus-visible:after:outline-offset-2 focus-visible:after:outline-accent " +
               // hover: назва підкреслюється, щоб було видно, що це посилання.
-              "group-hover:underline"
+              "underline-reveal group-hover:decoration-current"
             }
           >
             {title}

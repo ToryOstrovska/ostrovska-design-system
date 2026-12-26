@@ -145,7 +145,7 @@
 - **Решта руху — усередині `@media (prefers-reduced-motion: no-preference)`**, без нього — миттєво, і лише у відповідь на дію (винятки — приземлення лисички, mp4 у кейсі й відео на його початку, обидва з кнопкою паузи). Без автозапуску, циклів, паралаксу й підйому карток.
 - **«Зменшити рух»:** ніщо не виїжджає й не змінює масштаб, від появи лишається тільки проявлення (`opacity`).
 - **Тривалості й easing — лише токени** `--duration-*` і `--ease-*` з `@theme` у `globals.css` (для GSAP — константи на початку `MotionMain.tsx`); переходи пишемо в CSS поруч із компонентом через `var(--duration-…)`, не `.module.css` (див. docs/motion.md).
-- **Зміна кольору** (hover, межа, фон) — не рух за WCAG: `--duration-fast`, `--ease-out`, утиліта `transition-fade`, не `transition-colors`.
+- **Зміна кольору** (hover, межа, фон) — не рух за WCAG: `--duration-fast`, `--ease-out`, утиліта `transition-fade`, не `transition-colors`; кнопки поза `Button` — `transition-press` (ще й стискання), посилання — `underline-reveal` / `underline-fade`, кнопки шапки — `transition-tint`. Контур фокусу — завжди одразу, без переходу.
 
 ## Прокрутка до якорів
 

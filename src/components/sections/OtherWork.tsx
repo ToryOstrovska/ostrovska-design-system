@@ -20,7 +20,7 @@ function OtherWorkCard({ title, summary, href, scene, cover, tint }: OtherWorkIt
         <h3 className="font-display text-heading-sm text-balance wrap-break-word xl:text-title-sm">
           <Link
             href={href}
-            className="group-hover:underline after:absolute after:inset-0 after:z-10 after:rounded-field focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-accent"
+            className="underline-reveal group-hover:decoration-current after:absolute after:inset-0 after:z-10 after:rounded-field focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-accent"
           >
             {title}
           </Link>

@@ -78,7 +78,7 @@ export function FullscreenView({ children, content, ratio, label, openOnClick }:
               aria-label={uiText.common.close}
               data-theme="light"
               onClick={() => dialogRef.current?.close()}
-              className="absolute top-4 right-4 z-10 flex size-11 cursor-pointer items-center justify-center rounded-control bg-canvas text-ink transition-fade hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-canvas"
+              className="absolute top-4 right-4 z-10 flex size-11 cursor-pointer items-center justify-center rounded-control bg-canvas text-ink transition-press hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-canvas"
             >
               <svg viewBox="0 0 20 20" aria-hidden="true" className="size-5">
                 <use href={`${closeIcon.src}#icon`} />

@@ -66,7 +66,7 @@ export function ContactChannels() {
           href="/about"
           className={`group py-1 text-small font-semibold text-ink ${focusRing}`}
         >
-          <span className="underline underline-offset-4 group-hover:decoration-2">Детальніше на сторінці «Про мене»</span>{" "}
+          <span className="underline underline-fade decoration-1 underline-offset-4 group-hover:decoration-2">Детальніше на сторінці «Про мене»</span>{" "}
           <span aria-hidden="true" className="arrow-nudge">
             →
           </span>
@@ -82,11 +82,11 @@ export function ContactChannels() {
               <a
                 href={href}
                 {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className={`group flex h-full items-center gap-3 rounded-card p-4 text-ink transition-fade md:border md:border-line md:bg-surface md:hover:border-ink-muted ${focusRing}`}
+                className={`group flex h-full items-center gap-3 rounded-card p-4 text-ink transition-fade md:border md:border-line md:bg-surface md:hover:border-ink-muted md:active:border-ink ${focusRing}`}
               >
                 <Icon src={icon.src} size={20} />
                 <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="text-body font-semibold decoration-2 underline-offset-4 group-hover:underline">
+                  <span className="text-body font-semibold decoration-2 underline-offset-4 underline-reveal group-hover:decoration-current">
                     {label}
                   </span>{" "}
                   <span id={textId} className="text-small wrap-anywhere text-ink-muted">
