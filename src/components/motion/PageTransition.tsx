@@ -1,7 +1,10 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useState, ViewTransition } from "react";
+import { useEffect, useState, ViewTransition } from "react";
+
+/** Скільки часу після «Назад» прокрутка миттєва: браузер відновлює місце, щойно зʼявиться стара сторінка. */
+const RESTORE_MS = 1000;
 
 /**
  * Перехід між сторінками: короткий кросфейд усього екрана (docs/motion.md, «Перехід між сторінками»; час — globals.css).
@@ -12,12 +15,31 @@ import { useState, ViewTransition } from "react";
  * `sticky`, а не `fixed`: розмір абсолютних елементів React не враховує, а смужка має бути на екрані за будь-якої прокрутки.
  *
  * Якір на тій самій сторінці `pathname` не міняє, тож переходу немає. «Назад» React робить миттєво.
+ * Місце на сторінці після «Назад» відновлює сам браузер, але слухається `scroll-behavior: smooth` і їхав би до нього
+ * через усю сторінку. Тому на цей час плавність вимкнено.
  * Браузер без View Transitions просто показує нову сторінку.
  */
 export function PageTransition() {
   const pathname = usePathname();
   const [shown, setShown] = useState({ pathname, wide: false });
   if (shown.pathname !== pathname) setShown({ pathname, wide: !shown.wide });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const restore = () => root.style.removeProperty("scroll-behavior");
+    const onPopState = () => {
+      clearTimeout(timer);
+      root.style.setProperty("scroll-behavior", "auto");
+      timer = setTimeout(restore, RESTORE_MS);
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => {
+      window.removeEventListener("popstate", onPopState);
+      clearTimeout(timer);
+      restore();
+    };
+  }, []);
 
   return (
     <ViewTransition update="auto" default="none">
