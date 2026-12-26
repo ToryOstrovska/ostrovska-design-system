@@ -3,9 +3,12 @@ import cover from "@/src/assets/about-page.jpg";
 import { OtherWork, type OtherWorkItem } from "@/src/components/sections/OtherWork";
 import { at, viewports } from "./viewports";
 
+const longSummary =
+  "Довший опис: усі слайди однакової висоти, а текст видно повністю, без трьох крапок. Висоту всьому блоку задає найдовший опис із тих, що в ньому є.";
+
 const item = (title: string, slug: string, tint: string, withScene = true): OtherWorkItem => ({
   title,
-  summary: "Одне-два речення про те, що це за проєкт і для кого.",
+  summary: slug === "two" ? longSummary : "Одне-два речення про те, що це за проєкт і для кого.",
   href: `/work/${slug}`,
   scene: withScene ? { day: { wide: cover.src }, night: { wide: cover.src } } : undefined,
   cover: {
@@ -13,6 +16,8 @@ const item = (title: string, slug: string, tint: string, withScene = true): Othe
     phone: { src: cover.src, alt: "Приклад екрана телефона" },
   },
   tint,
+  coverColor: tint.replace("tint", "cover"),
+  details: ["2026", "Лендинг", "UX-дослідження"],
 });
 
 const all = [
@@ -24,9 +29,9 @@ const all = [
 ];
 
 /**
- * Блок «Інші роботи» в кінці сторінки кейсу: один кейс – велика картка, два й більше – ряд компактних карток,
- * який гортають свайпом, тачпадом, мишкою, стрілками й лапками. Усе вміщується – стрілок і лапок немає.
- * На сайті всі значення — з Keystatic, тут — приклад: друга картка без обкладинки-сцени.
+ * Блок «Інші роботи» в кінці сторінки кейсу: рамка «Ігрового автомата», обкладинка й панель. Два кейси й більше гортаються
+ * в ній по одному: свайп, тачпад, мишка, клавіатура, стрілки й лапки. Один кейс – без стрілок і лапок.
+ * На сайті всі значення — з Keystatic, тут — приклад.
  */
 const meta = {
   title: "Sections/OtherWork",

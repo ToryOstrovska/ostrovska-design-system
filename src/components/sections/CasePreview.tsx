@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { Button } from "@/components/Button/Button";
 import { getPreviewWork } from "@/lib/preview";
 import { uiText } from "@/lib/ui-text";
-import { workHref, type Work } from "@/lib/work";
+import { getTagNames, workHref, type Work } from "@/lib/work";
 import stickerOhno from "@/src/assets/fox-sticker-ohno.png";
 import { CaseView } from "./CaseView";
 import { ExitPreview, PreviewBanner } from "./PreviewBanner";
@@ -41,7 +41,7 @@ export async function CasePreview({ direction, slug }: { direction: Work["direct
   return (
     <>
       <PreviewBanner branch={result.branch} />
-      <CaseView work={result.work} others={result.others} underHeader={false} />
+      <CaseView work={result.work} others={result.others} tagNames={await getTagNames()} underHeader={false} />
     </>
   );
 }

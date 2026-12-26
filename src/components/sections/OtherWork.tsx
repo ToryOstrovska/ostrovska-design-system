@@ -1,69 +1,11 @@
-import Link from "next/link";
-import iconArrow from "@/assets/icon-arrow-right.svg";
-import "@/components/Button/Arrow.css";
-import { DeviceMockup } from "@/components/DeviceFrame/DeviceFrame";
-import { Icon } from "@/components/SocialLinks/SocialLinks";
 import { uiText } from "@/lib/ui-text";
-import type { CaseCardData } from "./CaseCover";
-import { CoverScene } from "./CoverScene";
-import { OtherWorkRow } from "./OtherWorkRow";
+import { OtherWorkDeck, type OtherWorkItem } from "./OtherWorkDeck";
 
-export type OtherWorkItem = CaseCardData;
-
-/** Велика картка, коли інший кейс лише один. Посилання одне, на назві; його `::after` — на всю картку. */
-function OtherWorkCard({ title, summary, href, scene, cover, tint }: OtherWorkItem) {
-  return (
-    <article
-      className={`group relative flex flex-col gap-6 overflow-hidden rounded-field px-4 pt-6 lg:min-h-85 lg:flex-row lg:items-stretch lg:gap-12 lg:py-0 lg:pl-12 ${scene ? "lg:pr-0" : "lg:pr-8"} ${tint}`}
-    >
-      <div className="flex flex-col gap-3 lg:w-2/5 lg:justify-center lg:py-12">
-        <h3 className="font-display text-heading-sm text-balance wrap-break-word xl:text-title-sm">
-          <Link
-            href={href}
-            className="underline-reveal group-hover:decoration-current after:absolute after:inset-0 after:z-10 after:rounded-field focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-accent"
-          >
-            {title}
-          </Link>
-        </h3>
-        <p className="line-clamp-3 text-body md:text-lead">{summary}</p>
-        {/* Підказка для ока: скрінрідер уже чує посилання з назвою. ink, а не accent: на підкладці accent менше 4,5 : 1. */}
-        <p aria-hidden="true" className="flex items-center gap-2 text-button">
-          {uiText.common.readCase}
-          <Icon src={iconArrow.src} size={20} className="arrow-nudge" />
-        </p>
-      </div>
-
-      {scene ? (
-        // Сцена — до самих країв картки: вужче `lg` під текстом, з `lg` — уся права частина.
-        <div className="relative -mx-4 aspect-cover lg:mx-0 lg:aspect-auto lg:flex-1">
-          <CoverScene
-            scene={{ day: { wide: scene.day.wide }, night: { wide: scene.night.wide } }}
-            alt={cover.desktop.alt}
-            sizes={{ wide: "(min-width: 1440px) 680px, (min-width: 1024px) 55vw, 95vw" }}
-          />
-        </div>
-      ) : (
-        /* Нижній край картки обрізає мокап, як у макеті. */
-        <div className="relative h-48 md:h-80 lg:h-auto lg:flex-1">
-          <div className="absolute inset-x-0 top-0 lg:top-11">
-            <DeviceMockup
-              {...cover}
-              cropped
-              sizes={{
-                desktop: "(min-width: 1024px) 540px, 90vw",
-                phone: "(min-width: 1024px) 145px, 36vw",
-              }}
-            />
-          </div>
-        </div>
-      )}
-    </article>
-  );
-}
+export type { OtherWorkItem };
 
 /**
- * «Інші роботи» в кінці кейсу, починаючи з наступного (docs/work.md, «Кінець сторінки»).
- * Один кейс — велика картка, два й більше — ряд компактних (OtherWorkRow). Немає інших кейсів — немає блоку.
+ * «Інші роботи» в кінці кейсу, починаючи з наступного (docs/work.md, «Кінець сторінки»): один блок-автомат,
+ * кейси в ньому гортаються по одному (`OtherWorkDeck`). Немає інших кейсів — немає блоку.
  */
 export function OtherWork({ items }: { items: OtherWorkItem[] }) {
   if (items.length === 0) return null;
@@ -73,13 +15,7 @@ export function OtherWork({ items }: { items: OtherWorkItem[] }) {
       <h2 id="other-work-title" data-reveal="title" className="font-hand text-heading font-bold">
         {uiText.case.otherWork}
       </h2>
-      {items.length === 1 ? (
-        <div data-reveal="card">
-          <OtherWorkCard {...items[0]} />
-        </div>
-      ) : (
-        <OtherWorkRow items={items} labelledBy="other-work-title" />
-      )}
+      <OtherWorkDeck items={items} labelledBy="other-work-title" />
     </aside>
   );
 }

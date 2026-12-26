@@ -3,7 +3,7 @@ import { BackToTop } from "@/components/BackToTop/BackToTop";
 import { SketchbookSheet } from "@/components/SketchbookSheet/SketchbookSheet";
 import { typeset } from "@/lib/typography";
 import { uiText } from "@/lib/ui-text";
-import { platformLabel, sectionPath, statusLabel, tintClass, typeLabel, workCard, workCover, workIntro, workScene, type OtherWorkEntry, type Work } from "@/lib/work";
+import { platformLabel, sectionPath, statusLabel, tintClass, typeLabel, workCard, workCover, workDetails, workIntro, workScene, type OtherWorkEntry, type Work } from "@/lib/work";
 import { splitSections } from "@/lib/work-sections";
 import { MotionMain } from "../motion/MotionMain";
 import { CaseContent, CaseSection } from "./CaseBody";
@@ -34,10 +34,13 @@ const stars = [
 export function CaseView({
   work,
   others,
+  tagNames,
   underHeader = true,
 }: {
   work: Work;
   others: OtherWorkEntry[];
+  /** Назви тегів за адресою (`getTagNames`), для «Інших робіт». */
+  tagNames: Record<string, string>;
   /** Клітинка починається під шапкою. `false` — над кейсом є плашка превʼю. */
   underHeader?: boolean;
 }) {
@@ -110,9 +113,7 @@ export function CaseView({
               </div>
             </div>
 
-            <OtherWork
-              items={others.map(workCard)}
-            />
+            <OtherWork items={others.map((other) => ({ ...workCard(other), details: workDetails(other, tagNames) }))} />
           </SketchbookSheet>
         </div>
       </MotionMain>

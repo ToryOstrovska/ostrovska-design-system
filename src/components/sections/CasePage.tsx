@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getOtherWork, getWork, type Work } from "@/lib/work";
+import { getOtherWork, getTagNames, getWork, type Work } from "@/lib/work";
 import { getCaseMeta, workCacheLife } from "@/lib/work-pages";
 import { CaseView } from "./CaseView";
 
@@ -17,5 +17,6 @@ async function Case({ direction, slug }: CaseAddress) {
 
   const work = await getWork(slug, direction);
   if (!work) return null;
-  return <CaseView work={work} others={await getOtherWork(slug)} />;
+  const [others, tagNames] = await Promise.all([getOtherWork(slug), getTagNames()]);
+  return <CaseView work={work} others={others} tagNames={tagNames} />;
 }

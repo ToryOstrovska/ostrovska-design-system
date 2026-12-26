@@ -1,0 +1,12 @@
+/* «Інші роботи»: зайву висоту (сусідній опис довший) бере панель, обкладинка лишається 16:9. */
+.other-work-slide {
+  grid-template-rows: auto 1fr;
+}
+
+/* З 1024 обкладинка ліворуч, панель праворуч, такої ж ширини, як список на /work (WorkArcade.css). */
+@media (width >= 64rem) {
+  .other-work-slide {
+    grid-template-rows: 1fr;
+    grid-template-columns: minmax(0, 1fr) calc(var(--spacing) * 75);
+  }
+}
