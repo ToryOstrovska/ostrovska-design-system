@@ -1,5 +1,6 @@
 import { collection, config, fields } from "@keystatic/core";
 import { workComponents, workImages } from "./keystatic.components";
+import { isGitHubMode } from "./lib/keystatic-mode";
 
 /** Адреса запису: латиницею, бо з неї складається назва файлу й посилання з кейсів. */
 const slugOptions = {
@@ -34,7 +35,9 @@ const dictionary = (label: string, path: `${string}/*`) =>
   });
 
 export default config({
-  storage: { kind: "local" },
+  storage: isGitHubMode
+    ? { kind: "github", repo: "ToryOstrovska/ostrovska-design-system" }
+    : { kind: "local" },
   collections: {
     work: collection({
       label: "Кейси",
