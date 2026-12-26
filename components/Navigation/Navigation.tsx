@@ -29,7 +29,10 @@ export interface NavigationProps {
  * Будується лише з токенів `@theme`.
  */
 export function Navigation({ className }: NavigationProps) {
-  const pathname = usePathname();
+  // Для ботів (PageSpeed, прев’ю посилань) Vercel рендерить головну за внутрішньою адресою /index, а в браузері це «/»:
+  // без заміни підписи шапки й меню різнилися б, і React давав би помилку #418.
+  const path = usePathname();
+  const pathname = path === "/index" ? "/" : path;
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const menuId = useId();
