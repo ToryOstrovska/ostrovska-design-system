@@ -1,22 +1,43 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
+import iconArrow from "@/assets/icon-arrow-right.svg";
+import { Icon } from "@/components/SocialLinks/SocialLinks";
 
-export interface WorkCardProps {
+interface WorkCardBase {
   /** Назва роботи. Вона ж — текст єдиного посилання картки. */
   title: string;
-  /** Короткий опис: що зроблено і навіщо. На картці обрізається до 2 рядків. */
+  /** Короткий опис: що зроблено і навіщо. Без `action` обрізається до 2 рядків. */
   description: string;
   /** Куди веде картка: сторінка кейсу. */
   href: string;
-  /** Обкладинка. Картинку клади в теку `assets` і імпортуй: `import cover from "@/assets/…"`. */
-  cover: StaticImageData;
-  /** Опис обкладинки для читача екрана: що на ній зображено. Обовʼязковий. */
-  coverAlt: string;
+  /**
+   * Підказка внизу картки: «Читати кейс →». Лише для ока, посилання й далі одне. З нею картка на всю висоту клітинки,
+   * підказка – біля низу, а опис показано повністю.
+   */
+  action?: string;
   /** Рівень заголовка назви. `3` — якщо над картками є заголовок секції `h2`. За замовчуванням `3`. */
   headingLevel?: 2 | 3;
   /** Додаткові класи на `<article>` (наприклад, ширина в сітці сторінки). */
   className?: string;
 }
+
+export type WorkCardProps = WorkCardBase &
+  (
+    | {
+        /** Обкладинка. Картинку клади в теку `assets` і імпортуй: `import cover from "@/assets/…"`. */
+        cover: StaticImageData;
+        /** Опис обкладинки для читача екрана: що на ній зображено. Обовʼязковий. */
+        coverAlt: string;
+        media?: never;
+      }
+    | {
+        /** Готова обкладинка замість `cover`: сцена, що міняється з темою. Заповнює рамку 16:9 і сама має опис (alt). */
+        media: ReactNode;
+        cover?: never;
+        coverAlt?: never;
+      }
+  );
 
 /**
  * Картка роботи (кейсу): обкладинка, назва й короткий опис. Уся картка клікабельна,
@@ -29,6 +50,8 @@ export function WorkCard({
   href,
   cover,
   coverAlt,
+  media,
+  action,
   headingLevel = 3,
   className,
 }: WorkCardProps) {
@@ -47,16 +70,18 @@ export function WorkCard({
         .join(" ")}
     >
       <div className="relative aspect-cover overflow-hidden rounded-card">
-        <Image
-          src={cover}
-          alt={coverAlt}
-          fill
-          sizes="(max-width: 768px) 100vw, 640px"
-          className="object-cover"
-        />
+        {media ?? (
+          <Image
+            src={cover!}
+            alt={coverAlt!}
+            fill
+            sizes="(max-width: 768px) 100vw, 640px"
+            className="object-cover"
+          />
+        )}
       </div>
 
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-1 flex-col gap-4">
         <Heading className="font-display text-heading text-ink">
           <Link
             href={href}
@@ -73,7 +98,13 @@ export function WorkCard({
             {title}
           </Link>
         </Heading>
-        <p className="line-clamp-2 text-body text-ink-muted">{description}</p>
+        <p className={`text-body text-ink-muted ${action ? "" : "line-clamp-2"}`}>{description}</p>
+        {action && (
+          <p aria-hidden="true" className="mt-auto flex items-center gap-2 text-button text-ink">
+            {action}
+            <Icon src={iconArrow.src} size={20} />
+          </p>
+        )}
       </div>
     </article>
   );

@@ -1,21 +1,13 @@
 import Link from "next/link";
 import iconArrow from "@/assets/icon-arrow-right.svg";
 import "@/components/Button/Arrow.css";
-import { DeviceMockup, type DeviceScreen } from "@/components/DeviceFrame/DeviceFrame";
+import { DeviceMockup } from "@/components/DeviceFrame/DeviceFrame";
 import { Icon } from "@/components/SocialLinks/SocialLinks";
 import { uiText } from "@/lib/ui-text";
-import { CoverScene, type Scene } from "./CoverScene";
+import type { CaseCardData } from "./CaseCover";
+import { CoverScene } from "./CoverScene";
 
-export interface OtherWorkItem {
-  title: string;
-  summary: string;
-  href: string;
-  /** Обкладинка-сцена за темою. Без неї — `cover` у рамках пристроїв. */
-  scene?: Scene;
-  cover: { desktop: DeviceScreen; phone?: DeviceScreen };
-  /** Клас підкладки цього кейсу: `bg-tint-green`. */
-  tint: string;
-}
+export type OtherWorkItem = CaseCardData;
 
 /** Велика картка кейсу. Посилання одне, на назві; його `::after` — на всю картку. */
 function OtherWorkCard({ title, summary, href, scene, cover, tint }: OtherWorkItem) {

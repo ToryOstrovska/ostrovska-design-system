@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import cover from "@/assets/family-flowers-cover.png";
-import { WorkCard } from "./WorkCard";
+import { WorkCard, type WorkCardProps } from "./WorkCard";
 
 const meta = {
   title: "Components/WorkCard",
@@ -12,6 +12,8 @@ const meta = {
     coverAlt: { control: "text", description: "Опис обкладинки для читача екрана" },
     headingLevel: { control: "select", options: [2, 3], description: "Рівень заголовка назви" },
     cover: { control: false, description: "Обкладинка: імпорт картинки з теки assets" },
+    media: { control: false, description: "Готова обкладинка замість cover (сцена за темою)" },
+    action: { control: "text", description: "Підказка внизу картки, напр. «Читати кейс»" },
     className: { control: false },
   },
   args: {
@@ -33,9 +35,12 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta<typeof WorkCard>;
+} satisfies Meta<Extract<WorkCardProps, { media?: never }>>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+
+/** Як на головній: опис повністю, внизу – «Читати кейс». */
+export const WithAction: Story = { name: "З «Читати кейс»", args: { action: "Читати кейс" } };

@@ -1,5 +1,7 @@
 import { createReader } from "@keystatic/core/reader";
+import type { CaseCardData } from "@/src/components/sections/CaseCover";
 import keystaticConfig from "../keystatic.config";
+import { typeset } from "./typography";
 
 /** Читає src/content/ під час збірки (сторінки кейсів статичні). */
 const reader = createReader(process.cwd(), keystaticConfig);
@@ -112,6 +114,16 @@ export const tintClass: Record<Work["tint"], string> = {
   green: "bg-tint-green",
   cream: "bg-tint-cream",
 };
+
+/** Кейс для картки: головна, /work, «Інші роботи». */
+export const workCard = ({ slug, entry }: OtherWorkEntry): CaseCardData => ({
+  title: typeset(entry.title),
+  summary: typeset(entry.summary),
+  href: `/work/${slug}`,
+  scene: workScene(entry),
+  cover: workCover(entry),
+  tint: tintClass[entry.tint],
+});
 
 /** Підписи полів-списків беремо з самої схеми Keystatic: вони записані лише там. */
 const { schema } = keystaticConfig.collections.work;

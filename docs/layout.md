@@ -31,6 +31,7 @@
 | /work, уся сторінка | клітинка, `bg-grid-end` |
 | Поле довкола аркуша кейсу (`/work/[slug]`) | клітинка, `bg-grid-end`; сам аркуш — `canvas` |
 | Уся /impressum і /datenschutz | `canvas` |
+| Головна, «Мої роботи» (`work`) | `cabinet`, `tone="cabinet"` |
 | Секції на `surface` (`services`, `about`, `process`, `about-languages`) | `surface` |
 
 **Стик із футером чистий:** `bg-grid` рахує клітинки від верху, `bg-grid-end` — від низу, тому на межі зони й футера клітинка ціла.

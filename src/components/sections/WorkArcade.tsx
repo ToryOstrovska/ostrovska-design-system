@@ -6,33 +6,28 @@ import arrowIcon from "@/assets/icon-arrow-right.svg";
 import pawIcon from "@/assets/icon-paw.svg";
 import "@/components/Button/Arrow.css";
 import { Button } from "@/components/Button/Button";
-import { DeviceMockup, type DeviceScreen } from "@/components/DeviceFrame/DeviceFrame";
 import { Icon } from "@/components/SocialLinks/SocialLinks";
 import { uiText } from "@/lib/ui-text";
 import { CarouselIcon } from "./CarouselPaws";
-import { CoverScene, type Scene } from "./CoverScene";
+import { CaseCover, type CaseCardData } from "./CaseCover";
 import { pageContainer, pageGutters } from "./layout";
 import { StarLayer } from "./StarLayer";
 import "./WorkArcade.css";
 
-export interface ArcadeCase {
-  title: string;
-  href: string;
-  summary: string;
+export interface ArcadeCase extends CaseCardData {
   /** Поле «Роль»: «UX/UI-дизайнерка». Порожнє — рядка немає. */
   role: string;
   /** Рік і не більше двох тегів: «2026 · Лендинг · UX-дослідження». */
   details: string[];
-  /** Готовий мокап для обох тем. Без нього — `cover` у рамках пристроїв на підкладці `tint`. */
-  scene?: Scene;
-  cover: { desktop: DeviceScreen; phone?: DeviceScreen };
-  /** Клас підкладки: `bg-tint-blue`. */
-  tint: string;
 }
 
 const wideSizes = "(min-width: 1440px) 930px, (min-width: 1024px) 720px, calc(100vw - 64px)";
 /** Кадр 16:9 у сцені 8:7 ширший за неї: видно лише середину. */
-const sceneSizes = { wide: wideSizes, phone: "145vw" };
+const coverSizes = {
+  scene: { wide: wideSizes, phone: "145vw" },
+  desktop: "(min-width: 1024px) 480px, 52vw",
+  phone: "(min-width: 1024px) 130px, 18vw",
+};
 
 /** Зірочки (docs/layout.md, «Зірочки»): рядок заголовка, місце під рамкою, з `lg` — ще й бічні поля. */
 const stars = [
@@ -47,22 +42,6 @@ const stars = [
 const SWIPE = 48;
 /** Зсув, після якого це вже не клік: дрібне тремтіння руки кейс відкриває, а перетягування – ні. */
 const CLICK_SLOP = 6;
-
-function ArcadeScene({ item, first }: { item: ArcadeCase; first: boolean }) {
-  const { scene, cover, tint } = item;
-  if (scene) return <CoverScene scene={scene} alt={cover.desktop.alt} sizes={sceneSizes} first={first} />;
-
-  return (
-    <div className={`flex size-full items-center justify-center ${tint}`}>
-      <div className="w-3/5">
-        <DeviceMockup
-          {...cover}
-          sizes={{ desktop: "(min-width: 1024px) 480px, 52vw", phone: "(min-width: 1024px) 130px, 18vw" }}
-        />
-      </div>
-    </div>
-  );
-}
 
 /**
  * «Мої роботи» — «Ігровий автомат»: рамка й сцена незмінні, вибір кейсу міняє екран. Опис — docs/work.md, «Список робіт».
@@ -164,7 +143,7 @@ export function WorkArcade({ cases }: { cases: ArcadeCase[] }) {
                   aria-hidden={index !== active}
                   className="arcade-scene absolute inset-0"
                 >
-                  <ArcadeScene item={item} first={index === 0} />
+                  <CaseCover scene={item.scene} cover={item.cover} tint={item.tint} sizes={coverSizes} first={index === 0} />
                 </div>
               ))}
               {/* Для миші й пальця: клавіатура й скрінрідер мають ті самі посилання в назві й кнопці, а опис картинки лишається в alt. */}

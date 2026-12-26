@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { cacheLife } from "next/cache";
-import { typeset } from "@/lib/typography";
-import { cardTags, getTagNames, getWorkList, tintClass, workCover, workScene } from "@/lib/work";
+import { cardTags, getTagNames, getWorkList, workCard } from "@/lib/work";
 import { MotionMain } from "@/src/components/motion/MotionMain";
 import { WorkArcade, type ArcadeCase } from "@/src/components/sections/WorkArcade";
 
@@ -24,15 +23,10 @@ async function getCases(): Promise<ArcadeCase[]> {
 
   const [work, tagNames] = await Promise.all([getWorkList("design"), getTagNames()]);
 
-  return work.map(({ slug, entry }) => ({
-    title: typeset(entry.title),
-    href: `/work/${slug}`,
-    summary: typeset(entry.summary),
-    role: entry.role,
-    details: [entry.year ? String(entry.year) : "", ...cardTags(entry.tags, tagNames)].filter(Boolean),
-    scene: workScene(entry),
-    cover: workCover(entry),
-    tint: tintClass[entry.tint],
+  return work.map((item) => ({
+    ...workCard(item),
+    role: item.entry.role,
+    details: [item.entry.year ? String(item.entry.year) : "", ...cardTags(item.entry.tags, tagNames)].filter(Boolean),
   }));
 }
 

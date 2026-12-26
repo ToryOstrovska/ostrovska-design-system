@@ -3,7 +3,7 @@ import { BackToTop } from "@/components/BackToTop/BackToTop";
 import { SketchbookSheet } from "@/components/SketchbookSheet/SketchbookSheet";
 import { typeset } from "@/lib/typography";
 import { uiText } from "@/lib/ui-text";
-import { platformLabel, statusLabel, tintClass, typeLabel, workCover, workIntro, workScene, type OtherWorkEntry, type Work } from "@/lib/work";
+import { platformLabel, statusLabel, tintClass, typeLabel, workCard, workCover, workIntro, workScene, type OtherWorkEntry, type Work } from "@/lib/work";
 import { splitSections } from "@/lib/work-sections";
 import { MotionMain } from "../motion/MotionMain";
 import { CaseContent, CaseSection } from "./CaseBody";
@@ -110,14 +110,7 @@ export function CaseView({
             </div>
 
             <OtherWork
-              items={others.map(({ slug, entry }) => ({
-                title: typeset(entry.title),
-                summary: typeset(entry.summary),
-                href: `/work/${slug}`,
-                scene: workScene(entry),
-                cover: workCover(entry),
-                tint: tintClass[entry.tint],
-              }))}
+              items={others.map(workCard)}
             />
           </SketchbookSheet>
         </div>
