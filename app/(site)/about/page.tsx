@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import { MotionMain } from "@/src/components/motion/MotionMain";
 import { AboutCta } from "@/src/components/sections/AboutCta";
 import { AboutExperience } from "@/src/components/sections/AboutExperience";
 import { AboutIntro } from "@/src/components/sections/AboutIntro";
@@ -21,7 +22,7 @@ export const metadata: Metadata = pageMetadata({
  */
 export default function AboutPage() {
   return (
-    <main className="flex-1">
+    <MotionMain className="flex-1">
       <div className="bg-grid">
         <AboutIntro />
         <AboutPath />
@@ -33,6 +34,6 @@ export default function AboutPage() {
         <AboutOutside />
         <AboutCta />
       </div>
-    </main>
+    </MotionMain>
   );
 }

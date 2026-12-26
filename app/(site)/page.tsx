@@ -1,3 +1,4 @@
+import { MotionMain } from "@/src/components/motion/MotionMain";
 import { About } from "@/src/components/sections/About";
 import { Contact } from "@/src/components/sections/Contact";
 import { Hero } from "@/src/components/sections/Hero";
@@ -11,12 +12,12 @@ import { Services } from "@/src/components/sections/Services";
  */
 export default function Home() {
   return (
-    <main className="flex-1">
+    <MotionMain className="flex-1">
       <Hero />
       <Services />
       <About />
       <Process />
       <Contact />
-    </main>
+    </MotionMain>
   );
 }

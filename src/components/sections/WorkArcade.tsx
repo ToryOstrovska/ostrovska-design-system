@@ -112,13 +112,14 @@ export function WorkArcade({ cases }: { cases: ArcadeCase[] }) {
   return (
     <div className={pageGutters}>
       <div className={`${pageContainer} flex flex-col gap-4`}>
-        <h1 className="font-hand text-display font-bold">{uiText.work.title}</h1>
+        <h1 data-enter="title" className="font-hand text-display font-bold">{uiText.work.title}</h1>
 
         {cases.length === 0 ? (
-          <p className="text-lead">{uiText.work.empty}</p>
+          <p data-enter="text" className="text-lead">{uiText.work.empty}</p>
         ) : (
-          <div className="arcade grid items-start gap-4 rounded-card border border-cabinet-line bg-cabinet">
+          <div data-enter="text" className="arcade grid items-start gap-4 rounded-card border border-cabinet-line bg-cabinet">
             <div
+              data-enter="photo"
               onPointerDown={onPointerDown}
               onPointerMove={onPointerMove}
               onPointerUp={endDrag}
@@ -137,7 +138,7 @@ export function WorkArcade({ cases }: { cases: ArcadeCase[] }) {
               ))}
             </div>
 
-            <div className="flex min-w-0 flex-col gap-3 lg:gap-0">
+            <div data-enter="actions" className="flex min-w-0 flex-col gap-3 lg:gap-0">
               <div
                 ref={tabsRef}
                 role="tablist"

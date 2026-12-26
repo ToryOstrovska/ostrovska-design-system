@@ -4,6 +4,7 @@ import { typeset } from "@/lib/typography";
 import { uiText } from "@/lib/ui-text";
 import { platformLabel, statusLabel, tintClass, typeLabel, workCover, workIntro, workScene, type OtherWorkEntry, type Work } from "@/lib/work";
 import { splitSections } from "@/lib/work-sections";
+import { MotionMain } from "../motion/MotionMain";
 import { CaseContent, CaseSection } from "./CaseBody";
 import { CaseHeader } from "./CaseHeader";
 import { CaseLinks } from "./CaseLinks";
@@ -42,7 +43,7 @@ export function CaseView({ work, others }: { work: Work; others: OtherWorkEntry[
 
   return (
     // Поле довкола аркуша: 8 на телефоні, 32 на планшеті, 72 з lg.
-    <main className="flex-1 bg-grid-end px-2 pt-6 pb-12 md:px-gutter-tablet lg:px-gutter lg:pt-10 lg:pb-section">
+    <MotionMain pace="fast" className="flex-1 bg-grid-end px-2 pt-6 pb-12 md:px-gutter-tablet lg:px-gutter lg:pt-10 lg:pb-section">
       <div className={pageContainer}>
         <SketchbookSheet className="flex flex-col gap-12 px-4 pt-10 pb-8 text-pretty md:px-8 md:pt-12 md:pb-section-tablet xl:gap-gutter xl:px-gutter xl:pb-gutter">
           <CaseHeader
@@ -89,6 +90,6 @@ export function CaseView({ work, others }: { work: Work; others: OtherWorkEntry[
           />
         </SketchbookSheet>
       </div>
-    </main>
+    </MotionMain>
   );
 }

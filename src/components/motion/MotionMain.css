@@ -1,0 +1,49 @@
+/*
+  Що сховано до появи (docs/motion.md, «Поява через GSAP»). Лише на екрані (не для друку) і лише за міткою на <html>
+  (app/motion.ts). Сам рух робить GSAP у MotionMain.tsx: він ставить data-shown (data-drawn) і знімає його,
+  коли сторінку закрито.
+*/
+@media screen {
+  html:is([data-motion="wait"], [data-motion="on"]) [data-motion-scope] :is([data-enter], [data-reveal]):not([data-shown]) {
+    opacity: 0;
+  }
+
+  /* Лінія: справжню межу замінює смужка, яка росте зліва направо; наприкінці межа повертається. */
+  html:is([data-motion="wait"], [data-motion="on"]) [data-motion-scope] [data-line]:not([data-drawn]) {
+    position: relative;
+
+    &[data-line="top"] {
+      border-top-color: transparent;
+    }
+
+    &[data-line="bottom"] {
+      border-bottom-color: transparent;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      height: 1px;
+      background-color: var(--color-line);
+      transform: scaleX(var(--line, 0));
+      transform-origin: left;
+    }
+
+    &[data-line="top"]::before {
+      top: -1px;
+    }
+
+    &[data-line="bottom"]::before {
+      bottom: -1px;
+    }
+  }
+}
+
+/* «Зменшити рух»: лінія лише проявляється. */
+@media screen and (prefers-reduced-motion: reduce) {
+  html:is([data-motion="wait"], [data-motion="on"]) [data-motion-scope] [data-line]:not([data-drawn])::before {
+    transform: none;
+    opacity: var(--line, 0);
+  }
+}

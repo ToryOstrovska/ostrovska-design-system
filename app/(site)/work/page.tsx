@@ -3,6 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 import { cacheLife } from "next/cache";
 import { typeset } from "@/lib/typography";
 import { getTagNames, getWorkList, tintClass, workCover, workScene } from "@/lib/work";
+import { MotionMain } from "@/src/components/motion/MotionMain";
 import { WorkArcade, type ArcadeCase } from "@/src/components/sections/WorkArcade";
 
 export const metadata: Metadata = pageMetadata({
@@ -38,8 +39,8 @@ async function getCases(): Promise<ArcadeCase[]> {
 /** «Мої роботи» (docs/work.md, «Список робіт»). */
 export default async function WorkPage() {
   return (
-    <main className="flex-1 bg-grid-end pt-6 pb-section-mobile md:pb-section-tablet lg:pb-section">
+    <MotionMain className="flex-1 bg-grid-end pt-6 pb-section-mobile md:pb-section-tablet lg:pb-section">
       <WorkArcade cases={await getCases()} />
-    </main>
+    </MotionMain>
   );
 }

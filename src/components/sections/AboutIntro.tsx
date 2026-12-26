@@ -32,20 +32,20 @@ export function AboutIntro() {
         <SectionHeading id="about-intro-title" headingLevel={1}>
           Про мене
         </SectionHeading>
-        <p className="text-lead text-ink">
+        <p data-enter="text" className="text-lead text-ink">
           Я Вікторія, для друзів Торі. UX/UI дизайнерка: проєктую сайти й застосунки для{" "}
           {/* Без розриву рядка після «e-». */}
           <span className="whitespace-nowrap">e-commerce</span>-команд, від дослідження й user flow до
           макетів у Figma, дизайн-системи і мобільної версії з усіма станами.
         </p>
-        <p className="text-body text-ink-muted">
+        <p data-enter="text" className="text-body text-ink-muted">
           До дизайну я 8 років працювала в підтримці клієнтів, а зараз паралельно працюю в клінінгу. Це теж сервіс, тільки
           тепер я бачу клієнтів з іншого боку, наживо. Тож коли дивлюся на макет, уже чую питання, які люди потім
           поставлять у підтримку 😅 Тепер намагаюся відповісти на них ще в дизайні. Живу й працюю в Німеччині, тож знаю
           європейські вимоги до сайтів (DSGVO / GDPR) і закладаю їх у дизайн із самого початку.
         </p>
         {/* 375 — кнопки одна під одною на всю ширину; з md — у рядок (на 1024 колонка вузька, друга переноситься). */}
-        <div className="flex flex-col gap-4 md:flex-row md:flex-wrap">
+        <div data-enter="actions" className="flex flex-col gap-4 md:flex-row md:flex-wrap">
           <Button size="lg" href="/Viktoriia-Ostrovska-CV.pdf" download className="w-full md:w-auto">
             Завантажити CV
           </Button>
@@ -65,7 +65,7 @@ export function AboutIntro() {
         </div>
       </div>
 
-      <div className="relative aspect-photo w-full shrink-0 overflow-hidden rounded-card bg-surface md:w-90 lg:w-100">
+      <div data-enter="photo" className="relative aspect-photo w-full shrink-0 overflow-hidden rounded-card bg-surface md:w-90 lg:w-100">
         <Image
           src={aboutPagePhoto}
           alt="Вікторія Островська в солом’яному капелюсі"

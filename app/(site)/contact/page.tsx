@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import { MotionMain } from "@/src/components/motion/MotionMain";
 import { ContactChannels } from "@/src/components/sections/ContactChannels";
 import { ContactFormSection } from "@/src/components/sections/ContactFormSection";
 import { ContactIntro } from "@/src/components/sections/ContactIntro";
@@ -36,7 +37,7 @@ const stars = [
  */
 export default function ContactPage() {
   return (
-    <main className={`flex-1 bg-grid-end ${pageGutters} ${sectionSpacing}`}>
+    <MotionMain className={`flex-1 bg-grid-end ${pageGutters} ${sectionSpacing}`}>
       <div className={`${pageContainer} relative flex flex-col gap-6 md:gap-8`}>
         <StarLayer items={stars} />
         <ContactIntro />
@@ -46,6 +47,6 @@ export default function ContactPage() {
           <ContactFormSection />
         </div>
       </div>
-    </main>
+    </MotionMain>
   );
 }

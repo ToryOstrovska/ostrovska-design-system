@@ -57,7 +57,7 @@ export function Section({ id, labelledBy, lang, tone = "canvas", className, deco
 
 /**
  * Заголовок змістової секції (services, about, process, contact, секції /about): рукописний Caveat 48.
- * `headingLevel={1}` — для заголовка сторінки (/about), вигляд той самий.
+ * `headingLevel={1}` — для заголовка сторінки (/about), вигляд той самий; він виходить разом із першим екраном.
  */
 export function SectionHeading({
   id,
@@ -71,7 +71,7 @@ export function SectionHeading({
   const Heading = headingLevel === 1 ? "h1" : "h2";
 
   return (
-    <Heading id={id} className="font-hand text-display font-bold text-ink">
+    <Heading id={id} data-enter={headingLevel === 1 ? "title" : undefined} className="font-hand text-display font-bold text-ink">
       {children}
     </Heading>
   );

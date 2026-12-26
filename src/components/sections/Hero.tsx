@@ -76,14 +76,14 @@ export function Hero() {
 
       {/* Текст */}
       <div className="flex w-full min-w-0 flex-col items-center gap-6 text-center lg:w-auto lg:flex-1 lg:items-start lg:text-left xl:w-155 xl:flex-initial">
-        <p className="text-small font-medium uppercase text-accent">UX/UI дизайнерка · Німеччина</p>
+        <p data-enter="label" className="text-small font-medium uppercase text-accent">UX/UI дизайнерка · Німеччина</p>
         {/* До md — text-heading-sm (26, як у макеті 375): так «e-commerce-команд» уміщається в рядок.
             «e-commerce-» не рветься: звичайні дефіси у whitespace-nowrap (U+2011 у шрифтах сайту немає);
             місце переносу перед «команд» дає wbr, сам браузер після nowrap його не ставить.
             inline-block (лише до md) переносить слово цілим, а коли воно ширше за екран (320),
             воно рветься на wbr, без горизонтальної прокрутки.
             З md рядок знову може переноситись: у вужчих колонках 1024 і 1280 він ширший за текст. */}
-        <h1 id="hero-title" className="font-display text-heading-sm text-ink md:text-display">
+        <h1 id="hero-title" data-enter="title" className="font-display text-heading-sm text-ink md:text-display">
           Проєктую сайти й застосунки для{" "}
           <span className="inline-block md:inline">
             <span className="whitespace-nowrap">e-commerce-</span>
@@ -91,10 +91,10 @@ export function Hero() {
             команд
           </span>
         </h1>
-        <p className="text-lead text-ink-muted">Щоб покупець не кинув кошик на півдорозі.</p>
+        <p data-enter="text" className="text-lead text-ink-muted">Щоб покупець не кинув кошик на півдорозі.</p>
 
         {/* 375 — кнопки одна під одною на всю ширину; з md — у рядок. */}
-        <div className="flex w-full flex-col gap-3 pt-4 md:w-auto md:flex-row md:flex-wrap md:justify-center lg:justify-start">
+        <div data-enter="actions" className="flex w-full flex-col gap-3 pt-4 md:w-auto md:flex-row md:flex-wrap md:justify-center lg:justify-start">
           <Button size="lg" href="#contact" className="w-full md:w-auto">
             Обговорити проєкт
           </Button>
@@ -114,27 +114,30 @@ export function Hero() {
         {/* Бульбашка праворуч над фото; до lg лишається в межах поляроїда (на 375 не виходить
             за край екрана). З lg — від лівого краю колонки, як у макеті: 112 (1024), 152 (1440).
             Перекриває верх картки, але кліків не ловить (pointer-events-none у SpeechBubble). */}
-        <SpeechBubble
-          className="relative z-10 mr-6 ml-auto md:mr-3 lg:mr-0 lg:ml-28 xl:ml-38"
-          bodyClassName="lg:px-3 lg:py-2 lg:text-lead lg:font-bold xl:px-4 xl:py-3 xl:text-hand"
+        <div
+          data-enter="card"
+          className="pointer-events-none relative z-10 mr-6 ml-auto md:mr-3 lg:mr-0 lg:ml-28 xl:ml-38"
         >
-          {"Привіт! Я Вікторія,\nрада, що ви тут"}
-        </SpeechBubble>
+          <SpeechBubble bodyClassName="lg:px-3 lg:py-2 lg:text-lead lg:font-bold xl:px-4 xl:py-3 xl:text-hand">
+            {"Привіт! Я Вікторія,\nрада, що ви тут"}
+          </SpeechBubble>
+        </div>
 
         {/* Картка-поляроїд (фото ↔ стікер), компонент системи. Без тіні: тінь у макеті має колір
             поза токенами. Ширина: 256 (375) → 268 (768) → 200 (1024) → 268 (1440), відступ зліва
             в колонці 20 (1024) і 48 (1440). */}
-        <PolaroidCard
-          photo={heroPhoto}
-          photoAlt="Вікторія Островська"
-          caption="це я :)"
-          sticker={foxSticker}
-          stickerAlt="Лисичка – мій маскот, малюнок Тоші"
-          // Ширина картинки = ширина картки мінус поля й рамка: 222 / 234 / 174 / 234 px.
-          sizes="(min-width: 1280px) 234px, (min-width: 1024px) 174px, (min-width: 768px) 234px, 222px"
-          preload
-          className="-mt-8 w-64 md:w-67 lg:ml-5 lg:w-50 xl:ml-12 xl:w-67"
-        />
+        <div data-enter="photo" className="-mt-8 w-64 md:w-67 lg:ml-5 lg:w-50 xl:ml-12 xl:w-67">
+          <PolaroidCard
+            photo={heroPhoto}
+            photoAlt="Вікторія Островська"
+            caption="це я :)"
+            sticker={foxSticker}
+            stickerAlt="Лисичка – мій маскот, малюнок Тоші"
+            // Ширина картинки = ширина картки мінус поля й рамка: 222 / 234 / 174 / 234 px.
+            sizes="(min-width: 1280px) 234px, (min-width: 1024px) 174px, (min-width: 768px) 234px, 222px"
+            preload
+          />
+        </div>
       </div>
     </Section>
   );
