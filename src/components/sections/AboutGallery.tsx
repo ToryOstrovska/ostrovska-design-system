@@ -44,16 +44,15 @@ export function AboutGallery() {
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
 
   return (
-    <div className="flex flex-col gap-6">
+    <div data-reveal="photo" className="flex flex-col gap-6">
       <ul
         id={listId}
         ref={listRef}
-        data-reveal-row=""
         aria-label="Фото поза роботою"
         className="relative flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scrollbar-none md:gap-6"
       >
         {photos.map(({ src, alt }, i) => (
-          <li key={alt} data-reveal="photo" className="gallery-item relative aspect-gallery w-70 shrink-0 overflow-hidden rounded-card bg-surface">
+          <li key={alt} className="gallery-item relative aspect-gallery w-70 shrink-0 overflow-hidden rounded-card bg-surface">
             <button
               type="button"
               ref={(node) => {

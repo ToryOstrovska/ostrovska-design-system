@@ -11,15 +11,16 @@ export function ContactFormSection() {
     <section
       id="contact-form"
       aria-labelledby="contact-form-title"
+      data-reveal="text"
       className="relative flex flex-col gap-2 lg:min-w-0 lg:flex-1 lg:self-stretch"
     >
       <h2 id="contact-form-title" className="sr-only">
         Форма заявки
       </h2>
-      <div data-reveal="text" className="pointer-events-none lg:absolute lg:right-6 lg:bottom-full lg:z-10 lg:-mb-6">
+      <div className="pointer-events-none lg:absolute lg:right-6 lg:bottom-full lg:z-10 lg:-mb-6">
         <SpeechBubble>{"Або напишіть\nпросто тут"}</SpeechBubble>
       </div>
-      <div data-reveal="card" className="flex flex-col lg:flex-1">
+      <div className="flex flex-col lg:flex-1">
         <ContactForm fill />
       </div>
     </section>

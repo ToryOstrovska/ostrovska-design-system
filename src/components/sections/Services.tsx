@@ -28,9 +28,9 @@ export function Services() {
   return (
     <Section id="services" labelledBy="services-title" tone="surface" className="flex flex-col gap-6 lg:gap-8">
       <SectionHeading id="services-title">З чим допомагаю</SectionHeading>
-      <ul className="grid gap-4 lg:grid-cols-3 lg:gap-6">
+      <ul data-reveal="text" className="grid gap-4 lg:grid-cols-3 lg:gap-6">
         {services.map((service) => (
-          <li key={service.number} data-reveal="card" className="flex">
+          <li key={service.number} className="flex">
             <InfoCard {...service} className="w-full" />
           </li>
         ))}

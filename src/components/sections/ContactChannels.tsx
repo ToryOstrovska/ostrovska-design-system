@@ -45,13 +45,14 @@ export function ContactChannels() {
     <section
       id="contact-channels"
       aria-labelledby="contact-channels-title"
+      data-reveal="text"
       className="flex flex-col gap-6 lg:w-76 lg:shrink-0 lg:gap-4 xl:w-120"
     >
       <h2 id="contact-channels-title" className="sr-only">
         Канали зв’язку
       </h2>
 
-      <div data-reveal="card" className="flex flex-col items-start gap-2 rounded-card bg-decor-stone-soft p-6 lg:p-4 xl:p-6">
+      <div className="flex flex-col items-start gap-2 rounded-card bg-decor-stone-soft p-6 lg:p-4 xl:p-6">
         <h3 className="flex items-center gap-2 text-body font-semibold text-ink">
           <span aria-hidden="true" className="size-2.5 shrink-0 bg-decor-stone" />
           Відкрита до роботи й проєктів
@@ -77,7 +78,7 @@ export function ContactChannels() {
           const external = !href.startsWith("mailto:");
           return (
             // Якщо карток непарна кількість, на 768 остання на всю ширину; з 1024 — стовпчик.
-            <li key={label} data-reveal="card" className="md:last:odd:col-span-2 lg:last:odd:col-span-1">
+            <li key={label} className="md:last:odd:col-span-2 lg:last:odd:col-span-1">
               <a
                 href={href}
                 {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
@@ -104,7 +105,7 @@ export function ContactChannels() {
         })}
       </ul>
 
-      <div data-reveal="actions" className="flex flex-col">
+      <div className="flex flex-col">
         <CopyEmailButton email={EMAIL} addressId={ADDRESS_ID} />
       </div>
     </section>

@@ -79,7 +79,7 @@ export function OtherWork({ items }: { items: OtherWorkItem[] }) {
       </h2>
       <ul role="list" className="flex flex-col gap-4 md:gap-6">
         {items.map((item) => (
-          <li key={item.href} data-reveal="card">
+          <li key={item.href}>
             <OtherWorkCard {...item} />
           </li>
         ))}

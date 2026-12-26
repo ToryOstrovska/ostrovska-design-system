@@ -40,17 +40,20 @@ export function AboutPath() {
       className="flex flex-col gap-6 md:gap-8"
     >
       <SectionHeading id="about-path-title">Мій шлях</SectionHeading>
-      <ol data-line="bottom" className="w-full max-w-240 border-b border-line">
-        {steps.map((step) => (
-          <li key={step.label} data-line="top" className="flex flex-col border-t border-line pt-4 pb-6 md:flex-row md:items-baseline md:gap-8 md:pt-6">
-            <p data-reveal="text" className="text-small font-semibold text-decor-stone md:w-40 md:shrink-0">{step.label}</p>
-            <div data-reveal="text" className="flex min-w-0 flex-col gap-4 md:flex-1">
-              <h3 className="text-body font-semibold text-ink md:text-lead md:font-normal">{step.title}</h3>
-              <p className="text-body text-ink-muted">{step.text}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
+      {/* Обгортка: проявляється весь список, а лінії малюються окремо. */}
+      <div data-reveal="text">
+        <ol data-line="bottom" className="w-full max-w-240 border-b border-line">
+          {steps.map((step) => (
+            <li key={step.label} data-line="top" className="flex flex-col border-t border-line pt-4 pb-6 md:flex-row md:items-baseline md:gap-8 md:pt-6">
+              <p className="text-small font-semibold text-decor-stone md:w-40 md:shrink-0">{step.label}</p>
+              <div className="flex min-w-0 flex-col gap-4 md:flex-1">
+                <h3 className="text-body font-semibold text-ink md:text-lead md:font-normal">{step.title}</h3>
+                <p className="text-body text-ink-muted">{step.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
     </Section>
   );
 }

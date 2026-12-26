@@ -117,9 +117,8 @@ export function WorkArcade({ cases }: { cases: ArcadeCase[] }) {
         {cases.length === 0 ? (
           <p data-enter="text" className="text-lead">{uiText.work.empty}</p>
         ) : (
-          <div data-enter="text" className="arcade grid items-start gap-4 rounded-card border border-cabinet-line bg-cabinet">
+          <div className="arcade grid items-start gap-4 rounded-card border border-cabinet-line bg-cabinet">
             <div
-              data-enter="photo"
               onPointerDown={onPointerDown}
               onPointerMove={onPointerMove}
               onPointerUp={endDrag}
@@ -138,7 +137,7 @@ export function WorkArcade({ cases }: { cases: ArcadeCase[] }) {
               ))}
             </div>
 
-            <div data-enter="actions" className="flex min-w-0 flex-col gap-3 lg:gap-0">
+            <div data-enter="text" className="flex min-w-0 flex-col gap-3 lg:gap-0">
               <div
                 ref={tabsRef}
                 role="tablist"

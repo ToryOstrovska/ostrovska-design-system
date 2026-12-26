@@ -2,22 +2,21 @@
 
 import { useRef, type ReactNode } from "react";
 import { MOTION_ATTRIBUTE } from "@/app/motion";
-import { gsap, SplitText, useGSAP } from "@/lib/gsap";
+import { gsap, useGSAP } from "@/lib/gsap";
 import "./MotionMain.css";
 
 /* Тривалості й кроки в секундах (правила — docs/motion.md, «Поява через GSAP»). */
 const EASE = "power2.out";
-/** Підйом елемента, px. */
-const RISE = 24;
-const DURATION = { text: 0.7, words: 0.55, photo: 0.8, line: 0.8, fade: 0.6 };
-/** Слова заголовка: крок і межа, щоб довгий заголовок не затягувався. */
-const WORDS = { each: 0.06, most: 0.25 };
-/** Перший екран: крок між елементами й межа для всіх разом. Найпізніший старт + 0,8 с = до 1,5 с. */
-const ENTER = { calm: { step: 0.12, most: 0.6 }, fast: { step: 0.05, most: 0.3 } };
-/** При гортанні: крок між сусідами, які зʼявилися разом. */
-const REVEAL = { step: 0.08, most: 0.32 };
-/** Блоки, які видно вже на першому екрані, ідуть слідом за ним. */
-const AFTER_ENTER = 0.3;
+/** Зсув на першому екрані, px. При гортанні зсуву немає. */
+const RISE = 12;
+const DURATION = { block: 0.5, line: 0.6 };
+/** Перший екран: три кроки, кожен 0,5 с, один за одним через STEP. Разом 0,98 с. */
+const STEP = 0.24;
+const ENTER_STEP: Record<string, number> = { title: 0, text: 1, photo: 2 };
+/** При гортанні: вміст і фото — трохи після заголовка, якщо зʼявилися разом із ним. */
+const REVEAL = { step: 0.12, most: 0.24 };
+/** Блоки, які видно вже на першому екрані, виходять разом з останнім кроком: усе разом до 1 с. */
+const AFTER_ENTER = 0.4;
 /** Гортають швидше за це (px/мс) — поява вдвічі коротша й без черги: блок не має проїхати порожнім. */
 const HURRY = { speed: 1.8, scale: 2 };
 /**
@@ -26,11 +25,8 @@ const HURRY = { speed: 1.8, scale: 2 };
  */
 const MARGIN = { calm: "100000px 0px -8% 0px", fast: "100000px 0px 15% 0px" };
 
-/** Порядок виходу першого екрана. */
-const ORDER = ["label", "title", "text", "actions", "photo", "card"];
 const HIDDEN = "[data-enter]:not([data-shown]), [data-reveal]:not([data-shown])";
 
-const kindOf = (element: HTMLElement) => element.dataset.enter ?? element.dataset.reveal ?? "text";
 const isRendered = (element: HTMLElement) => element.getClientRects().length > 0;
 
 type Pace = keyof typeof MARGIN;
@@ -68,7 +64,8 @@ function startMotion(main: HTMLElement, pace: Pace, contextSafe: ContextSafe) {
     else element.dataset.shown = "";
   }
 
-  function play(element: HTMLElement, delay = 0) {
+  /** `rise` — зі зсувом: лише перший екран. */
+  function play(element: HTMLElement, delay = 0, rise = false) {
     if ("shown" in element.dataset || "drawn" in element.dataset) return;
 
     if (element.dataset.line) {
@@ -79,33 +76,14 @@ function startMotion(main: HTMLElement, pace: Pace, contextSafe: ContextSafe) {
     }
 
     show(element);
-    const kind = kindOf(element);
-
-    if (reduced) {
-      run(element, { opacity: 0 }, { opacity: 1, duration: DURATION.fade, delay, ease: "none", clearProps: "opacity" });
-    } else if (kind === "title") {
-      // reduceWhiteSpace: false — інакше нерозривні пробіли стали б звичайними, і рядки переносилися б інакше.
-      const split = SplitText.create(element, { type: "words", reduceWhiteSpace: false });
-      const amount = Math.min((split.words.length - 1) * WORDS.each, WORDS.most);
-      run(
-        split.words,
-        { opacity: 0, y: RISE },
-        { opacity: 1, y: 0, duration: DURATION.words, delay, ease: EASE, stagger: { amount } },
-        () => split.revert(),
-      );
-    } else if (kind === "photo") {
-      // Запас −12 % з трьох боків: нахилений поляроїд і контур фокусу виходять за свою рамку.
+    if (rise && !reduced) {
       run(
         element,
-        { clipPath: "inset(-12% -12% 100% -12%)" },
-        { clipPath: "inset(-12% -12% -12% -12%)", duration: DURATION.photo, delay, ease: "power1.inOut", clearProps: "clipPath" },
+        { opacity: 0, y: RISE },
+        { opacity: 1, y: 0, duration: DURATION.block, delay, ease: EASE, clearProps: "opacity,transform,translate,rotate,scale" },
       );
     } else {
-      run(
-        element,
-        { opacity: 0, y: RISE },
-        { opacity: 1, y: 0, duration: DURATION.text, delay, ease: EASE, clearProps: "opacity,transform,translate,rotate,scale" },
-      );
+      run(element, { opacity: 0 }, { opacity: 1, duration: DURATION.block, delay, ease: "none", clearProps: "opacity" });
     }
   }
 
@@ -126,10 +104,7 @@ function startMotion(main: HTMLElement, pace: Pace, contextSafe: ContextSafe) {
       },
       [[], []],
     );
-  first.sort((a, b) => ORDER.indexOf(kindOf(a)) - ORDER.indexOf(kindOf(b)));
-  const enter = ENTER[pace];
-  const step = Math.min(enter.step, enter.most / Math.max(first.length - 1, 1));
-  first.forEach((element, index) => play(element, index * step));
+  for (const element of first) play(element, (ENTER_STEP[element.dataset.enter ?? ""] ?? 1) * STEP, true);
 
   let speed = 0;
   let last = { y: window.scrollY, time: performance.now() };
@@ -149,24 +124,17 @@ function startMotion(main: HTMLElement, pace: Pace, contextSafe: ContextSafe) {
         if (!isIntersecting) continue;
         observer.unobserve(target);
         const element = target as HTMLElement;
-        const row = "revealRow" in element.dataset;
-        for (const item of row ? element.querySelectorAll<HTMLElement>("[data-reveal]") : [element]) {
-          if (boundingClientRect.bottom <= 0) show(item);
-          else play(item, hurry ? 0 : lead + Math.min(order++ * REVEAL.step, REVEAL.most));
-        }
+        if (boundingClientRect.bottom <= 0) show(element);
+        else play(element, hurry ? 0 : lead || Math.min(order++ * REVEAL.step, REVEAL.most));
       }
       lead = 0;
       pacing = 1;
     }),
     { rootMargin: MARGIN[pace] },
   );
-  const inRow = (element: HTMLElement) => element.closest("[data-reveal-row]") !== null;
   // Один список у порядку сторінки: у такому ж порядку сусіди зʼявляються.
-  for (const element of all("[data-reveal], [data-reveal-row], [data-line], [data-enter]")) {
-    const row = "revealRow" in element.dataset;
-    if (row || element.dataset.line || below.includes(element) || (element.dataset.reveal && !inRow(element))) {
-      observer.observe(element);
-    }
+  for (const element of all("[data-reveal], [data-line], [data-enter]")) {
+    if (!element.dataset.enter || below.includes(element)) observer.observe(element);
   }
 
   // Tab міг привести до елемента, який ще не зʼявився (наприклад, біля самого низу екрана).
@@ -198,14 +166,14 @@ function startMotion(main: HTMLElement, pace: Pace, contextSafe: ContextSafe) {
 
 export interface MotionMainProps {
   className?: string;
-  /** `fast` — для кейсу: коротші кроки, блоки стартують ще до появи на екрані. */
+  /** `fast` — для кейсу: блоки стартують ще до появи на екрані. */
   pace?: Pace;
   children: ReactNode;
 }
 
 /**
  * `<main>` сторінки, вміст якої зʼявляється через GSAP: перший екран (`data-enter`) і блоки при гортанні
- * (`data-reveal`, `data-reveal-row`, `data-line`). Значення атрибутів і правила — docs/motion.md, «Поява через GSAP».
+ * (`data-reveal`, `data-line`). Значення атрибутів і правила — docs/motion.md, «Поява через GSAP».
  * Вміст лишається серверним: обгортка лише знаходить у ньому атрибути.
  */
 export function MotionMain({ className, pace = "calm", children }: MotionMainProps) {

@@ -13,7 +13,7 @@ export function CaseLinks({ prototypeUrl, behanceUrl }: CaseLinksProps) {
   if (!prototypeUrl && !behanceUrl) return null;
 
   return (
-    <div data-reveal="card" className="grid gap-3 md:auto-cols-fr md:grid-flow-col md:gap-5">
+    <div className="grid gap-3 md:auto-cols-fr md:grid-flow-col md:gap-5">
       {prototypeUrl && (
         <LinkCard
           title={uiText.links.prototype}

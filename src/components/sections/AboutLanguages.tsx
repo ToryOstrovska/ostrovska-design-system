@@ -21,11 +21,10 @@ export function AboutLanguages() {
       className="flex flex-col gap-6 md:gap-8"
     >
       <SectionHeading id="about-languages-title">Мови</SectionHeading>
-      <dl data-reveal="card" className="grid divide-y divide-line rounded-card bg-canvas md:grid-cols-3 md:divide-x md:divide-y-0">
+      <dl data-reveal="text" className="grid divide-y divide-line rounded-card bg-canvas md:grid-cols-3 md:divide-x md:divide-y-0">
         {languages.map((language) => (
           <div
             key={language.name}
-            data-reveal="text"
             className="grid grid-cols-[1fr_auto] content-start items-baseline gap-x-4 gap-y-1 px-6 py-4 md:py-6"
           >
             <dt className="text-body font-semibold text-ink">{language.name}</dt>

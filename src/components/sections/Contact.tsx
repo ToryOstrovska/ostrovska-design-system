@@ -12,19 +12,21 @@ export function Contact() {
   return (
     <Section id="contact" labelledBy="contact-title" tone="grid-end" className="flex flex-col items-center gap-8 text-center">
       <SectionHeading id="contact-title">Розкажіть про свій проєкт</SectionHeading>
-      <div data-reveal="card" className="mx-auto w-full max-w-form text-left">
-        <ContactForm />
+      <div data-reveal="text" className="flex w-full flex-col items-center gap-8">
+        <div className="mx-auto w-full max-w-form text-left">
+          <ContactForm />
+        </div>
+        {/* Рядок — у секції, не у формі: та сама форма стоїть і на /contact. */}
+        <p className="text-body text-ink-muted">
+          Інші способи зв’язку –{" "}
+          <Link
+            href="/contact"
+            className="inline-block min-h-6 text-ink underline decoration-1 underline-offset-2 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            на сторінці «Контакти»
+          </Link>
+        </p>
       </div>
-      {/* Рядок — у секції, не у формі: та сама форма стоїть і на /contact. */}
-      <p data-reveal="text" className="text-body text-ink-muted">
-        Інші способи зв’язку –{" "}
-        <Link
-          href="/contact"
-          className="inline-block min-h-6 text-ink underline decoration-1 underline-offset-2 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        >
-          на сторінці «Контакти»
-        </Link>
-      </p>
     </Section>
   );
 }

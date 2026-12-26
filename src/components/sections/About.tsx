@@ -53,14 +53,14 @@ export function About() {
 
       <div className="flex min-w-0 flex-col gap-6 lg:flex-1">
         <SectionHeading id="about-title">Про мене</SectionHeading>
-        <div className="flex flex-col gap-4">
-          <p data-reveal="text" className="text-lead text-ink-muted">
+        <div data-reveal="text" className="flex flex-col gap-4">
+          <p className="text-lead text-ink-muted">
             Я Вікторія, UX/UI дизайнерка, живу в Німеччині й закладаю європейські вимоги до сайтів (DSGVO / GDPR) у дизайн
             із самого початку. 8 років я пояснювала людям у підтримці, як усе працює, а тепер проєктую сайти від
             дослідження до мобільної версії. Благодійний фонд «Ранок Відродження» обрав мою концепцію сайту{" "}
             <span className="whitespace-nowrap">з-поміж</span> робіт 17 учасників, і тепер ми разом його доробляємо.
           </p>
-          <p data-reveal="text" className="text-small text-ink-muted">
+          <p className="text-small text-ink-muted">
             Лисичка – мій маскот. Її намалювала художниця Тоша (
             <ExternalLink
               href="https://nomotakitoga.straw.page"
@@ -70,12 +70,12 @@ export function About() {
             </ExternalLink>
             ).
           </p>
-          <p data-reveal="actions">
+          <p>
             <Link href="/about" className={`${actionLink} text-accent ${focusRing}`}>
               Більше про мене<span aria-hidden="true" className="arrow-nudge">→</span>
             </Link>
           </p>
-          <p data-reveal="actions">
+          <p>
             <ExternalLink href="https://www.behance.net/viktoriiaostrovska" className={`${actionLink} text-ink`}>
               Мої кейси на Behance<span aria-hidden="true" className="arrow-nudge">↗</span>
             </ExternalLink>

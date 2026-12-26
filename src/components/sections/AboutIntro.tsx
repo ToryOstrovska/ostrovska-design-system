@@ -32,36 +32,38 @@ export function AboutIntro() {
         <SectionHeading id="about-intro-title" headingLevel={1}>
           Про мене
         </SectionHeading>
-        <p data-enter="text" className="text-lead text-ink">
-          Я Вікторія, для друзів Торі. UX/UI дизайнерка: проєктую сайти й застосунки для{" "}
-          {/* Без розриву рядка після «e-». */}
-          <span className="whitespace-nowrap">e-commerce</span>-команд, від дослідження й user flow до
-          макетів у Figma, дизайн-системи і мобільної версії з усіма станами.
-        </p>
-        <p data-enter="text" className="text-body text-ink-muted">
-          До дизайну я 8 років працювала в підтримці клієнтів, а зараз паралельно працюю в клінінгу. Це теж сервіс, тільки
-          тепер я бачу клієнтів з іншого боку, наживо. Тож коли дивлюся на макет, уже чую питання, які люди потім
-          поставлять у підтримку 😅 Тепер намагаюся відповісти на них ще в дизайні. Живу й працюю в Німеччині, тож знаю
-          європейські вимоги до сайтів (DSGVO / GDPR) і закладаю їх у дизайн із самого початку.
-        </p>
-        {/* 375 — кнопки одна під одною на всю ширину; з md — у рядок (на 1024 колонка вузька, друга переноситься). */}
-        <div data-enter="actions" className="flex flex-col gap-4 md:flex-row md:flex-wrap">
-          <Button size="lg" href="/Viktoriia-Ostrovska-CV.pdf" download className="w-full md:w-auto">
-            Завантажити CV
-          </Button>
-          <Button
-            size="lg"
-            variant="secondary"
-            href="https://www.linkedin.com/in/viktoriia-ostrovska-designer"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full md:w-auto"
-          >
-            <span>
-              Написати в LinkedIn <span aria-hidden="true" className="arrow-nudge">↗</span>
-              <NewTabHint />
-            </span>
-          </Button>
+        <div data-enter="text" className="flex flex-col gap-6">
+          <p className="text-lead text-ink">
+            Я Вікторія, для друзів Торі. UX/UI дизайнерка: проєктую сайти й застосунки для{" "}
+            {/* Без розриву рядка після «e-». */}
+            <span className="whitespace-nowrap">e-commerce</span>-команд, від дослідження й user flow до
+            макетів у Figma, дизайн-системи і мобільної версії з усіма станами.
+          </p>
+          <p className="text-body text-ink-muted">
+            До дизайну я 8 років працювала в підтримці клієнтів, а зараз паралельно працюю в клінінгу. Це теж сервіс, тільки
+            тепер я бачу клієнтів з іншого боку, наживо. Тож коли дивлюся на макет, уже чую питання, які люди потім
+            поставлять у підтримку 😅 Тепер намагаюся відповісти на них ще в дизайні. Живу й працюю в Німеччині, тож знаю
+            європейські вимоги до сайтів (DSGVO / GDPR) і закладаю їх у дизайн із самого початку.
+          </p>
+          {/* 375 — кнопки одна під одною на всю ширину; з md — у рядок (на 1024 колонка вузька, друга переноситься). */}
+          <div className="flex flex-col gap-4 md:flex-row md:flex-wrap">
+            <Button size="lg" href="/Viktoriia-Ostrovska-CV.pdf" download className="w-full md:w-auto">
+              Завантажити CV
+            </Button>
+            <Button
+              size="lg"
+              variant="secondary"
+              href="https://www.linkedin.com/in/viktoriia-ostrovska-designer"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full md:w-auto"
+            >
+              <span>
+                Написати в LinkedIn <span aria-hidden="true" className="arrow-nudge">↗</span>
+                <NewTabHint />
+              </span>
+            </Button>
+          </div>
         </div>
       </div>
 
