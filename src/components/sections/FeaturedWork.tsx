@@ -23,10 +23,10 @@ export function FeaturedWork({ cases, automation = false }: { cases: CaseCardDat
   return (
     <Section id="work" labelledBy="work-title" tone="cabinet" className="flex flex-col gap-6 lg:gap-8">
       <SectionHeading id="work-title">{uiText.work.title}</SectionHeading>
-      <div data-reveal="text" className="flex flex-col gap-4 md:gap-6">
+      <div className="flex flex-col gap-4 md:gap-6">
         <ul role="list" className="grid auto-rows-fr gap-4 md:grid-cols-2 md:gap-6">
           {cases.map(({ title, summary, href, ...cover }) => (
-            <li key={href} className="flex min-w-0">
+            <li key={href} data-reveal="card" className="flex min-w-0">
               <WorkCard
                 title={title}
                 description={summary}
@@ -38,7 +38,7 @@ export function FeaturedWork({ cases, automation = false }: { cases: CaseCardDat
             </li>
           ))}
         </ul>
-        <div>
+        <div data-reveal="text">
           <p>
             <WorkLink href="/work">{uiText.work.all}</WorkLink>
           </p>

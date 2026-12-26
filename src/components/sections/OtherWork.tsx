@@ -73,7 +73,13 @@ export function OtherWork({ items }: { items: OtherWorkItem[] }) {
       <h2 id="other-work-title" data-reveal="title" className="font-hand text-heading font-bold">
         {uiText.case.otherWork}
       </h2>
-      {items.length === 1 ? <OtherWorkCard {...items[0]} /> : <OtherWorkRow items={items} labelledBy="other-work-title" />}
+      {items.length === 1 ? (
+        <div data-reveal="card">
+          <OtherWorkCard {...items[0]} />
+        </div>
+      ) : (
+        <OtherWorkRow items={items} labelledBy="other-work-title" />
+      )}
     </aside>
   );
 }

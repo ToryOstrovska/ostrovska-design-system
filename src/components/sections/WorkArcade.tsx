@@ -171,7 +171,7 @@ export function WorkArcade({ title, cases, note }: WorkArcadeProps) {
               />
             </div>
 
-            <div data-enter="text" className="arcade-side flex min-w-0 flex-col gap-3 lg:grid lg:gap-0" style={{ "--active": active + 1 } as CSSProperties}>
+            <div className="arcade-side flex min-w-0 flex-col gap-3 lg:grid lg:gap-0" style={{ "--active": active + 1 } as CSSProperties}>
               <div
                 ref={tabsRef}
                 role="tablist"
@@ -187,6 +187,7 @@ export function WorkArcade({ title, cases, note }: WorkArcadeProps) {
                       href={href}
                       draggable={false}
                       role="tab"
+                      data-enter="item"
                       id={`${id}-tab-${index}`}
                       aria-selected={selected}
                       tabIndex={selected ? 0 : -1}
@@ -220,6 +221,7 @@ export function WorkArcade({ title, cases, note }: WorkArcadeProps) {
                   <div
                     key={href}
                     role="tabpanel"
+                    data-enter="panel"
                     aria-labelledby={`${id}-tab-${index}`}
                     // Не `hidden`: Tailwind ставить йому `display: none !important`, а ховає картку WorkArcade.css.
                     data-inactive={index !== active || undefined}

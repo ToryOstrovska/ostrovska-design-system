@@ -42,7 +42,7 @@ export function OtherWorkRow({ items, labelledBy }: { items: CaseCardData[]; lab
         className={`other-work-row relative -m-2 flex snap-x snap-mandatory scroll-px-2 gap-4 overflow-x-auto overscroll-x-contain p-2 select-none scrollbar-none md:gap-6 ${focusRing}`}
       >
         {items.map(({ title, summary, href, ...cover }) => (
-          <li key={href} className="flex shrink-0 snap-start">
+          <li key={href} data-reveal="card" className="flex shrink-0 snap-start">
             <WorkCard
               title={title}
               description={summary}

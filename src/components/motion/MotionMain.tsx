@@ -12,9 +12,13 @@ const RISE = 12;
 const DURATION = { block: 0.5, line: 0.6 };
 /** Перший екран: три кроки, кожен 0,5 с, один за одним через STEP. Разом 0,98 с. */
 const STEP = 0.24;
-const ENTER_STEP: Record<string, number> = { title: 0, text: 1, photo: 2 };
+const ENTER_STEP: Record<string, number> = { title: 0, text: 1, photo: 2, item: 1, panel: 1 };
+/** Ці блоки першого екрана лише проявляються: назви й картка на /work стоять у рамці, зсув їх відірвав би від неї. */
+const STILL = new Set(["item", "panel"]);
 /** При гортанні: вміст і фото — трохи після заголовка, якщо зʼявилися разом із ним. */
 const REVEAL = { step: 0.12, most: 0.24 };
+/** Виходять по черзі, один за одним: картки кейсів і назви на /work. */
+const ORDERED = '[data-reveal="card"], [data-enter="item"]';
 /** Блоки, які видно вже на першому екрані, виходять разом з останнім кроком: усе разом до 1 с. */
 const AFTER_ENTER = 0.4;
 /** Гортають швидше за це (px/мс) — поява вдвічі коротша й без черги: блок не має проїхати порожнім. */
@@ -26,6 +30,22 @@ const HURRY = { speed: 1.8, scale: 2 };
 const MARGIN = { calm: "100000px 0px -8% 0px", fast: "100000px 0px 15% 0px" };
 
 const HIDDEN = "[data-enter]:not([data-shown]), [data-reveal]:not([data-shown])";
+
+/** Місце серед сусідів, що виходять по черзі: затримка за REVEAL. */
+const turn = (index: number) => Math.min(index * REVEAL.step, REVEAL.most);
+
+/**
+ * Елемент і його сусіди в тому самому ряду. Ряд виходить цілим, разом із тими, що за краєм екрана:
+ * коли до них догорнуть убік, вони вже видимі. Картки одна під одною (телефон) чекають кожна на своє гортання.
+ */
+function rowOf(element: HTMLElement) {
+  if (!element.matches(ORDERED)) return [element];
+  const { top, bottom } = element.getBoundingClientRect();
+  return [...(element.parentElement?.children ?? [])].filter((sibling): sibling is HTMLElement => {
+    const box = sibling.getBoundingClientRect();
+    return sibling.matches(ORDERED) && box.top < bottom && box.bottom > top;
+  });
+}
 
 const isRendered = (element: HTMLElement) => element.getClientRects().length > 0;
 
@@ -104,7 +124,11 @@ function startMotion(main: HTMLElement, pace: Pace, contextSafe: ContextSafe) {
       },
       [[], []],
     );
-  for (const element of first) play(element, (ENTER_STEP[element.dataset.enter ?? ""] ?? 1) * STEP, true);
+  const items = first.filter((element) => element.dataset.enter === "item");
+  for (const element of first) {
+    const step = element.dataset.enter ?? "";
+    play(element, (ENTER_STEP[step] ?? 1) * STEP + turn(Math.max(items.indexOf(element), 0)), !STILL.has(step));
+  }
 
   let speed = 0;
   let last = { y: window.scrollY, time: performance.now() };
@@ -122,10 +146,12 @@ function startMotion(main: HTMLElement, pace: Pace, contextSafe: ContextSafe) {
       pacing = hurry ? HURRY.scale : 1;
       for (const { isIntersecting, boundingClientRect, target } of entries) {
         if (!isIntersecting) continue;
-        observer.unobserve(target);
-        const element = target as HTMLElement;
-        if (boundingClientRect.bottom <= 0) show(element);
-        else play(element, hurry ? 0 : lead || Math.min(order++ * REVEAL.step, REVEAL.most));
+        for (const [index, element] of rowOf(target as HTMLElement).entries()) {
+          observer.unobserve(element);
+          if ("shown" in element.dataset || "drawn" in element.dataset) continue;
+          if (boundingClientRect.bottom <= 0) show(element);
+          else play(element, hurry ? 0 : lead ? lead + turn(index) : turn(order++));
+        }
       }
       lead = 0;
       pacing = 1;
