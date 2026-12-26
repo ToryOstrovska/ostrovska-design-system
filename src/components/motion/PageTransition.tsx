@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useState, ViewTransition } from "react";
+import { useEffect, useRef, useState, ViewTransition } from "react";
 
 /** Скільки часу після «Назад» прокрутка миттєва: браузер відновлює місце, щойно зʼявиться стара сторінка. */
 const RESTORE_MS = 1000;
@@ -24,18 +24,29 @@ export function PageTransition() {
   const [shown, setShown] = useState({ pathname, wide: false });
   if (shown.pathname !== pathname) setShown({ pathname, wide: !shown.wide });
 
+  // Адреса сторінки, яку зараз видно: за нею відрізняємо «Назад» від якоря.
+  const pathnameRef = useRef(pathname);
+  useEffect(() => {
+    pathnameRef.current = pathname;
+  }, [pathname]);
+
   useEffect(() => {
     const root = document.documentElement;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const restore = () => root.style.removeProperty("scroll-behavior");
     const onPopState = () => {
+      // Натискання на якір теж дає popstate, але сторінка та сама: «Нагору» і зміст мають прокручувати плавно.
+      if (window.location.pathname === pathnameRef.current) return;
       clearTimeout(timer);
       root.style.setProperty("scroll-behavior", "auto");
       timer = setTimeout(restore, RESTORE_MS);
     };
     window.addEventListener("popstate", onPopState);
+    // Одразу після «Назад» натиснули «Нагору»: чекати, поки мине RESTORE_MS, не треба.
+    window.addEventListener("click", restore, true);
     return () => {
       window.removeEventListener("popstate", onPopState);
+      window.removeEventListener("click", restore, true);
       clearTimeout(timer);
       restore();
     };
