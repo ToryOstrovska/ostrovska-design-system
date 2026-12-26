@@ -1,3 +1,4 @@
+import { Accordion } from "@/components/Accordion/Accordion";
 import { InfoCard } from "@/components/InfoCard/InfoCard";
 import { Section, SectionHeading } from "./Section";
 
@@ -21,20 +22,32 @@ const services = [
 ];
 
 /**
- * Секція «З чим допомагаю»: заголовок і 3 картки послуг.
- * 375 і 768 — картки одна під одною на всю ширину; 1024 і 1440 — 3 в ряд однакової висоти.
+ * Секція «З чим допомагаю»: заголовок і 3 послуги.
+ * 375 і 768 — акордеон у спільній картці, перший пункт відкрито; 1024 і 1440 — 3 картки в ряд однакової висоти.
+ * У розмітці є обидва вигляди, зайвий сховано через `display: none`, тож скрінрідер чує текст один раз.
  */
 export function Services() {
   return (
     <Section id="services" labelledBy="services-title" tone="surface" className="flex flex-col gap-6 lg:gap-8">
       <SectionHeading id="services-title">З чим допомагаю</SectionHeading>
-      <ul data-reveal="text" className="grid gap-4 lg:grid-cols-3 lg:gap-6">
-        {services.map((service) => (
-          <li key={service.number} className="flex">
-            <InfoCard {...service} className="w-full" />
-          </li>
-        ))}
-      </ul>
+      <div data-reveal="text">
+        <ul role="list" className="divide-y divide-line overflow-hidden rounded-card bg-canvas lg:hidden">
+          {services.map(({ number, title, text }, index) => (
+            <li key={number}>
+              <Accordion variant="row" number={number} title={title} headingLevel={3} defaultOpen={index === 0}>
+                <p className="text-body text-ink-muted">{text}</p>
+              </Accordion>
+            </li>
+          ))}
+        </ul>
+        <ul role="list" className="hidden grid-cols-3 gap-6 lg:grid">
+          {services.map((service) => (
+            <li key={service.number} className="flex">
+              <InfoCard {...service} className="w-full" />
+            </li>
+          ))}
+        </ul>
+      </div>
     </Section>
   );
 }

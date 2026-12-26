@@ -49,9 +49,9 @@ function FeaturedCard({ title, summary, href, ...cover }: CaseCardData) {
   );
 }
 
-/** Зірочки (docs/layout.md, «Зірочки»): на телефоні — рядок заголовка й місце під смугою, з `md` — поля. */
+/** Зірочки (docs/layout.md, «Зірочки»): на телефоні — над рядком заголовка й місце під смугою, з `md` — поля. */
 const stars = [
-  "md:hidden right-1 top-3 size-1.5 text-decor-star-2",
+  "md:hidden right-1 -top-3 size-1.5 text-decor-star-2",
   "md:hidden left-1 -bottom-7 size-1.5 text-decor-star-4",
   "hidden md:block -left-5 top-1/3 size-1.5 text-decor-star-3 lg:-left-12 lg:size-3",
   "hidden md:block -right-5 top-1/2 size-1.5 text-decor-star-2 lg:-right-11 lg:size-3.75",
@@ -70,7 +70,7 @@ export interface FeaturedWorkProps {
 
 /**
  * Секція «Мої роботи» на головній (docs/homepage.md, `work`): два кейси в рамках «Ігрового автомата», посилання на /work
- * і смуга про автоматизацію. 375 — усе одне під одним, з 768 — дві картки поруч, однакової висоти. Кейсів немає — немає й секції.
+ * у рядку заголовка і смуга про автоматизацію. 375 — картки одна під одною, з 768 — дві картки поруч, однакової висоти. Кейсів немає — немає й секції.
  * Фон дає обгортка в page.tsx, спільна з першим екраном: клітинка йде без стику.
  */
 export function FeaturedWork({ cases, total = cases.length, automation = false }: FeaturedWorkProps) {
@@ -79,9 +79,9 @@ export function FeaturedWork({ cases, total = cases.length, automation = false }
 
   return (
     <Section id="work" labelledBy="work-title" tone="none" stars={stars} className="flex flex-col gap-6 lg:gap-8">
-      <div className="flex items-end justify-between gap-6">
+      <div className="flex items-end justify-between gap-3 md:gap-6">
         <SectionHeading id="work-title">{uiText.work.title}</SectionHeading>
-        <div data-reveal="text" className="hidden md:block">{allWork}</div>
+        <div data-reveal="text" className="shrink-0">{allWork}</div>
       </div>
       <div className="flex flex-col gap-4 md:gap-6">
         <ul role="list" className="grid auto-rows-fr gap-4 md:grid-cols-2 md:gap-6">
@@ -91,12 +91,12 @@ export function FeaturedWork({ cases, total = cases.length, automation = false }
             </li>
           ))}
         </ul>
-        <div data-reveal="text" className="flex flex-col gap-4">
-          <div className="md:hidden">{allWork}</div>
-          <div className={`flex flex-col gap-x-6 px-4 py-3 text-body md:flex-row md:items-center md:justify-between md:px-6 ${frame}`}>
-            <p>{uiText.automation.note}</p>
-            <AutomationLink published={automation} />
-          </div>
+        <div
+          data-reveal="text"
+          className={`flex flex-col gap-x-6 px-4 py-3 text-body md:flex-row md:items-center md:justify-between md:px-6 ${frame}`}
+        >
+          <p>{uiText.automation.note}</p>
+          <AutomationLink published={automation} />
         </div>
       </div>
     </Section>

@@ -8,6 +8,8 @@ const meta = {
     title: { control: "text", description: "Заголовок, він же кнопка" },
     defaultOpen: { control: "boolean", description: "Розгорнутий одразу" },
     headingLevel: { control: "select", options: [undefined, 3, 4], description: "Рівень заголовка довкола кнопки" },
+    variant: { control: "inline-radio", options: ["card", "row"], description: "Окремий блок чи рядок спільної картки" },
+    number: { control: "text", description: "Номер перед заголовком" },
     children: { control: "text", description: "Згорнутий вміст" },
     className: { control: false },
   },
@@ -15,6 +17,7 @@ const meta = {
     title: "Усі 10 блоків і питань",
     defaultOpen: false,
     headingLevel: 3,
+    variant: "card",
     children: "Перелік блоків головної і питань, на які вони відповідають.",
   },
   decorators: [
@@ -32,3 +35,24 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+
+/** Три пункти в спільній картці, як «З чим допомагаю» до 1024. */
+export const Rows: Story = {
+  name: "Рядки спільної картки",
+  decorators: [
+    (Story) => (
+      <div className="bg-surface p-8">
+        <Story />
+      </div>
+    ),
+  ],
+  render: () => (
+    <div className="divide-y divide-line overflow-hidden rounded-card bg-canvas">
+      {["Перший пункт", "Другий пункт", "Третій пункт"].map((title, index) => (
+        <Accordion key={title} variant="row" number={`0${index + 1}`} title={title} headingLevel={3} defaultOpen={index === 0}>
+          <p className="text-body text-ink-muted">Одне-два речення про цей пункт.</p>
+        </Accordion>
+      ))}
+    </div>
+  ),
+};

@@ -22,9 +22,8 @@ function ExternalLink({ href, className, children }: { href: string; className: 
 }
 
 /**
- * Секція «Про мене»: фото, заголовок, абзац, рядок про маскота, посилання на /about і на Behance.
- * Тексти — дослівно з docs/homepage.md, розділ about; «з-поміж» у whitespace-nowrap, щоб слово не рвалося
- * (не U+2011: у шрифтах сайту його немає).
+ * Секція «Про мене»: фото, заголовок, два абзаци, рядок про маскота, посилання на /about і на Behance.
+ * Тексти — дослівно з docs/homepage.md, розділ about.
  *
  * 1024 і 1440 — як у макеті (353:76840, 355:135691): фото 400×480 ліворуч, проміжок 96, текст праворуч.
  * 768 і 375 — відступ від макета: замість горизонтальної рамки 704×420 / 343×300 фото над текстом
@@ -54,11 +53,13 @@ export function About() {
       <div className="flex min-w-0 flex-col gap-6 lg:flex-1">
         <SectionHeading id="about-title">Про мене</SectionHeading>
         <div data-reveal="text" className="flex flex-col gap-4">
-          <p className="text-lead text-ink-muted">
+          <p className="text-body text-ink-muted">
             Я Вікторія, UX/UI дизайнерка, живу в Німеччині й закладаю європейські вимоги до сайтів (DSGVO / GDPR) у дизайн
-            із самого початку. 8 років я пояснювала людям у підтримці, як усе працює, а тепер проєктую сайти від
-            дослідження до мобільної версії. Благодійний фонд «Ранок Відродження» обрав мою концепцію сайту{" "}
-            <span className="whitespace-nowrap">з-поміж</span> робіт 17 учасників.
+            із самого початку.
+          </p>
+          <p className="text-body text-ink-muted">
+            8 років я пояснювала людям у підтримці, як усе працює, а тепер проєктую сайти від дослідження до мобільної
+            версії.
           </p>
           <p className="text-small text-ink-muted">
             Лисичка – мій маскот. Її намалювала художниця Тоша (

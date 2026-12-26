@@ -16,3 +16,16 @@
   border-top-width: 0;
   padding-top: 0;
 }
+
+/* variant="row": згорнутий текст ховаємо лише на екрані. Без JavaScript пункт не відкрити, а на папері тим паче. */
+@media screen {
+  .accordion-row-panel[data-closed] {
+    display: none;
+  }
+}
+
+@media (scripting: none) {
+  .accordion-row-panel[data-closed] {
+    display: block;
+  }
+}

@@ -11,6 +11,13 @@ export interface AccordionProps {
   defaultOpen?: boolean;
   /** Рівень заголовка довкола кнопки. Без значення кнопка стоїть без заголовка (зміст кейсу). */
   headingLevel?: 3 | 4;
+  /**
+   * `card` — окремий блок із рамкою. `row` — рядок спільної картки (кілька пунктів разом, «З чим допомагаю»):
+   * без власної рамки й тла, а без JavaScript і для друку вміст видно завжди.
+   */
+  variant?: "card" | "row";
+  /** Номер перед заголовком, наприклад `01`, акцентним кольором, як в `InfoCard`. */
+  number?: string;
   /** Згорнутий вміст. Функція отримує `close`: зміст згортається після вибору розділу. */
   children: ReactNode | ((close: () => void) => ReactNode);
   className?: string;
@@ -20,28 +27,39 @@ export interface AccordionProps {
  * Згорнутий блок: кнопка з `aria-expanded` і панель під нею. Працює з клавіатури (Tab, Enter, пробіл).
  * Стрілка — декор: стан скрінрідеру каже `aria-expanded`. Кути підкладки й перший рядок вмісту — Accordion.css.
  */
-export function Accordion({ title, defaultOpen = false, headingLevel, children, className = "" }: AccordionProps) {
+export function Accordion({ title, defaultOpen = false, headingLevel, variant = "card", number, children, className = "" }: AccordionProps) {
   const [open, setOpen] = useState(defaultOpen);
   const panelId = useId();
+  const row = variant === "row";
   const Heading = headingLevel ? (`h${headingLevel}` as const) : "div";
 
   return (
-    <div className={`rounded-field border border-line bg-surface text-ink ${className}`}>
+    <div className={`text-ink ${row ? "" : "rounded-field border border-line bg-surface"} ${className}`}>
       <Heading>
         <button
           type="button"
           aria-expanded={open}
           aria-controls={panelId}
           onClick={() => setOpen(!open)}
-          className="accordion-button flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-left text-body font-semibold transition-fade hover:bg-ink/5 active:bg-ink/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:px-6 md:py-4"
+          className={`flex w-full cursor-pointer items-center gap-3 text-left text-body font-semibold transition-fade hover:bg-ink/5 active:bg-ink/10 focus-visible:outline-2 focus-visible:outline-accent ${
+            // У спільній картці контур фокусу — всередину: її кути обрізають усе, що виходить за край.
+            row ? "px-6 py-4 focus-visible:-outline-offset-2" : "accordion-button px-4 py-3 focus-visible:outline-offset-2 md:px-6 md:py-4"
+          }`}
         >
+          {number && <span className="w-5 shrink-0 text-small font-semibold text-accent">{number}</span>}
           <span className="min-w-0 flex-1 text-balance">{title}</span>
           <svg viewBox="0 0 18 18" aria-hidden="true" className={`size-5 shrink-0 ${open ? "rotate-180" : ""}`}>
             <use href={`${chevronDown.src}#icon`} />
           </svg>
         </button>
       </Heading>
-      <div id={panelId} hidden={!open} className="accordion-panel px-4 pt-2 pb-4 md:px-6 md:pb-6">
+      <div
+        id={panelId}
+        // Рядок ховає CSS, а не `hidden`: Tailwind ставить йому `display: none !important`, а без JavaScript і для друку текст потрібен.
+        hidden={row ? undefined : !open}
+        data-closed={(row && !open) || undefined}
+        className={`accordion-panel ${row ? "accordion-row-panel px-6 pb-6" : "px-4 pt-2 pb-4 md:px-6 md:pb-6"}`}
+      >
         {typeof children === "function" ? children(() => setOpen(false)) : children}
       </div>
     </div>
