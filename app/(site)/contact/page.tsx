@@ -9,7 +9,7 @@ import { StarLayer } from "@/src/components/sections/StarLayer";
 export const metadata: Metadata = pageMetadata({
   title: "Контакти — Вікторія Островська",
   description:
-    "Напишіть мені українською, англійською чи німецькою: форма, пошта, LinkedIn або Telegram. Відповідаю протягом двох робочих днів.",
+    "Напишіть мені українською або англійською: форма, пошта, LinkedIn або Telegram. Відповідаю протягом двох робочих днів.",
 });
 
 /** Зірочки на полях і в порожніх місцях (docs/layout.md, «Зірочки»). Відлік від країв контейнера. */

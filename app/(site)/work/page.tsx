@@ -8,7 +8,7 @@ import { WorkSpreads, type WorkSpread } from "@/src/components/sections/WorkSpre
 export const metadata: Metadata = pageMetadata({
   title: "Мої роботи — Вікторія Островська",
   description:
-    "Кейси Вікторії Островської, UX/UI-дизайнерки: сайти й застосунки.",
+    "Кейси UX/UI дизайнерки Вікторії Островської: що не працювало, що я змінила і чому.",
 });
 
 /** Список готовий зі збірки: заглушка на час завантаження не потрібна (як на сторінці кейсу). */
