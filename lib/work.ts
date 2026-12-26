@@ -61,7 +61,7 @@ export const workCover = (work: Pick<Work, "coverDesktop" | "coverDesktopAlt" | 
 });
 
 /**
- * Сцена на /work: готовий мокап для обох тем і, якщо є, кадр телефона для вузького екрана.
+ * Обкладинка-сцена: готовий мокап для обох тем і, якщо є, кадр телефона для вузького екрана.
  * `undefined` — полів немає, тоді екрани кейсу стоять у рамках пристроїв (`workCover`).
  */
 export const workScene = ({ coverScene, introVideo }: Pick<Work, "coverScene" | "introVideo">) => {

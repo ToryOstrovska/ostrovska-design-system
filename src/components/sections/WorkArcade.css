@@ -21,9 +21,12 @@
     border-radius: 0;
   }
 
-  /* Кадр телефона 16:9, обрізаний з боків: телефон на весь зріст сцени. */
-  .arcade-stage {
-    aspect-ratio: 8 / 7;
+}
+
+/* До `lg` картки всіх кейсів лежать в одній клітинці, видно одну: висота рамки однакова для кожного кейсу. */
+@media (width < 64rem) {
+  .arcade-panel[data-inactive] {
+    visibility: hidden;
   }
 }
 
@@ -35,6 +38,10 @@
   /* Кнопки й картка — один стовпчик: картка (order непарний) стає одразу під своєю назвою. */
   .arcade-tabs {
     display: contents;
+  }
+
+  .arcade-panel[data-inactive] {
+    display: none;
   }
 }
 
@@ -74,8 +81,11 @@
     display: none;
   }
 
-  .arcade-panel[hidden] {
+  .arcade-panel,
+  .arcade-panel[data-inactive] {
     display: block;
+    grid-row: auto;
+    visibility: visible;
   }
 
   .arcade-panel + .arcade-panel {

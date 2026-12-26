@@ -1,20 +1,14 @@
 "use client";
 
-import { getImageProps } from "next/image";
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import pawIcon from "@/assets/icon-paw.svg";
 import { Button } from "@/components/Button/Button";
 import { DeviceMockup, type DeviceScreen } from "@/components/DeviceFrame/DeviceFrame";
 import { uiText } from "@/lib/ui-text";
 import { CarouselIcon } from "./CarouselPaws";
+import { CoverScene, type Scene } from "./CoverScene";
 import { pageContainer, pageGutters } from "./layout";
 import "./WorkArcade.css";
-
-/** Мокап однієї теми: 16:9 і кадр телефона для екранів до 640 px. */
-interface SceneImage {
-  wide: string;
-  phone?: string;
-}
 
 export interface ArcadeCase {
   title: string;
@@ -24,7 +18,7 @@ export interface ArcadeCase {
   /** «UX/UI-дизайнерка · 2026». */
   meta: string;
   /** Готовий мокап для обох тем. Без нього — `cover` у рамках пристроїв на підкладці `tint`. */
-  scene?: { day: SceneImage; night: SceneImage };
+  scene?: Scene;
   cover: { desktop: DeviceScreen; phone?: DeviceScreen };
   /** Клас підкладки: `bg-tint-blue`. */
   tint: string;
@@ -32,72 +26,42 @@ export interface ArcadeCase {
 
 const wideSizes = "(min-width: 1440px) 930px, (min-width: 1024px) calc(100vw - 456px), calc(100vw - 64px)";
 /** Кадр 16:9 у сцені 8:7 ширший за неї: видно лише середину. */
-const phoneSizes = "145vw";
+const sceneSizes = { wide: wideSizes, phone: "145vw" };
 
-/** Мокап однієї теми. `picture` завантажує лише кадр для поточної ширини. */
-function ScenePicture({ image, alt, eager, first, className = "" }: { image: SceneImage; alt: string; eager: boolean; first: boolean; className?: string }) {
-  const { props } = getImageProps({
-    src: image.wide,
-    alt,
-    width: 1920,
-    height: 1080,
-    sizes: wideSizes,
-    loading: eager ? "eager" : "lazy",
-    fetchPriority: first ? "high" : undefined,
-  });
-  const phone = image.phone && getImageProps({ src: image.phone, alt, width: 1280, height: 720, sizes: phoneSizes }).props;
+/** Скільки px протягнути сцену вбік, щоб перейти до сусіднього кейсу. */
+const SWIPE = 48;
 
-  return (
-    <picture className={className}>
-      {phone && <source media="(width < 40rem)" srcSet={phone.srcSet} sizes={phone.sizes} />}
-      {/* getImageProps: ті самі адреси й розміри, що в next/image. */}
-      {/* eslint-disable-next-line jsx-a11y/alt-text */}
-      <img {...props} className="absolute inset-0 size-full object-cover" />
-    </picture>
-  );
-}
-
-function Scene({ item, warm, first }: { item: ArcadeCase; warm: boolean; first: boolean }) {
+function ArcadeScene({ item, first }: { item: ArcadeCase; first: boolean }) {
   const { scene, cover, tint } = item;
+  if (scene) return <CoverScene scene={scene} alt={cover.desktop.alt} sizes={sceneSizes} first={first} />;
 
-  if (!scene) {
-    return (
-      <div className={`flex size-full items-center justify-center ${tint}`}>
-        <div className="w-3/5">
-          <DeviceMockup
-            {...cover}
-            sizes={{ desktop: "(min-width: 1024px) 480px, 52vw", phone: "(min-width: 1024px) 130px, 18vw" }}
-          />
-        </div>
-      </div>
-    );
-  }
-  // Схована тема (`display: none` + lazy) не завантажується, доки сторінка не відкрилась (`warm`).
   return (
-    <>
-      <ScenePicture image={scene.day} alt={cover.desktop.alt} eager={warm} first={first} className="theme-dark:hidden" />
-      <ScenePicture image={scene.night} alt={cover.desktop.alt} eager={warm} first={first} className="hidden theme-dark:block" />
-    </>
+    <div className={`flex size-full items-center justify-center ${tint}`}>
+      <div className="w-3/5">
+        <DeviceMockup
+          {...cover}
+          sizes={{ desktop: "(min-width: 1024px) 480px, 52vw", phone: "(min-width: 1024px) 130px, 18vw" }}
+        />
+      </div>
+    </div>
   );
 }
 
 /**
  * «Мої роботи» — «Ігровий автомат»: рамка й сцена незмінні, вибір кейсу міняє екран. Опис — docs/work.md, «Список робіт».
- * Вкладки за WAI-ARIA: ряд кнопок і картка. З `lg` картка стоїть у списку одразу під своєю назвою.
+ * Вкладки за WAI-ARIA: ряд кнопок і картка; сцену ще можна гортати свайпом чи мишкою. На краях далі не гортається.
+ * З `lg` картка стоїть у списку одразу під своєю назвою.
  */
 export function WorkArcade({ cases }: { cases: ArcadeCase[] }) {
   const id = useId();
   const [active, setActive] = useState(0);
-  const [warm, setWarm] = useState(false);
   const tabsRef = useRef<HTMLDivElement>(null);
-
-  // Мокапи другої теми — заздалегідь, але після першого екрана: перемикач теми не покаже порожню сцену.
-  useEffect(() => {
-    const timer = setTimeout(() => setWarm(true), 1500);
-    return () => clearTimeout(timer);
-  }, []);
+  /** Звідки почали тягнути сцену; `null` — не тягнемо або цей рух уже перемкнув кейс. */
+  const dragStart = useRef<number | null>(null);
+  const last = cases.length - 1;
 
   function select(index: number) {
+    if (index < 0 || index > last) return;
     setActive(index);
     const list = tabsRef.current;
     const tab = list?.children[index] as HTMLElement | undefined;
@@ -112,7 +76,6 @@ export function WorkArcade({ cases }: { cases: ArcadeCase[] }) {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     // З `lg` назви стоять стовпчиком, вужче — рядком: там ↑ ↓ прокручують сторінку, як завжди.
     const vertical = window.matchMedia("(width >= 64rem)").matches;
-    const last = cases.length - 1;
     const next = {
       ArrowRight: active + 1,
       ArrowLeft: active - 1,
@@ -123,10 +86,28 @@ export function WorkArcade({ cases }: { cases: ArcadeCase[] }) {
     }[event.key];
     if (next === undefined) return;
     event.preventDefault();
-    const index = next < 0 ? last : next > last ? 0 : next;
-    select(index);
-    (tabsRef.current?.children[index] as HTMLElement | undefined)?.focus({ preventScroll: true });
+    select(next);
+    (tabsRef.current?.children[next] as HTMLElement | undefined)?.focus({ preventScroll: true });
   }
+
+  // Палець: `touch-action: pan-y` лишає браузеру вертикальну прокрутку, вона скасовує рух (`pointercancel`).
+  function onPointerDown(event: PointerEvent<HTMLDivElement>) {
+    if (!event.isPrimary || event.button !== 0) return;
+    dragStart.current = event.clientX;
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+
+  function onPointerMove(event: PointerEvent) {
+    if (!event.isPrimary || dragStart.current === null) return;
+    const shift = event.clientX - dragStart.current;
+    if (Math.abs(shift) < SWIPE) return;
+    dragStart.current = null;
+    select(active + (shift < 0 ? 1 : -1));
+  }
+
+  const endDrag = () => {
+    dragStart.current = null;
+  };
 
   return (
     <div className={pageGutters}>
@@ -137,7 +118,13 @@ export function WorkArcade({ cases }: { cases: ArcadeCase[] }) {
           <p className="text-lead">{uiText.work.empty}</p>
         ) : (
           <div className="arcade grid items-start gap-4 rounded-card border border-cabinet-line bg-cabinet">
-            <div className="arcade-stage relative isolate aspect-cover overflow-hidden rounded-field lg:order-1">
+            <div
+              onPointerDown={onPointerDown}
+              onPointerMove={onPointerMove}
+              onPointerUp={endDrag}
+              onPointerCancel={endDrag}
+              className={`scene-stage relative isolate overflow-hidden rounded-field select-none lg:order-1 ${last > 0 ? "cursor-grab touch-pan-y active:cursor-grabbing" : ""}`}
+            >
               {cases.map((item, index) => (
                 <div
                   key={item.href}
@@ -145,7 +132,7 @@ export function WorkArcade({ cases }: { cases: ArcadeCase[] }) {
                   aria-hidden={index !== active}
                   className="arcade-scene absolute inset-0"
                 >
-                  <Scene item={item} warm={warm} first={index === 0} />
+                  <ArcadeScene item={item} first={index === 0} />
                 </div>
               ))}
             </div>
@@ -188,40 +175,43 @@ export function WorkArcade({ cases }: { cases: ArcadeCase[] }) {
                 })}
               </div>
 
-              {cases.map(({ title, href, summary, meta, tags }, index) => (
-                <div
-                  key={href}
-                  role="tabpanel"
-                  aria-labelledby={`${id}-tab-${index}`}
-                  hidden={index !== active}
-                  style={{ order: index * 2 + 1 }}
-                  className="arcade-panel lg:-mt-px"
-                >
-                  <div className="flex flex-col gap-3 rounded-field bg-surface p-4 theme-dark:bg-canvas md:p-6 lg:rounded-t-none lg:p-4 lg:pt-0">
-                    {/* З `lg` назву вже видно в кнопці над карткою. */}
-                    <h2 className="flex items-start gap-3 text-lead font-bold lg:sr-only">
-                      <CarouselIcon href={pawIcon.src} viewBox="0 0 20 18" className="mt-1.5 h-4.5 w-5 shrink-0 text-accent" />
-                      <span className="min-w-0 wrap-break-word">{title}</span>
-                    </h2>
-                    <p className="text-body text-pretty lg:text-small">{summary}</p>
-                    <div className="text-small text-ink-muted">
-                      <p>{meta}</p>
-                      {tags.length > 0 && (
-                        <p>
-                          <span className="sr-only">{uiText.work.tagsLabel}: </span>
-                          {tags.join(" · ")}
-                        </p>
-                      )}
+              <div className="grid lg:contents">
+                {cases.map(({ title, href, summary, meta, tags }, index) => (
+                  <div
+                    key={href}
+                    role="tabpanel"
+                    aria-labelledby={`${id}-tab-${index}`}
+                    // Не `hidden`: Tailwind ставить йому `display: none !important`, а ховає картку WorkArcade.css.
+                    data-inactive={index !== active || undefined}
+                    style={{ order: index * 2 + 1 }}
+                    className="arcade-panel col-start-1 row-start-1 lg:-mt-px"
+                  >
+                    <div className="flex h-full flex-col gap-3 rounded-field bg-surface p-4 theme-dark:bg-canvas md:p-6 lg:rounded-t-none lg:p-4 lg:pt-0">
+                      {/* З `lg` назву вже видно в кнопці над карткою. */}
+                      <h2 className="flex items-start gap-3 text-lead font-bold lg:sr-only">
+                        <CarouselIcon href={pawIcon.src} viewBox="0 0 20 18" className="mt-1.5 h-4.5 w-5 shrink-0 text-accent" />
+                        <span className="min-w-0 wrap-break-word">{title}</span>
+                      </h2>
+                      <p className="text-body text-pretty lg:text-small">{summary}</p>
+                      <div className="text-small text-ink-muted">
+                        <p>{meta}</p>
+                        {tags.length > 0 && (
+                          <p>
+                            <span className="sr-only">{uiText.work.tagsLabel}: </span>
+                            {tags.join(" · ")}
+                          </p>
+                        )}
+                      </div>
+                      <Button href={href} className="mt-auto w-full">
+                        <span>
+                          {uiText.common.readCase}
+                          <span className="sr-only">: {title}</span>
+                        </span>
+                      </Button>
                     </div>
-                    <Button href={href} className="w-full">
-                      <span>
-                        {uiText.common.readCase}
-                        <span className="sr-only">: {title}</span>
-                      </span>
-                    </Button>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
         )}
