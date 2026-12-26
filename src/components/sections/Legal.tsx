@@ -11,6 +11,7 @@ const linkStyle =
  * Одна мовна версія юридичної сторінки (/impressum, /datenschutz): заголовок як на /about і колонка тексту до 760.
  * Фон однотонний: тексту багато, клітинки й зірочок немає (docs/layout.md, «Клітинка»).
  * Перша версія дає `h1` сторінки, друга — `h2`; розділи всередині — на рівень нижче (`LegalPart`).
+ * Поява — лише CSS: `h1`, за ним увесь текст обох версій разом (`page-fade` у globals.css).
  */
 export function LegalVersion({
   id,
@@ -29,10 +30,12 @@ export function LegalVersion({
   return (
     <Section id={id} labelledBy={`${id}-title`} lang={lang} tone="canvas">
       <div className="flex w-full max-w-form flex-col gap-8 text-body text-pretty text-ink-muted">
-        <SectionHeading id={`${id}-title`} headingLevel={headingLevel}>
-          {title}
-        </SectionHeading>
-        {children}
+        <div className={headingLevel === 1 ? "page-fade" : "page-fade-late"}>
+          <SectionHeading id={`${id}-title`} headingLevel={headingLevel}>
+            {title}
+          </SectionHeading>
+        </div>
+        <div className="page-fade-late flex flex-col gap-8">{children}</div>
       </div>
     </Section>
   );

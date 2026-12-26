@@ -137,6 +137,8 @@
   --duration-base: 200ms; /* закриття меню 375, шапка «прокручено» */
   --duration-slow: 280ms; /* відкриття меню 375 */
   --duration-page: 250ms; /* кросфейд між сторінками */
+  --duration-enter: 500ms; /* поява на 404, /impressum, /datenschutz; на решті — DURATION.block у MotionMain.tsx */
+  --duration-enter-step: 240ms; /* пауза між заголовком і текстом там само; на решті — STEP у MotionMain.tsx */
   --duration-closing: 240ms; /* закриття шухляди 768 і затемнення */
   --duration-slower: 360ms; /* відкриття шухляди 768 і затемнення */
   --duration-flip: 500ms; /* переворот поляроїда (виняток) */
@@ -328,6 +330,25 @@
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+}
+
+/* Поява на 404, /impressum і /datenschutz: заголовок (page-fade), за ним решта одним блоком (page-fade-late).
+   Лише opacity, тож діє й зі «Зменшити рух». CSS, а не GSAP: 404 Next додає до кожної адреси, і GSAP потрапив би
+   в адмінку. Мітку data-motion ставить скрипт у <head>: без JavaScript і для друку все видно одразу. */
+@media screen {
+  html[data-motion] :is(.page-fade, .page-fade-late) {
+    animation: page-fade var(--duration-enter) var(--ease-linear) backwards;
+  }
+
+  html[data-motion] .page-fade-late {
+    animation-delay: var(--duration-enter-step);
+  }
+}
+
+@keyframes page-fade {
+  from {
+    opacity: 0;
   }
 }
 

@@ -19,6 +19,7 @@ export default function NotFound() {
     <Suspense>
       <SiteShell>
         <StatusPage
+          fade
           sticker={stickerOhno}
           stickerAlt="Лисичка схопилася за голову, малюнок Тоші"
           bubble={"Ой! Цю сторінку\nхтось сховав у лісі"}

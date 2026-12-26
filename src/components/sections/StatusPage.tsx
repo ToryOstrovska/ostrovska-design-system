@@ -45,6 +45,8 @@ export interface StatusPageProps {
   text: string;
   /** Одна або дві кнопки `Button`. Займають усю ширину блоку: до `md` одна під одною, з `md` — порівну в ряд. */
   actions: ReactNode;
+  /** Тихе проявлення при відкритті: заголовок, за ним решта разом (`page-fade` у globals.css). Лише для 404. */
+  fade?: boolean;
 }
 
 /**
@@ -53,21 +55,23 @@ export interface StatusPageProps {
  * Використовують 404 (`app/not-found.tsx`) і /play (`app/(site)/play/page.tsx`). Макет: секції «09» і «10».
  * `flex-1`: на високому екрані `<main>` займає вільне місце, і футер притиснутий до низу.
  */
-export function StatusPage({ sticker, stickerAlt, bubble, title, text, actions }: StatusPageProps) {
+export function StatusPage({ sticker, stickerAlt, bubble, title, text, actions, fade = false }: StatusPageProps) {
+  const late = fade ? "page-fade-late" : "";
+
   return (
     <main className={`relative flex-1 bg-grid-end under-header ${pageGutters} ${sectionSpacing}`}>
       <StarLayer items={stars} className="overflow-hidden" />
       <div className="relative mx-auto flex w-full max-w-status flex-col items-center gap-6 text-center">
-        <div className="flex max-w-full items-start gap-1 md:gap-2">
+        <div className={`flex max-w-full items-start gap-1 md:gap-2 ${late}`}>
           {/* 130 (375) → 220 (з md). На екранах, вужчих за 375, стискається стікер, а не бульбашка. */}
           <div className="relative aspect-square w-32.5 min-w-0 shrink md:w-55">
             <Image src={sticker} alt={stickerAlt} fill sizes="(min-width: 768px) 220px, 130px" preload className="object-contain" />
           </div>
           <SpeechBubble className="shrink-0">{bubble}</SpeechBubble>
         </div>
-        <h1 className="font-display text-status-sm text-ink md:text-status">{title}</h1>
-        <p className="text-lead text-pretty text-ink-muted">{text}</p>
-        <div className="grid w-full gap-3 md:auto-cols-fr md:grid-flow-col">{actions}</div>
+        <h1 className={`font-display text-status-sm text-ink md:text-status ${fade ? "page-fade" : ""}`}>{title}</h1>
+        <p className={`text-lead text-pretty text-ink-muted ${late}`}>{text}</p>
+        <div className={`grid w-full gap-3 md:auto-cols-fr md:grid-flow-col ${late}`}>{actions}</div>
       </div>
     </main>
   );
