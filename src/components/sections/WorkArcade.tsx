@@ -1,9 +1,13 @@
 "use client";
 
-import { Fragment, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import Link from "next/link";
+import { Fragment, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
+import arrowIcon from "@/assets/icon-arrow-right.svg";
 import pawIcon from "@/assets/icon-paw.svg";
+import "@/components/Button/Arrow.css";
 import { Button } from "@/components/Button/Button";
 import { DeviceMockup, type DeviceScreen } from "@/components/DeviceFrame/DeviceFrame";
+import { Icon } from "@/components/SocialLinks/SocialLinks";
 import { uiText } from "@/lib/ui-text";
 import { CarouselIcon } from "./CarouselPaws";
 import { CoverScene, type Scene } from "./CoverScene";
@@ -41,6 +45,8 @@ const stars = [
 
 /** Скільки px протягнути сцену вбік, щоб перейти до сусіднього кейсу. */
 const SWIPE = 48;
+/** Зсув, після якого це вже не клік: дрібне тремтіння руки кейс відкриває, а перетягування – ні. */
+const CLICK_SLOP = 6;
 
 function ArcadeScene({ item, first }: { item: ArcadeCase; first: boolean }) {
   const { scene, cover, tint } = item;
@@ -61,6 +67,7 @@ function ArcadeScene({ item, first }: { item: ArcadeCase; first: boolean }) {
 /**
  * «Мої роботи» — «Ігровий автомат»: рамка й сцена незмінні, вибір кейсу міняє екран. Опис — docs/work.md, «Список робіт».
  * Вкладки за WAI-ARIA: ряд кнопок і картка; сцену ще можна гортати свайпом чи мишкою. На краях далі не гортається.
+ * Кожна вкладка – справжнє посилання на кейс: невибрана лише вибирає його, вибрана відкриває. Сцена теж відкриває вибраний.
  * З `lg` картка стоїть у списку одразу під своєю назвою, а весь стовпчик рівно такий заввишки, як сцена.
  */
 export function WorkArcade({ cases }: { cases: ArcadeCase[] }) {
@@ -69,6 +76,9 @@ export function WorkArcade({ cases }: { cases: ArcadeCase[] }) {
   const tabsRef = useRef<HTMLDivElement>(null);
   /** Звідки почали тягнути сцену; `null` — не тягнемо або цей рух уже перемкнув кейс. */
   const dragStart = useRef<number | null>(null);
+  /** Де натиснули сцену й чи встигли її потягнути: після перетягування клік кейс не відкриває. */
+  const pressX = useRef(0);
+  const dragged = useRef(false);
   const last = cases.length - 1;
 
   function select(index: number) {
@@ -85,6 +95,12 @@ export function WorkArcade({ cases }: { cases: ArcadeCase[] }) {
 
   function onKeyDown(event: KeyboardEvent) {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    // Вкладку натискають і пробілом, а посилання само реагує лише на Enter.
+    if (event.key === " ") {
+      event.preventDefault();
+      if (!event.repeat) (event.target as HTMLElement).click();
+      return;
+    }
     // З `lg` назви стоять стовпчиком, вужче — рядком: там ↑ ↓ прокручують сторінку, як завжди.
     const vertical = window.matchMedia("(width >= 64rem)").matches;
     const next = {
@@ -101,15 +117,25 @@ export function WorkArcade({ cases }: { cases: ArcadeCase[] }) {
     (tabsRef.current?.children[next] as HTMLElement | undefined)?.focus({ preventScroll: true });
   }
 
+  /** Невибрана назва лише вибирає кейс, вибрана – звичайне посилання. Ctrl/Cmd + клік відкриває нову вкладку браузера. */
+  function onTabClick(event: MouseEvent, index: number) {
+    if (index === active || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    select(index);
+  }
+
   // Палець: `touch-action: pan-y` лишає браузеру вертикальну прокрутку, вона скасовує рух (`pointercancel`).
-  function onPointerDown(event: PointerEvent<HTMLDivElement>) {
+  function onPointerDown(event: PointerEvent<HTMLAnchorElement>) {
     if (!event.isPrimary || event.button !== 0) return;
+    pressX.current = event.clientX;
+    dragged.current = false;
     dragStart.current = event.clientX;
     event.currentTarget.setPointerCapture(event.pointerId);
   }
 
   function onPointerMove(event: PointerEvent) {
     if (!event.isPrimary || dragStart.current === null) return;
+    if (Math.abs(event.clientX - pressX.current) > CLICK_SLOP) dragged.current = true;
     const shift = event.clientX - dragStart.current;
     if (Math.abs(shift) < SWIPE) return;
     dragStart.current = null;
@@ -130,13 +156,7 @@ export function WorkArcade({ cases }: { cases: ArcadeCase[] }) {
           <p data-enter="text" className="text-lead">{uiText.work.empty}</p>
         ) : (
           <div className="arcade grid items-start gap-4 lg:items-stretch rounded-card border border-cabinet-line bg-cabinet">
-            <div
-              onPointerDown={onPointerDown}
-              onPointerMove={onPointerMove}
-              onPointerUp={endDrag}
-              onPointerCancel={endDrag}
-              className={`scene-stage relative isolate overflow-hidden rounded-field select-none lg:order-1 ${last > 0 ? "cursor-grab touch-pan-y active:cursor-grabbing" : ""}`}
-            >
+            <div className="scene-stage relative isolate overflow-hidden rounded-field select-none lg:order-1">
               {cases.map((item, index) => (
                 <div
                   key={item.href}
@@ -147,6 +167,21 @@ export function WorkArcade({ cases }: { cases: ArcadeCase[] }) {
                   <ArcadeScene item={item} first={index === 0} />
                 </div>
               ))}
+              {/* Для миші й пальця: клавіатура й скрінрідер мають ті самі посилання в назві й кнопці, а опис картинки лишається в alt. */}
+              <Link
+                href={cases[active].href}
+                aria-hidden="true"
+                tabIndex={-1}
+                draggable={false}
+                onPointerDown={onPointerDown}
+                onPointerMove={onPointerMove}
+                onPointerUp={endDrag}
+                onPointerCancel={endDrag}
+                onClick={(event) => {
+                  if (dragged.current) event.preventDefault();
+                }}
+                className="arcade-open absolute inset-0 z-2 touch-pan-y"
+              />
             </div>
 
             <div data-enter="text" className="arcade-side flex min-w-0 flex-col gap-3 lg:grid lg:gap-0" style={{ "--active": active + 1 } as CSSProperties}>
@@ -160,17 +195,19 @@ export function WorkArcade({ cases }: { cases: ArcadeCase[] }) {
                 {cases.map(({ title, href }, index) => {
                   const selected = index === active;
                   return (
-                    <button
+                    <Link
                       key={href}
-                      type="button"
+                      href={href}
+                      draggable={false}
                       role="tab"
                       id={`${id}-tab-${index}`}
                       aria-selected={selected}
                       tabIndex={selected ? 0 : -1}
-                      onClick={() => select(index)}
+                      aria-describedby={selected ? `${id}-hint` : undefined}
+                      onClick={(event) => onTabClick(event, index)}
                       style={{ "--row": index <= active ? index + 1 : index + 2 } as CSSProperties}
                       className={[
-                        "arcade-tab flex shrink-0 cursor-pointer items-start gap-2 rounded-field border px-4 py-3 text-left text-button whitespace-nowrap transition-fade",
+                        "arcade-tab flex shrink-0 items-start gap-2 rounded-field border px-4 py-3 text-left text-button whitespace-nowrap transition-fade",
                         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                         "lg:whitespace-normal lg:not-first:mt-3",
                         selected
@@ -181,11 +218,15 @@ export function WorkArcade({ cases }: { cases: ArcadeCase[] }) {
                       {selected && (
                         <CarouselIcon href={pawIcon.src} viewBox="0 0 20 18" className="hidden h-4.5 w-5 shrink-0 text-accent lg:block xl:mt-1.5" />
                       )}
-                      <span className="min-w-0 wrap-break-word">{title}</span>
-                    </button>
+                      <span className="arcade-title min-w-0 wrap-break-word">{title}</span>
+                    </Link>
                   );
                 })}
               </div>
+
+              <p id={`${id}-hint`} hidden>
+                {uiText.work.openHint}
+              </p>
 
               <div className="grid lg:contents">
                 {cases.map(({ title, href, summary, role, details }, index) => (
@@ -197,13 +238,17 @@ export function WorkArcade({ cases }: { cases: ArcadeCase[] }) {
                     data-inactive={index !== active || undefined}
                     className="arcade-panel col-start-1 row-start-1 lg:-mt-px"
                   >
-                    <div className="flex h-full flex-col gap-3 rounded-field bg-surface p-4 theme-dark:bg-canvas md:p-6 lg:rounded-t-none lg:p-4 lg:pt-0">
+                    <div className="flex h-full flex-col gap-3 rounded-field bg-surface px-4 pt-2 pb-4 theme-dark:bg-canvas md:px-6 md:pt-4 md:pb-6 lg:rounded-t-none lg:p-4 lg:pt-0">
                       {/* З `lg` назву вже видно в кнопці над карткою. */}
-                      <h2 className="flex items-start gap-3 text-lead font-bold lg:sr-only">
-                        <CarouselIcon href={pawIcon.src} viewBox="0 0 20 18" className="mt-1.5 h-4.5 w-5 shrink-0 text-accent" />
-                        <span className="min-w-0 wrap-break-word">{title}</span>
+                      <h2 className="text-lead font-bold lg:sr-only">
+                        {/* Без окремої зупинки Tab: поруч «Читати кейс» веде туди ж. */}
+                        <Link href={href} tabIndex={-1} className="flex min-h-11 items-center gap-3">
+                          <CarouselIcon href={pawIcon.src} viewBox="0 0 20 18" className="h-4.5 w-5 shrink-0 text-accent" />
+                          <span className="arcade-title min-w-0 wrap-break-word">{title}</span>
+                          <Icon src={arrowIcon.src} size={20} className="arrow-nudge" />
+                        </Link>
                       </h2>
-                      <p className="text-body text-pretty lg:text-small">{summary}</p>
+                      <p className="text-body text-pretty lg:text-small xl:text-body">{summary}</p>
                       <div className="text-small text-ink-muted">
                         {role && <p>{uiText.work.role(role)}</p>}
                         {details.length > 0 && (

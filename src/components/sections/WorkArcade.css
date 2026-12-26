@@ -69,6 +69,17 @@
   }
 }
 
+/* Наведення на вибрану назву або на картинку підкреслює назву: видно, що це одне посилання. */
+@media (hover: hover) {
+  .arcade:has(.arcade-open:hover) :is(.arcade-tab[aria-selected="true"], .arcade-panel) .arcade-title,
+  .arcade-tab[aria-selected="true"]:hover .arcade-title,
+  .arcade-panel a:hover .arcade-title {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+}
+
 /* Нова сцена проявляється поверх попередньої; попередня зникає, коли нова вже повністю видна. */
 .arcade-scene {
   opacity: 0;
