@@ -22,5 +22,7 @@ export function typeset(text: string, { wide = false } = {}) {
     .replace(/ (?=[—–] )/g, "\u00a0")
     .replace(lastTwoGroups, (all, start: string, first: string, last: string) =>
       first.length + last.length < (wide ? inWide : inNarrow) ? `${start}${first}\u00a0${last}` : all,
-    );
+    )
+    // Після середнього тире браузер переносить рядок навіть перед нерозривним пробілом: U+2060 це забороняє.
+    .replace(/–\u00a0/g, "–\u2060\u00a0");
 }
