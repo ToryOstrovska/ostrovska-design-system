@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import { Fragment, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import pawIcon from "@/assets/icon-paw.svg";
 import { Button } from "@/components/Button/Button";
 import { DeviceMockup, type DeviceScreen } from "@/components/DeviceFrame/DeviceFrame";
@@ -15,9 +15,10 @@ export interface ArcadeCase {
   title: string;
   href: string;
   summary: string;
-  tags: string[];
-  /** «UX/UI-дизайнерка · 2026». */
-  meta: string;
+  /** Поле «Роль»: «UX/UI-дизайнерка». Порожнє — рядка немає. */
+  role: string;
+  /** Рік і не більше двох тегів: «2026 · Лендинг · UX-дослідження». */
+  details: string[];
   /** Готовий мокап для обох тем. Без нього — `cover` у рамках пристроїв на підкладці `tint`. */
   scene?: Scene;
   cover: { desktop: DeviceScreen; phone?: DeviceScreen };
@@ -187,7 +188,7 @@ export function WorkArcade({ cases }: { cases: ArcadeCase[] }) {
               </div>
 
               <div className="grid lg:contents">
-                {cases.map(({ title, href, summary, meta, tags }, index) => (
+                {cases.map(({ title, href, summary, role, details }, index) => (
                   <div
                     key={href}
                     role="tabpanel"
@@ -204,11 +205,19 @@ export function WorkArcade({ cases }: { cases: ArcadeCase[] }) {
                       </h2>
                       <p className="text-body text-pretty lg:text-small">{summary}</p>
                       <div className="text-small text-ink-muted">
-                        <p>{meta}</p>
-                        {tags.length > 0 && (
+                        {role && <p>{uiText.work.role(role)}</p>}
+                        {details.length > 0 && (
                           <p>
-                            <span className="sr-only">{uiText.work.tagsLabel}: </span>
-                            {tags.join(" · ")}
+                            {details.map((detail, detailIndex) => (
+                              // Рядок переноситься лише між частинами: «UX-дослідження» на дефісі не рветься.
+                              <Fragment key={detail}>
+                                {detailIndex > 0 && " "}
+                                <span className="whitespace-nowrap">
+                                  {detail}
+                                  {detailIndex < details.length - 1 && " ·"}
+                                </span>
+                              </Fragment>
+                            ))}
                           </p>
                         )}
                       </div>

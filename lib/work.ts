@@ -32,6 +32,17 @@ export async function getTagNames(): Promise<Record<string, string>> {
   return Object.fromEntries(tags.map(({ slug, entry }) => [slug, entry.name]));
 }
 
+/** Тег, який повторює роль: на картці /work його не показуємо. */
+const ROLE_TAG = "ux-ui";
+
+/** Теги для картки на /work: перші два за порядком в адмінці, без «UX/UI». */
+export const cardTags = (tags: Work["tags"], names: Record<string, string>) =>
+  tags
+    .filter((tag) => tag !== ROLE_TAG)
+    .map((tag) => names[tag ?? ""])
+    .filter(Boolean)
+    .slice(0, 2);
+
 /** Кейс за адресою, або `null`: такого немає чи це чернетка. */
 export async function getWork(slug: string) {
   const entry = await reader.collections.work.read(slug, { resolveLinkedFiles: true });

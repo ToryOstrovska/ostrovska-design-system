@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { cacheLife } from "next/cache";
 import { typeset } from "@/lib/typography";
-import { getTagNames, getWorkList, tintClass, workCover, workScene } from "@/lib/work";
+import { cardTags, getTagNames, getWorkList, tintClass, workCover, workScene } from "@/lib/work";
 import { MotionMain } from "@/src/components/motion/MotionMain";
 import { WorkArcade, type ArcadeCase } from "@/src/components/sections/WorkArcade";
 
@@ -28,8 +28,8 @@ async function getCases(): Promise<ArcadeCase[]> {
     title: typeset(entry.title),
     href: `/work/${slug}`,
     summary: typeset(entry.summary),
-    tags: entry.tags.map((tag) => tagNames[tag ?? ""]).filter(Boolean),
-    meta: [entry.role, entry.year].filter(Boolean).join(" · "),
+    role: entry.role,
+    details: [entry.year ? String(entry.year) : "", ...cardTags(entry.tags, tagNames)].filter(Boolean),
     scene: workScene(entry),
     cover: workCover(entry),
     tint: tintClass[entry.tint],

@@ -154,7 +154,7 @@ export default config({
         }),
         tags: fields.multiRelationship({
           label: "Теги",
-          description: "Виберіть кілька. Новий тег створюється в колекції «Теги».",
+          description: "Виберіть кілька. На картці в /work видно лише перші два за порядком, без «UX/UI» (він повторює роль), тож найважливіші ставте першими. Новий тег створюється в колекції «Теги».",
           collection: "tags",
         }),
         tools: fields.multiRelationship({

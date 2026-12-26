@@ -21,7 +21,7 @@ export const uiText = {
     title: "Мої роботи",
     empty: "Перші кейси вже готуються. Скоро вони з’являться тут.",
     listLabel: "Кейси",
-    tagsLabel: "Теги",
+    role: (role: string) => `Моя роль: ${role}`,
   },
 
   /** Сторінка кейсу, /work/[slug]. */

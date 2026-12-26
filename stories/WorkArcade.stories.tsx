@@ -7,8 +7,8 @@ const item = (title: string, slug: string, tint: string, withScene = true): Arca
   title,
   href: `/work/${slug}`,
   summary: "Одне-два речення про те, що це за проєкт, для кого він і що змінилося для людей.",
-  tags: ["Лендинг", "UX-дослідження", "UX/UI"],
-  meta: "UX/UI-дизайнерка · 2026",
+  role: "UX/UI-дизайнерка",
+  details: ["2026", "Лендинг", "UX-дослідження"],
   scene: withScene ? { day: { wide: cover.src }, night: { wide: cover.src } } : undefined,
   cover: {
     desktop: { src: cover.src, alt: "Приклад екрана компʼютера" },
