@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, ViewTransition } from "react";
+import { useEffect, useState, ViewTransition } from "react";
 
 /** Скільки часу після «Назад» прокрутка миттєва: браузер відновлює місце, щойно зʼявиться стара сторінка. */
 const RESTORE_MS = 1000;
@@ -24,29 +24,34 @@ export function PageTransition() {
   const [shown, setShown] = useState({ pathname, wide: false });
   if (shown.pathname !== pathname) setShown({ pathname, wide: !shown.wide });
 
-  // Адреса сторінки, яку зараз видно: за нею відрізняємо «Назад» від якоря.
-  const pathnameRef = useRef(pathname);
-  useEffect(() => {
-    pathnameRef.current = pathname;
-  }, [pathname]);
-
   useEffect(() => {
     const root = document.documentElement;
     let timer: ReturnType<typeof setTimeout> | undefined;
+    /** Запис історії сторінки, на якій востаннє натиснули. */
+    let page = { path: "", state: null as unknown };
+
     const restore = () => root.style.removeProperty("scroll-behavior");
-    const onPopState = () => {
-      // Натискання на якір теж дає popstate, але сторінка та сама: «Нагору» і зміст мають прокручувати плавно.
-      if (window.location.pathname === pathnameRef.current) return;
+    const onClick = () => {
+      // Одразу після «Назад» натиснули «Нагору»: чекати, поки мине RESTORE_MS, не треба.
+      restore();
+      page = { path: window.location.pathname, state: window.history.state };
+    };
+    const onPopState = (event: PopStateEvent) => {
+      // Натиснули якір: popstate є й тут, але новий запис порожній. Прокрутка лишається плавною, а запис отримує дані
+      // сторінки: без них Next після «Назад» з іншої сторінки міняв би лише адресу, а не вміст.
+      if (event.state === null) {
+        if (page.state && page.path === window.location.pathname) window.history.replaceState(page.state, "");
+        return;
+      }
       clearTimeout(timer);
       root.style.setProperty("scroll-behavior", "auto");
       timer = setTimeout(restore, RESTORE_MS);
     };
     window.addEventListener("popstate", onPopState);
-    // Одразу після «Назад» натиснули «Нагору»: чекати, поки мине RESTORE_MS, не треба.
-    window.addEventListener("click", restore, true);
+    window.addEventListener("click", onClick, true);
     return () => {
       window.removeEventListener("popstate", onPopState);
-      window.removeEventListener("click", restore, true);
+      window.removeEventListener("click", onClick, true);
       clearTimeout(timer);
       restore();
     };
