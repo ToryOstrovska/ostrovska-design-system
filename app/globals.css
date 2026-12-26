@@ -253,6 +253,19 @@
   --grid-start: left bottom;
 }
 
+/* Перша зона сторінки з клітинкою заходить під шапку (76 / 80 px): угорі сторінки шапка прозора, і лінії йдуть
+   крізь неї без стику. Рамка, а не відступ: вміст, зірочки й відлік клітинки лишаються на своїх місцях,
+   а фон малюється й під рамкою. Без цієї утиліти під шапкою — однотонний canvas сторінки. */
+@utility under-header {
+  margin-top: calc(var(--spacing) * -19);
+  border-top: calc(var(--spacing) * 19) solid transparent;
+
+  @media (width >= 48rem) {
+    margin-top: calc(var(--spacing) * -20);
+    border-top-width: calc(var(--spacing) * 20);
+  }
+}
+
 @layer base {
   body {
     background-color: var(--color-canvas);

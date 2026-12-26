@@ -29,6 +29,8 @@ export interface PekmenRun {
   /** Де кнопка теми відносно лівого верхнього кута шапки, px: біля неї «пуф». */
   buttonX: number;
   buttonY: number;
+  /** Вгорі сторінки шапка в клітинку: де в ній перша горизонтальна лінія, px. `null` — шапка однотонна. */
+  gridY: number | null;
 }
 
 /** Часові точки (мс від кліку) з таблиці макета: сторінка під шапкою змінює тему, шар зникає. */
@@ -100,7 +102,21 @@ function menuIsOpen() {
   }
 }
 
-function measure(): Pick<PekmenRun, "run" | "width" | "buttonX" | "buttonY"> | null {
+/** Крок клітинки, px (`bg-grid` у globals.css). */
+const GRID = 24;
+
+/**
+ * Клітинка сторінки під прозорою шапкою (`under-header`): `bg-grid` рахує лінії від низу шапки, `bg-grid-end` — від низу зони.
+ * Шар «Пекмена» непрозорий, тож малює ту саму клітинку сам.
+ */
+function gridUnder(header: HTMLElement, headerHeight: number) {
+  if ("scrolled" in header.dataset) return null;
+  const zone = [...document.querySelectorAll(".under-header")].find((element) => element.getClientRects().length > 0);
+  if (!zone) return null;
+  return (zone.classList.contains("bg-grid-end") ? zone.getBoundingClientRect().height : headerHeight) % GRID;
+}
+
+function measure(): Pick<PekmenRun, "run" | "width" | "buttonX" | "buttonY" | "gridY"> | null {
   const header = document.getElementById("nav");
   const plate = header?.querySelector<HTMLElement>("[data-pekmen-plate]");
   const target = header?.querySelector<HTMLElement>("[data-pekmen-target]");
@@ -117,6 +133,7 @@ function measure(): Pick<PekmenRun, "run" | "width" | "buttonX" | "buttonY"> | n
     width: Math.round(box.width),
     buttonX: Math.round(targetBox.left - box.left),
     buttonY: Math.round(targetBox.top - box.top),
+    gridY: gridUnder(header, box.height),
   };
 }
 

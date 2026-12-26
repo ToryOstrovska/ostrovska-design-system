@@ -29,7 +29,16 @@ const stars = [
  * Вміст сторінки кейсу: аркуш скетчбука на клітинці, шапка, липкий зміст і розділи (docs/work.md).
  * Спільний для /work/[slug] і превʼю чернетки.
  */
-export function CaseView({ work, others }: { work: Work; others: OtherWorkEntry[] }) {
+export function CaseView({
+  work,
+  others,
+  underHeader = true,
+}: {
+  work: Work;
+  others: OtherWorkEntry[];
+  /** Клітинка починається під шапкою. `false` — над кейсом є плашка превʼю. */
+  underHeader?: boolean;
+}) {
   const { intro, sections } = splitSections(
     // Keystatic тримає власну копію @markdoc/markdoc: вузли ті самі, різняться лише типи версій.
     work.content.node as unknown as Node,
@@ -56,7 +65,10 @@ export function CaseView({ work, others }: { work: Work; others: OtherWorkEntry[
 
   return (
     // Поле довкола аркуша: 8 на телефоні, 32 на планшеті, 72 з lg.
-    <MotionMain pace="fast" className="flex-1 bg-grid-end px-2 pt-6 pb-12 md:px-gutter-tablet lg:px-gutter lg:pt-10 lg:pb-section">
+    <MotionMain
+      pace="fast"
+      className={`flex-1 bg-grid-end px-2 pt-6 pb-12 md:px-gutter-tablet lg:px-gutter lg:pt-10 lg:pb-section ${underHeader ? "under-header" : ""}`}
+    >
       <div className={`${pageContainer} relative`}>
         <StarLayer items={stars} />
         <SketchbookSheet className="flex flex-col gap-12 px-4 pt-10 pb-8 text-pretty md:px-8 md:pt-12 md:pb-section-tablet xl:gap-gutter xl:px-gutter xl:pb-gutter">

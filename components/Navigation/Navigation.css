@@ -1,4 +1,31 @@
 /*
+  Фон шапки. Вгорі сторінки він прозорий: видно клітинку першої зони (under-header у globals.css), тож стику немає;
+  на сторінках без клітинки там однотонний canvas. Прокручено — суцільний canvas, одразу, без переходу: текст не просвічує.
+  data-page-scrolled на <html> ставить скрипт у <head> (app/page-scrolled.ts): діє ще до React.
+*/
+.site-header[data-scrolled],
+html[data-page-scrolled] .site-header {
+  background-color: var(--color-canvas);
+}
+
+/* Без JavaScript шапка не дізнається про прокрутку: завжди суцільна. */
+@media (scripting: none) {
+  .site-header {
+    background-color: var(--color-canvas);
+  }
+}
+
+/* «Пекмен» угорі сторінки: шапка і її копії непрозорі, у ту саму клітинку (--header-grid-y — pekmen-run.ts). */
+.header-grid {
+  --grid-start: left var(--header-grid-y);
+}
+
+.site-header[data-scrolled].header-grid,
+.site-header[data-scrolled] .header-grid {
+  background-image: none;
+}
+
+/*
   Рух шапки «прокручено»: лінія (::after) і тінь (::before) проявляються через opacity.
   Сама тінь (box-shadow) не анімується. Вигляд і стан data-scrolled — класами в Navigation.tsx.
   З prefers-reduced-motion: reduce — миттєво.

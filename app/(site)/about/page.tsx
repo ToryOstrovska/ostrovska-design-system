@@ -23,7 +23,7 @@ export const metadata: Metadata = pageMetadata({
 export default function AboutPage() {
   return (
     <MotionMain className="flex-1">
-      <div className="bg-grid">
+      <div className="bg-grid under-header">
         <AboutIntro />
         <AboutPath />
         <AboutExperience />

@@ -29,6 +29,7 @@ export function PekmenLayer({ pathname }: { pathname: string | null }) {
     "--pekmen-w": `${run.width}px`,
     "--pekmen-btn-x": `${run.buttonX}px`,
     "--pekmen-btn-y": `${run.buttonY}px`,
+    "--header-grid-y": `${run.gridY ?? 0}px`,
   } as CSSProperties;
   // Крапки з кроком 15 px, від лисички до кнопки теми (макет: перша на 2 px правіше місця приземлення, остання за 10 px до кінця).
   const dotCount = Math.floor((run.run - 10) / DOT_STEP) + 1;
@@ -49,7 +50,7 @@ export function PekmenLayer({ pathname }: { pathname: string | null }) {
       <div className="pekmen-night" data-theme={run.to}>
         <div className="pekmen-night__clip">
           <div className="pekmen-night__ghost">
-            <HeaderCopy pathname={pathname} />
+            <HeaderCopy pathname={pathname} grid={run.gridY !== null} />
           </div>
         </div>
         <svg className="pekmen-night__edge pekmen-night__edge--sm" viewBox="0 0 12 76" shapeRendering="crispEdges" fill="currentColor">
@@ -67,7 +68,7 @@ export function PekmenLayer({ pathname }: { pathname: string | null }) {
       <Fox className="pekmen-fox pekmen-fox--run" />
 
       <div className="pekmen-cap" data-theme={run.to}>
-        <HeaderCopy pathname={pathname} />
+        <HeaderCopy pathname={pathname} grid={run.gridY !== null} />
       </div>
 
       <svg className="pekmen-puff" viewBox="0 0 20 38" shapeRendering="crispEdges">
@@ -115,11 +116,11 @@ function nightEdgePath(padding: number) {
 /**
  * Копія шапки без жодної інтерактивності: так «ніч» показує шапку в новій темі.
  * Розкладка бере ті самі класи, що й справжня шапка (`barClass`, `nameClass`, `itemClass`, `iconButtonClass`),
- * плита порожня: лисичка повертається в неї наприкінці.
+ * плита порожня: лисичка повертається в неї наприкінці. `grid` — вгорі сторінки фон у клітинку, як під шапкою.
  */
-function HeaderCopy({ pathname }: { pathname: string | null }) {
+function HeaderCopy({ pathname, grid }: { pathname: string | null; grid: boolean }) {
   return (
-    <div className={`${barClass} h-full bg-canvas`}>
+    <div className={`${barClass} h-full ${grid ? "header-grid bg-grid" : "bg-canvas"}`}>
       <div className="flex min-w-0 items-center gap-6">
         <FoxLogo empty />
         <span className={nameClass}>Вікторія Островська</span>

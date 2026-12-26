@@ -7,8 +7,8 @@ const tones = {
   none: "",
   canvas: "bg-canvas",
   surface: "bg-surface",
-  /** `canvas` у клітинку для першого екрана (hero, about-intro): утиліта `bg-grid` з app/globals.css. */
-  grid: "bg-grid",
+  /** `canvas` у клітинку для першого екрана (hero): `bg-grid`, що починається ще під шапкою (`under-header`), app/globals.css. */
+  grid: "bg-grid under-header",
   /** Те саме для останньої секції (contact, about-cta): клітинка переходить у верх футера без стику. */
   "grid-end": "bg-grid-end",
 } as const;

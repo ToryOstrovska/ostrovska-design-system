@@ -3,6 +3,7 @@ import { pageMetadata, siteUrl } from "@/lib/seo";
 import { fontVariables } from "./fonts";
 import { foxLandingScript } from "./fox-landing";
 import { motionScript } from "./motion";
+import { pageScrolledScript } from "./page-scrolled";
 import { themeScript } from "./theme";
 import { ThemeRestore } from "./ThemeRestore";
 import "./globals.css";
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
  */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // suppressHydrationWarning: скрипти в <head> міняють data-theme, data-fox-landing і data-motion на <html> ще до React, і це очікувано.
+    // suppressHydrationWarning: скрипти в <head> міняють data-theme, data-fox-landing, data-motion і data-page-scrolled на <html> ще до React, і це очікувано.
     // data-scroll-behavior: під час переходу між сторінками Next вимикає плавну прокрутку з globals.css, і нова сторінка
     // відкривається одразу зверху. Якорі в межах сторінки лишаються плавними.
     <html lang="uk" data-scroll-behavior="smooth" className={fontVariables} suppressHydrationWarning>
@@ -35,6 +36,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {/* Захід на сайт ззовні: лисичка «приземляється» в плиту логотипа. */}
         <script dangerouslySetInnerHTML={{ __html: foxLandingScript }} />
+        {/* Прокручено: фон шапки суцільний ще до React. */}
+        <script dangerouslySetInnerHTML={{ __html: pageScrolledScript }} />
         {/* Вміст, який зʼявляється через GSAP, схований ще до першого кадру. */}
         <script dangerouslySetInnerHTML={{ __html: motionScript }} />
       </head>

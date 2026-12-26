@@ -39,7 +39,7 @@ async function getCases(): Promise<ArcadeCase[]> {
 /** «Мої роботи» (docs/work.md, «Список робіт»). */
 export default async function WorkPage() {
   return (
-    <MotionMain className="flex-1 bg-grid-end pt-6 pb-section-mobile md:pb-section-tablet lg:pb-section">
+    <MotionMain className="flex-1 bg-grid-end under-header pt-6 pb-section-mobile md:pb-section-tablet lg:pb-section">
       <WorkArcade cases={await getCases()} />
     </MotionMain>
   );

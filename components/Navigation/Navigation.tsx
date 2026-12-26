@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { FoxLogoButton } from "./FoxLogo";
 import { LandingLayer } from "./Landing";
 import { finishLanding } from "./landing-run";
@@ -23,7 +23,8 @@ export interface NavigationProps {
 /**
  * Шапка сайту з головним меню, одна на всі сторінки — в app/layout.tsx: лисичка (клік перемикає тему), імʼя (посилання на головну),
  * пункти меню і кнопка теми. Поточну сторінку визначає сама за адресою (`usePathname`). `<header id="nav">` — одна шапка на сторінку, закріплена вгорі (`sticky top-0`).
- * Коли сторінку прокручено (`data-scrolled`), знизу зʼявляються лінія `line` і тінь `shadow-header`.
+ * Вгорі сторінки фон прозорий: крізь шапку видно клітинку першої зони (`under-header`) або однотонний `canvas`.
+ * Коли сторінку прокручено (`data-scrolled`), фон — суцільний `canvas`, знизу зʼявляються лінія `line` і тінь `shadow-header`.
  * До `lg` замість пунктів — бургер, який відкриває `MobileMenu` (`<dialog>`).
  * Будується лише з токенів `@theme`.
  */
@@ -75,7 +76,7 @@ export function Navigation({ className }: NavigationProps) {
   return (
     <>
       <div ref={sentinelRef} aria-hidden="true" className="pointer-events-none absolute top-0 left-0 size-px" />
-      {/* Шапка закріплена (sticky top-0) на всіх ширинах, фон canvas — контент під нею не просвічує.
+      {/* Шапка закріплена (sticky top-0) на всіх ширинах, фон — у Navigation.css: вгорі прозорий, прокручено — canvas.
           Висота 76 (до md) / 80 (з md) — від логотипа; на неї ж відступає прокрутка (scroll-padding-top у globals.css).
           Лінія — ::after одразу під шапкою (top-full), а не border-b: висота не змінюється. Тінь — ::before.
           Обидва псевдоелементи є завжди, data-scrolled змінює лише їхню opacity; перехід — у Navigation.css.
@@ -84,8 +85,11 @@ export function Navigation({ className }: NavigationProps) {
         id="nav"
         data-scrolled={scrolled || undefined}
         data-theme={pekmen?.from}
+        style={pekmen ? ({ "--header-grid-y": `${pekmen.gridY ?? 0}px` } as CSSProperties) : undefined}
         className={[
-          `site-header sticky top-0 z-20 ${barClass} bg-canvas`,
+          `site-header sticky top-0 z-20 ${barClass}`,
+          // Під час «Пекмена» шапка непрозора: сторінка під нею вже міняє тему.
+          pekmen && (pekmen.gridY === null ? "bg-canvas" : "header-grid bg-grid"),
           "before:pointer-events-none before:absolute before:inset-0 before:opacity-0 before:shadow-header data-scrolled:before:opacity-100",
           "after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:border-b after:border-line after:opacity-0 data-scrolled:after:opacity-100",
           className,

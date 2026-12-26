@@ -37,7 +37,7 @@ const stars = [
  */
 export default function ContactPage() {
   return (
-    <MotionMain className={`flex-1 bg-grid-end ${pageGutters} ${sectionSpacing}`}>
+    <MotionMain className={`flex-1 bg-grid-end under-header ${pageGutters} ${sectionSpacing}`}>
       <div className={`${pageContainer} relative flex flex-col gap-6 md:gap-8`}>
         <StarLayer items={stars} />
         <ContactIntro />
