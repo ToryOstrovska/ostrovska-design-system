@@ -18,22 +18,22 @@ import * as AccordionStories from "./Accordion.stories";
 
 ## Стани
 
-- **default** — `bg-surface`, межа `line`, праворуч «+» кольору `accent`.
-- **hover** — `bg-ink/5`.
+- **default** — `bg-surface`, межа `line`, праворуч стрілка вниз кольору `ink`.
+- **hover** — `bg-ink/5` рівно до країв рамки: у згорнутого всі кути як у рамки, у відкритого нижні прямі.
 - **focus** — контур `accent` 2 px з відступом 2 px.
-- **відкритий** — «–» замість «+», під заголовком вміст.
+- **відкритий** — стрілка вгору, під заголовком вміст. Якщо він починається з рядків, над першим лінії немає.
 
 Стану disabled немає: завжди є що відкрити.
 
 ## Доступність
 
-Справжня `<button>`: Tab, Enter, пробіл. Стан каже `aria-expanded`, «+» і «–» — `aria-hidden`.
+Справжня `<button>`: Tab, Enter, пробіл. Стан каже `aria-expanded`, стрілка — `aria-hidden`.
 Згорнутий вміст має `hidden`: Tab туди не заходить.
 
 ## Токени
 
-- Кольори: `surface`, `line`, `ink`, `accent`.
-- Текст: `text-body font-semibold`; знак — `text-heading`.
+- Кольори: `surface`, `line`, `ink`; `accent` — лише контур фокусу.
+- Текст: `text-body font-semibold`. Стрілка — `size-5`.
 - Радіус: `rounded-field`.
 
 ## Як брати в код

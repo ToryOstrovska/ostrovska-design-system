@@ -1,6 +1,8 @@
 "use client";
 
 import { useId, useState, type ReactNode } from "react";
+import chevronDown from "@/assets/icon-chevron-down.svg";
+import "./Accordion.css";
 
 export interface AccordionProps {
   /** Заголовок: видно завжди, він же — кнопка. */
@@ -16,7 +18,7 @@ export interface AccordionProps {
 
 /**
  * Згорнутий блок: кнопка з `aria-expanded` і панель під нею. Працює з клавіатури (Tab, Enter, пробіл).
- * Плюс і мінус — декор: стан скрінрідеру каже `aria-expanded`.
+ * Стрілка — декор: стан скрінрідеру каже `aria-expanded`. Кути підкладки й перший рядок вмісту — Accordion.css.
  */
 export function Accordion({ title, defaultOpen = false, headingLevel, children, className = "" }: AccordionProps) {
   const [open, setOpen] = useState(defaultOpen);
@@ -31,15 +33,15 @@ export function Accordion({ title, defaultOpen = false, headingLevel, children, 
           aria-expanded={open}
           aria-controls={panelId}
           onClick={() => setOpen(!open)}
-          className="flex w-full items-center gap-3 rounded-field px-4 py-3 text-left text-body font-semibold transition-fade hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:px-6 md:py-4"
+          className="accordion-button flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-left text-body font-semibold transition-fade hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:px-6 md:py-4"
         >
           <span className="min-w-0 flex-1 text-balance">{title}</span>
-          <span aria-hidden="true" className="w-4 shrink-0 text-center text-heading font-normal text-accent">
-            {open ? "–" : "+"}
-          </span>
+          <svg viewBox="0 0 18 18" aria-hidden="true" className={`size-5 shrink-0 ${open ? "rotate-180" : ""}`}>
+            <use href={`${chevronDown.src}#icon`} />
+          </svg>
         </button>
       </Heading>
-      <div id={panelId} hidden={!open} className="px-4 pt-2 pb-4 md:px-6 md:pb-6">
+      <div id={panelId} hidden={!open} className="accordion-panel px-4 pt-2 pb-4 md:px-6 md:pb-6">
         {typeof children === "function" ? children(() => setOpen(false)) : children}
       </div>
     </div>

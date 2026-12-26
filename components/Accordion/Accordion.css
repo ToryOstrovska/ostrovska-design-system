@@ -1,0 +1,18 @@
+/*
+  Підкладка наведення лягає рівно по рамці: рамка має радіус radius-field і межу 1 px, тож її внутрішній край — на 1 px
+  менший. Відкритий блок: нижні кути прямі, бо під кнопкою вміст.
+*/
+.accordion-button {
+  border-radius: calc(var(--radius-field) - 1px);
+}
+
+.accordion-button[aria-expanded="true"] {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+/* Вміст починається з рядків (CaseRows): над першим лінії немає, лінії між рядками лишаються. */
+.accordion-panel dl:first-child > :first-child {
+  border-top-width: 0;
+  padding-top: 0;
+}
