@@ -51,6 +51,13 @@ export const uiText = {
     mainStep: " (головний крок)",
     /** Заголовок блоку в кінці кейсу. */
     otherWork: "Інші роботи",
+    /** Гортання ряду «Інші роботи»: стрілки, лапки. */
+    otherWorkPrevious: "Попередній кейс",
+    otherWorkNext: "Наступний кейс",
+    otherWorkControls: "Гортання кейсів",
+    /** Підпис лапки: «Кейс 2 з 4» або «Кейси 2–3 з 4», якщо видно кілька карток. */
+    otherWorkPosition: (first: number, last: number, count: number) =>
+      first === last ? `Кейс ${first + 1} з ${count}` : `Кейси ${first + 1}–${last + 1} з ${count}`,
   },
 
   /** Превʼю чернетки: плашка й сторінка «чому не видно». */

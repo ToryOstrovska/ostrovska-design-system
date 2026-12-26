@@ -82,7 +82,7 @@ export function WorkCard({
       </div>
 
       <div className="flex flex-1 flex-col gap-4">
-        <Heading className="font-display text-heading text-ink">
+        <Heading className="font-display text-heading text-ink wrap-break-word">
           <Link
             href={href}
             className={

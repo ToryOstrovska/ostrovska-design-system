@@ -60,14 +60,14 @@ export async function getWork(slug: string, direction: Work["direction"]) {
 
 export type Work = NonNullable<Awaited<ReturnType<typeof readWork>>>;
 
-/** «Інші роботи» в кінці кейсу: опубліковані кейси того самого напряму за «Порядком», починаючи з наступного; після останнього — перший. */
+/** «Інші роботи» в кінці кейсу: усі опубліковані кейси того самого напряму за «Порядком», починаючи з наступного; після останнього — перший. */
 export async function getOtherWork(slug: string, source?: WorkSource, previewSlug?: string) {
   const published = await getPublishedWork(source, previewSlug);
   const current = published.find((work) => work.slug === slug);
   if (!current) return [];
   const siblings = published.filter(({ entry }) => entry.direction === current.entry.direction);
   const index = siblings.indexOf(current);
-  return [...siblings.slice(index + 1), ...siblings.slice(0, index)].slice(0, 2);
+  return [...siblings.slice(index + 1), ...siblings.slice(0, index)];
 }
 
 export type OtherWorkEntry = Awaited<ReturnType<typeof getOtherWork>>[number];

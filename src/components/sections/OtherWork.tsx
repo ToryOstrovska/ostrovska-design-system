@@ -6,10 +6,11 @@ import { Icon } from "@/components/SocialLinks/SocialLinks";
 import { uiText } from "@/lib/ui-text";
 import type { CaseCardData } from "./CaseCover";
 import { CoverScene } from "./CoverScene";
+import { OtherWorkRow } from "./OtherWorkRow";
 
 export type OtherWorkItem = CaseCardData;
 
-/** Велика картка кейсу. Посилання одне, на назві; його `::after` — на всю картку. */
+/** Велика картка, коли інший кейс лише один. Посилання одне, на назві; його `::after` — на всю картку. */
 function OtherWorkCard({ title, summary, href, scene, cover, tint }: OtherWorkItem) {
   return (
     <article
@@ -60,7 +61,10 @@ function OtherWorkCard({ title, summary, href, scene, cover, tint }: OtherWorkIt
   );
 }
 
-/** «Інші роботи» в кінці кейсу: щонайбільше дві картки, починаючи з наступного кейсу. Немає інших кейсів — немає блоку. */
+/**
+ * «Інші роботи» в кінці кейсу, починаючи з наступного (docs/work.md, «Кінець сторінки»).
+ * Один кейс — велика картка, два й більше — ряд компактних (OtherWorkRow). Немає інших кейсів — немає блоку.
+ */
 export function OtherWork({ items }: { items: OtherWorkItem[] }) {
   if (items.length === 0) return null;
 
@@ -69,13 +73,7 @@ export function OtherWork({ items }: { items: OtherWorkItem[] }) {
       <h2 id="other-work-title" data-reveal="title" className="font-hand text-heading font-bold">
         {uiText.case.otherWork}
       </h2>
-      <ul role="list" className="flex flex-col gap-4 md:gap-6">
-        {items.map((item) => (
-          <li key={item.href}>
-            <OtherWorkCard {...item} />
-          </li>
-        ))}
-      </ul>
+      {items.length === 1 ? <OtherWorkCard {...items[0]} /> : <OtherWorkRow items={items} labelledBy="other-work-title" />}
     </aside>
   );
 }

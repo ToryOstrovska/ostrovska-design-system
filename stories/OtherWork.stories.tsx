@@ -15,13 +15,25 @@ const item = (title: string, slug: string, tint: string, withScene = true): Othe
   tint,
 });
 
-/** Блок «Інші роботи» в кінці сторінки кейсу. На сайті всі значення — з Keystatic, тут — приклад: друга картка без обкладинки-сцени. */
+const all = [
+  item("Кейс зі сценою", "one", "bg-tint-green"),
+  item("Кейс без сцени", "two", "bg-tint-cream", false),
+  item("Видавництво з довгою назвою", "three", "bg-tint-blue"),
+  item("Четвертий кейс", "four", "bg-tint-green"),
+  item("Пʼятий кейс", "five", "bg-tint-cream", false),
+];
+
+/**
+ * Блок «Інші роботи» в кінці сторінки кейсу: один кейс – велика картка, два й більше – ряд компактних карток,
+ * який гортають свайпом, тачпадом, мишкою, стрілками й лапками. Усе вміщується – стрілок і лапок немає.
+ * На сайті всі значення — з Keystatic, тут — приклад: друга картка без обкладинки-сцени.
+ */
 const meta = {
   title: "Sections/OtherWork",
   component: OtherWork,
   parameters: { layout: "fullscreen", viewport: { options: viewports } },
   args: {
-    items: [item("Кейс зі сценою", "one", "bg-tint-green"), item("Кейс без сцени", "two", "bg-tint-cream", false)],
+    items: all.slice(0, 3),
   },
   decorators: [
     (Story) => (
@@ -34,6 +46,10 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+export const One: Story = { name: "Один кейс · 1440", args: { items: all.slice(0, 1) }, globals: at("w1440", "light") };
+export const Two: Story = { name: "Два кейси · 1440", args: { items: all.slice(0, 2) }, globals: at("w1440", "light") };
+export const Five: Story = { name: "Пʼять кейсів · 1440", args: { items: all }, globals: at("w1440", "light") };
 
 export const W375Light: Story = { name: "375 · світла", globals: at("w375", "light") };
 export const W375Dark: Story = { name: "375 · темна", globals: at("w375", "dark") };
