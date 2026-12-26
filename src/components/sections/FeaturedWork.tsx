@@ -1,48 +1,109 @@
-import { WorkCard } from "@/components/WorkCard/WorkCard";
+import Link from "next/link";
+import arrowIcon from "@/assets/icon-arrow-right.svg";
+import pawIcon from "@/assets/icon-paw.svg";
+import "@/components/Button/Arrow.css";
+import { Icon } from "@/components/SocialLinks/SocialLinks";
+import { firstSentence } from "@/lib/typography";
 import { uiText } from "@/lib/ui-text";
-import { CaseCover, type CaseCardData } from "./CaseCover";
+import { CarouselIcon } from "./CarouselPaws";
+import type { CaseCardData } from "./CaseCover";
+import { ProjectCover } from "./ProjectCover";
 import { Section, SectionHeading } from "./Section";
-import { AutomationNote, WorkLink } from "./WorkLink";
+import { WorkLink } from "./WorkLink";
 
-/** Ширина обкладинки в картці: 591 (1440), половина контенту (768, 1024), уся картка (375). */
+/** Поки кейсів автоматизації на сайті немає, посилання веде в портфоліо на Notion. */
+const AUTOMATION_PORTFOLIO = "https://ostrovska-portfolio.notion.site/Portfolio-AI-Automator-UA-40affa1116e281bfaed1e92f96241b09";
+
+/** Обкладинка в картці: 602 (1440), 394 (1024), 306 (768), 309 (375). */
 const sizes = {
-  scene: { wide: "(min-width: 1440px) 591px, (min-width: 1024px) calc(50vw - 132px), (min-width: 768px) calc(50vw - 92px), calc(100vw - 82px)", phone: "calc(100vw - 82px)" },
-  desktop: "(min-width: 768px) 30vw, 60vw",
-  phone: "(min-width: 768px) 8vw, 16vw",
+  desktop: "(min-width: 1440px) 458px, (min-width: 768px) 32vw, 65vw",
+  phone: "(min-width: 1440px) 118px, (min-width: 768px) 8vw, 17vw",
+  scene: "(min-width: 1440px) 602px, (min-width: 768px) 42vw, 85vw",
 };
 
+/** Рамка «Ігрового автомата», як на /work: картки кейсів і смуга під ними. */
+const frame = "rounded-card border border-cabinet-line bg-cabinet";
+
+/** Картка кейсу: посилання одне, на назві; його `::after` — на всю картку. */
+function FeaturedCard({ title, summary, href, ...cover }: CaseCardData) {
+  return (
+    <article className={`group relative flex w-full flex-col gap-4 p-4 transition-fade hover:border-ink-muted active:border-ink ${frame}`}>
+      <div className="overflow-hidden rounded-field">
+        <ProjectCover {...cover} sizes={sizes} />
+      </div>
+      <div className="flex flex-1 flex-col gap-3 rounded-field bg-surface p-4 theme-dark:bg-canvas md:px-6">
+        <h3 className="flex items-start gap-3 text-lead font-bold">
+          <CarouselIcon href={pawIcon.src} viewBox="0 0 20 18" className="mt-1.5 h-4.5 w-5 shrink-0 text-accent" />
+          <Link
+            href={href}
+            className="min-w-0 decoration-2 underline-offset-4 wrap-break-word underline-reveal group-hover:decoration-current after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-accent"
+          >
+            {title}
+          </Link>
+        </h3>
+        <p className="text-body text-pretty">{firstSentence(summary)}</p>
+        {/* Підказка для ока: скрінрідер уже чує посилання з назвою. */}
+        <p aria-hidden="true" className="mt-auto flex items-center gap-2 text-button">
+          {uiText.common.readCase}
+          <Icon src={arrowIcon.src} size={20} className="arrow-nudge" />
+        </p>
+      </div>
+    </article>
+  );
+}
+
+/** Зірочки (docs/layout.md, «Зірочки»): на телефоні — рядок заголовка й місце під смугою, з `md` — поля. */
+const stars = [
+  "md:hidden right-1 top-3 size-1.5 text-decor-star-2",
+  "md:hidden left-1 -bottom-7 size-1.5 text-decor-star-4",
+  "hidden md:block -left-5 top-1/3 size-1.5 text-decor-star-3 lg:-left-12 lg:size-3",
+  "hidden md:block -right-5 top-1/2 size-1.5 text-decor-star-2 lg:-right-11 lg:size-3.75",
+  "hidden lg:block -left-9 top-5/6 size-1.5 text-decor-star-4",
+  "hidden lg:block -right-9 top-11/12 size-3 text-decor-star-1",
+];
+
+export interface FeaturedWorkProps {
+  /** Два перші опубліковані дизайн-кейси. */
+  cases: CaseCardData[];
+  /** Скільки дизайн-кейсів опубліковано разом: більше двох — число стоїть у посиланні «Усі роботи (3)». */
+  total?: number;
+  /** Чи опубліковано хоч один кейс автоматизації: тоді смуга веде на /automation, а не в Notion. */
+  automation?: boolean;
+}
+
 /**
- * Секція «Мої роботи» на головній (docs/homepage.md, `work`): перші два опубліковані дизайн-кейси й посилання на /work,
- * а коли є кейси автоматизації (`automation`) – ще й рядок із посиланням на /automation.
- * 375 – картки одна під одною, з 768 – дві поруч; висота однакова всюди. Кейсів немає – немає й секції.
- * Обкладинки – lazy: вони нижче першого екрана й не мають його сповільнювати.
+ * Секція «Мої роботи» на головній (docs/homepage.md, `work`): два кейси в рамках «Ігрового автомата», посилання на /work
+ * і смуга про автоматизацію. 375 — усе одне під одним, з 768 — дві картки поруч, однакової висоти. Кейсів немає — немає й секції.
+ * Фон дає обгортка в page.tsx, спільна з першим екраном: клітинка йде без стику.
  */
-export function FeaturedWork({ cases, automation = false }: { cases: CaseCardData[]; automation?: boolean }) {
+export function FeaturedWork({ cases, total = cases.length, automation = false }: FeaturedWorkProps) {
   if (cases.length === 0) return null;
+  const allWork = <WorkLink href="/work">{uiText.work.all(total > cases.length ? total : undefined)}</WorkLink>;
 
   return (
-    <Section id="work" labelledBy="work-title" tone="cabinet" className="flex flex-col gap-6 lg:gap-8">
-      <SectionHeading id="work-title">{uiText.work.title}</SectionHeading>
+    <Section id="work" labelledBy="work-title" tone="none" stars={stars} className="flex flex-col gap-6 lg:gap-8">
+      <div className="flex items-end justify-between gap-6">
+        <SectionHeading id="work-title">{uiText.work.title}</SectionHeading>
+        <div data-reveal="text" className="hidden md:block">{allWork}</div>
+      </div>
       <div className="flex flex-col gap-4 md:gap-6">
         <ul role="list" className="grid auto-rows-fr gap-4 md:grid-cols-2 md:gap-6">
-          {cases.map(({ title, summary, href, ...cover }) => (
-            <li key={href} data-reveal="card" className="flex min-w-0">
-              <WorkCard
-                title={title}
-                description={summary}
-                href={href}
-                media={<CaseCover {...cover} sizes={sizes} />}
-                action={uiText.common.readCase}
-                className="w-full"
-              />
+          {cases.map((item) => (
+            <li key={item.href} data-reveal="card" className="flex min-w-0">
+              <FeaturedCard {...item} />
             </li>
           ))}
         </ul>
-        <div data-reveal="text">
-          <p>
-            <WorkLink href="/work">{uiText.work.all}</WorkLink>
-          </p>
-          {automation && <AutomationNote />}
+        <div data-reveal="text" className="flex flex-col gap-4">
+          <div className="md:hidden">{allWork}</div>
+          <div className={`flex flex-col gap-x-6 px-4 py-3 text-body md:flex-row md:items-center md:justify-between md:px-6 ${frame}`}>
+            <p>{uiText.automation.note}</p>
+            {automation ? (
+              <WorkLink href="/automation">{uiText.automation.title}</WorkLink>
+            ) : (
+              <WorkLink href={AUTOMATION_PORTFOLIO} external>{uiText.automation.title}</WorkLink>
+            )}
+          </div>
         </div>
       </div>
     </Section>

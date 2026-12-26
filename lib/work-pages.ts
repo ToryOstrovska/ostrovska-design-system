@@ -1,7 +1,7 @@
 import { cacheLife } from "next/cache";
 import type { ArcadeCase } from "@/src/components/sections/WorkArcade";
 import { getImageSize } from "./image-size";
-import { cardTags, getTagNames, getWork, getWorkList, workCard, workHref, type Work } from "./work";
+import { getTagNames, getWork, getWorkList, workCard, workDetails, workHref, type Work } from "./work";
 
 type Direction = Work["direction"];
 
@@ -36,15 +36,16 @@ export async function getArcadeCases(direction: Direction): Promise<ArcadeCase[]
   return work.map((item) => ({
     ...workCard(item),
     role: item.entry.role,
-    details: [item.entry.year ? String(item.entry.year) : "", ...cardTags(item.entry.tags, tagNames)].filter(Boolean),
+    details: workDetails(item, tagNames),
   }));
 }
 
-/** Перші два дизайн-кейси для головної. */
+/** Перші два дизайн-кейси для головної й скільки їх опубліковано разом. */
 export async function getFeaturedWork() {
   "use cache";
   workCacheLife();
-  return (await getWorkList("design")).slice(0, 2).map(workCard);
+  const work = await getWorkList("design");
+  return { cases: work.slice(0, 2).map(workCard), total: work.length };
 }
 
 /** Назва, опис, адреса й картинка для вкладки й шерингу, або `null`: чернетка, неіснуюча адреса чи кейс іншого напряму. */

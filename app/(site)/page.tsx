@@ -12,15 +12,17 @@ export const instant = false;
 
 /**
  * Головна: секції в порядку з docs/homepage.md — hero, work, services, about, process, contact. Шапка й футер — в app/layout.tsx.
- * Кожна секція сама дає фон на всю ширину й контейнер 1296 px. Клітинка — в hero
- * й contact; з contact вона переходить у верх футера без стику (`grid-end`).
+ * Кожна секція сама дає фон на всю ширину й контейнер 1296 px. Клітинка — під hero й work (одна обгортка, тож без стику)
+ * і в contact; з contact вона переходить у верх футера без стику (`grid-end`).
  */
 export default async function Home() {
-  const [cases, automation] = await Promise.all([getFeaturedWork(), hasAutomation()]);
+  const [{ cases, total }, automation] = await Promise.all([getFeaturedWork(), hasAutomation()]);
   return (
     <MotionMain className="flex-1">
-      <Hero />
-      <FeaturedWork cases={cases} automation={automation} />
+      <div className="bg-grid under-header">
+        <Hero />
+        <FeaturedWork cases={cases} total={total} automation={automation} />
+      </div>
       <Services />
       <About />
       <Process />
