@@ -79,3 +79,48 @@ export function ImpressumUk() {
     </LegalPage>
   );
 }
+
+export function ImpressumEn() {
+  return (
+    <LegalPage
+      page="impressum"
+      lang="en"
+      title={
+        <>
+          Legal Notice (<span lang="de">Impressum</span>)
+        </>
+      }
+    >
+      <p>
+        Information in accordance with §&nbsp;5 DDG. The{" "}
+        <LegalGermanLink page="impressum">German version</LegalGermanLink> is the legally binding one.
+      </p>
+      <address className="not-italic">
+        Viktoriia Ostrovska
+        <br />
+        UX/UI designer
+        <br />
+        <span lang="de">Ostrower Straße 10</span>
+        <br />
+        <span lang="de">99734 Nordhausen</span>
+        <br />
+        Germany
+      </address>
+      <LegalPart id="impressum-en-contact" title="Contact">
+        <p>
+          <span className="whitespace-nowrap">Email:</span> <LegalMail row />
+        </p>
+        <p>
+          Contact form: <LegalContactLink>ostrovska-design-system.vercel.app/contact</LegalContactLink>
+        </p>
+      </LegalPart>
+      <LegalPart id="impressum-en-images" title="Image credits">
+        <p className="wrap-break-word">
+          Sticker illustrations (fox mascot): Tosha, nomotakitoga.straw.page
+          <br />
+          Photos: Viktoriia Ostrovska
+        </p>
+      </LegalPart>
+    </LegalPage>
+  );
+}

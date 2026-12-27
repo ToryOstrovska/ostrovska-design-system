@@ -5,6 +5,7 @@ import { pageMetadata } from "./seo";
 export const legalLangs = [
   { lang: "uk", label: "Українська" },
   { lang: "de", label: "Deutsch" },
+  { lang: "en", label: "English" },
 ] as const;
 
 export type LegalLang = (typeof legalLangs)[number]["lang"];
@@ -18,7 +19,7 @@ export const legalPaths = (["impressum", "datenschutz"] as const).flatMap((page)
   legalLangs.map(({ lang }) => legalPath(page, lang)),
 );
 
-const locales: Record<LegalLang, string> = { uk: "uk_UA", de: "de_DE" };
+const locales: Record<LegalLang, string> = { uk: "uk_UA", de: "de_DE", en: "en_US" };
 
 const texts: Record<LegalPageId, Record<LegalLang, { title: string; description: string }>> = {
   impressum: {
@@ -29,6 +30,10 @@ const texts: Record<LegalPageId, Record<LegalLang, { title: string; description:
     de: {
       title: "Impressum – Viktoriia Ostrovska",
       description: "Impressum der Portfolio-Website von Viktoriia Ostrovska: Angaben gemäß § 5 DDG.",
+    },
+    en: {
+      title: "Legal Notice (Impressum) – Viktoriia Ostrovska",
+      description: "Legal notice of Viktoriia Ostrovska’s portfolio website: information in accordance with § 5 DDG.",
     },
   },
   datenschutz: {
@@ -41,6 +46,11 @@ const texts: Record<LegalPageId, Record<LegalLang, { title: string; description:
       title: "Datenschutzerklärung – Viktoriia Ostrovska",
       description:
         "Datenschutzerklärung der Portfolio-Website von Viktoriia Ostrovska: welche Daten die Website verarbeitet und welche Rechte Sie haben.",
+    },
+    en: {
+      title: "Privacy Policy – Viktoriia Ostrovska",
+      description:
+        "Privacy policy of Viktoriia Ostrovska’s portfolio website: what data the website processes and what rights you have.",
     },
   },
 };

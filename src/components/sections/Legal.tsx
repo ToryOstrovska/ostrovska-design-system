@@ -10,7 +10,7 @@ const EMAIL = "viktoriiaostrovskade@gmail.com";
 const linkStyle =
   "text-ink wrap-anywhere underline underline-fade decoration-1 underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
-const chooseLang: Record<LegalLang, string> = { uk: "Мова сторінки", de: "Sprache der Seite" };
+const chooseLang: Record<LegalLang, string> = { uk: "Мова сторінки", de: "Sprache der Seite", en: "Page language" };
 
 /** Вибір мови: звичайні посилання у вигляді чипів `RadioChips`, працюють без JavaScript. Поточну позначає ще й галочка, не лише колір. */
 function LegalLangs({ page, current }: { page: LegalPageId; current: LegalLang }) {

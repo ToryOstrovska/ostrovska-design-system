@@ -195,3 +195,102 @@ export function DatenschutzDe() {
     </LegalPage>
   );
 }
+
+/** Переклад із німецької. Закони — з німецькими назвами, поруч GDPR. */
+export function DatenschutzEn() {
+  return (
+    <LegalPage page="datenschutz" lang="en" title="Privacy Policy">
+      <p>Last updated: December 2026</p>
+      <LegalPart id="datenschutz-en-controller" title="1. Controller">
+        <p>
+          Viktoriia Ostrovska, <span lang="de">Ostrower Straße 10, 99734 Nordhausen</span>, Germany.{" "}
+          <span className="whitespace-nowrap">Email:</span> <LegalMail />
+        </p>
+      </LegalPart>
+      <LegalPart id="datenschutz-en-summary" title="2. Overview">
+        <p>
+          This website is a portfolio. I process personal data only where this is necessary to run the website or when you
+          write to me. There are no analytics or tracking tools and no advertising. The website does not use cookies for
+          visitors.
+        </p>
+      </LegalPart>
+      <LegalPart id="datenschutz-en-hosting" title="3. Hosting: Vercel">
+        <p>
+          The website is hosted by Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA. When you open a page,
+          Vercel processes technically necessary data in server logs: IP address, date and time, page requested, browser and
+          operating system, referrer. This is necessary to deliver the website and protect it from attacks. The legal basis
+          is Art.&nbsp;6(1)(f) GDPR (DSGVO) (legitimate interest in stable and secure operation). Vercel is certified under
+          the EU-U.S. Data Privacy Framework (Art.&nbsp;45 GDPR (DSGVO)); a data processing agreement (Data Processing
+          Addendum) is in place with Vercel. The logs are deleted automatically after a short time.
+        </p>
+      </LegalPart>
+      <LegalPart id="datenschutz-en-form" title="4. Contact form: Resend">
+        <p>
+          When you submit the form, I process your name, your email address and your message in order to answer your
+          enquiry. The message is sent to me through the email service Resend (Plus Five Five, Inc., USA). The legal basis is
+          Art.&nbsp;6(1)(b) GDPR (DSGVO) if your enquiry is about working together, otherwise Art.&nbsp;6(1)(f) GDPR (DSGVO)
+          (legitimate interest in answering enquiries). Resend is certified under the EU-U.S. Data Privacy Framework; EU
+          Standard Contractual Clauses also apply. Resend stores emails and logs for up to 30 days. A hidden field protects
+          the form from spam bots and contains no personal data. I delete your enquiry as soon as it has been dealt with and
+          no statutory retention obligations apply.
+        </p>
+      </LegalPart>
+      <LegalPart id="datenschutz-en-feedback" title="5. Reviews">
+        <p>
+          When you submit a review, I process your name, your position, your company, your email address, the text of the
+          review and how we worked together. Like the contact form, the review form is sent to me through Resend. I publish
+          the review, your name, your position, your company and how we worked together on the website only with your consent
+          (Art.&nbsp;6(1)(a) GDPR (DSGVO)). I do not publish your email address. I also publish recommendations from LinkedIn
+          only with the author’s consent. You can withdraw your consent at any time with effect for the future: write to me,
+          and I will remove the review.
+        </p>
+      </LegalPart>
+      <LegalPart id="datenschutz-en-email" title="6. Email and links">
+        <p>
+          If you write to me by email, I process your details in the same way (Art.&nbsp;6(1)(b) or (f) GDPR (DSGVO)). My
+          mailbox is operated by Google (Gmail). LinkedIn, Behance, Telegram, Figma, Notion and DOU are simple links; content
+          from these services is not embedded. Their privacy policies apply only once you click a link.
+        </p>
+      </LegalPart>
+      <LegalPart id="datenschutz-en-storage" title="7. Storage in your browser">
+        <p>
+          The website does not use cookies for visitors. They are needed only to sign in to the admin area, which only I use.
+          When you switch the colour scheme (light / dark), your choice is saved in your browser’s localStorage under the key
+          “theme” so that the website appears in the chosen scheme on your next visit. It is saved only after you click and
+          is strictly necessary for this function (§&nbsp;25(2) no.&nbsp;2 TDDDG). The data is not transmitted to me; you can
+          delete it in your browser settings. When opened, the component library at /storybook saves technical settings (e.g.
+          the last story viewed) in your browser’s localStorage and sessionStorage. This is necessary for the library to work
+          (§&nbsp;25(2) no.&nbsp;2 TDDDG); the data is not transmitted to me.
+        </p>
+      </LegalPart>
+      <LegalPart id="datenschutz-en-fonts" title="8. Fonts">
+        <p>
+          The fonts are loaded from this server. No connection is made to Google Fonts or other providers.
+        </p>
+      </LegalPart>
+      <LegalPart id="datenschutz-en-rights" title="9. Your rights">
+        <p>
+          You have the right of access (Art.&nbsp;15 GDPR (DSGVO)), rectification (Art.&nbsp;16), erasure (Art.&nbsp;17),
+          restriction of processing (Art.&nbsp;18), data portability (Art.&nbsp;20) and the right to object to processing based
+          on legitimate interests (Art.&nbsp;21). An email to the address above is enough. You can also lodge a complaint with
+          a data protection supervisory authority, for example the{" "}
+          <span lang="de">
+          Thüringer Landesbeauftragter für den Datenschutz und die Informationsfreiheit (TLfDI), Häßlerstraße 8, 99096
+          Erfurt
+          </span>
+          .
+        </p>
+      </LegalPart>
+      <LegalPart id="datenschutz-en-encryption" title="10. Encryption">
+        <p>
+          The website uses HTTPS; data between your browser and the server is transmitted in encrypted form.
+        </p>
+      </LegalPart>
+      <LegalPart id="datenschutz-en-changes" title="11. Changes">
+        <p>
+          I will update this policy when the website changes, for example when a game with a leaderboard is added.
+        </p>
+      </LegalPart>
+    </LegalPage>
+  );
+}
