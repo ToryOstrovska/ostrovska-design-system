@@ -23,6 +23,9 @@ export function splitLocale(pathname: string): { lang: Lang; path: string } {
   return { lang: (lang as Lang) ?? defaultLang, path: path === "/index" ? "/" : path };
 }
 
+/** Коротка назва мови в перемикачі. `UA`, а не код мови `UK`: його сплутали б із Великою Британією. */
+export const langCodes: Record<Lang, string> = { uk: "UA", en: "EN", de: "DE" };
+
 /** Чи це одна з мов сайту: для значень, які прийшли ззовні. */
 export const isLang = (value: unknown): value is Lang => langs.includes(value as Lang);
 

@@ -2,8 +2,10 @@
 
 import { useEffect, useEffectEvent, useRef, type KeyboardEvent, type MouseEvent, type RefObject, type SyntheticEvent, type TransitionEvent } from "react";
 import { PixelFooterStrip } from "@/components/PixelFooterStrip/PixelFooterStrip";
+import { LanguageSwitch } from "@/components/LanguageSwitch/LanguageSwitch";
 import { useHref, useText } from "@/i18n/client";
 import { SocialLinks } from "@/components/SocialLinks/SocialLinks";
+import type { LanguageSwitchVariant } from "@/lib/language-switch";
 import { FoxLogoButton } from "./FoxLogo";
 import "./MobileMenu.css";
 import { focusRing, iconButtonClass, itemClass, MenuIcon, navigationItems, NavigationLink } from "./shared";
@@ -14,6 +16,8 @@ interface MobileMenuProps {
   dialogRef: RefObject<HTMLDialogElement | null>;
   /** Адреса поточної сторінки: її пункт активний. */
   pathname: string | null;
+  /** Перемикач мов під пунктами; `null` — схований. */
+  languages: LanguageSwitchVariant | null;
   /** Меню закрилося будь-яким способом (подія `close` діалогу). */
   onClose: () => void;
 }
@@ -54,7 +58,7 @@ const CLOSE_TIMEOUT_MARGIN = 50;
  * Решту сторінки браузер робить недоступною (inert), прокрутку блокує `html:has(dialog:modal)` у globals.css.
  * Рух — у `MobileMenu.css`; закриття: `data-closing` → кінець переходу → `dialog.close()`.
  */
-export function MobileMenu({ id, dialogRef, pathname, onClose }: MobileMenuProps) {
+export function MobileMenu({ id, dialogRef, pathname, languages, onClose }: MobileMenuProps) {
   const { name, navigation: text, footer } = useText("common");
   const localize = useHref();
   const closeTimer = useRef<number | undefined>(undefined);
@@ -166,6 +170,11 @@ export function MobileMenu({ id, dialogRef, pathname, onClose }: MobileMenuProps
             ))}
           </ul>
         </nav>
+        {languages && (
+          <div className={`mt-6 ${languages === "menu" ? "px-4" : ""}`}>
+            <LanguageSwitch variant={languages} place="drawer" pathname={pathname} />
+          </div>
+        )}
         <SocialLinks variant="menu" className="mt-8 px-4" />
       </div>
 

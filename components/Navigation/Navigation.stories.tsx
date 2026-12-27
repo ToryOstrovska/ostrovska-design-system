@@ -58,8 +58,11 @@ const at = (viewport: keyof typeof viewports, theme: "light" | "dark") => ({
 
 const scrollPage: Story["play"] = () => window.scrollTo({ top: 240, behavior: "instant" });
 
-const openMenu: Story["play"] = ({ canvasElement }) =>
+/** Меню відкриваємо після першого кадру: одразу після монтування шапка закриває його сама (ефект на зміну адреси). */
+const openMenu: Story["play"] = async ({ canvasElement }) => {
+  await new Promise((resolve) => setTimeout(resolve, 100));
   canvasElement.querySelector<HTMLButtonElement>("button[aria-expanded]")?.click();
+};
 
 /** Адреса сторінки для `usePathname`. `appDirectory` — з meta. */
 const onPage = (pathname: string) => ({ nextjs: { navigation: { pathname } } });

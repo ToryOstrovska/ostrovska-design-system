@@ -1,0 +1,64 @@
+import { Meta, Canvas, Controls, Source } from "@storybook/addon-docs/blocks";
+import * as LanguageSwitchStories from "./LanguageSwitch.stories";
+
+<Meta of={LanguageSwitchStories} />
+
+# Перемикач мов (LanguageSwitch)
+
+Посилання на цю саму сторінку іншою мовою: у шапці з `lg`, до `lg` – у мобільному меню під пунктами.
+**На сайті він схований**, доки немає перекладів. Показати: у `lib/language-switch.ts` замість `null` поставити `"row"` або `"menu"`.
+
+## Два варіанти
+
+| | У шапці | У мобільному меню |
+| --- | --- | --- |
+| **1. Рядок** (`row`) | коди UA, EN, DE поруч | ті самі коди в рядок |
+| **2. Меню** (`menu`) | кнопка з поточною мовою, під нею список повних назв | повні назви чипами |
+
+### Варіант 1 · рядок
+
+<Canvas of={LanguageSwitchStories.RowHeader} />
+
+### Варіант 2 · меню
+
+<Canvas of={LanguageSwitchStories.MenuHeader} />
+
+Мобільне меню й темна тема – в окремих історіях ліворуч.
+
+## Поведінка
+
+- Мови лише ті, якими ця сторінка вже є (`useSitePages`). Одна мова – перемикача немає.
+- Поточну мову визначає адреса. Сам перемикач мову не вгадує й нічого не запамʼятовує, cookies немає.
+- Це звичайні посилання, тож працюють «відкрити в новій вкладці» і клавіатура.
+- Список варіанта 2 – `popover`: Escape і клік поза ним закривають його, фокус повертається на кнопку.
+
+## Доступність
+
+- Група має підпис «Мова сайту» (`common.navigation.languages`), поточна мова – `aria-current="page"`.
+- Кожне посилання має `lang` і `hrefLang`: скрінрідер читає «English» і «Deutsch» правильною вимовою.
+- Після коду є прихована повна назва: «EN English».
+- Зона натискання – від 44 px.
+
+## Стани
+
+- **default** – текст `ink`; **hover** – підкреслення, у кнопки й чипів заливка `ink` на 5 %.
+- **focus** – контур `accent` 2 з відступом 2.
+- **поточна мова** – `accent` з підкресленням; у чипів – заливка `action` і галочка.
+
+## Як брати в код
+
+Окремо не ставимо: перемикач уже є в `Navigation`.
+
+<Source
+  language="tsx"
+  dark
+  code={`import { Navigation } from "@/components/Navigation/Navigation";
+
+<Navigation languages="row" />`}
+/>
+
+## Спробувати
+
+<Canvas of={LanguageSwitchStories.Playground} />
+
+<Controls of={LanguageSwitchStories.Playground} />

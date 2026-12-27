@@ -2,7 +2,9 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
+import { LanguageSwitch } from "@/components/LanguageSwitch/LanguageSwitch";
 import { useHref, useText } from "@/i18n/client";
+import { languageSwitch, type LanguageSwitchVariant } from "@/lib/language-switch";
 import { FoxLogoButton } from "./FoxLogo";
 import { LandingLayer } from "./Landing";
 import { finishLanding } from "./landing-run";
@@ -19,6 +21,8 @@ export type { NavigationItem, NavigationItemId } from "./shared";
 export interface NavigationProps {
   /** Додаткові класи на `<header>`. */
   className?: string;
+  /** Перемикач мов. За замовчуванням — як вирішено для всього сайту (lib/language-switch.ts); проп — для Storybook. */
+  languages?: LanguageSwitchVariant | null;
 }
 
 /**
@@ -29,7 +33,7 @@ export interface NavigationProps {
  * До `lg` замість пунктів — бургер, який відкриває `MobileMenu` (`<dialog>`).
  * Будується лише з токенів `@theme`.
  */
-export function Navigation({ className }: NavigationProps) {
+export function Navigation({ className, languages = languageSwitch }: NavigationProps) {
   // Для ботів (PageSpeed, прев’ю посилань) Vercel рендерить головну за внутрішньою адресою /index, а в браузері це «/»:
   // без заміни підписи шапки й меню різнилися б, і React давав би помилку #418.
   const path = usePathname();
@@ -137,6 +141,13 @@ export function Navigation({ className }: NavigationProps) {
               ))}
           </ul>
 
+          {/* До lg перемикач мов — у мобільному меню. */}
+          {languages && (
+            <div className="hidden lg:block">
+              <LanguageSwitch variant={languages} place="header" pathname={pathname} />
+            </div>
+          )}
+
           <ThemeButton />
 
           {/* Вузький екран: бургер. Хрестик — у самому меню. */}
@@ -153,9 +164,9 @@ export function Navigation({ className }: NavigationProps) {
           </button>
         </nav>
         <LandingLayer />
-        <PekmenLayer pathname={pathname} />
+        <PekmenLayer pathname={pathname} languages={languages} />
       </header>
-      <MobileMenu id={menuId} dialogRef={dialogRef} pathname={pathname} onClose={onMenuClose} />
+      <MobileMenu id={menuId} dialogRef={dialogRef} pathname={pathname} languages={languages} onClose={onMenuClose} />
     </>
   );
 }

@@ -3,13 +3,21 @@
 import { useEffect, type CSSProperties } from "react";
 import foxPuff from "@/assets/fox-puff.svg";
 import foxRun from "@/assets/fox-run.svg";
+import { LanguageSwitch } from "@/components/LanguageSwitch/LanguageSwitch";
 import { useHref, useText } from "@/i18n/client";
+import type { LanguageSwitchVariant } from "@/lib/language-switch";
 import { pixelPath } from "@/lib/pixel-path";
 import { FoxLogo } from "./FoxLogo";
 import "./Pekmen.css";
 import { registerPekmenHost, usePekmenRun } from "./pekmen-run";
 import { barClass, iconButtonClass, itemClass, MenuIcon, nameClass, navigationItems } from "./shared";
 import { ThemeIcons } from "./ThemeButton";
+
+interface PekmenLayerProps {
+  pathname: string | null;
+  /** Перемикач мов у копії шапки: такий самий, як у справжній, інакше пункти меню зсунулися б. */
+  languages: LanguageSwitchVariant | null;
+}
 
 /**
  * Шар «Пекмена» — анімація зміни теми (Figma 439:149699; таймінг, правила й токени — Pekmen.css, docs/homepage.md).
@@ -20,7 +28,7 @@ import { ThemeIcons } from "./ThemeButton";
  * Знизу вгору: крапки → «ніч» (копія шапки в новій темі, що біжить слідом за лисичкою й закриває крапки) →
  * плита зі старої теми (порожня) → лисичка-біжунка → «ніч» на всю шапку (докриває й плиту) → «пуф» → лисичка в плиті.
  */
-export function PekmenLayer({ pathname }: { pathname: string | null }) {
+export function PekmenLayer({ pathname, languages }: PekmenLayerProps) {
   useEffect(() => registerPekmenHost(), []);
   const run = usePekmenRun();
   if (!run) return null;
@@ -51,7 +59,7 @@ export function PekmenLayer({ pathname }: { pathname: string | null }) {
       <div className="pekmen-night" data-theme={run.to}>
         <div className="pekmen-night__clip">
           <div className="pekmen-night__ghost">
-            <HeaderCopy pathname={pathname} grid={run.gridY !== null} />
+            <HeaderCopy pathname={pathname} languages={languages} grid={run.gridY !== null} />
           </div>
         </div>
         <svg className="pekmen-night__edge pekmen-night__edge--sm" viewBox="0 0 12 76" shapeRendering="crispEdges" fill="currentColor">
@@ -69,7 +77,7 @@ export function PekmenLayer({ pathname }: { pathname: string | null }) {
       <Fox className="pekmen-fox pekmen-fox--run" />
 
       <div className="pekmen-cap" data-theme={run.to}>
-        <HeaderCopy pathname={pathname} grid={run.gridY !== null} />
+        <HeaderCopy pathname={pathname} languages={languages} grid={run.gridY !== null} />
       </div>
 
       <svg className="pekmen-puff" viewBox="0 0 20 38" shapeRendering="crispEdges">
@@ -119,7 +127,7 @@ function nightEdgePath(padding: number) {
  * Розкладка бере ті самі класи, що й справжня шапка (`barClass`, `nameClass`, `itemClass`, `iconButtonClass`),
  * плита порожня: лисичка повертається в неї наприкінці. `grid` — вгорі сторінки фон у клітинку, як під шапкою.
  */
-function HeaderCopy({ pathname, grid }: { pathname: string | null; grid: boolean }) {
+function HeaderCopy({ pathname, languages, grid }: PekmenLayerProps & { grid: boolean }) {
   const { name, navigation: text } = useText("common");
   const localize = useHref();
   return (
@@ -138,6 +146,11 @@ function HeaderCopy({ pathname, grid }: { pathname: string | null; grid: boolean
               </li>
             ))}
         </ul>
+        {languages && (
+          <div className="hidden lg:block">
+            <LanguageSwitch variant={languages} place="header" pathname={pathname} />
+          </div>
+        )}
         <span className={iconButtonClass}>
           <ThemeIcons />
         </span>
