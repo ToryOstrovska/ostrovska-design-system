@@ -1,6 +1,6 @@
 # Impressum і Datenschutz
 
-Одна мова на сторінку: українська — `/impressum` і `/datenschutz`, німецька — `/impressum/de` і `/datenschutz/de`, англійська — `/impressum/en` і `/datenschutz/en`. Макета немає: вигляд — за сторінкою «Про мене».
+Одна мова на сторінку: українська — `/impressum` і `/datenschutz`, німецька — `/de/impressum` і `/de/datenschutz`, англійська — `/en/impressum` і `/en/datenschutz`. Колишні адреси (`/impressum/de` тощо) перенаправляють на нові за один крок (308, `next.config.ts`). Макета немає: вигляд — за сторінкою «Про мене».
 Тексти затверджує Вікторія. Джерело — самі компоненти `Impressum.tsx` і `Datenschutz.tsx` (`src/components/sections/`): адресу й тексти в документацію не дублюємо. Тексти не перефразовуй; мовні версії змінюй разом: розділи трьома мовами збігаються за кількістю, номерами й закінченнями `id`. Англійська — переклад із німецької; закони в ній з німецькими назвами, поруч GDPR: «Art. 6(1)(f) GDPR (DSGVO)».
 
 Шапка й футер — спільні для всіх сторінок: [docs/layout.md](layout.md). Посилання на обидві сторінки — у футері.
@@ -8,23 +8,23 @@
 | Адреса | Заголовок `h1` | Компонент |
 | --- | --- | --- |
 | `/impressum` | Правова інформація (Impressum) | `ImpressumUk` |
-| `/impressum/de` | Impressum | `ImpressumDe` |
-| `/impressum/en` | Legal Notice (Impressum) | `ImpressumEn` |
+| `/de/impressum` | Impressum | `ImpressumDe` |
+| `/en/impressum` | Legal Notice (Impressum) | `ImpressumEn` |
 | `/datenschutz` | Політика конфіденційності | `DatenschutzUk` |
-| `/datenschutz/de` | Datenschutzerklärung | `DatenschutzDe` |
-| `/datenschutz/en` | Privacy Policy | `DatenschutzEn` |
+| `/de/datenschutz` | Datenschutzerklärung | `DatenschutzDe` |
+| `/en/datenschutz` | Privacy Policy | `DatenschutzEn` |
 
 «Юридично чинна – німецька версія» з посиланням на німецьку версію тієї самої сторінки стоїть в українській та англійській версіях: в Impressum — на початку, у політиці — під датою редакції. У німецькій рядка немає.
 
-Розділ `feedback` і текст згоди у формі відгуку (`CONSENT_TEXT`, [lib/feedback-form.ts](../lib/feedback-form.ts)) мають називати ті самі дані: змінюєш одне — зміни й друге.
+Розділ `feedback` і текст згоди у формі відгуку (`consent`, [i18n/uk/feedback.ts](../i18n/uk/feedback.ts)) мають називати ті самі дані: змінюєш одне — зміни й друге.
 
 ## Мови
 
-Список мов, адреси, title, description і hreflang — [lib/legal.ts](../lib/legal.ts); звідти ж адреси бере sitemap.
+Title і description — [lib/legal.ts](../lib/legal.ts), список мов — [lib/i18n.ts](../lib/i18n.ts). Як влаштовано мови всього сайту — [i18n.md](i18n.md).
 
 - **Title** — «{заголовок} – Вікторія Островська», німецькою й англійською — «… – Viktoriia Ostrovska». `x-default` — українська.
-- **`lang`** — на `<main>` (діє й без JavaScript) і на `<html>`. Кореневий layout один на весь сайт, тож сервер віддає `<html lang="uk">`, а мову сторінки ставить скрипт у `<head>` ще до показу; після переходу — `PageLang` ([app/page-lang.ts](../app/page-lang.ts)). Шапка й футер лишаються українськими, з `lang="uk"`.
-- **Нова мова** — запис у `legalLangs`, тексти в `lib/legal.ts`, компонент, сторінка в `app/(site)/` і мова в `PATTERN` (`app/page-lang.ts`).
+- **`lang`** — на `<html>` (сервер, свій layout у кожної мови) і на `<main>`. Поки словник мови порожній, шапка й футер на німецькій та англійській сторінках лишаються українськими, з `lang="uk"`.
+- **Нова мова** — мова в `lib/i18n.ts`, тексти в `lib/legal.ts`, компоненти й сторінки в `app/<мова>/`.
 
 ## Розділи
 
