@@ -1,3 +1,4 @@
+import { getReviews } from "@/lib/reviews";
 import { getFeaturedWork, hasAutomation } from "@/lib/work-pages";
 import { MotionMain } from "@/src/components/motion/MotionMain";
 import { About } from "@/src/components/sections/About";
@@ -5,18 +6,19 @@ import { Contact } from "@/src/components/sections/Contact";
 import { FeaturedWork } from "@/src/components/sections/FeaturedWork";
 import { Hero } from "@/src/components/sections/Hero";
 import { Process } from "@/src/components/sections/Process";
+import { Reviews } from "@/src/components/sections/Reviews";
 import { Services } from "@/src/components/sections/Services";
 
 /** Сторінка готова зі збірки: заглушка на час завантаження не потрібна (як на /work). */
 export const instant = false;
 
 /**
- * Головна: секції в порядку з docs/homepage.md — hero, work, services, about, process, contact. Шапка й футер — в app/layout.tsx.
+ * Головна: секції в порядку з docs/homepage.md — hero, work, services, about, process, reviews, contact. Шапка й футер — в app/layout.tsx.
  * Кожна секція сама дає фон на всю ширину й контейнер 1296 px. Клітинка — під hero й work (одна обгортка, тож без стику)
  * і в contact; з contact вона переходить у верх футера без стику (`grid-end`).
  */
 export default async function Home() {
-  const [{ cases, total }, automation] = await Promise.all([getFeaturedWork(), hasAutomation()]);
+  const [{ cases, total }, automation, reviews] = await Promise.all([getFeaturedWork(), hasAutomation(), getReviews()]);
   return (
     <MotionMain className="flex-1">
       <div className="bg-grid under-header">
@@ -26,6 +28,7 @@ export default async function Home() {
       <Services />
       <About />
       <Process />
+      <Reviews reviews={reviews} />
       <Contact />
     </MotionMain>
   );

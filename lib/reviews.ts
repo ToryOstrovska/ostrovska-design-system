@@ -1,0 +1,55 @@
+import { createReader } from "@keystatic/core/reader";
+import type { ReviewCardData } from "@/src/components/sections/ReviewCard";
+import keystaticConfig from "../keystatic.config";
+import { typeset } from "./typography";
+import { workCacheLife } from "./work-pages";
+
+const reader = createReader(process.cwd(), keystaticConfig);
+
+type ReviewEntry = Awaited<ReturnType<typeof reader.collections.reviews.all>>[number]["entry"];
+
+/** Підписи полів-списків беремо зі схеми Keystatic: вони записані лише там. */
+const { schema } = keystaticConfig.collections.reviews;
+
+const labelOf = (options: readonly { label: string; value: string }[], value: string) =>
+  options.find((option) => option.value === value)?.label ?? value;
+
+const relationLabel = ({ relation }: ReviewEntry) =>
+  relation.discriminant === "other"
+    ? relation.value.trim()
+    : labelOf(schema.relation.discriminant.options, relation.discriminant).toLowerCase();
+
+/** «2026-12»: такі рядки можна порівнювати. */
+const written = ({ year, month }: ReviewEntry) => `${year}-${month}`;
+
+/** На сайті лише відгук, який не чернетка і на який автор дав згоду. */
+const isPublished = ({ draft, consent }: ReviewEntry) => !draft && consent;
+
+/** Відгуки для головної: за полем «Порядок», без порядку – у кінці, новіші перші. */
+export async function getReviews(): Promise<ReviewCardData[]> {
+  "use cache";
+  workCacheLife();
+  const all = await reader.collections.reviews.all();
+  return all
+    .filter(({ entry }) => isPublished(entry))
+    .sort(
+      (a, b) =>
+        (a.entry.order ?? Infinity) - (b.entry.order ?? Infinity) ||
+        written(b.entry).localeCompare(written(a.entry)) ||
+        a.slug.localeCompare(b.slug),
+    )
+    .map(({ slug, entry }) => ({
+      id: slug,
+      name: entry.name,
+      position: entry.position,
+      relation: relationLabel(entry),
+      headline: typeset(entry.headline.trim()),
+      rest: entry.rest
+        .split(/\n\s*\n/)
+        .map((paragraph) => typeset(paragraph.trim()))
+        .filter(Boolean),
+      source: labelOf(schema.source.options, entry.source),
+      sourceUrl: entry.originalUrl ?? undefined,
+      date: `${labelOf(schema.month.options, entry.month)} ${entry.year}`,
+    }));
+}

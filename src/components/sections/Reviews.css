@@ -1,0 +1,115 @@
+/*
+  «Що кажуть про мене»: картки в один ряд.
+  Два рядки сітки: згорнуті картки стоять у першому й однакові заввишки, розгорнута займає обидва. Її зайва висота
+  йде в другий рядок (1fr), тож сусідні картки не розтягуються.
+*/
+.reviews-strip {
+  grid-auto-flow: column;
+  grid-template-rows: auto 1fr;
+}
+
+.reviews-strip > li {
+  grid-row: 1;
+}
+
+.reviews-strip > li[data-expanded] {
+  grid-row: 1 / span 2;
+  align-self: start;
+}
+
+/* Скільки місця займає картка. До 1024 видно край наступної, з 1024 – дві або три колонки. */
+.reviews-strip {
+  grid-auto-columns: calc(var(--spacing) * 70);
+}
+
+.reviews-strip[data-count="1"] {
+  grid-auto-columns: 100%;
+}
+
+@media (width >= 48rem) {
+  .reviews-strip {
+    grid-auto-columns: calc(var(--spacing) * 80);
+  }
+
+  /* Дві картки по 320 px умістилися б цілком, і край другої нічого не підказав би. */
+  .reviews-strip[data-count="2"] {
+    grid-auto-columns: 60%;
+  }
+}
+
+@media (width >= 64rem) {
+  .reviews-strip {
+    grid-auto-columns: calc((100% - var(--spacing) * 12) / 3);
+  }
+
+  .reviews-strip:is([data-count="1"], [data-count="2"]) {
+    grid-auto-columns: calc((100% - var(--spacing) * 6) / 2);
+  }
+}
+
+/* Обрізаємо й ховаємо лише на екрані. */
+@media screen {
+  .review-headline[data-clamped] {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+  }
+
+  .review-rest[data-closed] {
+    display: none;
+  }
+}
+
+/* Без JavaScript і на папері розгорнути нічим: картки одна під одною, весь текст видно, кнопок немає. */
+@media (scripting: none) {
+  .reviews-strip {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--spacing) * 4);
+    overflow: visible;
+  }
+
+  .review-headline {
+    min-height: 0;
+  }
+
+  .review-headline[data-clamped] {
+    display: block;
+    overflow: visible;
+    -webkit-line-clamp: none;
+    line-clamp: none;
+  }
+
+  .review-rest[data-closed] {
+    display: flex;
+  }
+
+  .review-toggle,
+  .reviews-controls {
+    display: none;
+  }
+}
+
+@media print {
+  .reviews-strip {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--spacing) * 4);
+    overflow: visible;
+  }
+
+  .reviews-strip > li {
+    break-inside: avoid;
+  }
+
+  .review-headline {
+    min-height: 0;
+  }
+
+  .review-toggle,
+  .reviews-controls {
+    display: none;
+  }
+}

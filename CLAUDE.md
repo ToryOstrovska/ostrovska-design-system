@@ -35,7 +35,7 @@
 | `action` | заливка основної кнопки (`bg-action`), текст на ній — `canvas` |
 | `scrim` | затемнення під шухлядою меню, однакове в обох темах: `bg-scrim/45`, у темній `bg-scrim/60` |
 | `grid-line` | лише лінії клітинки на тлі (утиліти `bg-grid`, `bg-grid-end`) |
-| `cabinet`, `cabinet-line` | рамка «Ігрового автомата»: заливка (`bg-cabinet`) і межа (`border-cabinet-line`). /work, картки й смуга «Моїх робіт» на головній, «Інші роботи» |
+| `cabinet`, `cabinet-line` | рамка «Ігрового автомата»: заливка (`bg-cabinet`) і межа (`border-cabinet-line`). /work, картки й смуга «Моїх робіт» на головній, «Інші роботи». `bg-cabinet` — ще й тло секції «Що кажуть про мене» (без зірочок; тексту `accent` на ньому не став: контраст менший за 4,5) |
 | `tint-blue`, `tint-green`, `tint-cream` | підкладки кейсу за полем `tint` (`bg-tint-blue`): обкладинка, картки, кроки, мокапи пристроїв; картинка без рамки й повзунок — без підкладки. `tint-cream` ще й тло груп і плиток значків в «Інструментах» на /about |
 | `cover-blue`, `cover-green`, `cover-cream` | колір проєкту на обкладинці без тексту (`ProjectCover`) за тим самим полем `tint` (`bg-cover-blue`); однаковий в обох темах, тексту на ньому немає |
 | `decor-stone`, `decor-stone-soft` | «Про мене»: тло панелі «Що я шукаю» й невибраних стікерів із роками (`bg-decor-stone-soft`); «Контакти»: піксель статусу (`bg-decor-stone`) і тло панелі «Відкрита до роботи» |
@@ -132,6 +132,7 @@
 - **CaseHeader**, **CaseToc**, **CaseBody**, **CaseBlocks**, **CaseLinks**, **OtherWork** — сторінка кейсу `/work/[slug]`: шапка (з відео **CaseIntro**, без нього — обкладинка-сцена **CoverScene**, без неї — `DeviceMockup`), зміст (до `lg` згорнутий, далі плаваюча кнопка **CaseTocButton**; з `lg` липкий), розділи, вставні блоки, кнопки-картки, «Інші роботи» (один блок-автомат, кейси гортаються в ньому по одному, `OtherWorkDeck`). Правила тексту й розкладка — [docs/work.md](docs/work.md).
 - **WorkArcade** — сторінки `/work` «Мої роботи» й `/automation` «Мої автоматизації», «Ігровий автомат»: рамка, список кейсів і сцена; вкладки WAI-ARIA. До 640 px рамка на всю ширину екрана (медіазапит у `WorkArcade.css`, єдиний виняток із ширин). Опис — [docs/work.md](docs/work.md), «Список робіт».
 - **FeaturedWork** — «Мої роботи» на головній: два перші дизайн-кейси з Keystatic у рамках «Ігрового автомата» (`ProjectCover`), «Усі роботи» → /work (число — коли кейсів більше двох) і смуга «Мої автоматизації»: без опублікованих кейсів автоматизації веде в Notion, з ними — на /automation. Опис — [docs/homepage.md](docs/homepage.md), `work`.
+- **Reviews**, **ReviewCard** — «Що кажуть про мене» на головній: відгуки з Keystatic (`getReviews`, [lib/reviews.ts](lib/reviews.ts)), головна думка рівно чотири рядки, «Показати повністю» розгортає лише свою картку. Немає відгуків — секція без карток. Опис — [docs/homepage.md](docs/homepage.md), `reviews`.
 - **ProjectCover** — обкладинка кейсу без тексту: екрани компʼютера й телефона на `cover-*`, 16:9; в автоматизації — обкладинка-сцена. Головна й «Інші роботи»; на /work і в кейсі — `CaseCover` / `DeviceMockup`.
 - **YearStickers** — /about, «Мій шлях»: три стікери з роками (вкладки WAI-ARIA) й опис вибраного; пальцем рік гортається по опису. Опис — [docs/about.md](docs/about.md), `about-path`.
 - **AboutTools** — /about, «Інструменти»: три групи карток (значок, назва, пояснення); до `lg` — карусель (`useCarousel`, `CarouselControls`). Опис — [docs/about.md](docs/about.md), `about-tools`.
@@ -166,7 +167,7 @@
 - **Логотип і піксельні краї — лише SVG** з `shape-rendering="crispEdges"`, один `<path>` на фігуру (`pixelPath` у `lib/pixel-path.ts`), без масштабування. Не окремі `div` чи `rect` на піксель і не `<pattern>`: на телефонах (DPR 2.6–3) між ними видно світлі лінії.
 - **Кольори ілюстрацій маскота не токенізуються.** Лисичка в SVG (`assets/fox-pixel.svg`) має власні кольори пікселів; токени — лише для інтерфейсу (плита логотипа — `ink`).
 - **Title, description і og** кожна сторінка задає через `pageMetadata` ([lib/seo.ts](lib/seo.ts)). Картинка за замовчуванням — `public/og-default.jpg`, у кейсу — його `ogImage`.
-- **Написи інтерфейсу** на /work і сторінці кейсу (видимі й aria-label, разом зі спільними компонентами, як-от FullscreenView) — лише в [lib/ui-text.ts](lib/ui-text.ts), не в компонентах: згодом сайт матиме EN і DE.
+- **Написи інтерфейсу** на /work, сторінці кейсу й у «Що кажуть про мене» (видимі й aria-label, разом зі спільними компонентами, як-от FullscreenView) — лише в [lib/ui-text.ts](lib/ui-text.ts), не в компонентах: згодом сайт матиме EN і DE.
 - **Готові компоненти** (Button, FormField, ErrorSummary, FormMessage, WorkCard, InfoCard, Navigation, SocialLinks, PixelFooterStrip, PolaroidCard) використовуй замість нових. Посилання у вигляді кнопки — `Button` з `href`.
 - **Стани.** Кожен інтерактивний елемент має default, hover, focus (`focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`) і disabled; поле форми — ще й помилку.
 - **Вимкнена кнопка** — через `aria-disabled` з поясненням (`disabledHint`), не атрибутом `disabled`.
