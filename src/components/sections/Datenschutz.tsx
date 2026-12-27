@@ -14,7 +14,7 @@ export function DatenschutzUk() {
       <LegalPart id="datenschutz-uk-summary" title="2. Коротко">
         <p>
           Це сайт-портфоліо. Я обробляю персональні дані лише тоді, коли без них сайт не працює або коли ви самі
-          пишете мені. Аналітики, трекерів, реклами й cookies на сайті немає.
+          пишете мені. Аналітики, трекерів і реклами на сайті немає. Cookies для відвідувачів сайт не використовує.
         </p>
       </LegalPart>
       <LegalPart id="datenschutz-uk-hosting" title="3. Хостинг: Vercel">
@@ -37,16 +37,26 @@ export function DatenschutzUk() {
           персональних даних. Ваше звернення я видаляю, коли питання вирішено і закон не вимагає його зберігати.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-uk-email" title="5. Пошта й посилання">
+      <LegalPart id="datenschutz-uk-feedback" title="5. Відгуки">
+        <p>
+          Якщо ви залишаєте відгук, я обробляю ваше ім’я, посаду, компанію, пошту, текст відгуку й те, як ми працювали
+          разом. Форма надходить мені через Resend, як і форма заявки. На сайті я публікую відгук, ім’я, посаду,
+          компанію і те, як ми працювали разом, лише за вашою згодою (ст.&nbsp;6 (1) (a) DSGVO). Пошту не публікую.
+          Рекомендації з LinkedIn публікую теж лише за згодою автора. Згоду можна відкликати будь-коли: напишіть мені,
+          і я приберу відгук. Обробка до відкликання лишається законною.
+        </p>
+      </LegalPart>
+      <LegalPart id="datenschutz-uk-email" title="6. Пошта й посилання">
         <p>
           Якщо ви пишете мені на пошту, я обробляю ваші дані так само (ст.&nbsp;6 (1) (b) або (f) DSGVO). Мою скриньку
-          обслуговує Google (Gmail). LinkedIn, Behance і Telegram на сайті – звичайні посилання, їхній вміст не
+          обслуговує Google (Gmail). LinkedIn, Behance, Telegram, Figma, Notion і DOU на сайті – звичайні посилання, їхній вміст не
           вбудовано. Правила цих сервісів діють лише після того, як ви на них перейдете.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-uk-storage" title="6. Що зберігається у вашому браузері">
+      <LegalPart id="datenschutz-uk-storage" title="7. Що зберігається у вашому браузері">
         <p>
-          Cookies сайт не використовує. Коли ви перемикаєте тему (світла / темна), ваш вибір зберігається в
+          Для відвідувачів сайт cookies не використовує. Вони потрібні лише для входу в адмінку, якою користуюся тільки
+          я. Коли ви перемикаєте тему (світла / темна), ваш вибір зберігається в
           localStorage браузера під ключем <code className="font-sans text-ink">theme</code>, щоб наступного разу
           сайт відкрився у вибраній темі. Запис відбувається лише після вашого натискання і потрібен саме для цієї
           функції (§&nbsp;25 (2) Nr. 2 TDDDG). Мені ці дані не передаються, видалити їх можна в налаштуваннях
@@ -55,12 +65,12 @@ export function DatenschutzUk() {
           потрібно для роботи самої бібліотеки (§&nbsp;25 (2) Nr. 2 TDDDG), мені ці дані не передаються.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-uk-fonts" title="7. Шрифти">
+      <LegalPart id="datenschutz-uk-fonts" title="8. Шрифти">
         <p>
           Шрифти завантажуються з цього ж сервера. До Google Fonts чи інших сервісів сайт не звертається.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-uk-rights" title="8. Ваші права">
+      <LegalPart id="datenschutz-uk-rights" title="9. Ваші права">
         <p>
           Ви можете попросити доступ до своїх даних (ст.&nbsp;15 DSGVO), виправлення (ст.&nbsp;16), видалення (ст.&nbsp;17),
           обмеження обробки (ст.&nbsp;18), перенесення (ст.&nbsp;20) і заперечити проти обробки на підставі законного інтересу
@@ -69,12 +79,12 @@ export function DatenschutzUk() {
           Datenschutz und die Informationsfreiheit (TLfDI), Häßlerstraße 8, 99096 Erfurt</span>.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-uk-encryption" title="9. Шифрування">
+      <LegalPart id="datenschutz-uk-encryption" title="10. Шифрування">
         <p>
           Сайт працює через HTTPS: дані між вашим браузером і сервером передаються зашифрованими.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-uk-changes" title="10. Зміни">
+      <LegalPart id="datenschutz-uk-changes" title="11. Зміни">
         <p>
           Я оновлю цю сторінку, коли на сайті з’явиться щось нове, наприклад гра з рейтингом гравців.
         </p>
