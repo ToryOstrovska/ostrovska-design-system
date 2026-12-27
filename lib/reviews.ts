@@ -18,6 +18,7 @@ function reviewTexts(entry: ReviewEntry, lang: Lang) {
   if (lang === "uk") {
     const { relation, language } = entry;
     return {
+      name: entry.name,
       headline: entry.headline,
       rest: entry.rest,
       position: entry.position,
@@ -26,7 +27,7 @@ function reviewTexts(entry: ReviewEntry, lang: Lang) {
     };
   }
   const text = entry[lang];
-  return text.headline.trim() ? { ...text, position: text.position.trim() || entry.position } : null;
+  return text.headline.trim() ? { ...text, name: text.name.trim() || entry.name, position: text.position.trim() || entry.position } : null;
 }
 
 type ReviewTranslation = NonNullable<ReturnType<typeof reviewTexts>>;
@@ -68,7 +69,7 @@ export async function getReviews(lang: Lang): Promise<ReviewCardData[]> {
     })
     .map(({ slug, entry, own }) => ({
       id: slug,
-      name: entry.name,
+      name: own.name,
       position: own.position,
       relation: relationLabel(entry, own, text),
       headline: typeset(own.headline.trim()),

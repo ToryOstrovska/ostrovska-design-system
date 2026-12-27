@@ -133,12 +133,13 @@ function Chips({ links }: { links: LanguageLink[] }) {
 
 /**
  * Перемикач мов: справжні посилання на цю саму сторінку іншою мовою. Лише мови, якими вона вже є (`getSitePages`);
- * одна мова — перемикача немає. Сам мову не вгадує й нічого не запамʼятовує (без cookies).
+ * одна мова або 404 — перемикача немає. Сам мову не вгадує й нічого не запамʼятовує (без cookies).
  */
 export function LanguageSwitch({ variant, place, pathname }: LanguageSwitchProps) {
   const { languages: label } = useText("common").navigation;
   const links = usePageLanguages(pathname);
-  if (links.length < 2) return null;
+  // Немає сторінки поточною мовою — це 404: її збирають без адреси, і перемикач, що зʼявився лише в браузері, дав би помилку #418.
+  if (links.length < 2 || !links.some(({ active }) => active)) return null;
 
   return (
     <div role="group" aria-label={label}>

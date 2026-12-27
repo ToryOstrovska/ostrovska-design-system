@@ -125,7 +125,7 @@ export function Navigation({ className, languages = languageSwitch }: Navigation
         <nav aria-label={text.label} className="flex items-center gap-3 lg:gap-8">
           {/* Широкий екран: пункти в рядок. py-3 на рядковому посиланні: зона натискання 45 px, а розкладка шапки та сама
               (копія в Pekmen.tsx обходиться без нього). */}
-          <ul className="hidden items-center gap-8 lg:flex">
+          <ul className="hidden items-center gap-8 whitespace-nowrap lg:flex">
             {navigationItems
               .filter((item) => !item.mobileOnly)
               .map((item) => (

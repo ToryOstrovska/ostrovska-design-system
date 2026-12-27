@@ -137,7 +137,7 @@ function HeaderCopy({ pathname, languages, grid }: PekmenLayerProps & { grid: bo
         <span className={nameClass}>{name}</span>
       </div>
       <div className="flex items-center gap-3 lg:gap-8">
-        <ul className="hidden items-center gap-8 lg:flex">
+        <ul className="hidden items-center gap-8 whitespace-nowrap lg:flex">
           {navigationItems
             .filter((item) => !item.mobileOnly)
             .map((item) => (

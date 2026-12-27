@@ -143,6 +143,7 @@ const translatedReview = (label: string) =>
         description: "Порожній рядок починає новий абзац.",
         multiline: true,
       }),
+      name: fields.text({ label: "Імʼя", description: "Латинкою. Порожньо — як в українській версії." }),
       position: fields.text({ label: "Посада і компанія", description: "Порожньо — як в українській версії." }),
       relation: fields.text({
         label: "Зв’язок",
