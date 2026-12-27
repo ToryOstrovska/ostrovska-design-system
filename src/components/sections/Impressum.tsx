@@ -1,9 +1,9 @@
-import { LegalContactLink, LegalMail, LegalPart, LegalVersion } from "./Legal";
+import { LegalContactLink, LegalGermanLink, LegalMail, LegalPage, LegalPart } from "./Legal";
 
-/** Німецька версія, юридично чинна: стоїть першою. */
+/** Німецька версія, юридично чинна. */
 export function ImpressumDe() {
   return (
-    <LegalVersion id="impressum-de" lang="de" headingLevel={1} title="Impressum">
+    <LegalPage page="impressum" lang="de" title="Impressum">
       <p>Angaben gemäß §&nbsp;5 DDG</p>
       <address className="not-italic">
         Viktoriia Ostrovska
@@ -16,7 +16,7 @@ export function ImpressumDe() {
         <br />
         Deutschland
       </address>
-      <LegalPart id="impressum-de-kontakt" headingLevel={2} title="Kontakt">
+      <LegalPart id="impressum-de-kontakt" title="Kontakt">
         <p>
           <span className="whitespace-nowrap">E-Mail:</span> <LegalMail row />
         </p>
@@ -24,30 +24,31 @@ export function ImpressumDe() {
           Kontaktformular: <LegalContactLink>ostrovska-design-system.vercel.app/contact</LegalContactLink>
         </p>
       </LegalPart>
-      <LegalPart id="impressum-de-bildnachweise" headingLevel={2} title="Bildnachweise">
+      <LegalPart id="impressum-de-bildnachweise" title="Bildnachweise">
         <p className="wrap-break-word">
           Sticker-Illustrationen (Fuchs-Maskottchen): Tosha, nomotakitoga.straw.page
           <br />
           Fotos: Viktoriia Ostrovska
         </p>
       </LegalPart>
-    </LegalVersion>
+    </LegalPage>
   );
 }
 
 export function ImpressumUk() {
   return (
-    <LegalVersion
-      id="impressum-uk"
-      headingLevel={2}
+    <LegalPage
+      page="impressum"
+      lang="uk"
       title={
         <>
-          <span lang="de">Impressum</span> – відомості про власницю сайту
+          Правова інформація (<span lang="de">Impressum</span>)
         </>
       }
     >
       <p>
-        Обов’язкові дані за §&nbsp;5 DDG (закон Німеччини про цифрові сервіси). Юридично чинна – німецька версія вище.
+        Обов’язкові дані за §&nbsp;5 DDG (закон Німеччини про цифрові сервіси). Юридично чинна –{" "}
+        <LegalGermanLink page="impressum">німецька версія</LegalGermanLink>.
       </p>
       <address className="not-italic">
         Вікторія Островська (Viktoriia Ostrovska)
@@ -60,7 +61,7 @@ export function ImpressumUk() {
         <br />
         Німеччина
       </address>
-      <LegalPart id="impressum-uk-contacts" headingLevel={3} title="Контакти">
+      <LegalPart id="impressum-uk-contacts" title="Контакти">
         <p>
           Пошта: <LegalMail row />
         </p>
@@ -68,13 +69,13 @@ export function ImpressumUk() {
           Форма: <LegalContactLink>сторінка «Контакти»</LegalContactLink>
         </p>
       </LegalPart>
-      <LegalPart id="impressum-uk-images" headingLevel={3} title="Авторство зображень">
+      <LegalPart id="impressum-uk-images" title="Авторство зображень">
         <p className="wrap-break-word">
           Стікери з лисичкою: Tosha, nomotakitoga.straw.page
           <br />
           Фото: Вікторія Островська
         </p>
       </LegalPart>
-    </LegalVersion>
+    </LegalPage>
   );
 }

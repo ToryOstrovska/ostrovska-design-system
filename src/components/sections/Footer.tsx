@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import type { ReactNode } from "react";
 import iconArrow from "@/assets/icon-arrow-right.svg";
 import "@/components/Button/Arrow.css";
 import iconGamepad from "@/assets/icon-gamepad.svg";
@@ -11,16 +12,24 @@ import { pageContainer, pageGutters } from "./layout";
 
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-canvas";
 
-/** Посилання на сторінки сайту, під соцмережами. Дві групи: коли рядок не вміщується (телефон), Impressum і Datenschutz переходять униз разом. */
-const pageLinks: { label: string; href: string; lang?: "de" }[][] = [
+/** Посилання на сторінки сайту, під соцмережами. Дві групи: коли рядок не вміщується (телефон, планшет), юридичні сторінки переходять униз; на телефоні вони ще й одна під одною. */
+const pageLinks: { label: ReactNode; href: string }[][] = [
   [
     { label: "Роботи", href: "/work" },
     { label: "Про мене", href: "/about" },
     { label: "Контакти", href: "/contact" },
   ],
   [
-    { label: "Impressum", href: "/impressum", lang: "de" },
-    { label: "Datenschutz", href: "/datenschutz", lang: "de" },
+    {
+      label: (
+        // Один елемент: посилання — `inline-flex gap-2`, окремі шматки тексту розʼїхалися б.
+        <span>
+          Правова інформація (<span lang="de">Impressum</span>)
+        </span>
+      ),
+      href: "/impressum",
+    },
+    { label: "Політика конфіденційності", href: "/datenschutz" },
   ],
 ];
 
@@ -84,12 +93,12 @@ export function Footer({ showGame: showGameProp }: FooterProps) {
         <div className={`flex flex-col items-center gap-2 text-center md:items-start md:gap-3 md:text-left ${pageContainer}`}>
           <SocialLinks />
           {/* 48 px на дотикових ширинах (375, 768), 24 — з lg. */}
-          <nav aria-label="Сторінки сайту" className="flex flex-wrap justify-center gap-x-6">
+          <nav aria-label="Сторінки сайту" className="flex flex-wrap justify-center gap-x-6 md:justify-start">
             {pageLinks.map((pair) => (
-              <ul key={pair[0].href} className="flex gap-6">
-                {pair.map(({ label, href, lang }) => (
+              <ul key={pair[0].href} className="flex flex-wrap justify-center gap-x-6">
+                {pair.map(({ label, href }) => (
                   <li key={href}>
-                    <Link href={href} lang={lang} className={`${linkClass} lg:min-h-6 focus-visible:outline-canvas`}>
+                    <Link href={href} className={`${linkClass} lg:min-h-6 focus-visible:outline-canvas`}>
                       {label}
                     </Link>
                   </li>

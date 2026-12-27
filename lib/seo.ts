@@ -17,6 +17,10 @@ export interface PageSeo {
   description: string;
   /** Адреса від кореня сайту: єдина правильна для пошуку й шерингу (`canonical`, `og:url`). */
   path?: string;
+  /** Мова для Open Graph, якщо сторінка не українською: `de_DE`. */
+  locale?: string;
+  /** Та сама сторінка іншими мовами, `hreflang` → адреса, разом із самою собою. Потребує `path`. */
+  languages?: Record<string, string>;
   /** Власна картинка сторінки: адреса від кореня сайту. */
   image?: { url: string; width: number; height: number; alt: string };
 }
@@ -26,12 +30,12 @@ export interface PageSeo {
  * Next зливає metadata поверхнево, і без власного `openGraph` сторінка взяла б заголовок головної.
  * Повні адреси картинок Next складає з `metadataBase` (app/layout.tsx).
  */
-export function pageMetadata({ title, description, path, image = defaultImage }: PageSeo): Metadata {
+export function pageMetadata({ title, description, path, locale = "uk_UA", languages, image = defaultImage }: PageSeo): Metadata {
   return {
     title,
     description,
-    ...(path && { alternates: { canonical: path } }),
-    openGraph: { type: "website", locale: "uk_UA", siteName, title, description, url: path, images: [image] },
+    ...(path && { alternates: { canonical: path, languages } }),
+    openGraph: { type: "website", locale, siteName, title, description, url: path, images: [image] },
     twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }

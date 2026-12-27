@@ -1,5 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import iconCheck from "@/assets/icon-check.svg";
+import { chipShape } from "@/components/RadioChips/chip";
+import { legalLangs, legalPath, type LegalLang, type LegalPageId } from "@/lib/legal";
 import { Section, SectionHeading } from "./Section";
 
 const EMAIL = "viktoriiaostrovskade@gmail.com";
@@ -7,57 +10,83 @@ const EMAIL = "viktoriiaostrovskade@gmail.com";
 const linkStyle =
   "text-ink wrap-anywhere underline underline-fade decoration-1 underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
-/**
- * Одна мовна версія юридичної сторінки (/impressum, /datenschutz): заголовок як на /about і колонка тексту до 760.
- * Фон однотонний: тексту багато, клітинки й зірочок немає (docs/layout.md, «Клітинка»).
- * Перша версія дає `h1` сторінки, друга — `h2`; розділи всередині — на рівень нижче (`LegalPart`).
- * Поява — лише CSS: `h1`, за ним увесь текст обох версій разом (`page-fade` у globals.css).
- */
-export function LegalVersion({
-  id,
-  lang,
-  headingLevel,
-  title,
-  children,
-}: {
-  id: string;
-  /** Лише для німецької версії: мова сторінки — `uk`. */
-  lang?: "de";
-  headingLevel: 1 | 2;
-  title: ReactNode;
-  children: ReactNode;
-}) {
+const chooseLang: Record<LegalLang, string> = { uk: "Мова сторінки", de: "Sprache der Seite" };
+
+/** Вибір мови: звичайні посилання у вигляді чипів `RadioChips`, працюють без JavaScript. Поточну позначає ще й галочка, не лише колір. */
+function LegalLangs({ page, current }: { page: LegalPageId; current: LegalLang }) {
   return (
-    <Section id={id} labelledBy={`${id}-title`} lang={lang} tone="canvas">
-      <div className="flex w-full max-w-form flex-col gap-8 text-body text-pretty text-ink-muted">
-        <div className={headingLevel === 1 ? "page-fade" : "page-fade-late"}>
-          <SectionHeading id={`${id}-title`} headingLevel={headingLevel}>
-            {title}
-          </SectionHeading>
-        </div>
-        <div className="page-fade-late flex flex-col gap-8">{children}</div>
-      </div>
-    </Section>
+    <nav aria-label={chooseLang[current]}>
+      <ul className="flex flex-wrap gap-2">
+        {legalLangs.map(({ lang, label }) => {
+          const active = lang === current;
+          return (
+            <li key={lang} className="flex">
+              <Link
+                href={legalPath(page, lang)}
+                lang={lang}
+                hrefLang={lang}
+                aria-current={active ? "page" : undefined}
+                className={`${chipShape} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                  active
+                    ? "border-action bg-action text-canvas"
+                    : "border-ink-muted bg-surface text-ink hover:border-ink hover:bg-ink/5"
+                }`}
+              >
+                {active && (
+                  <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4 shrink-0">
+                    <use href={`${iconCheck.src}#icon`} />
+                  </svg>
+                )}
+                {label}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 }
 
-/** Розділ юридичного тексту. Заголовок — як `h3` на /about; рівень: `2` у першій версії сторінки, `3` — у другій. */
-export function LegalPart({
-  id,
-  headingLevel,
+/**
+ * Уся юридична сторінка (/impressum, /datenschutz) однією мовою: `<main lang>`, вибір мови, `h1` як на /about
+ * і колонка тексту до 760. Фон однотонний: тексту багато, клітинки й зірочок немає (docs/layout.md, «Клітинка»).
+ * Поява — лише CSS: `h1`, за ним увесь текст разом (`page-fade` у globals.css). Вибір мови видно одразу.
+ */
+export function LegalPage({
+  page,
+  lang,
   title,
   children,
 }: {
-  id: string;
-  headingLevel: 2 | 3;
-  title: string;
+  page: LegalPageId;
+  lang: LegalLang;
+  title: ReactNode;
   children: ReactNode;
 }) {
-  const Heading = headingLevel === 2 ? "h2" : "h3";
+  const id = `${page}-${lang}`;
 
   return (
+    <main lang={lang} className="flex-1">
+      <Section id={id} labelledBy={`${id}-title`} tone="canvas">
+        <div className="flex w-full max-w-form flex-col gap-8 text-body text-pretty text-ink-muted">
+          <LegalLangs page={page} current={lang} />
+          <div className="page-fade">
+            <SectionHeading id={`${id}-title`} headingLevel={1}>
+              {title}
+            </SectionHeading>
+          </div>
+          <div className="page-fade-late flex flex-col gap-8">{children}</div>
+        </div>
+      </Section>
+    </main>
+  );
+}
+
+/** Розділ юридичного тексту, `h2`. Вигляд заголовка — як `h3` на /about. */
+export function LegalPart({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  return (
     <section id={id} className="flex flex-col gap-2">
-      <Heading className="text-body font-semibold text-ink md:text-lead md:font-normal">{title}</Heading>
+      <h2 className="text-body font-semibold text-ink md:text-lead md:font-normal">{title}</h2>
       {children}
     </section>
   );
@@ -79,6 +108,15 @@ export function LegalMail({ row = false }: { row?: boolean }) {
 export function LegalContactLink({ children }: { children: ReactNode }) {
   return (
     <Link href="/contact" className={rowLinkStyle}>
+      {children}
+    </Link>
+  );
+}
+
+/** Посилання на німецьку версію цієї самої сторінки, у реченні. */
+export function LegalGermanLink({ page, children }: { page: LegalPageId; children: ReactNode }) {
+  return (
+    <Link href={legalPath(page, "de")} hrefLang="de" className={linkStyle}>
       {children}
     </Link>
   );

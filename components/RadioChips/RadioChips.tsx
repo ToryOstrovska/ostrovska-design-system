@@ -3,6 +3,7 @@
 import { useId } from "react";
 import iconCheck from "@/assets/icon-check.svg";
 import { FieldError } from "../FormField/FieldError";
+import { chipShape } from "./chip";
 
 export interface RadioChipsProps {
   /** Питання над чипами («Ми працювали разом як»), `<legend>` групи. */
@@ -26,7 +27,7 @@ export interface RadioChipsProps {
 }
 
 const chip =
-  "relative inline-flex cursor-pointer items-center gap-2 rounded-control border-2 px-4 py-2 text-small font-medium transition-fade " +
+  `${chipShape} cursor-pointer ` +
   "has-checked:border-action has-checked:bg-action has-checked:text-canvas " +
   "has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent " +
   "has-disabled:cursor-not-allowed has-disabled:border-dashed has-disabled:border-ink-muted has-disabled:bg-canvas has-disabled:text-ink-muted";

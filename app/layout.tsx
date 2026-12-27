@@ -3,6 +3,7 @@ import { pageMetadata, siteUrl } from "@/lib/seo";
 import { fontVariables } from "./fonts";
 import { foxLandingScript } from "./fox-landing";
 import { motionScript } from "./motion";
+import { pageLangScript } from "./page-lang";
 import { pageScrolledScript } from "./page-scrolled";
 import { themeScript } from "./theme";
 import { ThemeRestore } from "./ThemeRestore";
@@ -27,11 +28,13 @@ export const metadata: Metadata = {
  */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // suppressHydrationWarning: скрипти в <head> міняють data-theme, data-fox-landing, data-motion і data-page-scrolled на <html> ще до React, і це очікувано.
+    // suppressHydrationWarning: скрипти в <head> міняють data-theme, data-fox-landing, data-motion, data-page-scrolled і lang на <html> ще до React, і це очікувано.
     // data-scroll-behavior: під час переходу між сторінками Next вимикає плавну прокрутку з globals.css, і нова сторінка
     // відкривається одразу зверху. Якорі в межах сторінки лишаються плавними.
     <html lang="uk" data-scroll-behavior="smooth" className={fontVariables} suppressHydrationWarning>
       <head>
+        {/* Мова сторінки для /impressum/de тощо: до того, як її прочитає скрінрідер. */}
+        <script dangerouslySetInnerHTML={{ __html: pageLangScript }} />
         {/* Збережена тема ставиться до першого показу сторінки — без блимання. */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {/* Захід на сайт ззовні: лисичка «приземляється» в плиту логотипа. */}

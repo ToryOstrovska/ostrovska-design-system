@@ -1,32 +1,23 @@
-import { LegalMail, LegalPart, LegalVersion } from "./Legal";
+import { LegalMail, LegalPage, LegalPart } from "./Legal";
 
-/** Українська версія, стоїть першою. Змінюєш текст тут — зміни й німецький. */
+/** Змінюєш текст однією мовою — зміни й іншими: розділи збігаються за номерами й закінченнями id. */
 export function DatenschutzUk() {
   return (
-    <LegalVersion
-      id="datenschutz-uk"
-      headingLevel={1}
-      // &shy; — мʼякий перенос: на 375 слово Caveat 48 ширше за колонку.
-      title={
-        <>
-          Політика конфіденційності (<span lang="de">Datenschutz&shy;erklärung</span>)
-        </>
-      }
-    >
+    <LegalPage page="datenschutz" lang="uk" title="Політика конфіденційності">
       <p>Редакція: грудень 2026</p>
-      <LegalPart id="datenschutz-uk-controller" headingLevel={2} title="1. Хто відповідає за дані">
+      <LegalPart id="datenschutz-uk-controller" title="1. Хто відповідає за дані">
         <p>
           Вікторія Островська (Viktoriia Ostrovska), <span lang="de">Ostrower Straße 10, 99734 Nordhausen</span>,
           Німеччина. Пошта: <LegalMail />
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-uk-summary" headingLevel={2} title="2. Коротко">
+      <LegalPart id="datenschutz-uk-summary" title="2. Коротко">
         <p>
           Це сайт-портфоліо. Я обробляю персональні дані лише тоді, коли без них сайт не працює або коли ви самі
           пишете мені. Аналітики, трекерів, реклами й cookies на сайті немає.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-uk-hosting" headingLevel={2} title="3. Хостинг: Vercel">
+      <LegalPart id="datenschutz-uk-hosting" title="3. Хостинг: Vercel">
         <p>
           Сайт розміщено у Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, США. Коли ви відкриваєте
           сторінку, Vercel технічно отримує й коротко зберігає в журналах сервера IP-адресу, дату й час, адресу
@@ -36,7 +27,7 @@ export function DatenschutzUk() {
           обробку даних (Data Processing Addendum). Журнали видаляються автоматично за короткий час.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-uk-form" headingLevel={2} title="4. Форма заявки: Resend">
+      <LegalPart id="datenschutz-uk-form" title="4. Форма заявки: Resend">
         <p>
           Якщо ви надсилаєте форму, я обробляю ваше ім’я, пошту й текст повідомлення, щоб відповісти вам. Лист
           доходить до мене через поштовий сервіс Resend (Plus Five Five, Inc., США). Підстава: ст.&nbsp;6 (1) (b) DSGVO,
@@ -46,14 +37,14 @@ export function DatenschutzUk() {
           персональних даних. Ваше звернення я видаляю, коли питання вирішено і закон не вимагає його зберігати.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-uk-email" headingLevel={2} title="5. Пошта й посилання">
+      <LegalPart id="datenschutz-uk-email" title="5. Пошта й посилання">
         <p>
           Якщо ви пишете мені на пошту, я обробляю ваші дані так само (ст.&nbsp;6 (1) (b) або (f) DSGVO). Мою скриньку
           обслуговує Google (Gmail). LinkedIn, Behance і Telegram на сайті – звичайні посилання, їхній вміст не
           вбудовано. Правила цих сервісів діють лише після того, як ви на них перейдете.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-uk-storage" headingLevel={2} title="6. Що зберігається у вашому браузері">
+      <LegalPart id="datenschutz-uk-storage" title="6. Що зберігається у вашому браузері">
         <p>
           Cookies сайт не використовує. Коли ви перемикаєте тему (світла / темна), ваш вибір зберігається в
           localStorage браузера під ключем <code className="font-sans text-ink">theme</code>, щоб наступного разу
@@ -64,12 +55,12 @@ export function DatenschutzUk() {
           потрібно для роботи самої бібліотеки (§&nbsp;25 (2) Nr. 2 TDDDG), мені ці дані не передаються.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-uk-fonts" headingLevel={2} title="7. Шрифти">
+      <LegalPart id="datenschutz-uk-fonts" title="7. Шрифти">
         <p>
           Шрифти завантажуються з цього ж сервера. До Google Fonts чи інших сервісів сайт не звертається.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-uk-rights" headingLevel={2} title="8. Ваші права">
+      <LegalPart id="datenschutz-uk-rights" title="8. Ваші права">
         <p>
           Ви можете попросити доступ до своїх даних (ст.&nbsp;15 DSGVO), виправлення (ст.&nbsp;16), видалення (ст.&nbsp;17),
           обмеження обробки (ст.&nbsp;18), перенесення (ст.&nbsp;20) і заперечити проти обробки на підставі законного інтересу
@@ -78,37 +69,38 @@ export function DatenschutzUk() {
           Datenschutz und die Informationsfreiheit (TLfDI), Häßlerstraße 8, 99096 Erfurt</span>.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-uk-encryption" headingLevel={2} title="9. Шифрування">
+      <LegalPart id="datenschutz-uk-encryption" title="9. Шифрування">
         <p>
           Сайт працює через HTTPS: дані між вашим браузером і сервером передаються зашифрованими.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-uk-changes" headingLevel={2} title="10. Зміни">
+      <LegalPart id="datenschutz-uk-changes" title="10. Зміни">
         <p>
           Я оновлю цю сторінку, коли на сайті з’явиться щось нове, наприклад гра з рейтингом гравців.
         </p>
       </LegalPart>
-    </LegalVersion>
+    </LegalPage>
   );
 }
 
 export function DatenschutzDe() {
   return (
-    <LegalVersion id="datenschutz-de" lang="de" headingLevel={2} title="Datenschutz&shy;erklärung">
+    // &shy; — мʼякий перенос: на телефоні слово Caveat 48 ширше за колонку.
+    <LegalPage page="datenschutz" lang="de" title="Datenschutz&shy;erklärung">
       <p>Stand: Dezember 2026</p>
-      <LegalPart id="datenschutz-de-controller" headingLevel={3} title="1. Verantwortliche">
+      <LegalPart id="datenschutz-de-controller" title="1. Verantwortliche">
         <p>
           Viktoriia Ostrovska, Ostrower Straße 10, 99734 Nordhausen, Deutschland. <span className="whitespace-nowrap">E-Mail:</span> <LegalMail />
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-de-summary" headingLevel={3} title="2. Überblick">
+      <LegalPart id="datenschutz-de-summary" title="2. Überblick">
         <p>
           Diese Website ist ein Portfolio. Ich verarbeite personenbezogene Daten nur, soweit es für den Betrieb der
           Website nötig ist oder Sie mir schreiben. Es gibt keine Analyse- oder Tracking-Tools, keine Werbung und
           keine Cookies.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-de-hosting" headingLevel={3} title="3. Hosting: Vercel">
+      <LegalPart id="datenschutz-de-hosting" title="3. Hosting: Vercel">
         <p>
           Die Website wird bei Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA, gehostet. Beim Aufruf
           einer Seite verarbeitet Vercel technisch notwendige Daten in Server-Logs: IP-Adresse, Datum und Uhrzeit,
@@ -119,7 +111,7 @@ export function DatenschutzDe() {
           Logs werden nach kurzer Zeit automatisch gelöscht.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-de-form" headingLevel={3} title="4. Kontaktformular: Resend">
+      <LegalPart id="datenschutz-de-form" title="4. Kontaktformular: Resend">
         <p>
           Wenn Sie das Formular absenden, verarbeite ich Ihren Namen, Ihre E-Mail-Adresse und Ihre Nachricht, um Ihre
           Anfrage zu beantworten. Die Nachricht wird über den E-Mail-Dienst Resend (Plus Five Five, Inc., USA) an mich
@@ -131,7 +123,7 @@ export function DatenschutzDe() {
           gesetzlichen Aufbewahrungspflichten bestehen.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-de-email" headingLevel={3} title="5. E-Mail und Links">
+      <LegalPart id="datenschutz-de-email" title="5. E-Mail und Links">
         <p>
           Schreiben Sie mir per E-Mail, verarbeite ich Ihre Angaben ebenso (Art.&nbsp;6 Abs. 1 lit. b bzw. f DSGVO). Mein
           Postfach wird von Google (Gmail) betrieben. LinkedIn, Behance und Telegram sind einfache Links; Inhalte
@@ -139,7 +131,7 @@ export function DatenschutzDe() {
           anklicken.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-de-storage" headingLevel={3} title="6. Speicherung im Browser">
+      <LegalPart id="datenschutz-de-storage" title="6. Speicherung im Browser">
         <p>
           Die Website verwendet keine Cookies. Wenn Sie das Farbschema (hell / dunkel) wechseln, wird Ihre Wahl im
           localStorage Ihres Browsers unter dem Schlüssel „theme&quot; gespeichert, damit die Website beim nächsten
@@ -151,13 +143,13 @@ export function DatenschutzDe() {
           TDDDG); die Daten werden nicht an mich übertragen.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-de-fonts" headingLevel={3} title="7. Schriftarten">
+      <LegalPart id="datenschutz-de-fonts" title="7. Schriftarten">
         <p>
           Die Schriftarten werden von diesem Server geladen. Es besteht keine Verbindung zu Google Fonts oder anderen
           Anbietern.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-de-rights" headingLevel={3} title="8. Ihre Rechte">
+      <LegalPart id="datenschutz-de-rights" title="8. Ihre Rechte">
         <p>
           Sie haben das Recht auf Auskunft (Art.&nbsp;15 DSGVO), Berichtigung (Art.&nbsp;16), Löschung (Art.&nbsp;17), Einschränkung
           der Verarbeitung (Art.&nbsp;18), Datenübertragbarkeit (Art.&nbsp;20) sowie auf Widerspruch gegen Verarbeitungen
@@ -166,17 +158,17 @@ export function DatenschutzDe() {
           für den Datenschutz und die Informationsfreiheit (TLfDI), Häßlerstraße 8, 99096 Erfurt.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-de-encryption" headingLevel={3} title="9. Verschlüsselung">
+      <LegalPart id="datenschutz-de-encryption" title="9. Verschlüsselung">
         <p>
           Die Website nutzt HTTPS; Daten zwischen Ihrem Browser und dem Server werden verschlüsselt übertragen.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-de-changes" headingLevel={3} title="10. Änderungen">
+      <LegalPart id="datenschutz-de-changes" title="10. Änderungen">
         <p>
           Ich passe diese Erklärung an, wenn sich die Website ändert, zum Beispiel wenn ein Spiel mit Rangliste
           hinzukommt.
         </p>
       </LegalPart>
-    </LegalVersion>
+    </LegalPage>
   );
 }
