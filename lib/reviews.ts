@@ -2,6 +2,7 @@ import { createReader } from "@keystatic/core/reader";
 import type { ReviewCardData } from "@/src/components/sections/ReviewCard";
 import keystaticConfig from "../keystatic.config";
 import { typeset } from "./typography";
+import { uiText } from "./ui-text";
 import { workCacheLife } from "./work-pages";
 
 const reader = createReader(process.cwd(), keystaticConfig);
@@ -18,6 +19,15 @@ const relationLabel = ({ relation }: ReviewEntry) =>
   relation.discriminant === "other"
     ? relation.value.trim()
     : labelOf(schema.relation.discriminant.options, relation.discriminant).toLowerCase();
+
+/** «переклад з англійської»; для української підпису немає. Слово «переклад», вписане в адмінці, не повторюємо. */
+function translationLabel({ language }: ReviewEntry) {
+  const { translation } = uiText.reviews;
+  if (language.discriminant === "uk") return undefined;
+  if (language.discriminant !== "other") return translation[language.discriminant];
+  const from = language.value.trim().replace(/^переклад\s+/i, "");
+  return from ? typeset(translation.other(from)) : undefined;
+}
 
 /** «2026-12»: такі рядки можна порівнювати. */
 const written = ({ year, month }: ReviewEntry) => `${year}-${month}`;
@@ -51,5 +61,7 @@ export async function getReviews(): Promise<ReviewCardData[]> {
       source: labelOf(schema.source.options, entry.source),
       sourceUrl: entry.originalUrl ?? undefined,
       date: `${labelOf(schema.month.options, entry.month)} ${entry.year}`,
+      // Поле «Оригінал» сюди не передаємо: на сайті його поки немає.
+      translation: translationLabel(entry),
     }));
 }

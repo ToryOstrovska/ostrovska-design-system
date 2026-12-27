@@ -21,6 +21,8 @@ export interface ReviewCardData {
   sourceUrl?: string;
   /** «грудень 2026» */
   date: string;
+  /** «переклад з англійської»; немає – оригінал українською. */
+  translation?: string;
 }
 
 export interface ReviewCardProps {
@@ -40,7 +42,7 @@ export interface ReviewCardProps {
  * Повний текст завжди є в HTML: згорнутий його ховає лише CSS на екрані (Reviews.css), тож без JavaScript і на папері видно все.
  */
 export function ReviewCard({ review, expanded, expandable, reserveToggle, onToggle, onClampChange }: ReviewCardProps) {
-  const { id, name, position, relation, headline, rest, source, sourceUrl, date } = review;
+  const { id, name, position, relation, headline, rest, source, sourceUrl, date, translation } = review;
   const textId = useId();
   const headlineRef = useRef<HTMLParagraphElement>(null);
 
@@ -116,6 +118,7 @@ export function ReviewCard({ review, expanded, expandable, reserveToggle, onTogg
             <span className="inline-flex min-h-6 items-center">{source}</span>
           )}
           <span>{date}</span>
+          {translation && <span>{translation}</span>}
         </span>
       </figcaption>
     </figure>

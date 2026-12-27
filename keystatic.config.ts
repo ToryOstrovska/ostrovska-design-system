@@ -335,6 +335,34 @@ export default config({
           description: "Необов’язково. Видно після «Показати повністю». Порожній рядок починає новий абзац.",
           multiline: true,
         }),
+        language: fields.conditional(
+          fields.select({
+            label: "Мова оригіналу",
+            description: "Якою мовою написав автор. Якщо не українською, на картці після дати стоїть «переклад з …».",
+            options: [
+              { label: "Українська", value: "uk" },
+              { label: "Англійська", value: "en" },
+              { label: "Німецька", value: "de" },
+              { label: "Інша", value: "other" },
+            ],
+            defaultValue: "uk",
+          }),
+          {
+            uk: fields.empty(),
+            en: fields.empty(),
+            de: fields.empty(),
+            other: fields.text({
+              label: "З якої мови",
+              description: "Напр. з польської. На картці буде «переклад з польської».",
+              validation: { isRequired: true },
+            }),
+          },
+        ),
+        original: fields.text({
+          label: "Оригінал",
+          description: "Необов’язково. Текст мовою автора. На сайті поки не показується.",
+          multiline: true,
+        }),
         source: fields.select({
           label: "Джерело",
           description: "Звідки відгук.",

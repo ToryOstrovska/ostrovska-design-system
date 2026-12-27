@@ -45,6 +45,14 @@ const long: ReviewCardData = {
   date: "жовтень 2026",
 };
 
+/** Мова оригіналу: англійська, німецька, інша (текст з адмінки) й українська, без підпису. */
+const translated: ReviewCardData[] = [
+  { ...long, id: "en", name: "Зразок З-Англійської", translation: "переклад з\u00a0англійської" },
+  { ...short, id: "uk", name: "Зразок Українською" },
+  { ...fourLines, id: "de", name: "Зразок З-Німецької", translation: "переклад з\u00a0німецької" },
+  { ...short, id: "other", name: "Зразок З-Іншої-Мови", translation: "переклад з\u00a0польської" },
+];
+
 const five = [long, short, fourLines, { ...short, id: "short-2" }, { ...long, id: "long-2" }];
 
 /** «Що кажуть про мене» на головній: картки відгуків різної довжини й кількості. Тексти – зразки. */
@@ -69,6 +77,8 @@ export const ShortOnly: Story = {
   globals: at("w1440", "light"),
   args: { reviews: [short, { ...short, id: "b" }, { ...short, id: "c" }] },
 };
+export const Translated: Story = { name: "Переклади", globals: at("w1440", "light"), args: { reviews: translated } };
+export const W375Translated: Story = { name: "375 · переклади", globals: at("w375", "light"), args: { reviews: translated } };
 export const W375Light: Story = { name: "375 · світла", globals: at("w375", "light") };
 export const W375Empty: Story = { name: "375 · 0 відгуків", globals: at("w375", "light"), args: { reviews: [] } };
 export const W768Two: Story = { name: "768 · 2 відгуки", globals: at("w768", "light"), args: { reviews: [short, fourLines] } };
