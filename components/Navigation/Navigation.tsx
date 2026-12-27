@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { LanguageSwitch } from "@/components/LanguageSwitch/LanguageSwitch";
 import { useHref, useText } from "@/i18n/client";
-import { languageSwitch, type LanguageSwitchVariant } from "@/lib/language-switch";
+import { showLanguageSwitch } from "@/lib/language-switch";
 import { FoxLogoButton } from "./FoxLogo";
 import { LandingLayer } from "./Landing";
 import { finishLanding } from "./landing-run";
@@ -22,7 +22,7 @@ export interface NavigationProps {
   /** Додаткові класи на `<header>`. */
   className?: string;
   /** Перемикач мов. За замовчуванням — як вирішено для всього сайту (lib/language-switch.ts); проп — для Storybook. */
-  languages?: LanguageSwitchVariant | null;
+  languages?: boolean;
 }
 
 /**
@@ -33,7 +33,7 @@ export interface NavigationProps {
  * До `lg` замість пунктів — бургер, який відкриває `MobileMenu` (`<dialog>`).
  * Будується лише з токенів `@theme`.
  */
-export function Navigation({ className, languages = languageSwitch }: NavigationProps) {
+export function Navigation({ className, languages = showLanguageSwitch }: NavigationProps) {
   // Для ботів (PageSpeed, прев’ю посилань) Vercel рендерить головну за внутрішньою адресою /index, а в браузері це «/»:
   // без заміни підписи шапки й меню різнилися б, і React давав би помилку #418.
   const path = usePathname();
@@ -143,9 +143,15 @@ export function Navigation({ className, languages = languageSwitch }: Navigation
 
           {/* До lg перемикач мов — у мобільному меню. */}
           {languages && (
-            <div className="hidden lg:block">
-              <LanguageSwitch variant={languages} place="header" pathname={pathname} />
-            </div>
+            <>
+              <div className="hidden lg:block">
+                <LanguageSwitch place="header" pathname={pathname} />
+              </div>
+              {/* Без JavaScript бургер меню не відкриє, тож до lg кнопка мов стоїть у шапці. */}
+              <noscript className="lg:hidden">
+                <LanguageSwitch place="noscript" pathname={pathname} />
+              </noscript>
+            </>
           )}
 
           <ThemeButton />

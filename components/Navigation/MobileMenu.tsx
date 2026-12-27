@@ -5,7 +5,6 @@ import { PixelFooterStrip } from "@/components/PixelFooterStrip/PixelFooterStrip
 import { LanguageSwitch } from "@/components/LanguageSwitch/LanguageSwitch";
 import { useHref, useText } from "@/i18n/client";
 import { SocialLinks } from "@/components/SocialLinks/SocialLinks";
-import type { LanguageSwitchVariant } from "@/lib/language-switch";
 import { FoxLogoButton } from "./FoxLogo";
 import "./MobileMenu.css";
 import { focusRing, iconButtonClass, itemClass, MenuIcon, navigationItems, NavigationLink } from "./shared";
@@ -16,8 +15,8 @@ interface MobileMenuProps {
   dialogRef: RefObject<HTMLDialogElement | null>;
   /** Адреса поточної сторінки: її пункт активний. */
   pathname: string | null;
-  /** Перемикач мов під пунктами; `null` — схований. */
-  languages: LanguageSwitchVariant | null;
+  /** Чи показувати перемикач мов під пунктами. */
+  languages: boolean;
   /** Меню закрилося будь-яким способом (подія `close` діалогу). */
   onClose: () => void;
 }
@@ -171,8 +170,8 @@ export function MobileMenu({ id, dialogRef, pathname, languages, onClose }: Mobi
           </ul>
         </nav>
         {languages && (
-          <div className={`mt-6 ${languages === "menu" ? "px-4" : ""}`}>
-            <LanguageSwitch variant={languages} place="drawer" pathname={pathname} />
+          <div className="mt-6 px-4">
+            <LanguageSwitch place="drawer" pathname={pathname} />
           </div>
         )}
         <SocialLinks variant="menu" className="mt-8 px-4" />

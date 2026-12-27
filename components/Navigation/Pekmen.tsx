@@ -5,7 +5,6 @@ import foxPuff from "@/assets/fox-puff.svg";
 import foxRun from "@/assets/fox-run.svg";
 import { LanguageSwitch } from "@/components/LanguageSwitch/LanguageSwitch";
 import { useHref, useText } from "@/i18n/client";
-import type { LanguageSwitchVariant } from "@/lib/language-switch";
 import { pixelPath } from "@/lib/pixel-path";
 import { FoxLogo } from "./FoxLogo";
 import "./Pekmen.css";
@@ -16,7 +15,7 @@ import { ThemeIcons } from "./ThemeButton";
 interface PekmenLayerProps {
   pathname: string | null;
   /** Перемикач мов у копії шапки: такий самий, як у справжній, інакше пункти меню зсунулися б. */
-  languages: LanguageSwitchVariant | null;
+  languages: boolean;
 }
 
 /**
@@ -148,7 +147,7 @@ function HeaderCopy({ pathname, languages, grid }: PekmenLayerProps & { grid: bo
         </ul>
         {languages && (
           <div className="hidden lg:block">
-            <LanguageSwitch variant={languages} place="header" pathname={pathname} />
+            <LanguageSwitch place="header" pathname={pathname} />
           </div>
         )}
         <span className={iconButtonClass}>

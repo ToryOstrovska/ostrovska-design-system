@@ -1,19 +1,19 @@
 "use client";
 
-import { useId } from "react";
+import { useId, type FocusEvent } from "react";
 import iconCheck from "@/assets/icon-check.svg";
 import iconChevron from "@/assets/icon-chevron-down.svg";
 import { focusRing, itemClass } from "@/components/Navigation/shared";
 import { chipShape } from "@/components/RadioChips/chip";
 import { useSitePages, useText } from "@/i18n/client";
-import { langCodes, langNames, langs, localePath, splitLocale, type Lang } from "@/lib/i18n";
-import type { LanguageSwitchVariant } from "@/lib/language-switch";
+import { langCodes, langNames, langs, localePath, splitLocale } from "@/lib/i18n";
 
 export interface LanguageSwitchProps {
-  /** `row` — коди мов у рядок, `menu` — кнопка з поточною мовою, під нею список повних назв. */
-  variant: LanguageSwitchVariant;
-  /** Де стоїть: у рядку шапки (з `lg`) чи в мобільному меню. */
-  place: "header" | "drawer";
+  /**
+   * Де стоїть: `header` — шапка з `lg`, кнопка з поточною мовою і списком; `drawer` — мобільне меню, чипи;
+   * `noscript` — та сама кнопка в шапці до `lg`, лише без JavaScript: мобільне меню тоді не відкривається.
+   */
+  place: "header" | "drawer" | "noscript";
   /** Адреса поточної сторінки (`usePathname`). */
   pathname: string | null;
 }
@@ -36,16 +36,6 @@ const linkProps = ({ lang, href, active }: LanguageLink) => ({
   "aria-current": active ? ("page" as const) : undefined,
 });
 
-/** «EN», для скрінрідера — «EN English». */
-function Code({ lang }: { lang: Lang }) {
-  return (
-    <span>
-      {langCodes[lang]}
-      <span className="sr-only"> {langNames[lang]}</span>
-    </span>
-  );
-}
-
 function Check() {
   return (
     <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4 shrink-0">
@@ -54,31 +44,25 @@ function Check() {
   );
 }
 
-/** Варіант «рядок»: коди поруч, поточна — `accent` з підкресленням, як активний пункт меню. */
-function Row({ links, place }: { links: LanguageLink[]; place: LanguageSwitchProps["place"] }) {
-  return (
-    <ul className={`flex items-center ${place === "header" ? "" : "gap-2"}`}>
-      {links.map((link) => (
-        <li key={link.lang}>
-          <a
-            {...linkProps(link)}
-            className={`flex min-h-11 min-w-11 items-center justify-center rounded-control ${place === "header" ? "" : "px-4"} ${itemClass(link.active)}`}
-          >
-            <Code lang={link.lang} />
-          </a>
-        </li>
-      ))}
-    </ul>
-  );
+/**
+ * Місце списку: під шапкою (76 / 80), правим краєм під кнопкою. Шапка закріплена, тож воно стале.
+ * З `lg` — поле 32 + кнопка теми 44 + проміжок 32; до `lg` — поле 16 + бургер 44 + 12 + кнопка теми 44 + 12.
+ */
+const listPosition = { header: "top-20 right-27", noscript: "top-19 right-32 md:top-20" };
+
+/** Фокус пішов далі за Tab — список закриваємо, щоб він не закривав сторінку. Escape і клік повз нього `popover` обробляє сам. */
+function closeOnLeave(event: FocusEvent<HTMLDivElement>) {
+  const next = event.relatedTarget;
+  if (next && !event.currentTarget.contains(next)) event.currentTarget.querySelector<HTMLElement>("[popover]")?.hidePopover();
 }
 
-/** Варіант «меню» в шапці: список відкриває `popover`, тож Escape і клік поза ним закривають його самі. */
-function Menu({ links, label }: { links: LanguageLink[]; label: string }) {
+/** Кнопка й список повних назв. Відкриває їх браузер (`popover`), тож працює й без JavaScript. */
+function Menu({ links, label, place }: { links: LanguageLink[]; label: string; place: keyof typeof listPosition }) {
   const id = useId();
   const current = links.find(({ active }) => active) ?? links[0];
 
   return (
-    <>
+    <div role="group" aria-label={label} onBlur={closeOnLeave}>
       <button
         type="button"
         popoverTarget={id}
@@ -91,11 +75,10 @@ function Menu({ links, label }: { links: LanguageLink[]; label: string }) {
           <use href={`${iconChevron.src}#icon`} />
         </svg>
       </button>
-      {/* Шапка закріплена вгорі, тож місце списку стале: під нею, правим краєм під кнопкою (поле 32 + кнопка теми 44 + проміжок 32). */}
       <ul
         id={id}
         popover="auto"
-        className="fixed inset-auto top-20 right-27 m-0 min-w-44 rounded-field border border-line bg-surface p-2 text-ink shadow-header"
+        className={`fixed inset-auto m-0 min-w-44 rounded-field border border-line bg-surface p-2 text-ink shadow-header ${listPosition[place]}`}
       >
         {links.map((link) => (
           <li key={link.lang}>
@@ -106,24 +89,25 @@ function Menu({ links, label }: { links: LanguageLink[]; label: string }) {
           </li>
         ))}
       </ul>
-    </>
+    </div>
   );
 }
 
-/** Варіант «меню» в шухляді: місце є, тож повні назви одразу, чипами, як на юридичних сторінках. */
-function Chips({ links }: { links: LanguageLink[] }) {
+/** Мобільне меню: короткі чипи в один рядок, скрінрідер чує повну назву. */
+function Chips({ links, label }: { links: LanguageLink[]; label: string }) {
   return (
-    <ul className="flex flex-wrap gap-2">
+    <ul aria-label={label} className="flex gap-2">
       {links.map((link) => (
         <li key={link.lang} className="flex">
           <a
             {...linkProps(link)}
-            className={`${chipShape} min-h-11 ${focusRing} ${
+            className={`${chipShape} min-h-11 min-w-11 justify-center ${focusRing} ${
               link.active ? "border-action bg-action text-canvas" : "border-ink-muted bg-surface text-ink hover:border-ink hover:bg-ink/5"
             }`}
           >
             {link.active && <Check />}
-            {langNames[link.lang]}
+            <span aria-hidden="true">{langCodes[link.lang]}</span>
+            <span className="sr-only">{langNames[link.lang]}</span>
           </a>
         </li>
       ))}
@@ -135,15 +119,10 @@ function Chips({ links }: { links: LanguageLink[] }) {
  * Перемикач мов: справжні посилання на цю саму сторінку іншою мовою. Лише мови, якими вона вже є (`getSitePages`);
  * одна мова або 404 — перемикача немає. Сам мову не вгадує й нічого не запамʼятовує (без cookies).
  */
-export function LanguageSwitch({ variant, place, pathname }: LanguageSwitchProps) {
+export function LanguageSwitch({ place, pathname }: LanguageSwitchProps) {
   const { languages: label } = useText("common").navigation;
   const links = usePageLanguages(pathname);
   // Немає сторінки поточною мовою — це 404: її збирають без адреси, і перемикач, що зʼявився лише в браузері, дав би помилку #418.
   if (links.length < 2 || !links.some(({ active }) => active)) return null;
-
-  return (
-    <div role="group" aria-label={label}>
-      {variant === "row" ? <Row links={links} place={place} /> : place === "header" ? <Menu links={links} label={label} /> : <Chips links={links} />}
-    </div>
-  );
+  return place === "drawer" ? <Chips links={links} label={label} /> : <Menu links={links} label={label} place={place} />;
 }
