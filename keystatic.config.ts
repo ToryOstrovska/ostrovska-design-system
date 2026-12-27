@@ -57,6 +57,22 @@ const introVideo = (label: string) =>
     { label },
   );
 
+/** Місяці в підписі відгуку: «грудень 2026». */
+const months = [
+  "січень",
+  "лютий",
+  "березень",
+  "квітень",
+  "травень",
+  "червень",
+  "липень",
+  "серпень",
+  "вересень",
+  "жовтень",
+  "листопад",
+  "грудень",
+].map((label, i) => ({ label, value: String(i + 1).padStart(2, "0") }));
+
 export default config({
   storage: isGitHubMode
     ? { kind: "github", repo: "ToryOstrovska/ostrovska-design-system" }
@@ -259,6 +275,104 @@ export default config({
           // й не вимагає alt. Картинки — лише блоками «Картинка» й «Повзунок».
           options: { image: false },
           components: workComponents,
+        }),
+      },
+    }),
+    // Секція «Що кажуть про мене» на головній (lib/reviews.ts, docs/homepage.md, `reviews`).
+    reviews: collection({
+      label: "Відгуки",
+      slugField: "name",
+      path: "src/content/reviews/*",
+      columns: ["name", "draft", "order"],
+      schema: {
+        name: fields.slug({
+          name: {
+            label: "Ім’я та прізвище",
+            description: "Як підписати відгук на сайті.",
+            validation: { isRequired: true },
+          },
+          slug: { ...slugOptions, description: "Назва файлу, на сайті її не видно. Напр. olena-koval." },
+        }),
+        position: fields.text({
+          label: "Посада і компанія",
+          description: "Напр. Product Manager, Shop.ua.",
+          validation: { isRequired: true },
+        }),
+        relation: fields.conditional(
+          fields.select({
+            label: "Зв’язок",
+            description: "Ким ця людина була у спільній роботі. На картці стоїть після посади.",
+            options: [
+              { label: "Клієнт", value: "client" },
+              { label: "Колега", value: "colleague" },
+              { label: "Ментор", value: "mentor" },
+              { label: "Лектор", value: "lecturer" },
+              { label: "Інше", value: "other" },
+            ],
+            defaultValue: "client",
+          }),
+          {
+            client: fields.empty(),
+            colleague: fields.empty(),
+            mentor: fields.empty(),
+            lecturer: fields.empty(),
+            other: fields.text({
+              label: "Напишіть, як саме",
+              description: "Напр. разом навчались. На картці буде цей текст замість «інше».",
+              validation: { isRequired: true },
+            }),
+          },
+        ),
+        headline: fields.text({
+          label: "Головна думка",
+          description:
+            "До 160 символів, без лапок: сайт додасть їх сам. На картці видно чотири рядки, довше відкриває «Показати повністю».",
+          multiline: true,
+          validation: { isRequired: true, length: { max: 160 } },
+        }),
+        rest: fields.text({
+          label: "Решта відгуку",
+          description: "Необов’язково. Видно після «Показати повністю». Порожній рядок починає новий абзац.",
+          multiline: true,
+        }),
+        source: fields.select({
+          label: "Джерело",
+          description: "Звідки відгук.",
+          options: [
+            { label: "Відгук із сайту", value: "site" },
+            { label: "Рекомендація в LinkedIn", value: "linkedin" },
+          ],
+          defaultValue: "site",
+        }),
+        originalUrl: fields.url({
+          label: "Посилання на оригінал",
+          description: "Необов’язково. Тоді джерело на картці стане посиланням у новій вкладці.",
+        }),
+        month: fields.select({
+          label: "Місяць",
+          description: "Коли написано відгук.",
+          options: months,
+          defaultValue: "01",
+        }),
+        year: fields.integer({
+          label: "Рік",
+          description: "Чотири цифри, напр. 2026.",
+          validation: { isRequired: true, min: 2000, max: 2100 },
+          defaultValue: 2026,
+        }),
+        order: fields.integer({
+          label: "Порядок",
+          description: "Ціле число: менше – ближче до початку. Без числа – у кінці, новіші перші.",
+        }),
+        draft: fields.checkbox({
+          label: "Чернетка",
+          description: "Увімкнено – відгуку на сайті немає.",
+          defaultValue: true,
+        }),
+        consent: fields.checkbox({
+          label: "Автор дав згоду на публікацію",
+          description: "Без цієї галочки відгук на сайті не з’явиться, навіть якщо це не чернетка.",
+          defaultValue: false,
         }),
       },
     }),
