@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import NotFound from "@/app/not-found";
+import { NotFoundPage as NotFound } from "@/src/components/sections/NotFoundPage";
 import Play from "@/app/(site)/play/page";
 import { StatusPage } from "@/src/components/sections/StatusPage";
 import { at, viewports } from "./viewports";
@@ -7,8 +7,8 @@ import { at, viewports } from "./viewports";
 /**
  * Службова сторінка: стікер Тоші з бульбашкою, великий заголовок, текст і кнопки на всю ширину блоку
  * (`sticker`, `stickerAlt`, `bubble`, `title`, `text`, `actions`).
- * Історії показують вміст справжніх сторінок: 404 (`app/not-found.tsx`) і «Скоро» (`app/play/page.tsx`).
- * Шапку й футер сайт додає в `app/layout.tsx`.
+ * Історії показують вміст справжніх сторінок: 404 (`NotFoundPage`) і «Скоро» (`app/play/page.tsx`).
+ * Шапку й футер сайт додає в `app/SiteShell.tsx`.
  */
 const meta = {
   title: "Sections/StatusPage",

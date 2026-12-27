@@ -1,5 +1,13 @@
+import { RootDocument } from "../RootDocument";
 import { SiteShell } from "../SiteShell";
 
-export default function SiteLayout({ children }: LayoutProps<"/">) {
-  return <SiteShell>{children}</SiteShell>;
+export { rootMetadata as metadata } from "../RootDocument";
+
+/** Українські сторінки: адреси без префікса. */
+export default function UkrainianLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <RootDocument lang="uk">
+      <SiteShell>{children}</SiteShell>
+    </RootDocument>
+  );
 }

@@ -9,6 +9,7 @@ import { StarLayer } from "@/src/components/sections/StarLayer";
 
 export const metadata: Metadata = pageMetadata({
   title: "Контакти – Вікторія Островська",
+  path: "/contact",
   description:
     "Напишіть мені українською або англійською: форма, пошта, LinkedIn або Telegram. Відповідаю протягом двох робочих днів.",
 });
@@ -31,7 +32,7 @@ const stars = [
 ];
 
 /**
- * Сторінка «Контакти»: секції в порядку з docs/contact.md. Шапка й футер — в app/layout.tsx.
+ * Сторінка «Контакти»: секції в порядку з docs/contact.md. Шапка й футер — в app/SiteShell.tsx.
  * Фон — одна смуга `bg-grid-end`: тексту мало, а клітинка переходить у верх футера без стику.
  * Канали й форма з 1024 стоять поруч, тож відступи й контейнер дає сторінка, а не `Section`.
  */

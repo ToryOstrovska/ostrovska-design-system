@@ -14,6 +14,7 @@ import { AboutTools } from "@/src/components/sections/AboutTools";
 
 export const metadata: Metadata = pageMetadata({
   title: "Про мене – Вікторія Островська",
+  path: "/about",
   description:
     "UX/UI дизайнерка з 8 роками досвіду в підтримці клієнтів. Мій шлях до дизайну, мови, досвід і робота, яку я шукаю.",
 });
@@ -22,7 +23,7 @@ export const metadata: Metadata = pageMetadata({
 export const instant = false;
 
 /**
- * Сторінка «Про мене»: секції в порядку з docs/about.md. Шапка й футер — в app/layout.tsx.
+ * Сторінка «Про мене»: секції в порядку з docs/about.md. Шапка й футер — в app/SiteShell.tsx.
  * Клітинка — під усіма секціями, крім «Мови» (`surface`). Фон дають дві обгортки, а не секції: так між секціями
  * немає стиків, а низ сторінки переходить у верх футера.
  */

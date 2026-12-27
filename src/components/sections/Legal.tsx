@@ -2,7 +2,8 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import iconCheck from "@/assets/icon-check.svg";
 import { chipShape } from "@/components/RadioChips/chip";
-import { legalLangs, legalPath, type LegalLang, type LegalPageId } from "@/lib/legal";
+import { langNames, langs, localePath, type Lang } from "@/lib/i18n";
+import type { LegalPageId } from "@/lib/legal";
 import { Section, SectionHeading } from "./Section";
 
 const EMAIL = "viktoriiaostrovskade@gmail.com";
@@ -10,19 +11,19 @@ const EMAIL = "viktoriiaostrovskade@gmail.com";
 const linkStyle =
   "text-ink wrap-anywhere underline underline-fade decoration-1 underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
-const chooseLang: Record<LegalLang, string> = { uk: "Мова сторінки", de: "Sprache der Seite", en: "Page language" };
+const chooseLang: Record<Lang, string> = { uk: "Мова сторінки", de: "Sprache der Seite", en: "Page language" };
 
 /** Вибір мови: звичайні посилання у вигляді чипів `RadioChips`, працюють без JavaScript. Поточну позначає ще й галочка, не лише колір. */
-function LegalLangs({ page, current }: { page: LegalPageId; current: LegalLang }) {
+function LegalLangs({ page, current }: { page: LegalPageId; current: Lang }) {
   return (
     <nav aria-label={chooseLang[current]}>
       <ul className="flex flex-wrap gap-2">
-        {legalLangs.map(({ lang, label }) => {
+        {langs.map((lang) => {
           const active = lang === current;
           return (
             <li key={lang} className="flex">
               <Link
-                href={legalPath(page, lang)}
+                href={localePath(lang, `/${page}`)}
                 lang={lang}
                 hrefLang={lang}
                 aria-current={active ? "page" : undefined}
@@ -37,7 +38,7 @@ function LegalLangs({ page, current }: { page: LegalPageId; current: LegalLang }
                     <use href={`${iconCheck.src}#icon`} />
                   </svg>
                 )}
-                {label}
+                {langNames[lang]}
               </Link>
             </li>
           );
@@ -59,7 +60,7 @@ export function LegalPage({
   children,
 }: {
   page: LegalPageId;
-  lang: LegalLang;
+  lang: Lang;
   title: ReactNode;
   children: ReactNode;
 }) {
@@ -116,7 +117,7 @@ export function LegalContactLink({ children }: { children: ReactNode }) {
 /** Посилання на німецьку версію цієї самої сторінки, у реченні. */
 export function LegalGermanLink({ page, children }: { page: LegalPageId; children: ReactNode }) {
   return (
-    <Link href={legalPath(page, "de")} hrefLang="de" className={linkStyle}>
+    <Link href={localePath("de", `/${page}`)} hrefLang="de" className={linkStyle}>
       {children}
     </Link>
   );

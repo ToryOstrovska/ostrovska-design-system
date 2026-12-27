@@ -7,6 +7,7 @@ import { StatusPage } from "@/src/components/sections/StatusPage";
 export const metadata: Metadata = {
   ...pageMetadata({
     title: "Лисичка-бігунка – скоро",
+    path: "/play",
     description: "Невелика гра з піксельною лисичкою на сайті Вікторії Островської. Скоро тут.",
   }),
   robots: { index: false },

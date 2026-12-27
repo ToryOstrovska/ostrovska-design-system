@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // 404 з власною основою (app/global-not-found.tsx): кореневих layout кілька, по одному на мову.
+  experimental: { globalNotFound: true },
   // Keystatic у режимі GitHub відкриває локальну адмінку на 127.0.0.1, а не на localhost. Діє лише в `next dev`.
   allowedDevOrigins: ["127.0.0.1"],
   // Storybook лежить у public/storybook. Next.js прибирає скісну риску
@@ -17,6 +19,8 @@ const nextConfig: NextConfig = {
         destination: "/storybook/index.html",
         permanent: false,
       },
+      // Колишні адреси юридичних сторінок. Якір із посилання браузер переносить сам.
+      { source: "/:page(impressum|datenschutz)/:lang(de|en)", destination: "/:lang/:page", permanent: true },
     ];
   },
   // Чернетка й неіснуючий кейс — справжній 404. Сама сторінка з cacheComponents віддала б код 200:

@@ -51,8 +51,8 @@ export interface StatusPageProps {
 
 /**
  * Вміст службової сторінки: стікер з бульбашкою, заголовок, текст, кнопки. Фон — клітинка (`bg-grid-end`), без стику з верхом футера.
- * Шапка й футер — в app/layout.tsx.
- * Використовують 404 (`app/not-found.tsx`) і /play (`app/(site)/play/page.tsx`). Макет: секції «09» і «10».
+ * Шапка й футер — в app/SiteShell.tsx.
+ * Використовують 404 (`NotFoundPage`) і /play (`app/(site)/play/page.tsx`). Макет: секції «09» і «10».
  * `flex-1`: на високому екрані `<main>` займає вільне місце, і футер притиснутий до низу.
  */
 export function StatusPage({ sticker, stickerAlt, bubble, title, text, actions, fade = false }: StatusPageProps) {

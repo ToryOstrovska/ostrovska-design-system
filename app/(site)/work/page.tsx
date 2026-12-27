@@ -8,6 +8,7 @@ import { AutomationNote } from "@/src/components/sections/WorkLink";
 
 export const metadata: Metadata = pageMetadata({
   title: "Мої роботи – Вікторія Островська",
+  path: "/work",
   description:
     "Кейси UX/UI дизайнерки Вікторії Островської: що не працювало, що я змінила і чому.",
 });
