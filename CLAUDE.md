@@ -135,7 +135,7 @@
 - **ProjectCover** — обкладинка кейсу без тексту: екрани компʼютера й телефона на `cover-*`, 16:9; в автоматизації — обкладинка-сцена. Головна й «Інші роботи»; на /work і в кейсі — `CaseCover` / `DeviceMockup`.
 - **YearStickers** — /about, «Мій шлях»: три стікери з роками (вкладки WAI-ARIA) й опис вибраного; пальцем рік гортається по опису. Опис — [docs/about.md](docs/about.md), `about-path`.
 - **AboutTools** — /about, «Інструменти»: три групи карток (значок, назва, пояснення); до `lg` — карусель (`useCarousel`, `CarouselControls`). Опис — [docs/about.md](docs/about.md), `about-tools`.
-- **AboutGallery** — /about, «Поза роботою»: 8 фото-поляроїдів із підписом від руки, завжди світлих; клік — `GalleryViewer`. Опис — [docs/about.md](docs/about.md), `about-outside`.
+- **AboutGallery** — /about, «Поза роботою»: 8 фото-поляроїдів, завжди світлих. До 1024 — стосик лицем догори (дотик, свайп, лапки), з 1024 — сорочкою догори: клік відкриває фото на одне з чотирьох місць, клік по відкритому — `GalleryViewer`. Опис — [docs/about.md](docs/about.md), `about-outside`.
 - **WorkLink**, **AutomationNote** — рядки-посилання біля робіт: «Усі роботи →» (`external` — нова вкладка, ↗); `AutomationLink` — «Мої автоматизації» на головній і /about (адреса Notion — лише тут); `AutomationNote` — лише на /work.
 - **SpeechBubble** — заокруглена бульбашка з хвостиком (hero, StatusPage, форма на /contact): завжди світла, кліків не ловить.
 

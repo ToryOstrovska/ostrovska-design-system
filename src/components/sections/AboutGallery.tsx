@@ -104,6 +104,11 @@ function PhotoBack() {
   );
 }
 
+export interface AboutGalleryProps {
+  /** Скільки фото вже відкрито з 1024 (для історій Storybook). */
+  defaultOpened?: number;
+}
+
 /**
  * Галерея секції «Поза роботою»: 8 фото-поляроїдів із підписом від руки.
  * До 1024 – стосик лицем догори: клік чи свайп вліво – наступне фото, свайп вправо – попереднє, лапки й стрілки.
@@ -112,7 +117,7 @@ function PhotoBack() {
  * Розкладка й рух – AboutGallery.css; без JavaScript і для друку всі фото стоять сіткою.
  * Рамка світла й у темній темі (`data-theme="light"`), як у `PolaroidCard`; контур фокусу – з теми сторінки.
  */
-export function AboutGallery() {
+export function AboutGallery({ defaultOpened = 0 }: AboutGalleryProps) {
   const listId = useId();
   const countId = useId();
   const gallery = useRef<HTMLDivElement>(null);
@@ -134,8 +139,8 @@ export function AboutGallery() {
   /** Стосик уже гортали: вантажимо й решту фото, бо лапка веде до будь-якого. */
   const [touched, setTouched] = useState(false);
   /** Скільки фото відкрито з 1024. */
-  const [opened, setOpened] = useState(0);
-  const [hint, setHint] = useState(true);
+  const [opened, setOpened] = useState(defaultOpened);
+  const [hint, setHint] = useState(defaultOpened === 0);
   const [message, setMessage] = useState("");
   const [viewing, setViewing] = useState<number | null>(null);
   const photoButtons = useRef<(HTMLButtonElement | null)[]>([]);
