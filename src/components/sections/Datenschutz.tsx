@@ -106,8 +106,8 @@ export function DatenschutzDe() {
       <LegalPart id="datenschutz-de-summary" title="2. Überblick">
         <p>
           Diese Website ist ein Portfolio. Ich verarbeite personenbezogene Daten nur, soweit es für den Betrieb der
-          Website nötig ist oder Sie mir schreiben. Es gibt keine Analyse- oder Tracking-Tools, keine Werbung und
-          keine Cookies.
+          Website nötig ist oder Sie mir schreiben. Es gibt keine Analyse- oder Tracking-Tools und keine Werbung.
+          Für Besucherinnen und Besucher verwendet die Website keine Cookies.
         </p>
       </LegalPart>
       <LegalPart id="datenschutz-de-hosting" title="3. Hosting: Vercel">
@@ -133,17 +133,30 @@ export function DatenschutzDe() {
           gesetzlichen Aufbewahrungspflichten bestehen.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-de-email" title="5. E-Mail und Links">
+      <LegalPart id="datenschutz-de-feedback" title="5. Bewertungen">
+        <p>
+          Wenn Sie eine Bewertung abgeben, verarbeite ich Ihren Namen, Ihre Position, Ihr Unternehmen, Ihre
+          E-Mail-Adresse, den Text der Bewertung und die Art unserer Zusammenarbeit. Das Formular wird wie das
+          Kontaktformular über Resend an mich übermittelt. Auf der Website veröffentliche ich die Bewertung, Ihren
+          Namen, Ihre Position, Ihr Unternehmen und die Art unserer Zusammenarbeit nur mit Ihrer Einwilligung
+          (Art.&nbsp;6 Abs. 1 lit. a DSGVO). Ihre E-Mail-Adresse veröffentliche ich nicht. Auch Empfehlungen aus
+          LinkedIn veröffentliche ich nur mit Einwilligung der Verfasserin oder des Verfassers. Sie können Ihre
+          Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen: Schreiben Sie mir, und ich entferne die
+          Bewertung.
+        </p>
+      </LegalPart>
+      <LegalPart id="datenschutz-de-email" title="6. E-Mail und Links">
         <p>
           Schreiben Sie mir per E-Mail, verarbeite ich Ihre Angaben ebenso (Art.&nbsp;6 Abs. 1 lit. b bzw. f DSGVO). Mein
-          Postfach wird von Google (Gmail) betrieben. LinkedIn, Behance und Telegram sind einfache Links; Inhalte
+          Postfach wird von Google (Gmail) betrieben. LinkedIn, Behance, Telegram, Figma, Notion und DOU sind einfache Links; Inhalte
           dieser Dienste sind nicht eingebettet. Deren Datenschutzbestimmungen gelten erst, wenn Sie einen Link
           anklicken.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-de-storage" title="6. Speicherung im Browser">
+      <LegalPart id="datenschutz-de-storage" title="7. Speicherung im Browser">
         <p>
-          Die Website verwendet keine Cookies. Wenn Sie das Farbschema (hell / dunkel) wechseln, wird Ihre Wahl im
+          Für Besucherinnen und Besucher verwendet die Website keine Cookies. Sie sind nur für die Anmeldung im
+          Verwaltungsbereich nötig, den ausschließlich ich nutze. Wenn Sie das Farbschema (hell / dunkel) wechseln, wird Ihre Wahl im
           localStorage Ihres Browsers unter dem Schlüssel „theme&quot; gespeichert, damit die Website beim nächsten
           Besuch im gewählten Schema erscheint. Die Speicherung erfolgt nur nach Ihrem Klick und ist für diese
           Funktion unbedingt erforderlich (§&nbsp;25 Abs. 2 Nr. 2 TDDDG). Die Daten werden nicht an mich übertragen;
@@ -153,13 +166,13 @@ export function DatenschutzDe() {
           TDDDG); die Daten werden nicht an mich übertragen.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-de-fonts" title="7. Schriftarten">
+      <LegalPart id="datenschutz-de-fonts" title="8. Schriftarten">
         <p>
           Die Schriftarten werden von diesem Server geladen. Es besteht keine Verbindung zu Google Fonts oder anderen
           Anbietern.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-de-rights" title="8. Ihre Rechte">
+      <LegalPart id="datenschutz-de-rights" title="9. Ihre Rechte">
         <p>
           Sie haben das Recht auf Auskunft (Art.&nbsp;15 DSGVO), Berichtigung (Art.&nbsp;16), Löschung (Art.&nbsp;17), Einschränkung
           der Verarbeitung (Art.&nbsp;18), Datenübertragbarkeit (Art.&nbsp;20) sowie auf Widerspruch gegen Verarbeitungen
@@ -168,12 +181,12 @@ export function DatenschutzDe() {
           für den Datenschutz und die Informationsfreiheit (TLfDI), Häßlerstraße 8, 99096 Erfurt.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-de-encryption" title="9. Verschlüsselung">
+      <LegalPart id="datenschutz-de-encryption" title="10. Verschlüsselung">
         <p>
           Die Website nutzt HTTPS; Daten zwischen Ihrem Browser und dem Server werden verschlüsselt übertragen.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-de-changes" title="10. Änderungen">
+      <LegalPart id="datenschutz-de-changes" title="11. Änderungen">
         <p>
           Ich passe diese Erklärung an, wenn sich die Website ändert, zum Beispiel wenn ein Spiel mit Rangliste
           hinzukommt.
