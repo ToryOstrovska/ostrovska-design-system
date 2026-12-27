@@ -3,6 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 import { hasAutomation } from "@/lib/work-pages";
 import { MotionMain } from "@/src/components/motion/MotionMain";
 import { AboutCta } from "@/src/components/sections/AboutCta";
+import { AboutDou } from "@/src/components/sections/AboutDou";
 import { AboutExperience } from "@/src/components/sections/AboutExperience";
 import { AboutIntro } from "@/src/components/sections/AboutIntro";
 import { AboutLanguages } from "@/src/components/sections/AboutLanguages";
@@ -37,6 +38,7 @@ export default async function AboutPage() {
       </div>
       <AboutLanguages />
       <div className="bg-grid-end">
+        <AboutDou />
         <AboutLooking />
         <AboutOutside />
         <AboutCta />

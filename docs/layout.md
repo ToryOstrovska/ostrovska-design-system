@@ -25,7 +25,7 @@
 | --- | --- |
 | Перший екран сторінки (`hero`) | клітинка, `tone="grid"`; на головній її дає обгортка, спільна з `work` |
 | Заклик або форма перед футером (`contact`), уся сторінка /contact, /feedback, 404, /play | клітинка, `tone="grid-end"` (`bg-grid-end`) |
-| /about: `about-intro`…`about-experience` і `about-looking`…`about-cta` | клітинка: дві обгортки в `page.tsx`, `bg-grid` і `bg-grid-end`; секції — `tone="none"` |
+| /about: `about-intro`…`about-tools` і `about-dou`…`about-cta` | клітинка: дві обгортки в `page.tsx`, `bg-grid` і `bg-grid-end`; секції — `tone="none"` |
 | Шапка вгорі сторінки, якщо під нею клітинка | та сама клітинка, без стику (`under-header`); прокручено — `canvas` |
 | Верх футера | клітинка, `bg-grid`, продовжує зону над ним |
 | /work і /automation, уся сторінка | клітинка, `bg-grid-end` |
