@@ -1,0 +1,157 @@
+/*
+  «Поза роботою». Основа – звичайна сітка з усіма фото (класи в AboutGallery.tsx): без JavaScript, для друку
+  й у браузері, який не знає `scripting`. Стосик – лише на екрані й лише з JavaScript.
+  Рух – transform і opacity, щоразу одного фото (data-move).
+*/
+.photo-button,
+.photo-controls {
+  display: none;
+}
+
+@media print {
+  .photo-card {
+    break-inside: avoid;
+  }
+}
+
+/* ---------- До 1024: стосик лицем догори ---------- */
+@media screen and (scripting: enabled) and (width < 64rem) {
+  .photo-gallery {
+    --photo-width: calc(var(--spacing) * 76); /* 304: найдовший підпис – у два рядки */
+
+    display: grid;
+    grid-template-columns: min(100%, var(--photo-width));
+    justify-content: center;
+    row-gap: calc(var(--spacing) * 8);
+  }
+
+  .photo-button,
+  .photo-list {
+    display: grid;
+    grid-area: 1 / 1;
+  }
+
+  /* Усі фото в одній клітинці: висота однакова, за найвищим. */
+  .photo-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .photo-card {
+    grid-area: 1 / 1;
+    z-index: var(--deck-z);
+  }
+
+  .photo-card:is([data-deck="near"], [data-deck="far"]) {
+    opacity: 0;
+  }
+
+  /* Далекі фото ще не вантажимо: lazy не бере того, чого немає в розкладці. */
+  .photo-card[data-deck="far"] .photo-image {
+    display: none;
+  }
+
+  /* Підпис видно лише у верхнього фото й у того, що рухається. */
+  .photo-card:not([data-deck="0"], [data-deck="held"], [data-move]) .photo-caption {
+    visibility: hidden;
+  }
+
+  /* Лапки ширші за вузьке фото: стоять по центру сторінки. */
+  .photo-controls {
+    display: flex;
+    justify-self: center;
+  }
+}
+
+@media screen and (scripting: enabled) and (48rem <= width < 64rem) {
+  .photo-gallery {
+    --photo-width: calc(var(--spacing) * 80); /* 320 */
+  }
+}
+
+@media screen and (scripting: enabled) and (width < 64rem) and (prefers-reduced-motion: no-preference) {
+  /* Край нижнього фото зʼявляється тихо. */
+  .photo-card {
+    transition: opacity var(--duration-fast) var(--ease-out);
+  }
+
+  /* z-index – окремою анімацією: рух лишається на відеокарті. */
+  .photo-card[data-move="leave"] {
+    animation:
+      photo-leave var(--duration-flip) var(--ease-linear),
+      photo-under var(--duration-flip) step-end;
+  }
+
+  .photo-card[data-move="arrive"] {
+    animation:
+      photo-arrive var(--duration-flip) var(--ease-linear),
+      photo-over var(--duration-flip) step-end;
+  }
+}
+
+/* Убік – і під низ. Наприкінці фото гасне: у стосику видно краї лише двох. */
+@keyframes photo-leave {
+  from {
+    opacity: 1;
+    translate: 0;
+    animation-timing-function: var(--ease-enter);
+  }
+
+  50% {
+    translate: -108%;
+    animation-timing-function: ease-in-out;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    translate: 0;
+  }
+}
+
+/* З-під низу вбік – і зверху. */
+@keyframes photo-arrive {
+  from {
+    opacity: 0;
+    translate: 0;
+    animation-timing-function: var(--ease-enter);
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  50% {
+    translate: -108%;
+    animation-timing-function: ease-in-out;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0;
+  }
+}
+
+@keyframes photo-under {
+  from {
+    z-index: 10;
+  }
+
+  50%,
+  to {
+    z-index: 0;
+  }
+}
+
+@keyframes photo-over {
+  from {
+    z-index: 0;
+  }
+
+  50%,
+  to {
+    z-index: 10;
+  }
+}

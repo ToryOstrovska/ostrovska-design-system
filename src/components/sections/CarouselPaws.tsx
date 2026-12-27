@@ -23,17 +23,19 @@ export interface CarouselControlsProps {
   nextLabel: string;
   /** Підпис групи керування. */
   groupLabel: string;
+  /** По колу: за останнім іде перше, тож крайніх стрілок немає (стосик «Поза роботою»). */
+  loop?: boolean;
   /** Класи групи: коли її ховати (`lg:hidden`) і відступи. */
   className?: string;
 }
 
 /**
  * Керування каруселлю: стрілки «назад» / «далі» (з `md`) і лапки між ними.
- * Стоїть у «Як я працюю», «Інструментах» (/about) та «Інших роботах». Крайню стрілку вимикає `aria-disabled`, не `disabled`.
+ * Стоїть у «Як я працюю», «Інструментах» і «Поза роботою» (/about) та «Інших роботах». Крайню стрілку вимикає `aria-disabled`, не `disabled`.
  */
-export function CarouselControls({ listId, stops, active, goTo, prevLabel, nextLabel, groupLabel, className = "" }: CarouselControlsProps) {
-  const atStart = active === 0;
-  const atEnd = active === stops.length - 1;
+export function CarouselControls({ listId, stops, active, goTo, prevLabel, nextLabel, groupLabel, loop = false, className = "" }: CarouselControlsProps) {
+  const atStart = !loop && active === 0;
+  const atEnd = !loop && active === stops.length - 1;
 
   const arrowClass = (disabled: boolean) =>
     [
@@ -52,7 +54,7 @@ export function CarouselControls({ listId, stops, active, goTo, prevLabel, nextL
         aria-label={prevLabel}
         aria-controls={listId}
         aria-disabled={atStart || undefined}
-        onClick={() => !atStart && goTo(active - 1)}
+        onClick={() => !atStart && goTo((active - 1 + stops.length) % stops.length)}
         className={arrowClass(atStart)}
       >
         <CarouselIcon href={chevronLeft.src} />
@@ -65,7 +67,7 @@ export function CarouselControls({ listId, stops, active, goTo, prevLabel, nextL
         aria-label={nextLabel}
         aria-controls={listId}
         aria-disabled={atEnd || undefined}
-        onClick={() => !atEnd && goTo(active + 1)}
+        onClick={() => !atEnd && goTo((active + 1) % stops.length)}
         className={arrowClass(atEnd)}
       >
         <CarouselIcon href={chevronRight.src} />
