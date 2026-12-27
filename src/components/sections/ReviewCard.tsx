@@ -2,6 +2,7 @@ import { useEffect, useId, useRef } from "react";
 import iconArrow from "@/assets/icon-arrow-up-right.svg";
 import "@/components/Button/Arrow.css";
 import { Icon, NewTabHint } from "@/components/SocialLinks/SocialLinks";
+import { quoted } from "@/lib/typography";
 import { uiText } from "@/lib/ui-text";
 import "./Reviews.css";
 
@@ -12,7 +13,7 @@ export interface ReviewCardData {
   position: string;
   /** «клієнт», «колега» або свій текст автора. */
   relation: string;
-  /** Головна думка, без лапок. */
+  /** Головна думка, без лапок: їх і крапку після них додає `quoted`. */
   headline: string;
   /** Абзаци «Решти відгуку»; порожньо – решти немає. */
   rest: string[];
@@ -62,7 +63,7 @@ export function ReviewCard({ review, expanded, expandable, reserveToggle, onTogg
           data-clamped={expanded ? undefined : ""}
           className="review-headline min-h-24 text-body font-semibold text-ink wrap-break-word"
         >
-          «{headline}»
+          {quoted(headline)}
         </p>
         {rest.length > 0 && (
           <div

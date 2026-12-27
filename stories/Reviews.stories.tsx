@@ -60,6 +60,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Empty: Story = { name: "0 відгуків", globals: at("w1440", "light"), args: { reviews: [] } };
 export const One: Story = { name: "1 відгук", globals: at("w1440", "light"), args: { reviews: [long] } };
+export const OneShort: Story = { name: "1 короткий відгук", globals: at("w1440", "light"), args: { reviews: [short] } };
 export const Two: Story = { name: "2 відгуки", globals: at("w1440", "light"), args: { reviews: [short, fourLines] } };
 export const Three: Story = { name: "3 відгуки", globals: at("w1440", "light"), args: { reviews: [short, fourLines, long] } };
 export const Five: Story = { name: "5 відгуків", globals: at("w1440", "light") };

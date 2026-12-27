@@ -21,14 +21,15 @@ const text = uiText.reviews;
  * Секція «Що кажуть про мене» на головній (docs/homepage.md, `reviews`): заголовок, кнопка на рекомендації в LinkedIn,
  * посилання на /feedback і картки відгуків. Відгуків немає – немає й карток, секція лишається.
  *
- * До 1024 картки гортаються, як «Як я працюю» (useCarousel, CarouselControls). З 1024: 1–2 відгуки – дві колонки, 3 – три;
+ * До 1024 картки гортаються, як «Як я працюю» (useCarousel, CarouselControls). Один відгук – на всю ширину. З 1024: 2 – дві колонки, 3 – три;
  * більше трьох – теж стрічка, вона йде до краю екрана, і видно край четвертої картки.
  */
 export function Reviews({ reviews }: { reviews: ReviewCardData[] }) {
   return (
     <Section id="reviews" labelledBy="reviews-title" tone="cabinet" className="flex flex-col gap-6 md:gap-8">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
-        <div className="flex flex-col gap-2">
+        {/* text-balance успадковує заголовок: на 375 два рядки рівні, «мене» не лишається саме. */}
+        <div className="flex flex-col gap-2 text-balance">
           <SectionHeading id="reviews-title">{text.title}</SectionHeading>
           <p data-reveal="text" className="text-body text-ink text-pretty">
             {reviews.length > 0 ? text.more : text.empty}

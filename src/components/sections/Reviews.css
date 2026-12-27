@@ -17,13 +17,9 @@
   align-self: start;
 }
 
-/* Скільки місця займає картка. До 1024 видно край наступної, з 1024 – дві або три колонки. */
+/* Скільки місця займає картка. Одна – на всю ширину. До 1024 видно край наступної, з 1024 – дві або три колонки. */
 .reviews-strip {
   grid-auto-columns: calc(var(--spacing) * 70);
-}
-
-.reviews-strip[data-count="1"] {
-  grid-auto-columns: 100%;
 }
 
 @media (width >= 48rem) {
@@ -42,8 +38,17 @@
     grid-auto-columns: calc((100% - var(--spacing) * 12) / 3);
   }
 
-  .reviews-strip:is([data-count="1"], [data-count="2"]) {
+  .reviews-strip[data-count="2"] {
     grid-auto-columns: calc((100% - var(--spacing) * 6) / 2);
+  }
+}
+
+/* Після медіазапитів: діє на всіх ширинах. Вирівнювати одну картку ні з чим, тож і запасу на чотири рядки немає. */
+.reviews-strip[data-count="1"] {
+  grid-auto-columns: 100%;
+
+  .review-headline {
+    min-height: 0;
   }
 }
 
