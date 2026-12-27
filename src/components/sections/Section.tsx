@@ -7,7 +7,7 @@ const tones = {
   none: "",
   canvas: "bg-canvas",
   surface: "bg-surface",
-  /** Пісочна смуга «Що кажуть про мене» на головній: між білою process і клітинкою contact. */
+  /** Пісочна смуга «Відгуки» на головній: між білою process і клітинкою contact. */
   cabinet: "bg-cabinet",
   /** `canvas` у клітинку для першого екрана (hero): `bg-grid`, що починається ще під шапкою (`under-header`), app/globals.css. */
   grid: "bg-grid under-header",
@@ -19,7 +19,7 @@ export interface SectionProps {
   id: string;
   /** id заголовка секції для `aria-labelledby`. */
   labelledBy: string;
-  /** Фон смуги на всю ширину екрана: `none` (фон дає обгортка), `canvas` (як сторінка, під довгим текстом), `surface`, `cabinet` («Що кажуть про мене» на головній), `grid` (перший екран) або `grid-end` (остання секція перед футером). */
+  /** Фон смуги на всю ширину екрана: `none` (фон дає обгортка), `canvas` (як сторінка, під довгим текстом), `surface`, `cabinet` («Відгуки» на головній), `grid` (перший екран) або `grid-end` (остання секція перед футером). */
   tone?: keyof typeof tones;
   /** Класи на внутрішній контейнер 1296 px (розкладка вмісту секції). */
   className?: string;

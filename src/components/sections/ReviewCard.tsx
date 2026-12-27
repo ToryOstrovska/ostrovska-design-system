@@ -1,7 +1,4 @@
 import { useEffect, useId, useRef } from "react";
-import iconArrow from "@/assets/icon-arrow-up-right.svg";
-import "@/components/Button/Arrow.css";
-import { Icon, NewTabHint } from "@/components/SocialLinks/SocialLinks";
 import { quoted } from "@/lib/typography";
 import { uiText } from "@/lib/ui-text";
 import "./Reviews.css";
@@ -18,7 +15,6 @@ export interface ReviewCardData {
   /** Абзаци «Решти відгуку»; порожньо – решти немає. */
   rest: string[];
   source: string;
-  sourceUrl?: string;
   /** «грудень 2026» */
   date: string;
   /** «переклад з англійської»; немає – оригінал українською. */
@@ -32,17 +28,27 @@ export interface ReviewCardProps {
   expandable: boolean;
   /** Місце під кнопку є в усіх картках, якщо вона потрібна хоч одній: тоді імена стоять на одному рівні. */
   reserveToggle: boolean;
+  /** Те саме для рядка «переклад з …»: джерело й дата в усіх картках на одному рівні. */
+  reserveTranslation: boolean;
   onToggle: () => void;
   /** Чи обрізано головну думку на цій ширині. */
   onClampChange: (id: string, clamped: boolean) => void;
 }
 
 /**
- * Картка відгуку. Головна думка займає рівно чотири рядки, довша обрізається; решту відкриває «Показати повністю».
+ * Картка відгуку. Головна думка займає рівно чотири рядки, довша обрізається; решту відкриває «Показати повністю», єдина дія в картці.
  * Повний текст завжди є в HTML: згорнутий його ховає лише CSS на екрані (Reviews.css), тож без JavaScript і на папері видно все.
  */
-export function ReviewCard({ review, expanded, expandable, reserveToggle, onToggle, onClampChange }: ReviewCardProps) {
-  const { id, name, position, relation, headline, rest, source, sourceUrl, date, translation } = review;
+export function ReviewCard({
+  review,
+  expanded,
+  expandable,
+  reserveToggle,
+  reserveTranslation,
+  onToggle,
+  onClampChange,
+}: ReviewCardProps) {
+  const { id, name, position, relation, headline, rest, source, date, translation } = review;
   const textId = useId();
   const headlineRef = useRef<HTMLParagraphElement>(null);
 
@@ -102,23 +108,9 @@ export function ReviewCard({ review, expanded, expandable, reserveToggle, onTogg
           {`${position}\u00a0· ${relation}`}
         </span>
         {/* Джерело й дата – біля низу: посади різної довжини не збивають їх із рівня. */}
-        <span className="mt-auto flex flex-wrap items-center gap-x-4 text-small text-ink-muted">
-          {sourceUrl ? (
-            <a
-              href={sourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-6 items-center gap-2 text-ink underline decoration-1 underline-offset-4 underline-fade hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              {source}
-              <Icon src={iconArrow.src} size={16} className="arrow-nudge" />
-              <NewTabHint />
-            </a>
-          ) : (
-            <span className="inline-flex min-h-6 items-center">{source}</span>
-          )}
-          <span>{date}</span>
-          {translation && <span>{translation}</span>}
+        <span className="mt-auto flex flex-col text-small text-ink-muted">
+          <span>{`${source}\u00a0· ${date}`}</span>
+          {reserveTranslation && <span className="min-h-5">{translation}</span>}
         </span>
       </figcaption>
     </figure>

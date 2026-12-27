@@ -32,7 +32,7 @@
 | Поле довкола аркуша кейсу (`/work/[slug]`) | клітинка, `bg-grid-end`; сам аркуш — `canvas` |
 | Уся /impressum і /datenschutz, усіма мовами | `canvas` |
 | Головна, «Мої роботи» (`work`) | клітинка: обгортка `bg-grid under-header` у `page.tsx`, секції `hero` і `work` — `tone="none"` |
-| Головна, «Що кажуть про мене» (`reviews`) | `cabinet`, однотонний |
+| Головна, «Відгуки» (`reviews`) | `cabinet`, однотонний |
 | Секції на `surface` (`services`, `about`, `process`, `about-languages`) | `surface` |
 
 **Стик із футером чистий:** `bg-grid` рахує клітинки від верху, `bg-grid-end` — від низу, тому на межі зони й футера клітинка ціла.

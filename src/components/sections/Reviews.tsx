@@ -1,9 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useState } from "react";
-import iconArrow from "@/assets/icon-arrow-up-right.svg";
 import { Button } from "@/components/Button/Button";
-import { Icon, NewTabHint } from "@/components/SocialLinks/SocialLinks";
 import { uiText } from "@/lib/ui-text";
 import { CarouselControls } from "./CarouselPaws";
 import { ReviewCard, type ReviewCardData } from "./ReviewCard";
@@ -18,44 +16,26 @@ const LINKEDIN_RECOMMENDATIONS =
 const text = uiText.reviews;
 
 /**
- * Секція «Що кажуть про мене» на головній (docs/homepage.md, `reviews`): заголовок, кнопка на рекомендації в LinkedIn,
- * посилання на /feedback і картки відгуків. Відгуків немає – немає й карток, секція лишається.
+ * Секція «Відгуки» на головній (docs/homepage.md, `reviews`): заголовок, картки, стрілки й лапки, коли є що гортати,
+ * і під ними кнопка на /feedback та посилання на рекомендації в LinkedIn. Відгуків немає – після заголовка одразу кнопки.
  *
- * До 1024 картки гортаються, як «Як я працюю» (useCarousel, CarouselControls). Один відгук – на всю ширину. З 1024: 2 – дві колонки, 3 – три;
- * більше трьох – теж стрічка, вона йде до краю екрана, і видно край четвертої картки.
+ * До 1024 кілька карток гортаються, як «Як я працюю» (useCarousel, CarouselControls). З 1024 картка завжди займає третину
+ * контейнера; більше трьох – теж стрічка, вона йде до краю екрана, і видно край четвертої картки.
  */
 export function Reviews({ reviews }: { reviews: ReviewCardData[] }) {
   return (
     <Section id="reviews" labelledBy="reviews-title" tone="cabinet" className="flex flex-col gap-6 md:gap-8">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
-        {/* text-balance успадковує заголовок: на 375 два рядки рівні, «мене» не лишається саме. */}
-        <div className="flex flex-col gap-2 text-balance">
-          <SectionHeading id="reviews-title">{text.title}</SectionHeading>
-          <p data-reveal="text" className="text-body text-ink text-pretty">
-            {reviews.length > 0 ? text.more : text.empty}
-          </p>
-        </div>
-        <div
-          data-reveal="text"
-          className="flex flex-col items-start gap-x-6 gap-y-2 md:flex-row md:flex-wrap md:items-center lg:shrink-0 lg:flex-nowrap"
-        >
-          <Button
-            variant="secondary"
-            href={LINKEDIN_RECOMMENDATIONS}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full md:w-auto"
-          >
-            <span>
-              {text.linkedin}
-              <NewTabHint />
-            </span>
-            <Icon src={iconArrow.src} size={16} className="arrow-nudge" />
+      <SectionHeading id="reviews-title">{text.title}</SectionHeading>
+      <div data-reveal="text" className="flex flex-col gap-6 md:gap-8">
+        {reviews.length > 0 && <ReviewStrip reviews={reviews} />}
+        <div className="flex flex-col items-center gap-x-6 gap-y-2 md:flex-row">
+          <Button variant="secondary" href="/feedback" className="w-full md:w-auto">
+            {text.leave}
+            <span aria-hidden="true" className="arrow-nudge">→</span>
           </Button>
-          <WorkLink href="/feedback">{text.leave}</WorkLink>
+          <WorkLink href={LINKEDIN_RECOMMENDATIONS} external>{text.linkedin}</WorkLink>
         </div>
       </div>
-      {reviews.length > 0 && <ReviewStrip reviews={reviews} />}
     </Section>
   );
 }
@@ -102,10 +82,11 @@ function ReviewStrip({ reviews }: { reviews: ReviewCardData[] }) {
 
   const isExpandable = ({ id, rest }: ReviewCardData) => rest.length > 0 || Boolean(clamped[id]);
   const reserveToggle = reviews.some(isExpandable);
+  const reserveTranslation = reviews.some(({ translation }) => Boolean(translation));
   const wide = count > 3;
 
   return (
-    <div data-reveal="text" className="flex flex-col gap-6">
+    <>
       {/* Контур фокусу — всередину: стрічка торкається країв екрана. -my-2 py-2 — щоб він не лягав на картки. */}
       <ul
         id={listId}
@@ -131,6 +112,7 @@ function ReviewStrip({ reviews }: { reviews: ReviewCardData[] }) {
                 expanded={open}
                 expandable={isExpandable(review)}
                 reserveToggle={reserveToggle}
+                reserveTranslation={reserveTranslation}
                 onToggle={() => toggle(id)}
                 onClampChange={onClampChange}
               />
@@ -151,6 +133,6 @@ function ReviewStrip({ reviews }: { reviews: ReviewCardData[] }) {
           className={`reviews-controls ${wide ? "" : "lg:hidden"}`}
         />
       )}
-    </div>
+    </>
   );
 }

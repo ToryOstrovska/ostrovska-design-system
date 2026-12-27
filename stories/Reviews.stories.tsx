@@ -25,7 +25,6 @@ const fourLines: ReviewCardData = {
     "Приклад думки на чотири рядки: слова тут нічого не означають, вони лише показують, як картка тримає висоту, коли тексту саме стільки, скільки треба.",
   rest: [],
   source: "Рекомендація в LinkedIn",
-  sourceUrl: "https://www.linkedin.com/",
   date: "листопад 2026",
 };
 
@@ -41,7 +40,6 @@ const long: ReviewCardData = {
     "Другий абзац. Сусідні картки не змінюють висоти, коли цю розгорнуто.",
   ],
   source: "Рекомендація в LinkedIn",
-  sourceUrl: "https://www.linkedin.com/",
   date: "жовтень 2026",
 };
 
@@ -55,7 +53,7 @@ const translated: ReviewCardData[] = [
 
 const five = [long, short, fourLines, { ...short, id: "short-2" }, { ...long, id: "long-2" }];
 
-/** «Що кажуть про мене» на головній: картки відгуків різної довжини й кількості. Тексти – зразки. */
+/** «Відгуки» на головній: картки відгуків різної довжини й кількості. Тексти – зразки. */
 const meta = {
   title: "Sections/Reviews",
   component: Reviews,
@@ -81,6 +79,8 @@ export const Translated: Story = { name: "Переклади", globals: at("w144
 export const W375Translated: Story = { name: "375 · переклади", globals: at("w375", "light"), args: { reviews: translated } };
 export const W375Light: Story = { name: "375 · світла", globals: at("w375", "light") };
 export const W375Empty: Story = { name: "375 · 0 відгуків", globals: at("w375", "light"), args: { reviews: [] } };
+export const W375One: Story = { name: "375 · 1 відгук", globals: at("w375", "light"), args: { reviews: [long] } };
+export const W768One: Story = { name: "768 · 1 відгук", globals: at("w768", "light"), args: { reviews: [long] } };
 export const W768Two: Story = { name: "768 · 2 відгуки", globals: at("w768", "light"), args: { reviews: [short, fourLines] } };
 export const W768Dark: Story = { name: "768 · темна", globals: at("w768", "dark") };
 export const W1024Three: Story = { name: "1024 · 3 відгуки", globals: at("w1024", "light"), args: { reviews: [short, fourLines, long] } };

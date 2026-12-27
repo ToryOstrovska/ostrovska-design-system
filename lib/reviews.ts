@@ -59,9 +59,8 @@ export async function getReviews(): Promise<ReviewCardData[]> {
         .map((paragraph) => typeset(paragraph.trim()))
         .filter(Boolean),
       source: labelOf(schema.source.options, entry.source),
-      sourceUrl: entry.originalUrl ?? undefined,
       date: `${labelOf(schema.month.options, entry.month)} ${entry.year}`,
-      // Поле «Оригінал» сюди не передаємо: на сайті його поки немає.
+      // Поля «Оригінал» і «Посилання на оригінал» сюди не передаємо: на сайті їх не показуємо.
       translation: translationLabel(entry),
     }));
 }

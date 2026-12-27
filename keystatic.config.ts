@@ -278,7 +278,7 @@ export default config({
         }),
       },
     }),
-    // Секція «Що кажуть про мене» на головній (lib/reviews.ts, docs/homepage.md, `reviews`).
+    // Секція «Відгуки» на головній (lib/reviews.ts, docs/homepage.md, `reviews`).
     reviews: collection({
       label: "Відгуки",
       slugField: "name",
@@ -374,7 +374,7 @@ export default config({
         }),
         originalUrl: fields.url({
           label: "Посилання на оригінал",
-          description: "Необов’язково. Тоді джерело на картці стане посиланням у новій вкладці.",
+          description: "Необов’язково. На сайті посилання не показується, воно лише для вас.",
         }),
         month: fields.select({
           label: "Місяць",
