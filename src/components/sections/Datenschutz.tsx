@@ -1,10 +1,14 @@
-import { LegalMail, LegalPage, LegalPart } from "./Legal";
+import { LegalGermanLink, LegalMail, LegalPage, LegalPart } from "./Legal";
 
 /** Змінюєш текст однією мовою — зміни й іншими: розділи збігаються за номерами й закінченнями id. */
 export function DatenschutzUk() {
   return (
     <LegalPage page="datenschutz" lang="uk" title="Політика конфіденційності">
-      <p>Редакція: грудень 2026</p>
+      <p>
+        Редакція: грудень 2026
+        <br />
+        Юридично чинна – <LegalGermanLink page="datenschutz">німецька версія</LegalGermanLink>.
+      </p>
       <LegalPart id="datenschutz-uk-controller" title="1. Хто відповідає за дані">
         <p>
           Вікторія Островська (Viktoriia Ostrovska), <span lang="de">Ostrower Straße 10, 99734 Nordhausen</span>,
@@ -200,7 +204,11 @@ export function DatenschutzDe() {
 export function DatenschutzEn() {
   return (
     <LegalPage page="datenschutz" lang="en" title="Privacy Policy">
-      <p>Last updated: December 2026</p>
+      <p>
+        Last updated: December 2026
+        <br />
+        The <LegalGermanLink page="datenschutz">German version</LegalGermanLink> is the legally binding one.
+      </p>
       <LegalPart id="datenschutz-en-controller" title="1. Controller">
         <p>
           Viktoriia Ostrovska, <span lang="de">Ostrower Straße 10, 99734 Nordhausen</span>, Germany.{" "}
