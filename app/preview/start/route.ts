@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import type { NextRequest } from "next/server";
 import { branchCookie, getPreviewAccess, slugFromPath } from "@/lib/preview";
-import { uiText } from "@/lib/ui-text";
+import { previewText } from "@/lib/preview-text";
 
 /** Кнопка превʼю в адмінці (`previewUrl` у keystatic.config.ts): `?branch=<гілка>&to=/work/<slug>`. */
 export async function GET(request: NextRequest) {
@@ -9,7 +9,7 @@ export async function GET(request: NextRequest) {
   const branch = searchParams.get("branch");
   const slug = slugFromPath(searchParams.get("to"));
   if (!branch || !slug) {
-    return new Response(uiText.preview.badLink, { status: 400, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+    return new Response(previewText.badLink, { status: 400, headers: { "Content-Type": "text/plain; charset=utf-8" } });
   }
 
   const access = await getPreviewAccess(branch);

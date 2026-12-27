@@ -1,19 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useState } from "react";
+import { useLang, useText } from "@/i18n/client";
 import { Button } from "@/components/Button/Button";
 import { Checkbox } from "@/components/Checkbox/Checkbox";
 import { ErrorSummary } from "@/components/ErrorSummary/ErrorSummary";
 import { FormField } from "@/components/FormField/FormField";
+import { PageLink } from "@/components/PageLink/PageLink";
 import { RadioChips } from "@/components/RadioChips/RadioChips";
-import { cleanText, countCharacters } from "@/lib/form";
+import { cleanText, countCharacters, LANG_FIELD } from "@/lib/form";
 import {
-  CONSENT_TEXT,
   FEEDBACK_FIELDS,
   FEEDBACK_MAX_LENGTH,
-  FEEDBACK_MIN_LENGTH,
   readFeedbackForm,
   RELATIONS,
   validateFeedback,
@@ -22,37 +21,9 @@ import {
 } from "@/lib/feedback-form";
 import { sendFeedback } from "@/lib/send-feedback";
 import sticker from "@/src/assets/fox-sticker-love.png";
-import { FormFailure, formCard, formLink, formText, NoScriptNote, TrapField } from "./FormParts";
+import { FormFailure, formCard, formLink, NoScriptNote, TrapField } from "./FormParts";
 import { SectionHeading } from "./Section";
 import { useFormSubmit } from "./useFormSubmit";
-
-/** Тексти — з docs/feedback.md (звертання «ви»). Помилки й текст згоди — lib/feedback-form.ts. */
-const TEXT = {
-  title: "Залишити відгук",
-  lead: "Відгук з’явиться на сайті після мого підтвердження. Дякую за ваш час!",
-  name: { label: "Ім’я та прізвище", placeholder: "Олена Коваль" },
-  position: { label: "Посада і компанія", placeholder: "Product Manager, Shop.ua" },
-  email: {
-    label: "Ваша пошта",
-    placeholder: "name@company.com",
-    hint: "На сайті не показую. Потрібна, щоб уточнити щось або прибрати відгук.",
-  },
-  relation: "Ми працювали разом як",
-  relationOther: { label: "Напишіть, як саме", placeholder: "Наприклад: разом навчались" },
-  message: {
-    label: "Відгук",
-    placeholder: "Що було корисним у спільній роботі?",
-    hint: `Від ${FEEDBACK_MIN_LENGTH} до ${FEEDBACK_MAX_LENGTH} символів`,
-  },
-  privacy: "Політика конфіденційності",
-  submit: "Надіслати відгук",
-  cancel: "Скасувати",
-  failureTitle: "Відгук не надіслався",
-  successTitle: "Дякую за відгук!",
-  successText:
-    "Я перегляну його й опублікую на сайті протягом кількох днів. Якщо треба буде щось уточнити, напишу на вашу пошту.",
-  stickerAlt: "Лисичка тримає серце, малюнок Тоші",
-} as const;
 
 /** id полів: на них ведуть label for, aria-describedby і посилання зі зведення помилок. */
 const fieldId = (field: FeedbackField) => `feedback-${field}`;
@@ -70,29 +41,35 @@ export interface FeedbackFormProps {
  * Успіх — картка «Дякую» замість форми, фокус на її заголовку.
  */
 export function FeedbackForm({ simulateFailure = false, defaultValues = {} }: FeedbackFormProps) {
+  const text = useText("feedback");
+  const { form, work: workText } = useText("common");
+  const lang = useLang();
   const [relation, setRelation] = useState(defaultValues.relation ?? "");
   const [length, setLength] = useState(() => countCharacters(cleanText(defaultValues.message)));
   const { errors, status, handleSubmit, summaryRef, failureRef, successRef } = useFormSubmit<FeedbackField, HTMLHeadingElement>({
-    validate: (formData) => validateFeedback(readFeedbackForm(formData)),
-    send: (formData) => sendFeedback(formData, { simulateFailure }),
+    validate: (formData) => validateFeedback(readFeedbackForm(formData), { ...text.errors, email: form.emailErrors }),
+    send: (formData) => {
+      formData.set(LANG_FIELD, lang);
+      return sendFeedback(formData, { simulateFailure });
+    },
   });
 
   if (status === "success") {
     return (
       <div className={`${formCard} mx-auto w-full max-w-status items-center text-center`}>
-        <Image src={sticker} alt={TEXT.stickerAlt} sizes="220px" className="size-32 md:size-55" />
+        <Image src={sticker} alt={text.stickerAlt} sizes="220px" className="size-32 md:size-55" />
         <h1
           ref={successRef}
           tabIndex={-1}
           className="font-display text-heading-sm text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:text-heading"
         >
-          {TEXT.successTitle}
+          {text.successTitle}
         </h1>
-        <p className="text-body text-pretty text-ink-muted">{TEXT.successText}</p>
+        <p className="text-body text-pretty text-ink-muted">{text.successText}</p>
         <div className="grid w-full gap-3 md:grid-cols-2">
-          <Button href="/">На головну</Button>
+          <Button href="/">{text.successHome}</Button>
           <Button href="/work" variant="secondary">
-            Мої роботи
+            {workText.title}
           </Button>
         </div>
       </div>
@@ -116,23 +93,23 @@ export function FeedbackForm({ simulateFailure = false, defaultValues = {} }: Fe
     <div className={formCard}>
       <div className="flex flex-col gap-2">
         <SectionHeading id="feedback-title" headingLevel={1}>
-          {TEXT.title}
+          {text.title}
         </SectionHeading>
-        <p className="text-body text-pretty text-ink-muted">{TEXT.lead}</p>
+        <p className="text-body text-pretty text-ink-muted">{text.lead}</p>
       </div>
 
       <NoScriptNote />
 
-      {status === "error" ? <FormFailure ref={failureRef} title={TEXT.failureTitle} /> : null}
+      {status === "error" ? <FormFailure ref={failureRef} title={text.failureTitle} /> : null}
 
-      <ErrorSummary ref={summaryRef} title={formText.summaryTitle} errors={summaryItems} headingLevel={2} />
+      <ErrorSummary ref={summaryRef} title={form.summaryTitle} errors={summaryItems} headingLevel={2} />
 
       <form method="post" noValidate onSubmit={handleSubmit} aria-labelledby="feedback-title" className="flex flex-col gap-6">
         <div className="grid gap-6 md:grid-cols-2 md:gap-4">
-          <FormField {...field("name")} {...TEXT.name} autoComplete="name" required defaultValue={defaultValues.name} />
+          <FormField {...field("name")} {...text.name} autoComplete="name" required defaultValue={defaultValues.name} />
           <FormField
             {...field("position")}
-            {...TEXT.position}
+            {...text.position}
             autoComplete="organization-title"
             required
             defaultValue={defaultValues.position}
@@ -141,7 +118,7 @@ export function FeedbackForm({ simulateFailure = false, defaultValues = {} }: Fe
 
         <FormField
           {...field("email")}
-          {...TEXT.email}
+          {...text.email}
           type="email"
           inputMode="email"
           autoComplete="email"
@@ -152,8 +129,8 @@ export function FeedbackForm({ simulateFailure = false, defaultValues = {} }: Fe
 
         <RadioChips
           {...field("relation")}
-          legend={TEXT.relation}
-          options={RELATIONS}
+          legend={text.relation}
+          options={RELATIONS.map((value) => ({ value, label: text.relations[value] }))}
           value={relation}
           onChange={setRelation}
           required
@@ -162,7 +139,7 @@ export function FeedbackForm({ simulateFailure = false, defaultValues = {} }: Fe
         {relation === "other" ? (
           <FormField
             {...field("relationOther")}
-            {...TEXT.relationOther}
+            {...text.relationOther}
             autoComplete="off"
             required
             defaultValue={defaultValues.relationOther}
@@ -172,7 +149,7 @@ export function FeedbackForm({ simulateFailure = false, defaultValues = {} }: Fe
         <FormField
           multiline
           {...field("message")}
-          {...TEXT.message}
+          {...text.message}
           rows={5}
           autoComplete="off"
           required
@@ -182,22 +159,22 @@ export function FeedbackForm({ simulateFailure = false, defaultValues = {} }: Fe
         />
 
         <div className="flex flex-col items-start gap-2">
-          <Checkbox {...field("consent")} label={CONSENT_TEXT} value="yes" required defaultChecked={defaultValues.consent} />
+          <Checkbox {...field("consent")} label={text.consent} value="yes" required defaultChecked={defaultValues.consent} />
           {/* Під текстом згоди, а не під галочкою: 24 px квадрат + 12 px проміжок. */}
-          <Link href="/datenschutz" className={`ml-9 inline-flex min-h-6 items-center text-small ${formLink}`}>
-            {TEXT.privacy}
-          </Link>
+          <PageLink href="/datenschutz" className={`ml-9 inline-flex min-h-6 items-center text-small ${formLink}`}>
+            {text.privacy}
+          </PageLink>
         </div>
 
         <TrapField />
 
         <div className="flex flex-col items-center gap-3 md:flex-row md:gap-6">
-          <Button type="submit" loading={status === "sending"} loadingText={formText.sending} className="w-full md:w-auto">
-            {TEXT.submit}
+          <Button type="submit" loading={status === "sending"} loadingText={form.sending} className="w-full md:w-auto">
+            {text.submit}
           </Button>
-          <Link href="/" className={`inline-flex min-h-11 items-center px-2 text-button ${formLink}`}>
-            {TEXT.cancel}
-          </Link>
+          <PageLink href="/" className={`inline-flex min-h-11 items-center px-2 text-button ${formLink}`}>
+            {text.cancel}
+          </PageLink>
         </div>
       </form>
     </div>

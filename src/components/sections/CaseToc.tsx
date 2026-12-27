@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import arrowUp from "@/assets/icon-arrow-up.svg";
 import { Accordion } from "@/components/Accordion/Accordion";
 import { focusPageTop } from "@/components/BackToTop/TopLink";
-import { uiText } from "@/lib/ui-text";
+import { useText } from "@/i18n/client";
 import sticker from "@/src/assets/fox-sticker-interezant.png";
 import "./CaseToc.css";
 
@@ -41,6 +41,8 @@ const linkClass =
 
 /** «Нагору» у змісті: під списком з `lg` і першим рядком панелі до `lg`. */
 export function TocTopLink({ onSelect }: { onSelect?: () => void }) {
+  const { toTop } = useText("common");
+
   function onClick() {
     onSelect?.();
     focusPageTop();
@@ -51,7 +53,7 @@ export function TocTopLink({ onSelect }: { onSelect?: () => void }) {
       <svg viewBox="0 0 20 20" aria-hidden="true" className="-mx-1 size-4 shrink-0">
         <use href={`${arrowUp.src}#icon`} />
       </svg>
-      <span className="decoration-2 underline-offset-4 underline-reveal group-hover:decoration-current">{uiText.common.toTop}</span>
+      <span className="decoration-2 underline-offset-4 underline-reveal group-hover:decoration-current">{toTop}</span>
     </a>
   );
 }
@@ -90,29 +92,30 @@ export function TocLinks({ items, active, onSelect }: CaseTocProps & { active?: 
  * Рядок зник з екрана — зміст під рукою тримає `CaseTocButton` (шукає його за `data-toc`).
  */
 export function CaseToc({ items }: CaseTocProps) {
+  const text = useText("work").toc;
   const active = useActiveSection(items);
 
   return (
     <>
-      <nav data-toc="row" aria-label={uiText.toc.label} className="lg:hidden">
-        <Accordion title={uiText.toc.summary(items.length)}>
+      <nav data-toc="row" aria-label={text.label} className="lg:hidden">
+        <Accordion title={text.summary(items.length)}>
           {(close) => <TocLinks items={items} active={active} onSelect={close} />}
         </Accordion>
       </nav>
 
       <div className="hidden h-full lg:block">
         <div data-toc="column" className="case-toc flex flex-col gap-3">
-          <nav aria-label={uiText.toc.label} className="shrink-0">
+          <nav aria-label={text.label} className="shrink-0">
             <p aria-hidden="true" className="pb-3 font-hand text-heading font-bold">
-              {uiText.toc.heading}
+              {text.heading}
             </p>
             <TocLinks items={items} active={active} />
             <TocTopLink />
           </nav>
           <p className="shrink-0 pt-3 font-hand text-hand text-accent">
-            {uiText.toc.note[0]}
+            {text.note[0]}
             <br />
-            {uiText.toc.note[1]}
+            {text.note[1]}
           </p>
           <div className="case-toc-sticker">
             <Image src={sticker} alt="" sizes="150px" />

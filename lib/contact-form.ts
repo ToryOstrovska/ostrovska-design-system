@@ -1,10 +1,10 @@
 /*
   Форма заявки (секція contact): поля й перевірки. Спільне з формою відгуку — lib/form.ts.
   Без React і без браузерних API — той самий код викликає серверна функція (lib/contact-action.ts),
-  щоб сервер повторив ті самі перевірки. Тексти помилок — з docs/homepage.md («Тексти форми»).
+  щоб сервер повторив ті самі перевірки. Тексти помилок дає той, хто перевіряє: вони мовою сторінки (i18n/).
 */
 
-import { cleanText, countCharacters, emailError, type FormErrors, type FormSubmitResult } from "./form";
+import { cleanText, countCharacters, emailError, type EmailErrors, type FormErrors, type FormSubmitResult } from "./form";
 
 /** Ліміт повідомлення в символах (docs/homepage.md). Атрибут maxLength не ставимо: він мовчки обрізає текст. */
 export const MESSAGE_MAX_LENGTH = 1000;
@@ -17,12 +17,13 @@ export type ContactValues = Record<ContactField, string>;
 export type ContactErrors = FormErrors<ContactField>;
 export type ContactSubmitResult = FormSubmitResult<ContactErrors>;
 
-/** Тексти помилок (docs/homepage.md); для пошти — `EMAIL_ERRORS` у lib/form.ts. */
-export const CONTACT_ERRORS = {
-  nameEmpty: "Введіть ім’я",
-  messageEmpty: "Напишіть, з чим вам допомогти",
-  messageTooLong: `Повідомлення має бути не довшим за ${MESSAGE_MAX_LENGTH} символів`,
-} as const;
+/** Тексти помилок мовою сторінки: `common.contactForm.errors` і `common.form.emailErrors` у словнику. */
+export interface ContactErrorTexts {
+  nameEmpty: string;
+  messageEmpty: string;
+  messageTooLong: string;
+  email: EmailErrors;
+}
 
 /** Зчитує поля з FormData, без пробілів по краях — однаково в браузері й на сервері. */
 export function readContactForm(formData: FormData): ContactValues {
@@ -38,16 +39,16 @@ export function readContactForm(formData: FormData): ContactValues {
  * порожнє повідомлення, повідомлення понад 1000 символів.
  * Повертає помилки по полях; порожній обʼєкт — помилок немає.
  */
-export function validateContact({ name, email, message }: ContactValues): ContactErrors {
+export function validateContact({ name, email, message }: ContactValues, text: ContactErrorTexts): ContactErrors {
   const errors: ContactErrors = {};
 
-  if (!name) errors.name = CONTACT_ERRORS.nameEmpty;
+  if (!name) errors.name = text.nameEmpty;
 
-  const badEmail = emailError(email);
+  const badEmail = emailError(email, text.email);
   if (badEmail) errors.email = badEmail;
 
-  if (!message) errors.message = CONTACT_ERRORS.messageEmpty;
-  else if (countCharacters(message) > MESSAGE_MAX_LENGTH) errors.message = CONTACT_ERRORS.messageTooLong;
+  if (!message) errors.message = text.messageEmpty;
+  else if (countCharacters(message) > MESSAGE_MAX_LENGTH) errors.message = text.messageTooLong;
 
   return errors;
 }

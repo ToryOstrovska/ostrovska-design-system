@@ -1,30 +1,31 @@
 import type { MetadataRoute } from "next";
-import { langs, localePath, type Lang } from "@/lib/i18n";
+import { langs, localePath } from "@/lib/i18n";
 import { languageAlternates, siteUrl } from "@/lib/seo";
-import { getPublishedWork, workHref } from "@/lib/work";
-import { hasAutomation, workCacheLife } from "@/lib/work-pages";
-
-const pages = ["/", "/work", "/about", "/contact", "/feedback"];
+import { getSitePages } from "@/lib/work-pages";
 
 const absolute = (path: string) => new URL(path, siteUrl).href;
 
-/** Сторінка всіма мовами, якими вона є: кожна мова — окрема адреса з посиланнями на решту (hreflang). */
-function entries(path: string, pageLangs: readonly Lang[]): MetadataRoute.Sitemap {
-  const alternates = Object.entries(languageAlternates(path, pageLangs) ?? {}).map(([lang, url]) => [lang, absolute(url)]);
-  return pageLangs.map((lang) => ({
-    url: absolute(localePath(lang, path)),
-    ...(alternates.length > 0 && { alternates: { languages: Object.fromEntries(alternates) } }),
-  }));
-}
+/** Спершу головні сторінки, далі автоматизації й кейси, юридичні — в кінці. */
+const order = ["/", "/work", "/about", "/contact", "/feedback", "/automation"];
+const last = ["/impressum", "/datenschutz"];
+const rank = (path: string) => (last.includes(path) ? 200 + last.indexOf(path) : order.includes(path) ? order.indexOf(path) : 100);
 
-/** Сторінки для пошуковиків: без /play, превʼю й адмінки. Кейси — кожен за адресою свого напряму, без чернеток. */
+/**
+ * Сторінки для пошуковиків: без /play, превʼю й адмінки. Кожна мова — окрема адреса з посиланнями на решту (hreflang).
+ * Мови беремо з `getSitePages`: сторінки без перекладу й чернеток тут немає.
+ */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  "use cache";
-  workCacheLife();
-  const cases = (await getPublishedWork()).map(({ slug, entry }) => workHref(entry.direction, slug));
-  const automation = (await hasAutomation()) ? ["/automation"] : [];
-  return [
-    ...[...pages, ...automation, ...cases].flatMap((path) => entries(path, ["uk"])),
-    ...["/impressum", "/datenschutz"].flatMap((path) => entries(path, langs)),
-  ];
+  const pages = Object.entries(await getSitePages())
+    .filter(([path]) => path !== "/play")
+    .sort(([a], [b]) => rank(a) - rank(b));
+
+  return pages.flatMap(([path, pageLangs]) => {
+    const alternates = Object.entries(languageAlternates(path, pageLangs) ?? {}).map(([lang, url]) => [lang, absolute(url)]);
+    return langs
+      .filter((lang) => pageLangs.includes(lang))
+      .map((lang) => ({
+        url: absolute(localePath(lang, path)),
+        ...(alternates.length > 0 && { alternates: { languages: Object.fromEntries(alternates) } }),
+      }));
+  });
 }

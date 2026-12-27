@@ -1,13 +1,22 @@
+import { defaultLang, type Lang } from "./i18n";
+
 /** Перше речення: до крапки, після якої починається нове. «напр. так» і «3.5» не рвуться. */
 export const firstSentence = (text: string) => text.match(/^[\s\S]+?[.!?…]+(?=\s+[\p{Lu}\d«„“"]|\s*$)/u)?.[0] ?? text;
 
+/** Лапки й місце крапки: українською й німецькою вона після лапок, англійською (США) — перед ними. */
+const quotes: Record<Lang, (body: string, dot: string) => string> = {
+  uk: (body, dot) => `«${body}»${dot}`,
+  de: (body, dot) => `„${body}“${dot}`,
+  en: (body, dot) => `“${body}${dot}”`,
+};
+
 /**
- * Цитата в лапках за українським правописом: крапка після лапок («Текст».), а ? ! … лишаються всередині.
+ * Цитата в лапках за правописом мови сторінки: «Текст». / „Text“. / “Text.” Знаки ? ! … лишаються всередині.
  * Крапку, яку автор поставив у кінці, прибираємо; три крапки – це не крапка, вони лишаються.
  */
-export function quoted(text: string) {
+export function quoted(text: string, lang: Lang = defaultLang) {
   const body = text.trim().replace(/(?<!\.)\.$/, "");
-  return /[?!…]$|\.{3}$/.test(body) ? `«${body}»` : `«${body}».`;
+  return quotes[lang](body, /[?!…]$|\.{3}$/.test(body) ? "" : ".");
 }
 
 /** Короткі слова, які не лишаємо в кінці рядка: прийменники, сполучники, частки. */

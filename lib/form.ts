@@ -21,23 +21,27 @@ export const TRAP_FIELD = "fox_snack";
  */
 export const TRAP_AUTOCOMPLETE = "fox-snack-ignore";
 
+/** Мова сторінки, з якої надіслано форму: за нею сервер повторює ті самі тексти помилок. */
+export const LANG_FIELD = "lang";
+
 /** Чи заповнена пастка (значення з FormData або JSON). */
 export function isTrapFilled(value: unknown): boolean {
   return typeof value === "string" && value.trim() !== "";
 }
 
-export const EMAIL_ERRORS = {
-  empty: "Введіть свою пошту",
-  format: "Введіть пошту у форматі name@example.com",
-} as const;
+/** Тексти помилок пошти мовою сторінки: `common.form.emailErrors` у словнику. */
+export interface EmailErrors {
+  empty: string;
+  format: string;
+}
 
 // name@example.com: щось без пробілів і @, потім @, домен із крапкою.
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /** Помилка пошти або `undefined`, якщо все гаразд. */
-export function emailError(email: string): string | undefined {
-  if (!email) return EMAIL_ERRORS.empty;
-  if (!EMAIL_PATTERN.test(email)) return EMAIL_ERRORS.format;
+export function emailError(email: string, text: EmailErrors): string | undefined {
+  if (!email) return text.empty;
+  if (!EMAIL_PATTERN.test(email)) return text.format;
 }
 
 /** Довжина в символах, а не в UTF-16 одиницях: емодзі рахується як один символ. */

@@ -1,3 +1,7 @@
+"use client";
+
+import { useText } from "@/i18n/client";
+
 /** Іконка помилки: коло зі знаком оклику. Колір береться з тексту (`currentColor`). */
 function ErrorIcon() {
   return (
@@ -24,13 +28,14 @@ function ErrorIcon() {
  * Префікс «Помилка: » чує лише читач екрана (як у GOV.UK Error message).
  */
 export function FieldError({ id, message }: { id: string; message?: string }) {
+  const text = useText("common").field;
   return (
     <p id={id} aria-live="polite" className="text-small text-danger empty:hidden">
       {message ? (
         <span className="flex items-center gap-2">
           <ErrorIcon />
           <span>
-            <span className="sr-only">Помилка: </span>
+            <span className="sr-only">{text.error}</span>
             {message}
           </span>
         </span>

@@ -5,7 +5,7 @@ import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerE
 import chevronLeft from "@/assets/icon-chevron-left.svg";
 import chevronRight from "@/assets/icon-chevron-right.svg";
 import { FullscreenView } from "@/components/FullscreenView/FullscreenView";
-import { uiText } from "@/lib/ui-text";
+import { useText } from "@/i18n/client";
 import "./BeforeAfter.css";
 
 export interface BeforeAfterProps {
@@ -30,6 +30,9 @@ interface ComparisonProps extends BeforeAfterProps {
 /** Повернута картинка на телефоні ширша за сам екран, тож беремо більшу сторону. */
 const fullscreenSizes = "max(100vw, 100vh)";
 
+/** Мітки без власного тексту — «Було» й «Стало» мовою сторінки. */
+const labels = (text: { before: string; after: string }, before = text.before, after = text.after) => ({ beforeLabel: before, afterLabel: after });
+
 const clamp = (value: number) => Math.min(100, Math.max(0, Math.round(value)));
 
 const label = "absolute bottom-3 rounded-control bg-ink px-3 py-1 text-small font-semibold text-canvas";
@@ -41,14 +44,16 @@ const label = "absolute bottom-3 rounded-control bg-ink px-3 py-1 text-small fon
 function Comparison({
   before,
   after,
-  beforeLabel = uiText.beforeAfter.before,
-  afterLabel = uiText.beforeAfter.after,
+  beforeLabel: beforeLabelProp,
+  afterLabel: afterLabelProp,
   width,
   height,
   sizes,
   value,
   onChange,
 }: ComparisonProps) {
+  const text = useText("work").beforeAfter;
+  const { beforeLabel, afterLabel } = labels(text, beforeLabelProp, afterLabelProp);
   const boxRef = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
 
@@ -120,8 +125,8 @@ function Comparison({
         value={value}
         onChange={(event) => onChange(Number(event.target.value))}
         onKeyDown={onKeyDown}
-        aria-label={uiText.beforeAfter.sliderLabel(beforeLabel, afterLabel)}
-        aria-valuetext={uiText.beforeAfter.sliderValue(beforeLabel, afterLabel, value)}
+        aria-label={text.sliderLabel(beforeLabel, afterLabel)}
+        aria-valuetext={text.sliderValue(beforeLabel, afterLabel, value)}
         className="peer pointer-events-none absolute inset-0 size-full opacity-0"
       />
       <span
@@ -145,12 +150,14 @@ function Comparison({
 /** Повзунок «було → стало» з кнопкою «На весь екран». Там той самий повзунок: положення ручки спільне. */
 export function BeforeAfter(props: BeforeAfterProps) {
   const [value, setValue] = useState(50);
-  const { beforeLabel = uiText.beforeAfter.before, afterLabel = uiText.beforeAfter.after, width, height } = props;
+  const text = useText("work").beforeAfter;
+  const { beforeLabel, afterLabel } = labels(text, props.beforeLabel, props.afterLabel);
+  const { width, height } = props;
 
   return (
     <FullscreenView
       ratio={width / height}
-      label={uiText.beforeAfter.fullscreenLabel(beforeLabel, afterLabel)}
+      label={text.fullscreenLabel(beforeLabel, afterLabel)}
       content={<Comparison {...props} sizes={fullscreenSizes} value={value} onChange={setValue} />}
     >
       {/* Рамка поза світлим острівцем повзунка: у темній темі вона світла. */}

@@ -1,6 +1,7 @@
 import { createReader } from "@keystatic/core/reader";
 import type { CaseCardData } from "@/src/components/sections/CaseCover";
 import keystaticConfig from "../keystatic.config";
+import { defaultLang, type Lang } from "./i18n";
 import { typeset } from "./typography";
 
 /** Читає src/content/ під час збірки (сторінки кейсів статичні). */
@@ -29,12 +30,15 @@ export const sectionPath: Record<Work["direction"], string> = { design: "/work",
 export const workHref = (direction: Work["direction"], slug: string) => `${sectionPath[direction]}/${slug}`;
 
 /** Опубліковані кейси одного напряму, за «Порядком»: списки на /work і /automation. */
-export async function getWorkList(direction: Work["direction"]) {
+export async function getWorkList(direction: Work["direction"], lang: Lang = defaultLang) {
+  // Місця для перекладів кейсів ще немає.
+  if (lang !== defaultLang) return [];
   return (await getPublishedWork()).filter(({ entry }) => entry.direction === direction);
 }
 
 /** Назви тегів за адресою: кейс зберігає лише адресу. */
-export async function getTagNames(): Promise<Record<string, string>> {
+export async function getTagNames(lang: Lang): Promise<Record<string, string>> {
+  void lang;
   const tags = await reader.collections.tags.all();
   return Object.fromEntries(tags.map(({ slug, entry }) => [slug, entry.name]));
 }
@@ -53,7 +57,8 @@ export const cardTags = (tags: Work["tags"], names: Record<string, string>) =>
 const readWork = (slug: string) => reader.collections.work.read(slug, { resolveLinkedFiles: true });
 
 /** Кейс за адресою, або `null`: такого немає, це чернетка або інший напрям. */
-export async function getWork(slug: string, direction: Work["direction"]) {
+export async function getWork(slug: string, direction: Work["direction"], lang: Lang) {
+  if (lang !== defaultLang) return null;
   const entry = await readWork(slug);
   return entry && !entry.draft && entry.direction === direction ? entry : null;
 }
@@ -61,7 +66,8 @@ export async function getWork(slug: string, direction: Work["direction"]) {
 export type Work = NonNullable<Awaited<ReturnType<typeof readWork>>>;
 
 /** «Інші роботи» в кінці кейсу: усі опубліковані кейси того самого напряму за «Порядком», починаючи з наступного; після останнього — перший. */
-export async function getOtherWork(slug: string, source?: WorkSource, previewSlug?: string) {
+export async function getOtherWork(slug: string, lang: Lang, source?: WorkSource, previewSlug?: string) {
+  void lang;
   const published = await getPublishedWork(source, previewSlug);
   const current = published.find((work) => work.slug === slug);
   if (!current) return [];
@@ -144,14 +150,3 @@ export const workCard = ({ slug, entry }: OtherWorkEntry): CaseCardData => ({
 /** Рядок «2026 · Лендинг · UX-дослідження»: рік і теги. */
 export const workDetails = ({ entry }: OtherWorkEntry, tagNames: Record<string, string>) =>
   [entry.year ? String(entry.year) : "", ...cardTags(entry.tags, tagNames)].filter(Boolean);
-
-/** Підписи полів-списків беремо з самої схеми Keystatic: вони записані лише там. */
-const { schema } = keystaticConfig.collections.work;
-
-const labelOf = (options: readonly { label: string; value: string }[], value: string) =>
-  options.find((option) => option.value === value)?.label ?? value;
-
-export const typeLabel = (value: Work["type"]) => labelOf(schema.type.options, value);
-export const statusLabel = (value: Work["status"]) => labelOf(schema.status.options, value);
-export const platformLabel = (values: Work["platform"]) =>
-  values.map((value) => labelOf(schema.platform.options, value)).join(", ");

@@ -2,7 +2,7 @@
 
 import { useCallback, useId } from "react";
 import { WorkCard } from "@/components/WorkCard/WorkCard";
-import { uiText } from "@/lib/ui-text";
+import { useText } from "@/i18n/client";
 import { CarouselControls, focusRing } from "./CarouselPaws";
 import { CaseCover, type CaseCardData } from "./CaseCover";
 import "./OtherWorkRow.css";
@@ -22,9 +22,11 @@ const sizes = {
  * Усе вміщується — стрілок і лапок немає.
  */
 export function OtherWorkRow({ items, labelledBy }: { items: CaseCardData[]; labelledBy: string }) {
+  const text = useText("work").case;
+  const { readCase } = useText("common");
   const listId = useId();
   const count = items.length;
-  const getLabel = useCallback((first: number, last: number) => uiText.case.otherWorkPosition(first, last, count), [count]);
+  const getLabel = useCallback((first: number, last: number) => text.otherWorkPosition(first, last, count), [text, count]);
   const { listRef, stops, active, scrollable, goTo } = useCarousel<HTMLUListElement>(count, getLabel);
   const drag = useDragScroll(listRef, stops, goTo);
 
@@ -48,7 +50,7 @@ export function OtherWorkRow({ items, labelledBy }: { items: CaseCardData[]; lab
               description={summary}
               href={href}
               media={<CaseCover {...cover} sizes={sizes} />}
-              action={uiText.common.readCase}
+              action={readCase}
               className="w-full"
             />
           </li>
@@ -61,9 +63,9 @@ export function OtherWorkRow({ items, labelledBy }: { items: CaseCardData[]; lab
           stops={stops}
           active={active}
           goTo={goTo}
-          prevLabel={uiText.case.otherWorkPrevious}
-          nextLabel={uiText.case.otherWorkNext}
-          groupLabel={uiText.case.otherWorkControls}
+          prevLabel={text.otherWorkPrevious}
+          nextLabel={text.otherWorkNext}
+          groupLabel={text.otherWorkControls}
         />
       )}
     </div>

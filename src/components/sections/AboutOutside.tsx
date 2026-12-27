@@ -1,4 +1,6 @@
 import { AboutGallery } from "./AboutGallery";
+import { getText } from "@/i18n/server";
+import type { Lang } from "@/lib/i18n";
 import { Section, SectionHeading } from "./Section";
 
 /** Зірочки на полях (docs/layout.md, «Зірочки»). 768 — порожнє місце в рядку заголовка; з 1024 — там само (1440 — праворуч від колонки 960) і ліве поле біля галереї. */
@@ -11,7 +13,8 @@ const stars = [
  * Секція «Поза роботою»: заголовок, абзац (колонка до 960 px) і 8 фото-поляроїдів на всю ширину контенту.
  * Текст — дослівно з docs/about.md, розділ about-outside.
  */
-export function AboutOutside() {
+export function AboutOutside({ lang }: { lang: Lang }) {
+  const text = getText(lang, "about").outside;
   return (
     <Section
       id="about-outside"
@@ -20,10 +23,9 @@ export function AboutOutside() {
       stars={stars}
       className="flex flex-col gap-6 md:gap-8"
     >
-      <SectionHeading id="about-outside-title">Поза роботою</SectionHeading>
+      <SectionHeading id="about-outside-title">{text.title}</SectionHeading>
       <p data-reveal="text" className="max-w-240 text-body text-ink-muted">
-        Колекціоную вінілові платівки: альбоми гуртів і виконавців, яких люблю. Живу з чоловіком і котом Локі, маємо
-        невеликий сад. Люблю пекти смаколики, обожнюю аніме, фентезі-книги та серіали.
+        {text.text}
       </p>
       <AboutGallery />
     </Section>

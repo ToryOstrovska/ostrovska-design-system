@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
+import { useHref, useText } from "@/i18n/client";
 import { FoxLogoButton } from "./FoxLogo";
 import { LandingLayer } from "./Landing";
 import { finishLanding } from "./landing-run";
@@ -33,6 +34,8 @@ export function Navigation({ className }: NavigationProps) {
   // без заміни підписи шапки й меню різнилися б, і React давав би помилку #418.
   const path = usePathname();
   const pathname = path === "/index" ? "/" : path;
+  const { name, navigation: text } = useText("common");
+  const localize = useHref();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const menuId = useId();
@@ -108,14 +111,14 @@ export function Navigation({ className }: NavigationProps) {
           <NavigationLink
             href="/"
             pathname={pathname}
-            aria-label={`Вікторія Островська – ${pathname === "/" ? "на початок сторінки" : "на головну"}`}
+            aria-label={`${name} – ${pathname === localize("/") ? text.toStart : text.toHome}`}
             className={`${nameClass} decoration-2 underline-offset-8 underline-reveal hover:decoration-current ${focusRing}`}
           >
-            Вікторія Островська
+            {name}
           </NavigationLink>
         </div>
 
-        <nav aria-label="Головне меню" className="flex items-center gap-3 lg:gap-8">
+        <nav aria-label={text.label} className="flex items-center gap-3 lg:gap-8">
           {/* Широкий екран: пункти в рядок. py-3 на рядковому посиланні: зона натискання 45 px, а розкладка шапки та сама
               (копія в Pekmen.tsx обходиться без нього). */}
           <ul className="hidden items-center gap-8 lg:flex">
@@ -126,9 +129,9 @@ export function Navigation({ className }: NavigationProps) {
                   <NavigationLink
                     href={item.href}
                     pathname={pathname}
-                    className={`rounded-control py-3 ${itemClass(item.href === pathname)}`}
+                    className={`rounded-control py-3 ${itemClass(localize(item.href) === pathname)}`}
                   >
-                    {item.label}
+                    {text.items[item.id]}
                   </NavigationLink>
                 </li>
               ))}
@@ -142,7 +145,7 @@ export function Navigation({ className }: NavigationProps) {
             type="button"
             aria-expanded={open}
             aria-controls={menuId}
-            aria-label="Відкрити меню"
+            aria-label={text.openMenu}
             onClick={openMenu}
             className={`${iconButtonClass} lg:hidden`}
           >

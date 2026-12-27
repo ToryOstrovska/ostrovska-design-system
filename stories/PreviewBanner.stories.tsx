@@ -4,7 +4,7 @@ import { at, viewports } from "./viewports";
 
 /**
  * Плашка вгорі кейсу в режимі превʼю чернетки: гілка й кнопка «Вийти з превʼю» (docs/work.md, «Превʼю чернеток»).
- * Написи — у `lib/ui-text.ts`.
+ * Написи — у `lib/preview-text.ts`.
  */
 const meta = {
   title: "Sections/PreviewBanner",

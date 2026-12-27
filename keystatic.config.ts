@@ -1,5 +1,6 @@
 import { collection, config, fields } from "@keystatic/core";
 import { workComponents, workImages } from "./keystatic.components";
+import { uk } from "./i18n/uk";
 import { isGitHubMode } from "./lib/keystatic-mode";
 
 /** Адреса запису: латиницею, бо з неї складається назва файлу й посилання з кейсів. */
@@ -57,21 +58,12 @@ const introVideo = (label: string) =>
     { label },
   );
 
-/** Місяці в підписі відгуку: «грудень 2026». */
-const months = [
-  "січень",
-  "лютий",
-  "березень",
-  "квітень",
-  "травень",
-  "червень",
-  "липень",
-  "серпень",
-  "вересень",
-  "жовтень",
-  "листопад",
-  "грудень",
-].map((label, i) => ({ label, value: String(i + 1).padStart(2, "0") }));
+/** Варіанти списку зі словника: на сайті й в адмінці ті самі слова. */
+const options = <Value extends string>(labels: Record<Value, string>) =>
+  (Object.entries(labels) as [Value, string][]).map(([value, label]) => ({ label, value }));
+
+/** Місяці в підписі відгуку: «грудень 2026». Значення — «01»…«12». */
+const months = uk.home.reviews.months.map((label, i) => ({ label, value: String(i + 1).padStart(2, "0") }));
 
 export default config({
   storage: isGitHubMode
@@ -119,12 +111,7 @@ export default config({
         type: fields.select({
           label: "Тип",
           description: "Що це за робота.",
-          options: [
-            { label: "Концепція сайту", value: "concept" },
-            { label: "Навчальний проєкт", value: "study" },
-            { label: "Реальний бриф", value: "brief" },
-            { label: "Комерційний проєкт", value: "commercial" },
-          ],
+          options: options(uk.work.labels.type),
           defaultValue: "concept",
         }),
         role: fields.text({
@@ -140,12 +127,7 @@ export default config({
         platform: fields.multiselect({
           label: "Платформа",
           description: "Необовʼязково: в автоматизації платформи немає.",
-          options: [
-            { label: "Адаптивний веб", value: "responsive-web" },
-            { label: "Десктоп", value: "desktop" },
-            { label: "iOS", value: "ios" },
-            { label: "Android", value: "android" },
-          ],
+          options: options(uk.work.labels.platform),
         }),
         duration: fields.text({
           label: "Тривалість",
@@ -154,12 +136,7 @@ export default config({
         status: fields.select({
           label: "Статус",
           description: "На якому етапі проєкт.",
-          options: [
-            { label: "Концепція", value: "concept" },
-            { label: "Навчальний проєкт", value: "study" },
-            { label: "У розробці", value: "in-progress" },
-            { label: "Запущено", value: "launched" },
-          ],
+          options: options(uk.work.labels.status),
           defaultValue: "concept",
         }),
         year: fields.integer({
@@ -366,10 +343,7 @@ export default config({
         source: fields.select({
           label: "Джерело",
           description: "Звідки відгук.",
-          options: [
-            { label: "Відгук із сайту", value: "site" },
-            { label: "Рекомендація в LinkedIn", value: "linkedin" },
-          ],
+          options: options(uk.home.reviews.sources),
           defaultValue: "site",
         }),
         originalUrl: fields.url({

@@ -2,6 +2,7 @@
 
 import { useEffect, useEffectEvent, useRef, type KeyboardEvent, type MouseEvent, type RefObject, type SyntheticEvent, type TransitionEvent } from "react";
 import { PixelFooterStrip } from "@/components/PixelFooterStrip/PixelFooterStrip";
+import { useHref, useText } from "@/i18n/client";
 import { SocialLinks } from "@/components/SocialLinks/SocialLinks";
 import { FoxLogoButton } from "./FoxLogo";
 import "./MobileMenu.css";
@@ -54,6 +55,8 @@ const CLOSE_TIMEOUT_MARGIN = 50;
  * Рух — у `MobileMenu.css`; закриття: `data-closing` → кінець переходу → `dialog.close()`.
  */
 export function MobileMenu({ id, dialogRef, pathname, onClose }: MobileMenuProps) {
+  const { name, navigation: text, footer } = useText("common");
+  const localize = useHref();
   const closeTimer = useRef<number | undefined>(undefined);
 
   /** Анімоване закриття. Переходу немає (prefers-reduced-motion) — закриває одразу. */
@@ -114,7 +117,7 @@ export function MobileMenu({ id, dialogRef, pathname, onClose }: MobileMenuProps
     <dialog
       ref={dialogRef}
       id={id}
-      aria-label="Меню"
+      aria-label={text.dialogLabel}
       closedby="any"
       onCancel={onCancel}
       onClose={onDialogClose}
@@ -132,7 +135,7 @@ export function MobileMenu({ id, dialogRef, pathname, onClose }: MobileMenuProps
         <FoxLogoButton />
         <div className="flex items-center gap-3">
           <ThemeButton />
-          <button type="button" aria-label="Закрити меню" onClick={close} className={iconButtonClass}>
+          <button type="button" aria-label={text.closeMenu} onClick={close} className={iconButtonClass}>
             <MenuIcon name="close" />
           </button>
         </div>
@@ -141,11 +144,11 @@ export function MobileMenu({ id, dialogRef, pathname, onClose }: MobileMenuProps
       <div className="flex shrink-0 flex-col px-6 pt-6 pb-8">
         {/* Імʼя й роль — одне посилання на головну (48 px): на 375 у шапці імені немає. */}
         <NavigationLink href="/" pathname={pathname} onClick={close} className={`group rounded-field px-4 ${focusRing}`}>
-          <span className="mb-1 block font-hand text-hand decoration-2 underline-offset-4 underline-reveal group-hover:decoration-current">Вікторія Островська</span>
-          <span className="block text-small text-ink-muted">UX/UI і AI-продуктовий дизайн</span>
-          <span className="sr-only"> – {pathname === "/" ? "на початок сторінки" : "на головну"}</span>
+          <span className="mb-1 block font-hand text-hand decoration-2 underline-offset-4 underline-reveal group-hover:decoration-current">{name}</span>
+          <span className="block text-small text-ink-muted">{text.role}</span>
+          <span className="sr-only"> – {pathname === localize("/") ? text.toStart : text.toHome}</span>
         </NavigationLink>
-        <nav aria-label="Мобільне меню" className="mt-3">
+        <nav aria-label={text.mobileLabel} className="mt-3">
           <ul className="flex flex-col">
             {navigationItems.map((item, index) => (
               <li key={item.id}>
@@ -155,9 +158,9 @@ export function MobileMenu({ id, dialogRef, pathname, onClose }: MobileMenuProps
                   pathname={pathname}
                   // Будь-який пункт, зокрема поточної сторінки, закриває меню; перехід за посиланням працює і під відкритим діалогом.
                   onClick={close}
-                  className={`flex min-h-12 items-center rounded-field px-4 ${itemClass(item.href === pathname)}`}
+                  className={`flex min-h-12 items-center rounded-field px-4 ${itemClass(localize(item.href) === pathname)}`}
                 >
-                  {item.label}
+                  {text.items[item.id]}
                 </NavigationLink>
               </li>
             ))}
@@ -169,7 +172,7 @@ export function MobileMenu({ id, dialogRef, pathname, onClose }: MobileMenuProps
       <div className="mt-auto shrink-0">
         <PixelFooterStrip variant="compact" />
         <div className="bg-ink px-6 pt-6 pb-8 text-canvas">
-          <p className="px-4 text-small">© 2026 Вікторія Островська</p>
+          <p className="px-4 text-small">{footer.copyright}</p>
         </div>
       </div>
     </dialog>

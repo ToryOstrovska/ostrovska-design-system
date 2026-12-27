@@ -1,11 +1,12 @@
 import Link from "next/link";
 import type { ComponentProps } from "react";
+import { useHref } from "@/i18n/client";
 
 export type NavigationItemId = "work" | "services" | "about" | "process" | "contact";
 
 export interface NavigationItem {
+  /** Він же — ключ назви у словнику: `common.navigation.items`. */
   id: NavigationItemId;
-  label: string;
   href: string;
   /** Лише в мобільному меню (до `lg`), у рядку на широкому екрані не показується. */
   mobileOnly?: boolean;
@@ -13,14 +14,15 @@ export interface NavigationItem {
 
 /** Пункти меню: секції головної (`/#…`) і окремі сторінки. «Як я працюю» — лише в мобільному меню. */
 export const navigationItems: NavigationItem[] = [
-  { id: "work", label: "Роботи", href: "/work" },
-  { id: "services", label: "Послуги", href: "/#services" },
-  { id: "about", label: "Про мене", href: "/about" },
-  { id: "process", label: "Як я працюю", href: "/#process", mobileOnly: true },
-  { id: "contact", label: "Контакти", href: "/contact" },
+  { id: "work", href: "/work" },
+  { id: "services", href: "/#services" },
+  { id: "about", href: "/about" },
+  { id: "process", href: "/#process", mobileOnly: true },
+  { id: "contact", href: "/contact" },
 ];
 
 interface NavigationLinkProps extends Omit<ComponentProps<"a">, "href"> {
+  /** Українська адреса: мову додає `useHref`. */
   href: string;
   /** Адреса поточної сторінки (`usePathname`). Збігається з `href` — посилання отримує `aria-current="page"`. */
   pathname: string | null;
@@ -33,8 +35,10 @@ interface NavigationLinkProps extends Omit<ComponentProps<"a">, "href"> {
  * Імʼя (`/`) на самій головній — `/#top`, початок сторінки: `next/link` на ту саму адресу не прокручує взагалі.
  */
 export function NavigationLink({ href, pathname, ...rest }: NavigationLinkProps) {
-  const active = href === pathname;
-  const target = active && href === "/" ? "/#top" : href;
+  const localize = useHref();
+  const address = localize(href);
+  const active = address === pathname;
+  const target = active && href === "/" ? localize("/#top") : address;
   const props = { ...rest, href: target, "aria-current": active ? ("page" as const) : undefined };
   return target.startsWith(`${pathname}#`) ? <a {...props} /> : <Link {...props} />;
 }

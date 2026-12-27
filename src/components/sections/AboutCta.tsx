@@ -1,5 +1,7 @@
 import { Button } from "@/components/Button/Button";
 import { NewTabHint } from "@/components/SocialLinks/SocialLinks";
+import { getText } from "@/i18n/server";
+import type { Lang } from "@/lib/i18n";
 import { Section, SectionHeading } from "./Section";
 
 /** Зірочки на полях (docs/layout.md, «Зірочки»). 375 — два куточки; з 768 — порожнє місце праворуч від кнопок, з 1024 — ще й у рядку заголовка. */
@@ -15,18 +17,18 @@ const stars = [
  * «Написати мені» веде на сторінку /contact.
  * 375 — кнопки на всю ширину одна під одною; з 768 — у рядок.
  */
-export function AboutCta() {
+export function AboutCta({ lang }: { lang: Lang }) {
+  const text = getText(lang, "about").cta;
   return (
     <Section id="about-cta" labelledBy="about-cta-title" tone="none" stars={stars} className="flex flex-col gap-6 md:gap-8">
-      <SectionHeading id="about-cta-title">Давайте знайомитись</SectionHeading>
+      <SectionHeading id="about-cta-title">{text.title}</SectionHeading>
       <div data-reveal="text" className="flex flex-col gap-6 md:gap-8">
         <p className="max-w-240 text-body text-ink">
-          Розкажіть про свій проєкт або задачу, відповім протягом двох робочих днів. Про дизайн, навчання і життя пишу в
-          LinkedIn.
+          {text.text}
         </p>
         <div className="flex flex-col gap-4 md:flex-row md:flex-wrap">
           <Button size="lg" href="/contact" className="w-full md:w-auto">
-            Написати мені
+            {text.contact}
           </Button>
           <Button
             size="lg"
@@ -37,7 +39,7 @@ export function AboutCta() {
             className="w-full md:w-auto"
           >
             <span>
-              Мій LinkedIn <span aria-hidden="true" className="arrow-nudge">↗</span>
+              {text.linkedin} <span aria-hidden="true" className="arrow-nudge">↗</span>
               <NewTabHint />
             </span>
           </Button>

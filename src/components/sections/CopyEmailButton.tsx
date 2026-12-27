@@ -1,16 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useText } from "@/i18n/client";
 import { Button } from "@/components/Button/Button";
 
 /** Скільки на кнопці видно «Скопійовано», мс. */
 const COPIED_MS = 2000;
-
-const TEXT = {
-  copy: "Скопіювати пошту",
-  copied: "Скопійовано",
-  failed: "Не вдалося скопіювати, виділіть адресу вручну",
-} as const;
 
 export interface CopyEmailButtonProps {
   email: string;
@@ -24,6 +19,7 @@ export interface CopyEmailButtonProps {
  * поруч із кнопкою: усередині `<button>` вона озвучується ненадійно.
  */
 export function CopyEmailButton({ email, addressId }: CopyEmailButtonProps) {
+  const text = useText("contact").channels;
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
   const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -54,11 +50,11 @@ export function CopyEmailButton({ email, addressId }: CopyEmailButtonProps) {
   return (
     <div>
       <Button variant="secondary" size="lg" onClick={handleClick} className="w-full">
-        {status === "copied" ? TEXT.copied : TEXT.copy}
+        {status === "copied" ? text.copied : text.copy}
       </Button>
       <div aria-live="polite">
-        {status === "copied" && <p className="sr-only">{TEXT.copied}</p>}
-        {status === "failed" && <p className="pt-2 text-center text-small text-danger">{TEXT.failed}</p>}
+        {status === "copied" && <p className="sr-only">{text.copied}</p>}
+        {status === "failed" && <p className="pt-2 text-center text-small text-danger">{text.copyFailed}</p>}
       </div>
     </div>
   );

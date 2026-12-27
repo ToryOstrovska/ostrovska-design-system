@@ -1,5 +1,6 @@
 import Markdoc, { type Config, type Node } from "@markdoc/markdoc";
 import React from "react";
+import type { Lang } from "@/lib/i18n";
 import { typeset } from "@/lib/typography";
 import { getImageSize } from "@/lib/image-size";
 import type { WorkSection } from "@/lib/work-sections";
@@ -34,6 +35,7 @@ export interface CaseLook {
   tint: string;
   /** Рамки монітора й телефона навколо скрінів (`CasePicture`). */
   frames: boolean;
+  lang: Lang;
 }
 
 /** Вставний блок: атрибути з .mdoc і вигляд кейсу (`CaseLook`) стають пропсами компонента. */
@@ -41,7 +43,7 @@ const block = (name: string, variables?: Record<string, unknown>) => ({
   transform: (node: Node, config: Config) =>
     new Markdoc.Tag(
       name,
-      { ...node.attributes, tint: config.variables?.tint, frames: config.variables?.frames },
+      { ...node.attributes, tint: config.variables?.tint, frames: config.variables?.frames, lang: config.variables?.lang },
       node.transformChildren({ ...config, variables: { ...config.variables, ...variables } }),
     ),
 });

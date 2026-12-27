@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { uiText } from "@/lib/ui-text";
+import { previewText } from "@/lib/preview-text";
 import { CasePreview } from "@/src/components/sections/CasePreview";
 
 export const metadata: Metadata = {
-  title: uiText.preview.title,
+  title: previewText.title,
   robots: { index: false, follow: false },
 };
 

@@ -1,7 +1,7 @@
 import Image, { type StaticImageData } from "next/image";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import iconArrow from "@/assets/icon-arrow-right.svg";
+import { PageLink } from "@/components/PageLink/PageLink";
 import { Icon } from "@/components/SocialLinks/SocialLinks";
 
 interface WorkCardBase {
@@ -83,7 +83,7 @@ export function WorkCard({
 
       <div className="flex flex-1 flex-col gap-4">
         <Heading className="font-display text-heading text-ink wrap-break-word">
-          <Link
+          <PageLink
             href={href}
             className={
               // Шар ::after розтягує клік на всю картку.
@@ -96,7 +96,7 @@ export function WorkCard({
             }
           >
             {title}
-          </Link>
+          </PageLink>
         </Heading>
         <p className={`text-body text-ink-muted ${action ? "" : "line-clamp-2"}`}>{description}</p>
         {action && (

@@ -1,13 +1,13 @@
 "use client";
 
-import Link from "next/link";
 import { Fragment, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
 import arrowIcon from "@/assets/icon-arrow-right.svg";
 import pawIcon from "@/assets/icon-paw.svg";
 import "@/components/Button/Arrow.css";
 import { Button } from "@/components/Button/Button";
+import { PageLink } from "@/components/PageLink/PageLink";
 import { Icon } from "@/components/SocialLinks/SocialLinks";
-import { uiText } from "@/lib/ui-text";
+import { useText } from "@/i18n/client";
 import { CarouselIcon } from "./CarouselPaws";
 import { CaseCover, type CaseCardData } from "./CaseCover";
 import { pageContainer, pageGutters } from "./layout";
@@ -58,6 +58,8 @@ export interface WorkArcadeProps {
  * З `lg` картка стоїть у списку одразу під своєю назвою, а весь стовпчик рівно такий заввишки, як сцена.
  */
 export function WorkArcade({ title, cases, note }: WorkArcadeProps) {
+  const text = useText("work").list;
+  const { readCase } = useText("common");
   const id = useId();
   const [active, setActive] = useState(0);
   const tabsRef = useRef<HTMLDivElement>(null);
@@ -140,7 +142,7 @@ export function WorkArcade({ title, cases, note }: WorkArcadeProps) {
         <h1 data-enter="title" className="font-hand text-display font-bold">{title}</h1>
 
         {cases.length === 0 ? (
-          <p data-enter="text" className="text-lead">{uiText.work.empty}</p>
+          <p data-enter="text" className="text-lead">{text.empty}</p>
         ) : (
           <div className="arcade grid items-start gap-4 lg:items-stretch rounded-card border border-cabinet-line bg-cabinet">
             <div className="scene-stage relative isolate overflow-hidden rounded-field select-none lg:order-1">
@@ -155,7 +157,7 @@ export function WorkArcade({ title, cases, note }: WorkArcadeProps) {
                 </div>
               ))}
               {/* Для миші й пальця: клавіатура й скрінрідер мають ті самі посилання в назві й кнопці, а опис картинки лишається в alt. */}
-              <Link
+              <PageLink
                 href={cases[active].href}
                 aria-hidden="true"
                 tabIndex={-1}
@@ -175,14 +177,14 @@ export function WorkArcade({ title, cases, note }: WorkArcadeProps) {
               <div
                 ref={tabsRef}
                 role="tablist"
-                aria-label={uiText.work.listLabel}
+                aria-label={text.listLabel}
                 onKeyDown={onKeyDown}
                 className="arcade-tabs relative flex gap-2 overflow-x-auto overscroll-x-contain py-1 scrollbar-none"
               >
                 {cases.map(({ title, href }, index) => {
                   const selected = index === active;
                   return (
-                    <Link
+                    <PageLink
                       key={href}
                       href={href}
                       draggable={false}
@@ -207,13 +209,13 @@ export function WorkArcade({ title, cases, note }: WorkArcadeProps) {
                         <CarouselIcon href={pawIcon.src} viewBox="0 0 20 18" className="hidden h-4.5 w-5 shrink-0 text-accent lg:block xl:mt-1.5" />
                       )}
                       <span className="arcade-title min-w-0 wrap-break-word">{title}</span>
-                    </Link>
+                    </PageLink>
                   );
                 })}
               </div>
 
               <p id={`${id}-hint`} hidden>
-                {uiText.work.openHint}
+                {text.openHint}
               </p>
 
               <div className="grid lg:contents">
@@ -231,15 +233,15 @@ export function WorkArcade({ title, cases, note }: WorkArcadeProps) {
                       {/* З `lg` назву вже видно в кнопці над карткою. */}
                       <h2 className="text-lead font-bold lg:sr-only">
                         {/* Без окремої зупинки Tab: поруч «Читати кейс» веде туди ж. */}
-                        <Link href={href} tabIndex={-1} className="flex min-h-11 items-center gap-3">
+                        <PageLink href={href} tabIndex={-1} className="flex min-h-11 items-center gap-3">
                           <CarouselIcon href={pawIcon.src} viewBox="0 0 20 18" className="h-4.5 w-5 shrink-0 text-accent" />
                           <span className="arcade-title min-w-0 wrap-break-word">{title}</span>
                           <Icon src={arrowIcon.src} size={20} className="arrow-nudge" />
-                        </Link>
+                        </PageLink>
                       </h2>
                       <p className="text-body text-pretty lg:text-small xl:text-body">{summary}</p>
                       <div className="text-small text-ink-muted">
-                        {role && <p>{uiText.work.role(role)}</p>}
+                        {role && <p>{text.role(role)}</p>}
                         {details.length > 0 && (
                           <p>
                             {details.map((detail, detailIndex) => (
@@ -257,7 +259,7 @@ export function WorkArcade({ title, cases, note }: WorkArcadeProps) {
                       </div>
                       <Button href={href} className="mt-auto w-full">
                         <span>
-                          {uiText.common.readCase}
+                          {readCase}
                           <span className="sr-only">: {title}</span>
                         </span>
                       </Button>

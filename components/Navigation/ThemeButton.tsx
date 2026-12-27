@@ -1,5 +1,6 @@
 "use client";
 
+import { useText } from "@/i18n/client";
 import { iconButtonClass } from "./shared";
 import { toggleTheme, useIsDark } from "./useTheme";
 
@@ -13,11 +14,12 @@ import { toggleTheme, useIsDark } from "./useTheme";
  * `data-pekmen-target` — до цієї кнопки (в шапці) біжить лисичка.
  */
 export function ThemeButton() {
+  const text = useText("common").navigation;
   const dark = useIsDark();
   return (
     <button
       type="button"
-      aria-label="Темна тема"
+      aria-label={text.darkTheme}
       aria-pressed={dark}
       data-pekmen-target
       onClick={toggleTheme}

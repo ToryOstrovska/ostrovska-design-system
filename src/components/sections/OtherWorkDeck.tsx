@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { Fragment, useCallback, useId } from "react";
 import pawIcon from "@/assets/icon-paw.svg";
 import { Button } from "@/components/Button/Button";
-import { uiText } from "@/lib/ui-text";
+import { PageLink } from "@/components/PageLink/PageLink";
+import { useText } from "@/i18n/client";
 import { CarouselControls, CarouselIcon, focusRing } from "./CarouselPaws";
 import type { CaseCardData } from "./CaseCover";
 import "./OtherWork.css";
@@ -25,12 +25,13 @@ const sizes = {
 };
 
 function Slide({ title, summary, href, details, ...cover }: OtherWorkItem) {
+  const { readCase } = useText("common");
   return (
     <article className="other-work-slide grid w-full gap-4">
       <div className="relative overflow-hidden rounded-field">
         <ProjectCover {...cover} sizes={sizes} />
         {/* Для миші й пальця: клавіатура й скрінрідер мають те саме посилання в кнопці. */}
-        <Link href={href} aria-hidden="true" tabIndex={-1} draggable={false} className="absolute inset-0 z-1" />
+        <PageLink href={href} aria-hidden="true" tabIndex={-1} draggable={false} className="absolute inset-0 z-1" />
       </div>
       <div className="flex min-w-0 flex-col gap-3 rounded-field bg-surface p-4 theme-dark:bg-canvas md:p-6 lg:p-4">
         <h3 className="flex items-start gap-3 text-lead font-bold">
@@ -54,7 +55,7 @@ function Slide({ title, summary, href, details, ...cover }: OtherWorkItem) {
         )}
         <Button href={href} className="mt-auto w-full">
           <span>
-            {uiText.common.readCase}
+            {readCase}
             <span className="sr-only">: {title}</span>
           </span>
         </Button>
@@ -69,9 +70,10 @@ function Slide({ title, summary, href, details, ...cover }: OtherWorkItem) {
  * Слайди однакової висоти: стрічка — flex, найдовший опис задає висоту решті.
  */
 export function OtherWorkDeck({ items, labelledBy }: { items: OtherWorkItem[]; labelledBy: string }) {
+  const text = useText("work").case;
   const listId = useId();
   const count = items.length;
-  const getLabel = useCallback((first: number, last: number) => uiText.case.otherWorkPosition(first, last, count), [count]);
+  const getLabel = useCallback((first: number, last: number) => text.otherWorkPosition(first, last, count), [text, count]);
   const { listRef, stops, active, scrollable, goTo } = useCarousel<HTMLUListElement>(count, getLabel);
   const drag = useDragScroll(listRef, stops, goTo);
 
@@ -99,9 +101,9 @@ export function OtherWorkDeck({ items, labelledBy }: { items: OtherWorkItem[]; l
           stops={stops}
           active={active}
           goTo={goTo}
-          prevLabel={uiText.case.otherWorkPrevious}
-          nextLabel={uiText.case.otherWorkNext}
-          groupLabel={uiText.case.otherWorkControls}
+          prevLabel={text.otherWorkPrevious}
+          nextLabel={text.otherWorkNext}
+          groupLabel={text.otherWorkControls}
           className="print:hidden"
         />
       )}

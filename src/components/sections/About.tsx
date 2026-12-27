@@ -1,8 +1,11 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import aboutPhoto from "@/src/assets/about.jpg";
 import "@/components/Button/Arrow.css";
+import { PageLink } from "@/components/PageLink/PageLink";
+import { NewTabHint } from "@/components/SocialLinks/NewTabHint";
+import { getText } from "@/i18n/server";
+import type { Lang } from "@/lib/i18n";
 import { Section, SectionHeading } from "./Section";
 
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
@@ -16,7 +19,7 @@ function ExternalLink({ href, className, children }: { href: string; className: 
   return (
     <a href={href} target="_blank" rel="noopener noreferrer" className={`${className} ${focusRing}`}>
       {children}
-      <span className="sr-only"> (відкривається в новій вкладці)</span>
+      <NewTabHint />
     </a>
   );
 }
@@ -30,7 +33,8 @@ function ExternalLink({ href, className, children }: { href: string; className: 
  * у вертикальній рамці 5:6 (`aspect-photo`, як саме фото), щоб не різати обличчя й вушка;
  * на 375 — на ширину контейнера, на 768 — 360 px, ліворуч, як текст.
  */
-export function About() {
+export function About({ lang }: { lang: Lang }) {
+  const text = getText(lang, "home").about;
   return (
     <Section
       id="about"
@@ -41,7 +45,7 @@ export function About() {
       <div data-reveal="photo" className="relative aspect-photo w-full shrink-0 overflow-hidden rounded-card bg-canvas md:w-90 lg:w-100">
         <Image
           src={aboutPhoto}
-          alt="Вікторія Островська в шапці з вушками"
+          alt={text.photoAlt}
           fill
           // Ширина рамки: контейнер мінус поля (375), 360 (768), 400 (з 1024).
           sizes="(min-width: 1024px) 400px, (min-width: 768px) 360px, calc(100vw - 32px)"
@@ -51,18 +55,15 @@ export function About() {
       </div>
 
       <div className="flex min-w-0 flex-col gap-6 lg:flex-1">
-        <SectionHeading id="about-title">Про мене</SectionHeading>
+        <SectionHeading id="about-title">{text.title}</SectionHeading>
         <div data-reveal="text" className="flex flex-col gap-4">
-          <p className="text-body text-ink-muted">
-            Я Вікторія, UX/UI дизайнерка, живу в Німеччині й закладаю європейські вимоги до сайтів (DSGVO / GDPR) у дизайн
-            із самого початку.
-          </p>
-          <p className="text-body text-ink-muted">
-            8 років я пояснювала людям у підтримці, як усе працює, а тепер проєктую сайти від дослідження до мобільної
-            версії.
-          </p>
+          {text.text.map((paragraph, index) => (
+            <p key={index} className="text-body text-ink-muted">
+              {paragraph}
+            </p>
+          ))}
           <p className="text-small text-ink-muted">
-            Лисичка – мій маскот. Її намалювала художниця Тоша (
+            {text.mascot}
             <ExternalLink
               href="https://nomotakitoga.straw.page"
               className="text-ink underline underline-fade decoration-1 underline-offset-2 hover:decoration-2"
@@ -72,13 +73,13 @@ export function About() {
             ).
           </p>
           <p>
-            <Link href="/about" className={`${actionLink} text-accent ${focusRing}`}>
-              Більше про мене<span aria-hidden="true" className="arrow-nudge">→</span>
-            </Link>
+            <PageLink href="/about" className={`${actionLink} text-accent ${focusRing}`}>
+              {text.more}<span aria-hidden="true" className="arrow-nudge">→</span>
+            </PageLink>
           </p>
           <p>
             <ExternalLink href="https://www.behance.net/viktoriiaostrovska" className={`${actionLink} text-ink`}>
-              Мої кейси на Behance<span aria-hidden="true" className="arrow-nudge">↗</span>
+              {text.behance}<span aria-hidden="true" className="arrow-nudge">↗</span>
             </ExternalLink>
           </p>
         </div>

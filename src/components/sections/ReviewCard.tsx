@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef } from "react";
 import { quoted } from "@/lib/typography";
-import { uiText } from "@/lib/ui-text";
+import { useLang, useText } from "@/i18n/client";
 import "./Reviews.css";
 
 /** Відгук для картки: готує `getReviews` (lib/reviews.ts). */
@@ -49,6 +49,8 @@ export function ReviewCard({
   onClampChange,
 }: ReviewCardProps) {
   const { id, name, position, relation, headline, rest, source, date, translation } = review;
+  const text = useText("home").reviews;
+  const lang = useLang();
   const textId = useId();
   const headlineRef = useRef<HTMLParagraphElement>(null);
 
@@ -71,7 +73,7 @@ export function ReviewCard({
           data-clamped={expanded ? undefined : ""}
           className="review-headline min-h-24 text-body font-semibold text-ink wrap-break-word"
         >
-          {quoted(headline)}
+          {quoted(headline, lang)}
         </p>
         {rest.length > 0 && (
           <div
@@ -95,8 +97,8 @@ export function ReviewCard({
               onClick={onToggle}
               className="min-h-11 cursor-pointer text-small font-semibold text-ink underline decoration-1 underline-offset-4 underline-fade hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
-              {expanded ? uiText.reviews.collapse : uiText.reviews.expand}
-              <span className="sr-only">{uiText.reviews.toggleHint(name)}</span>
+              {expanded ? text.collapse : text.expand}
+              <span className="sr-only">{text.toggleHint(name)}</span>
             </button>
           )}
         </div>

@@ -7,7 +7,7 @@ export { rootMetadata as metadata } from "../RootDocument";
 export default function UkrainianLayout({ children }: { children: React.ReactNode }) {
   return (
     <RootDocument lang="uk">
-      <SiteShell>{children}</SiteShell>
+      <SiteShell lang="uk">{children}</SiteShell>
     </RootDocument>
   );
 }

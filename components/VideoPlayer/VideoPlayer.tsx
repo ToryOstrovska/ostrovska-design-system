@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import pauseIcon from "@/assets/icon-pause.svg";
 import playIcon from "@/assets/icon-play.svg";
 import { Button } from "@/components/Button/Button";
-import { uiText } from "@/lib/ui-text";
+import { useText } from "@/i18n/client";
 import { parseVideoUrl, type VideoEmbed } from "@/lib/video-embed";
 
 export interface VideoPlayerProps {
@@ -35,6 +35,7 @@ type PlayerProps = Pick<VideoPlayerProps, "poster" | "alt" | "sizes">;
 
 /** Свій файл: без звуку, по колу. Грає, поки видно на екрані; із prefers-reduced-motion — лише після кнопки. */
 function FileVideo({ file, poster, alt, sizes }: PlayerProps & { file: string }) {
+  const text = useText("work").video;
   const videoRef = useRef<HTMLVideoElement>(null);
   const pausedByUser = useRef(false);
   const [playing, setPlaying] = useState(false);
@@ -73,7 +74,7 @@ function FileVideo({ file, poster, alt, sizes }: PlayerProps & { file: string })
 
   return (
     <>
-      <p className="sr-only">{uiText.video.description(alt)}</p>
+      <p className="sr-only">{text.description(alt)}</p>
       <video
         ref={videoRef}
         src={file}
@@ -93,7 +94,7 @@ function FileVideo({ file, poster, alt, sizes }: PlayerProps & { file: string })
       <div data-keep-clear="" className="absolute right-3 bottom-3">
         <Button variant="secondary" onClick={toggle}>
           <Icon href={playing ? pauseIcon.src : playIcon.src} />
-          {playing ? uiText.video.pause : uiText.video.play}
+          {playing ? text.pause : text.play}
         </Button>
       </div>
     </>
@@ -102,6 +103,7 @@ function FileVideo({ file, poster, alt, sizes }: PlayerProps & { file: string })
 
 /** Vimeo або Loom: до натискання — лише заставка з нашого сервера, жодного запиту до сервісу (GDPR). */
 function EmbedVideo({ embed, poster, alt, sizes }: PlayerProps & { embed: VideoEmbed }) {
+  const text = useText("work").video;
   const [open, setOpen] = useState(false);
   const frameRef = useRef<HTMLIFrameElement>(null);
 
@@ -129,7 +131,7 @@ function EmbedVideo({ embed, poster, alt, sizes }: PlayerProps & { embed: VideoE
       <div className="absolute inset-0 flex items-center justify-center">
         <Button variant="secondary" onClick={() => setOpen(true)}>
           <Icon href={playIcon.src} />
-          {uiText.video.watch}
+          {text.watch}
         </Button>
       </div>
     </>
@@ -138,6 +140,7 @@ function EmbedVideo({ embed, poster, alt, sizes }: PlayerProps & { embed: VideoE
 
 /** Відео в кейсі: свій mp4 або Vimeo / Loom після натискання. Без файлу й посилання — лише заставка. */
 export function VideoPlayer({ file, url, width, height, ...player }: VideoPlayerProps) {
+  const text = useText("work").video;
   const embed = file ? null : parseVideoUrl(url);
 
   return (
@@ -158,7 +161,7 @@ export function VideoPlayer({ file, url, width, height, ...player }: VideoPlayer
       </div>
       {embed && (
         <p className="mt-3 text-small text-ink">
-          {uiText.video.privacy(embed.service)}
+          {text.privacy(embed.service)}
         </p>
       )}
     </>

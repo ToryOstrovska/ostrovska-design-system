@@ -5,7 +5,7 @@ import closeIcon from "@/assets/icon-close.svg";
 import listIcon from "@/assets/icon-list.svg";
 import { FloatingSlot } from "@/components/BackToTop/FloatingSlot";
 import { floatingButtonClass, TopLink } from "@/components/BackToTop/TopLink";
-import { uiText } from "@/lib/ui-text";
+import { useText } from "@/i18n/client";
 import { TocLinks, TocTopLink, useActiveSection, type CaseTocProps } from "./CaseToc";
 import "./CaseTocButton.css";
 
@@ -69,6 +69,8 @@ function isBackdropClick(event: MouseEvent<HTMLDialogElement>) {
  * З `lg` зміст липкий, тому кругла «↑» зʼявляється, лише коли його вже немає. Стоїть одразу після `<main>` кейсу.
  */
 export function CaseTocButton({ items }: CaseTocProps) {
+  const text = useText("work").toc;
+  const common = useText("common");
   const slotRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const place = useTocPlace(slotRef);
@@ -108,14 +110,14 @@ export function CaseTocButton({ items }: CaseTocProps) {
             <svg viewBox="0 0 20 20" aria-hidden="true" className="size-5">
               <use href={`${listIcon.src}#icon`} />
             </svg>
-            {uiText.toc.open}
+            {text.open}
           </button>
         )}
       </FloatingSlot>
 
       <dialog
         ref={dialogRef}
-        aria-label={uiText.toc.label}
+        aria-label={text.label}
         closedby="any"
         onClick={(event) => {
           if (isBackdropClick(event)) close();
@@ -125,11 +127,11 @@ export function CaseTocButton({ items }: CaseTocProps) {
       >
         <div className="sticky top-0 flex shrink-0 items-center justify-between gap-4 bg-canvas pt-3 pr-4 pl-6">
           <p aria-hidden="true" className="font-hand text-heading font-bold">
-            {uiText.toc.heading}
+            {text.heading}
           </p>
           <button
             type="button"
-            aria-label={uiText.common.close}
+            aria-label={common.close}
             onClick={close}
             className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-field border-2 border-ink transition-fade hover:bg-ink/5 active:bg-ink/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >

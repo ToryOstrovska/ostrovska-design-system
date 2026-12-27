@@ -10,6 +10,7 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
+import { useHref } from "@/i18n/client";
 
 export type ButtonVariant = "primary" | "secondary";
 export type ButtonSize = "md" | "lg";
@@ -98,10 +99,12 @@ export function Button(props: ButtonProps) {
     loading = false,
     loadingText,
     className,
-    href,
+    href: address,
     "aria-describedby": ariaDescribedBy,
     ...rest
   } = props;
+  const localize = useHref();
+  const href = address && localize(address);
   const showHint = disabled && Boolean(disabledHint);
 
   // Loading має сенс лише для кнопки: посилання форму не надсилає.

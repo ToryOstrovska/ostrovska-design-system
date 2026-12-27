@@ -6,6 +6,7 @@ import { GLOBALS_UPDATED, SET_GLOBALS } from "storybook/internal/core-events";
 import { themes } from "storybook/theming";
 
 import { fontVariables } from "../app/fonts";
+import { UkTexts } from "../i18n/uk/provider";
 import "../app/globals.css";
 
 // Шрифти: next/font віддає змінні шрифтів класами. На сайті вони стоять на <html>
@@ -73,7 +74,12 @@ const preview: Preview = {
   decorators: [
     (Story, context) => {
       applyTheme(context.globals.theme);
-      return <Story />;
+      // Тексти компонентів — українські, як у SiteShell.
+      return (
+        <UkTexts pages={{}}>
+          <Story />
+        </UkTexts>
+      );
     },
   ],
   parameters: {

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import closeIcon from "@/assets/icon-close.svg";
 import { Button } from "@/components/Button/Button";
-import { uiText } from "@/lib/ui-text";
+import { useText } from "@/i18n/client";
 import "./FullscreenView.css";
 
 export interface FullscreenViewProps {
@@ -24,6 +24,8 @@ export interface FullscreenViewProps {
  * Закривають хрестик, Escape, «назад» на Android і клік поза вмістом; фокус повертається на кнопку.
  */
 export function FullscreenView({ children, content, ratio, label, openOnClick }: FullscreenViewProps) {
+  const text = useText("work").fullscreen;
+  const { close } = useText("common");
   const [open, setOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const openerRef = useRef<HTMLDivElement>(null);
@@ -51,7 +53,7 @@ export function FullscreenView({ children, content, ratio, label, openOnClick }:
       <div ref={openerRef} data-keep-clear="" className="mx-auto mt-3 w-fit">
         <Button variant="secondary" aria-haspopup="dialog" onClick={() => setOpen(true)}>
           <span className="whitespace-nowrap">
-            {uiText.fullscreen.open}
+            {text.open}
             <span className="sr-only">: {label}</span>
           </span>
         </Button>
@@ -60,7 +62,7 @@ export function FullscreenView({ children, content, ratio, label, openOnClick }:
       {/* Вікно займає весь екран, тож затемнення (`::backdrop`) під ним не видно і `closedby="any"` не спрацював би. */}
       <dialog
         ref={dialogRef}
-        aria-label={`${uiText.fullscreen.open}: ${label}`}
+        aria-label={`${text.open}: ${label}`}
         onPointerDown={(event) => (pressedOutside.current = isOutside(event.target))}
         onClick={(event) => {
           if (pressedOutside.current && isOutside(event.target)) dialogRef.current?.close();
@@ -75,7 +77,7 @@ export function FullscreenView({ children, content, ratio, label, openOnClick }:
           <>
             <button
               type="button"
-              aria-label={uiText.common.close}
+              aria-label={close}
               data-theme="light"
               onClick={() => dialogRef.current?.close()}
               className="absolute top-4 right-4 z-10 flex size-11 cursor-pointer items-center justify-center rounded-control bg-canvas text-ink transition-press hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-canvas"

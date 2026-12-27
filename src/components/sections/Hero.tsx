@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/Button/Button";
+import { useText } from "@/i18n/client";
 import { PolaroidCard } from "@/components/PolaroidCard/PolaroidCard";
 import foxSticker from "@/src/assets/fox-sticker-hi.png";
 import heroPhoto from "@/src/assets/hero.jpg";
@@ -70,6 +71,8 @@ function Stars() {
  * проміжок 96, колонка поляроїда 448 (у макеті 450), тож картка стоїть на x≈780.
  */
 export function Hero() {
+  const text = useText("home").hero;
+  const { cv } = useText("common");
   return (
     <Section
       id="hero"
@@ -84,7 +87,7 @@ export function Hero() {
 
       {/* Текст */}
       <div className="flex w-full min-w-0 flex-col items-center gap-6 text-center lg:w-auto lg:flex-1 lg:items-start lg:text-left xl:w-155 xl:flex-initial">
-        <p data-enter="title" className="text-small font-medium uppercase text-accent">UX/UI дизайнерка · Німеччина</p>
+        <p data-enter="title" className="text-small font-medium uppercase text-accent">{text.kicker}</p>
         {/* До md — text-heading-sm (26, як у макеті 375): так «e-commerce-команд» уміщається в рядок.
             «e-commerce-» не рветься: звичайні дефіси у whitespace-nowrap (U+2011 у шрифтах сайту немає);
             місце переносу перед «команд» дає wbr, сам браузер після nowrap його не ставить.
@@ -92,24 +95,24 @@ export function Hero() {
             воно рветься на wbr, без горизонтальної прокрутки.
             З md рядок знову може переноситись: у вужчих колонках 1024 і 1280 він ширший за текст. */}
         <h1 id="hero-title" data-enter="title" className="font-display text-heading-sm text-ink md:text-display">
-          Проєктую сайти й застосунки для{" "}
+          {text.title.before}
           <span className="inline-block md:inline">
-            <span className="whitespace-nowrap">e-commerce-</span>
+            <span className="whitespace-nowrap">{text.title.nowrap}</span>
             <wbr />
-            команд
+            {text.title.after}
           </span>
         </h1>
         <div data-enter="text" className="flex w-full flex-col items-center gap-6 lg:items-start">
-          <p className="text-lead text-ink-muted">Щоб покупець не кинув кошик на півдорозі.</p>
+          <p className="text-lead text-ink-muted">{text.lead}</p>
 
           {/* 375 — кнопки одна під одною на всю ширину; з md — у рядок. */}
           <div className="flex w-full flex-col gap-3 pt-4 md:w-auto md:flex-row md:flex-wrap md:justify-center lg:justify-start">
             <Button size="lg" href="#contact" className="w-full md:w-auto">
-              Обговорити проєкт
+              {text.discuss}
             </Button>
             {/* Ghost-кнопка: другорядна дія для рекрутера. з download Button рендерить звичайний <a> без prefetch (не next/link). */}
-            <Button size="lg" variant="secondary" href="/Viktoriia-Ostrovska-CV.pdf" download className="w-full md:w-auto">
-              Завантажити CV
+            <Button size="lg" variant="secondary" href={cv} download className="w-full md:w-auto">
+              {text.cv}
             </Button>
           </div>
         </div>
@@ -129,7 +132,7 @@ export function Hero() {
           className="pointer-events-none relative z-10 mr-6 ml-auto md:mr-3 lg:mr-0 lg:ml-28 xl:ml-38"
         >
           <SpeechBubble bodyClassName="lg:px-3 lg:py-2 lg:text-lead lg:font-bold xl:px-4 xl:py-3 xl:text-hand">
-            {"Привіт! Я Вікторія,\nрада, що ви тут"}
+            {text.bubble}
           </SpeechBubble>
         </div>
 
@@ -140,10 +143,10 @@ export function Hero() {
         <div className="-mt-8 w-64 md:w-67 lg:ml-5 lg:w-50 xl:ml-12 xl:w-67">
           <PolaroidCard
             photo={heroPhoto}
-            photoAlt="Вікторія Островська"
-            caption="це я :)"
+            photoAlt={text.photoAlt}
+            caption={text.photoCaption}
             sticker={foxSticker}
-            stickerAlt="Лисичка – мій маскот, малюнок Тоші"
+            stickerAlt={text.stickerAlt}
             // Ширина картинки = ширина картки мінус поля й рамка: 222 / 234 / 174 / 234 px.
             sizes="(min-width: 1280px) 234px, (min-width: 1024px) 174px, (min-width: 768px) 234px, 222px"
             preload

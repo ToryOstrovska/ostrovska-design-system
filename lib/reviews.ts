@@ -1,28 +1,23 @@
 import { createReader } from "@keystatic/core/reader";
 import type { ReviewCardData } from "@/src/components/sections/ReviewCard";
 import keystaticConfig from "../keystatic.config";
+import { getText } from "../i18n/server";
+import type { Texts } from "../i18n/types";
+import type { Lang } from "./i18n";
 import { typeset } from "./typography";
-import { uiText } from "./ui-text";
 import { workCacheLife } from "./work-pages";
 
 const reader = createReader(process.cwd(), keystaticConfig);
 
 type ReviewEntry = Awaited<ReturnType<typeof reader.collections.reviews.all>>[number]["entry"];
 
-/** Підписи полів-списків беремо зі схеми Keystatic: вони записані лише там. */
-const { schema } = keystaticConfig.collections.reviews;
+type ReviewTexts = Texts["home"]["reviews"];
 
-const labelOf = (options: readonly { label: string; value: string }[], value: string) =>
-  options.find((option) => option.value === value)?.label ?? value;
-
-const relationLabel = ({ relation }: ReviewEntry) =>
-  relation.discriminant === "other"
-    ? relation.value.trim()
-    : labelOf(schema.relation.discriminant.options, relation.discriminant).toLowerCase();
+const relationLabel = ({ relation }: ReviewEntry, text: ReviewTexts) =>
+  relation.discriminant === "other" ? relation.value.trim() : text.relations[relation.discriminant];
 
 /** «переклад з англійської»; для української підпису немає. Слово «переклад», вписане в адмінці, не повторюємо. */
-function translationLabel({ language }: ReviewEntry) {
-  const { translation } = uiText.reviews;
+function translationLabel({ language }: ReviewEntry, { translation }: ReviewTexts) {
   if (language.discriminant === "uk") return undefined;
   if (language.discriminant !== "other") return translation[language.discriminant];
   const from = language.value.trim().replace(/^переклад\s+/i, "");
@@ -36,9 +31,10 @@ const written = ({ year, month }: ReviewEntry) => `${year}-${month}`;
 const isPublished = ({ draft, consent }: ReviewEntry) => !draft && consent;
 
 /** Відгуки для головної: за полем «Порядок», без порядку – у кінці, новіші перші. */
-export async function getReviews(): Promise<ReviewCardData[]> {
+export async function getReviews(lang: Lang): Promise<ReviewCardData[]> {
   "use cache";
   workCacheLife();
+  const text = getText(lang, "home").reviews;
   const all = await reader.collections.reviews.all();
   return all
     .filter(({ entry }) => isPublished(entry))
@@ -52,15 +48,15 @@ export async function getReviews(): Promise<ReviewCardData[]> {
       id: slug,
       name: entry.name,
       position: entry.position,
-      relation: relationLabel(entry),
+      relation: relationLabel(entry, text),
       headline: typeset(entry.headline.trim()),
       rest: entry.rest
         .split(/\n\s*\n/)
         .map((paragraph) => typeset(paragraph.trim()))
         .filter(Boolean),
-      source: labelOf(schema.source.options, entry.source),
-      date: `${labelOf(schema.month.options, entry.month)} ${entry.year}`,
+      source: text.sources[entry.source],
+      date: text.date(text.months[Number(entry.month) - 1], entry.year),
       // Поля «Оригінал» і «Посилання на оригінал» сюди не передаємо: на сайті їх не показуємо.
-      translation: translationLabel(entry),
+      translation: translationLabel(entry, text),
     }));
 }

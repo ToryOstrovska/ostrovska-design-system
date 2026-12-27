@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { Button } from "@/components/Button/Button";
 import { getPreviewWork } from "@/lib/preview";
-import { uiText } from "@/lib/ui-text";
+import { previewText } from "@/lib/preview-text";
 import { getTagNames, workHref, type Work } from "@/lib/work";
 import stickerOhno from "@/src/assets/fox-sticker-ohno.png";
 import { CaseView } from "./CaseView";
@@ -16,18 +16,18 @@ export async function CasePreview({ direction, slug }: { direction: Work["direct
   const result = await getPreviewWork(slug);
 
   if (result.problem) {
-    const { title, text } = uiText.preview.problems[result.problem];
+    const { title, text } = previewText.problems[result.problem];
     return (
       <StatusPage
         sticker={stickerOhno}
-        stickerAlt={uiText.preview.stickerAlt}
-        bubble={uiText.preview.bubble}
+        stickerAlt={previewText.stickerAlt}
+        bubble={previewText.bubble}
         title={title}
         text={text}
         actions={
           <>
             <Button size="lg" href="/keystatic">
-              {uiText.preview.openAdmin}
+              {previewText.openAdmin}
             </Button>
             <ExitPreview size="lg" className="w-full" />
           </>
@@ -41,7 +41,7 @@ export async function CasePreview({ direction, slug }: { direction: Work["direct
   return (
     <>
       <PreviewBanner branch={result.branch} />
-      <CaseView work={result.work} others={result.others} tagNames={await getTagNames()} underHeader={false} />
+      <CaseView work={result.work} others={result.others} tagNames={await getTagNames("uk")} lang="uk" underHeader={false} />
     </>
   );
 }

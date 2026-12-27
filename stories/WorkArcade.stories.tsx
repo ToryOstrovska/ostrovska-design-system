@@ -52,6 +52,6 @@ export const W1440Dark: Story = { name: "1440 · темна", globals: at("w1440
 export const WithNote: Story = {
   name: "Із посиланням на «Мої автоматизації»",
   globals: at("w1440", "light"),
-  args: { note: <AutomationNote /> },
+  args: { note: <AutomationNote lang="uk" /> },
 };
 export const Empty: Story = { name: "Кейсів ще немає", globals: at("w1440", "light"), args: { cases: [] } };

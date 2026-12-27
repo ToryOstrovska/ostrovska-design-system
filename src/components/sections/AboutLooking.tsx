@@ -1,3 +1,5 @@
+import { getText } from "@/i18n/server";
+import type { Lang } from "@/lib/i18n";
 import { Section, SectionHeading } from "./Section";
 
 /** Зірочки на полях (docs/layout.md, «Зірочки»). З 1024 — ліве поле. */
@@ -6,7 +8,8 @@ const stars = [
 ];
 
 /** Секція «Що я шукаю»: заголовок і панель `decor-stone-soft`, колонка до 960 px. Текст — дослівно з docs/about.md, розділ about-looking. */
-export function AboutLooking() {
+export function AboutLooking({ lang }: { lang: Lang }) {
+  const text = getText(lang, "about").looking;
   return (
     <Section
       id="about-looking"
@@ -15,10 +18,9 @@ export function AboutLooking() {
       stars={stars}
       className="flex flex-col gap-6 md:gap-8"
     >
-      <SectionHeading id="about-looking-title">Що я шукаю</SectionHeading>
+      <SectionHeading id="about-looking-title">{text.title}</SectionHeading>
       <p data-reveal="text" className="max-w-240 rounded-card bg-decor-stone-soft p-6 text-lead text-ink md:p-8">
-        Беру проєкти й часткову зайнятість. Також розглядаю ролі Junior Product або UI/UX Designer: віддалено чи гібрид
-        поблизу Нордгаузена (Тюрингія), маю дозвіл на роботу в Німеччині.
+        {text.text}
       </p>
     </Section>
   );

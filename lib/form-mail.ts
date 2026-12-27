@@ -5,7 +5,10 @@
 */
 
 import { Resend } from "resend";
-import { hasErrors, isTrapFilled, OWNER_EMAIL, TRAP_FIELD, type FormErrors, type FormSubmitResult } from "./form";
+import { dictionaries } from "../i18n";
+import type { Texts, TextSection } from "../i18n/types";
+import { hasErrors, isTrapFilled, LANG_FIELD, OWNER_EMAIL, TRAP_FIELD, type FormErrors, type FormSubmitResult } from "./form";
+import { defaultLang, isLang, type Lang } from "./i18n";
 
 const FROM = "Сайт-портфоліо <onboarding@resend.dev>";
 const TIME_ZONE = "Europe/Berlin";
@@ -19,13 +22,23 @@ export function sentAtLine(): string {
   return `Надіслано: ${sentAt} (${TIME_ZONE})`;
 }
 
+/** Назва мови в листі: листи Вікторії завжди українською. */
+const langInMail: Record<Lang, string> = { uk: "українська", de: "німецька", en: "англійська" };
+
+/** Рядок листа про мову сторінки. Українська — звична, тож про неї лист не каже. */
+export const langLines = (lang: Lang) => (lang === defaultLang ? [] : [`Мова сторінки: ${langInMail[lang]}`]);
+
+/** Розділ словника мовою форми: ті самі тексти, які бачила людина. Немає перекладу — українські. */
+export const formTexts = <Section extends TextSection>(lang: Lang, section: Section) =>
+  (dictionaries[lang][section] ?? dictionaries[defaultLang][section]) as Texts[Section];
+
 export interface FormMailOptions<Values extends { email: string }, Field extends string> {
   /** Назва серверної функції для лога: `submitContact`. */
   tag: string;
   read: (formData: FormData) => Values;
-  validate: (values: Values) => FormErrors<Field>;
+  validate: (values: Values, lang: Lang) => FormErrors<Field>;
   /** Тема й рядки листа. Відповідь на лист іде на пошту з форми. */
-  compose: (values: Values) => { subject: string; lines: string[] };
+  compose: (values: Values, lang: Lang) => { subject: string; lines: string[] };
 }
 
 export async function submitFormByMail<Values extends { email: string }, Field extends string>(
@@ -53,13 +66,15 @@ export async function submitFormByMail<Values extends { email: string }, Field e
   }
 
   const values = read(formData);
-  const errors = validate(values);
+  const sentLang = formData.get(LANG_FIELD);
+  const lang = isLang(sentLang) ? sentLang : defaultLang;
+  const errors = validate(values, lang);
   if (hasErrors(errors)) return { ok: false, reason: "invalid", errors };
 
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return fail("немає змінної RESEND_API_KEY");
 
-  const { subject, lines } = compose(values);
+  const { subject, lines } = compose(values, lang);
 
   try {
     const { error } = await new Resend(apiKey).emails.send({

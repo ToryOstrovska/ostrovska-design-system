@@ -22,3 +22,9 @@ export function splitLocale(pathname: string): { lang: Lang; path: string } {
   const path = lang ? (rest ?? "/") : pathname;
   return { lang: (lang as Lang) ?? defaultLang, path: path === "/index" ? "/" : path };
 }
+
+/** Чи це одна з мов сайту: для значень, які прийшли ззовні. */
+export const isLang = (value: unknown): value is Lang => langs.includes(value as Lang);
+
+/** Українська адреса сторінки → мови, якими ця сторінка є. Рахує `readSitePages` (lib/site-pages.ts). */
+export type SitePages = Record<string, Lang[]>;

@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
-import { getWorkList, sectionPath } from "./lib/work";
+import { langs, localePath, type Lang } from "./lib/i18n";
+import { readSitePages, staticPaths } from "./lib/site-pages";
+import { sectionPath } from "./lib/work";
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -23,7 +25,7 @@ const nextConfig: NextConfig = {
       { source: "/:page(impressum|datenschutz)/:lang(de|en)", destination: "/:lang/:page", permanent: true },
     ];
   },
-  // Чернетка й неіснуючий кейс — справжній 404. Сама сторінка з cacheComponents віддала б код 200:
+  // Чернетка, неіснуючий кейс і сторінка без перекладу — справжній 404. Сама сторінка з cacheComponents віддала б код 200:
   // Next починає відповідь ще до notFound(). Список адрес — на момент збірки; у dev вистачає notFound().
   // «.» після адреси — службові запити Next (/work/<slug>.rsc).
   // Режим превʼю (cookie `case-preview` ставить app/preview/start): та сама адреса показує сторінку превʼю,
@@ -35,30 +37,34 @@ const nextConfig: NextConfig = {
       destination: `/preview${path}/:slug`,
     }));
     if (process.env.NODE_ENV === "development") return { beforeFiles: preview, afterFiles: [], fallback: [] };
-    // Кожен розділ знає лише кейси свого напряму, тож кейс автоматизації за адресою /work/<slug> — теж 404.
-    const missing = async (direction: keyof typeof sectionPath) => {
-      const slugs = (await getWorkList(direction)).map(({ slug }) => slug);
-      const published = slugs.length > 0 ? `(?!(?:${slugs.join("|")})(?:$|\\.))` : "";
-      const sources = [`${sectionPath[direction]}/:slug(${published}[^/]+)`];
-      // Немає кейсів автоматизації — немає й самої сторінки.
-      if (direction === "automation" && slugs.length === 0) sources.push(sectionPath.automation);
-      return sources.map((source) => ({ source, destination: "/nemaie-takoho-keisu" }));
+    const pages = await readSitePages();
+    // Кожен розділ знає лише кейси свого напряму й мови, тож кейс автоматизації за адресою /work/<slug> — теж 404.
+    const missing = (lang: Lang) => {
+      const isReady = (path: string) => Boolean(pages[path]?.includes(lang));
+      const cases = Object.values(sectionPath).map((section) => {
+        const slugs = Object.keys(pages)
+          .filter((path) => path.startsWith(`${section}/`) && isReady(path))
+          .map((path) => path.slice(section.length + 1));
+        const published = slugs.length > 0 ? `(?!(?:${slugs.join("|")})(?:$|\\.))` : "";
+        return `${localePath(lang, section)}/:slug(${published}[^/]+)`;
+      });
+      return [...staticPaths.filter((path) => !isReady(path)).map((path) => localePath(lang, path)), ...cases];
     };
     return {
-      beforeFiles: [...preview, ...(await missing("design")), ...(await missing("automation"))],
+      beforeFiles: [
+        ...preview,
+        ...langs.flatMap(missing).map((source) => ({ source, destination: "/nemaie-takoho-keisu" })),
+      ],
       afterFiles: [],
       fallback: [],
     };
   },
   // Кейси читаються з файлів і після збірки, коли Next оновлює кеш сторінки. Картинки — заради їхніх розмірів.
+  // Шапка кожної сторінки знає, які кейси є (`getSitePages`), тож тексти потрібні всім.
   outputFileTracingIncludes: {
-    "/": ["./src/content/**/*"],
-    "/about": ["./src/content/**/*"],
-    "/work": ["./src/content/**/*"],
-    "/work/*": ["./src/content/**/*", "./public/images/work/**/*.{png,jpg,jpeg,webp}"],
-    "/automation": ["./src/content/**/*"],
-    "/automation/*": ["./src/content/**/*", "./public/images/work/**/*.{png,jpg,jpeg,webp}"],
-    "/sitemap.xml": ["./src/content/**/*"],
+    "/*": ["./src/content/**/*"],
+    "/work/*": ["./public/images/work/**/*.{png,jpg,jpeg,webp}"],
+    "/automation/*": ["./public/images/work/**/*.{png,jpg,jpeg,webp}"],
   },
   // Захисні заголовки для всіх шляхів. SAMEORIGIN, а не DENY: Storybook
   // на /storybook/ відкривається в iframe того самого сайту.

@@ -3,6 +3,7 @@
 import { useEffect, type CSSProperties } from "react";
 import foxPuff from "@/assets/fox-puff.svg";
 import foxRun from "@/assets/fox-run.svg";
+import { useHref, useText } from "@/i18n/client";
 import { pixelPath } from "@/lib/pixel-path";
 import { FoxLogo } from "./FoxLogo";
 import "./Pekmen.css";
@@ -119,11 +120,13 @@ function nightEdgePath(padding: number) {
  * плита порожня: лисичка повертається в неї наприкінці. `grid` — вгорі сторінки фон у клітинку, як під шапкою.
  */
 function HeaderCopy({ pathname, grid }: { pathname: string | null; grid: boolean }) {
+  const { name, navigation: text } = useText("common");
+  const localize = useHref();
   return (
     <div className={`${barClass} h-full ${grid ? "header-grid bg-grid" : "bg-canvas"}`}>
       <div className="flex min-w-0 items-center gap-6">
         <FoxLogo empty />
-        <span className={nameClass}>Вікторія Островська</span>
+        <span className={nameClass}>{name}</span>
       </div>
       <div className="flex items-center gap-3 lg:gap-8">
         <ul className="hidden items-center gap-8 lg:flex">
@@ -131,7 +134,7 @@ function HeaderCopy({ pathname, grid }: { pathname: string | null; grid: boolean
             .filter((item) => !item.mobileOnly)
             .map((item) => (
               <li key={item.id}>
-                <span className={`rounded-control ${itemClass(item.href === pathname)}`}>{item.label}</span>
+                <span className={`rounded-control ${itemClass(localize(item.href) === pathname)}`}>{text.items[item.id]}</span>
               </li>
             ))}
         </ul>

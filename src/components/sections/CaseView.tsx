@@ -2,8 +2,9 @@ import type { Node } from "@markdoc/markdoc";
 import { BackToTop } from "@/components/BackToTop/BackToTop";
 import { SketchbookSheet } from "@/components/SketchbookSheet/SketchbookSheet";
 import { typeset } from "@/lib/typography";
-import { uiText } from "@/lib/ui-text";
-import { platformLabel, sectionPath, statusLabel, tintClass, typeLabel, workCard, workCover, workDetails, workIntro, workScene, type OtherWorkEntry, type Work } from "@/lib/work";
+import { getText } from "@/i18n/server";
+import type { Lang } from "@/lib/i18n";
+import { sectionPath, tintClass, workCard, workCover, workDetails, workIntro, workScene, type OtherWorkEntry, type Work } from "@/lib/work";
 import { splitSections } from "@/lib/work-sections";
 import { MotionMain } from "../motion/MotionMain";
 import { CaseContent, CaseSection } from "./CaseBody";
@@ -35,15 +36,19 @@ export function CaseView({
   work,
   others,
   tagNames,
+  lang,
   underHeader = true,
 }: {
   work: Work;
   others: OtherWorkEntry[];
   /** Назви тегів за адресою (`getTagNames`), для «Інших робіт». */
   tagNames: Record<string, string>;
+  lang: Lang;
   /** Клітинка починається під шапкою. `false` — над кейсом є плашка превʼю. */
   underHeader?: boolean;
 }) {
+  const text = getText(lang, "work");
+  const { labels } = text;
   const { intro, sections } = splitSections(
     // Keystatic тримає власну копію @markdoc/markdoc: вузли ті самі, різняться лише типи версій.
     work.content.node as unknown as Node,
@@ -51,20 +56,20 @@ export function CaseView({
   const tint = tintClass[work.tint];
   const scene = workScene(work);
   // Є обкладинка-сцена — мокап уже на початку, тож у тексті скріни чисті.
-  const look = { tint, frames: !scene };
+  const look = { tint, frames: !scene, lang };
   const ending = (
     <>
-      <CaseLinks prototypeUrl={work.prototypeUrl} behanceUrl={work.behanceUrl} />
+      <CaseLinks prototypeUrl={work.prototypeUrl} behanceUrl={work.behanceUrl} lang={lang} />
       {work.disclaimer && <p className="text-small text-ink-muted">{typeset(work.disclaimer, { wide: true })}</p>}
     </>
   );
   const tocItems = sections.map(({ id, title }) => ({ id, title }));
   const facts = [
-    { label: uiText.case.facts.role, value: work.role },
-    { label: uiText.case.facts.team, value: work.team },
-    { label: uiText.case.facts.platform, value: platformLabel(work.platform) },
-    { label: uiText.case.facts.duration, value: work.duration },
-    { label: uiText.case.facts.status, value: statusLabel(work.status) },
+    { label: text.case.facts.role, value: work.role },
+    { label: text.case.facts.team, value: work.team },
+    { label: text.case.facts.platform, value: work.platform.map((platform) => labels.platform[platform]).join(", ") },
+    { label: text.case.facts.duration, value: work.duration },
+    { label: text.case.facts.status, value: labels.status[work.status] },
   ]
     .filter(({ value }) => value)
     .map(({ label, value }) => ({ label, value: typeset(value) }));
@@ -80,15 +85,16 @@ export function CaseView({
           <StarLayer items={stars} />
           <SketchbookSheet className="flex flex-col gap-12 px-4 pt-10 pb-8 text-pretty md:px-8 md:pt-12 md:pb-section-tablet xl:gap-gutter xl:px-gutter xl:pb-gutter">
             <CaseHeader
-              section={{ label: uiText.case.breadcrumbs[work.direction], href: sectionPath[work.direction] }}
+              section={{ label: text.case.breadcrumbs[work.direction], href: sectionPath[work.direction] }}
               title={typeset(work.title)}
-              kicker={[uiText.case.kicker, typeLabel(work.type), work.year].filter(Boolean).join(" · ")}
+              kicker={[text.case.kicker, labels.type[work.type], work.year].filter(Boolean).join(" · ")}
               summary={typeset(work.summary)}
               facts={facts}
               intro={workIntro(work)}
               scene={scene}
               cover={workCover(work)}
               tint={tint}
+              lang={lang}
             />
 
             {/* data-toc-end: де скінчився цей рядок, там плаваюча кнопка вже не «Зміст», а «Нагору». */}
@@ -113,7 +119,7 @@ export function CaseView({
               </div>
             </div>
 
-            <OtherWork items={others.map((other) => ({ ...workCard(other), details: workDetails(other, tagNames) }))} />
+            <OtherWork lang={lang} items={others.map((other) => ({ ...workCard(other), details: workDetails(other, tagNames) }))} />
           </SketchbookSheet>
         </div>
       </MotionMain>

@@ -1,4 +1,7 @@
+"use client";
+
 import type { Ref } from "react";
+import { useText } from "@/i18n/client";
 import { FormMessage } from "@/components/FormMessage/FormMessage";
 import { OWNER_EMAIL, TRAP_AUTOCOMPLETE, TRAP_FIELD } from "@/lib/form";
 
@@ -6,8 +9,6 @@ import { OWNER_EMAIL, TRAP_AUTOCOMPLETE, TRAP_FIELD } from "@/lib/form";
 
 /** Біла картка форми. */
 export const formCard = "flex flex-col gap-6 rounded-card border border-line bg-surface p-6 md:p-8";
-
-export const formText = { sending: "Надсилаю…", summaryTitle: "Перевірте форму" } as const;
 
 /** Підкреслене посилання в тексті форми. */
 export const formLink =
@@ -23,10 +24,12 @@ export function MailLink() {
 
 /** Лист не пішов: повідомлення над формою із запасною поштою. */
 export function FormFailure({ title, ref }: { title: string; ref: Ref<HTMLDivElement> }) {
+  const text = useText("common").form.failure;
   return (
     <FormMessage ref={ref} tone="error" title={title}>
       <p>
-        Спробуйте ще раз або напишіть мені на <MailLink />. Усе введене лишилось у формі.
+        {text.before} <MailLink />
+        {text.after}
       </p>
     </FormMessage>
   );
@@ -39,9 +42,10 @@ export function FormFailure({ title, ref }: { title: string; ref: Ref<HTMLDivEle
  * «сайт», «компанія», «адреса» тощо. Бот, що читає HTML, поле однаково бачить і заповнює.
  */
 export function TrapField() {
+  const text = useText("common").form;
   return (
     <div aria-hidden="true" inert className="sr-only">
-      <label htmlFor="fox-snack">Залиште порожнім</label>
+      <label htmlFor="fox-snack">{text.trap}</label>
       <input id="fox-snack" type="text" name={TRAP_FIELD} tabIndex={-1} autoComplete={TRAP_AUTOCOMPLETE} defaultValue="" />
     </div>
   );
@@ -49,10 +53,12 @@ export function TrapField() {
 
 /** Форми надсилає JavaScript: без нього кажемо про це одразу, з поштою. */
 export function NoScriptNote() {
+  const text = useText("common").form.noScript;
   return (
     <noscript>
       <p className="text-body text-ink">
-        Форма працює лише з увімкненим JavaScript. Без нього напишіть мені на <MailLink />.
+        {text.before} <MailLink />
+        {text.after}
       </p>
     </noscript>
   );

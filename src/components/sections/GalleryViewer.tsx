@@ -4,6 +4,7 @@ import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, type KeyboardEvent } from "react";
 import chevronLeft from "@/assets/icon-chevron-left.svg";
 import chevronRight from "@/assets/icon-chevron-right.svg";
+import { useText } from "@/i18n/client";
 import { CarouselIcon } from "./CarouselPaws";
 
 export interface GalleryPhoto {
@@ -31,6 +32,8 @@ export interface GalleryViewerProps {
  * Контур фокусу на темному тлі — `canvas` світлого острівця, бо `accent` на `scrim` не дає контрасту 3:1.
  */
 export function GalleryViewer({ photos, total = photos.length, index, onIndexChange, onClose }: GalleryViewerProps) {
+  const text = useText("about").outside;
+  const { close } = useText("common");
   const dialogRef = useRef<HTMLDialogElement>(null);
   const lastIndex = useRef(0);
 
@@ -74,7 +77,7 @@ export function GalleryViewer({ photos, total = photos.length, index, onIndexCha
   return (
     <dialog
       ref={dialogRef}
-      aria-label="Перегляд фото"
+      aria-label={text.viewerLabel}
       onClose={() => onClose(lastIndex.current)}
       onKeyDown={onKeyDown}
       // open:flex, а не flex: інакше закритий діалог став би видимим.
@@ -86,7 +89,7 @@ export function GalleryViewer({ photos, total = photos.length, index, onIndexCha
           onClick={() => dialogRef.current?.close()}
           className={`${buttonClass} cursor-pointer border-ink-muted px-6 text-button hover:border-ink`}
         >
-          Закрити
+          {close}
         </button>
       </div>
 
@@ -109,7 +112,7 @@ export function GalleryViewer({ photos, total = photos.length, index, onIndexCha
       <div data-theme="light" className="flex shrink-0 items-center justify-center gap-4 p-4 md:px-8">
         <button
           type="button"
-          aria-label="Попереднє фото"
+          aria-label={text.previous}
           aria-disabled={atStart || undefined}
           onClick={() => !atStart && index !== null && go(index - 1)}
           className={arrowClass(atStart)}
@@ -122,7 +125,7 @@ export function GalleryViewer({ photos, total = photos.length, index, onIndexCha
         </p>
         <button
           type="button"
-          aria-label="Наступне фото"
+          aria-label={text.next}
           aria-disabled={atEnd || undefined}
           onClick={() => !atEnd && index !== null && go(index + 1)}
           className={arrowClass(atEnd)}
@@ -132,7 +135,7 @@ export function GalleryViewer({ photos, total = photos.length, index, onIndexCha
       </div>
 
       <p className="sr-only" aria-live="polite">
-        {index !== null && `Фото ${index + 1} з ${total}`}
+        {index !== null && text.position(index + 1, total)}
       </p>
     </dialog>
   );

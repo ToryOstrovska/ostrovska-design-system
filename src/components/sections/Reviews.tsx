@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useId, useState } from "react";
 import { Button } from "@/components/Button/Button";
-import { uiText } from "@/lib/ui-text";
+import { useText } from "@/i18n/client";
 import { CarouselControls } from "./CarouselPaws";
 import { ReviewCard, type ReviewCardData } from "./ReviewCard";
 import "./Reviews.css";
@@ -13,8 +13,6 @@ import { WorkLink } from "./WorkLink";
 const LINKEDIN_RECOMMENDATIONS =
   "https://www.linkedin.com/in/viktoriia-ostrovska-designer/details/recommendations/";
 
-const text = uiText.reviews;
-
 /**
  * Секція «Відгуки» на головній (docs/homepage.md, `reviews`): заголовок, картки, стрілки й лапки, коли є що гортати,
  * і під ними кнопка на /feedback та посилання на рекомендації в LinkedIn. Відгуків немає – після заголовка одразу кнопки.
@@ -23,6 +21,7 @@ const text = uiText.reviews;
  * контейнера; більше трьох – теж стрічка, вона йде до краю екрана, і видно край четвертої картки.
  */
 export function Reviews({ reviews }: { reviews: ReviewCardData[] }) {
+  const text = useText("home").reviews;
   return (
     <Section id="reviews" labelledBy="reviews-title" tone="cabinet" className="flex flex-col gap-6 md:gap-8">
       <SectionHeading id="reviews-title">{text.title}</SectionHeading>
@@ -46,9 +45,10 @@ const inContainer = "lg:mx-0 lg:px-0 lg:overflow-visible";
 const toEdges = "lg:-mx-gutter lg:scroll-px-gutter lg:px-gutter";
 
 function ReviewStrip({ reviews }: { reviews: ReviewCardData[] }) {
+  const text = useText("home").reviews;
   const listId = useId();
   const count = reviews.length;
-  const positionLabel = useCallback((first: number, last: number) => text.position(first, last, count), [count]);
+  const positionLabel = useCallback((first: number, last: number) => text.position(first, last, count), [text, count]);
   const { listRef, stops, active, scrollable, goTo } = useCarousel<HTMLUListElement>(count, positionLabel);
 
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});

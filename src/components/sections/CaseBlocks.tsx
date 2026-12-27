@@ -6,7 +6,8 @@ import { DeviceFrame } from "@/components/DeviceFrame/DeviceFrame";
 import { VideoPlayer, type VideoPlayerProps } from "@/components/VideoPlayer/VideoPlayer";
 import { FullscreenView } from "@/components/FullscreenView/FullscreenView";
 import { typeset } from "@/lib/typography";
-import { uiText } from "@/lib/ui-text";
+import { getText } from "@/i18n/server";
+import { defaultLang, type Lang } from "@/lib/i18n";
 
 /*
   Вигляд вставних блоків кейсу (поля — keystatic.components.ts, правила — docs/work.md).
@@ -72,7 +73,8 @@ export function CaseCards({ items, bigNumbers, tint }: CaseCardsProps) {
 /** Рядок, який на телефоні видно одразу: «Що я зробила», «Що обрала». */
 const isMainRow = ({ label }: Row) => /^що\s+(я\s+)?(зробила|обрала)/i.test(label.trim());
 
-const lowerFirst = (text: string) => text.charAt(0).toLocaleLowerCase("uk") + text.slice(1);
+/** Другий і далі підписи в назві акордеона — з малої літери. Німецькою іменники пишуть з великої, тож там лишаємо, як є. */
+const lowerFirst = (text: string, lang: Lang) => (lang === "de" ? text : text.charAt(0).toLocaleLowerCase(lang) + text.slice(1));
 
 export interface CaseDecisionProps {
   number?: number | null;
@@ -80,13 +82,14 @@ export interface CaseDecisionProps {
   rows: Row[];
   /** Картинка, повзунок, акордеон. */
   children?: ReactNode;
+  lang?: Lang;
 }
 
 /**
  * Рішення. З `md` видно всі рядки. До `md` — головний рядок і картинка, решта рядків в акордеоні
  * з назвою із їхніх підписів («Чому, гіпотеза»). Якщо головного рядка немає, видно перший.
  */
-export function CaseDecision({ number, title, rows, children }: CaseDecisionProps) {
+export function CaseDecision({ number, title, rows, children, lang = defaultLang }: CaseDecisionProps) {
   const main = rows.find(isMainRow) ?? rows[0];
   const rest = rows.filter((row) => row !== main);
 
@@ -95,7 +98,7 @@ export function CaseDecision({ number, title, rows, children }: CaseDecisionProp
       <div className="flex flex-col gap-1.5 md:flex-row md:items-baseline md:gap-6">
         {number != null && (
           <p className="text-small font-semibold text-accent md:w-55 md:shrink-0">
-            {uiText.case.decision(number)}
+            {getText(lang, "work").case.decision(number)}
           </p>
         )}
         <h3 className="min-w-0 flex-1 font-display text-lead text-balance wrap-break-word xl:text-heading-sm">
@@ -118,7 +121,7 @@ export function CaseDecision({ number, title, rows, children }: CaseDecisionProp
 
       {rest.length > 0 && (
         <Accordion
-          title={rest.map(({ label }, index) => (index === 0 ? label : lowerFirst(label))).join(", ")}
+          title={rest.map(({ label }, index) => (index === 0 ? label : lowerFirst(label, lang))).join(", ")}
           headingLevel={4}
           className="md:hidden"
         >
@@ -337,10 +340,11 @@ export interface CaseStepsProps {
   items: { step: string; text: string; main?: boolean }[];
   caption?: string;
   tint: string;
+  lang?: Lang;
 }
 
 /** Шлях користувача: номери в колах, до `md` стовпчиком, з `md` 3 в ряд, з `xl` 5. */
-export function CaseSteps({ pathName, items, caption, tint }: CaseStepsProps) {
+export function CaseSteps({ pathName, items, caption, tint, lang = defaultLang }: CaseStepsProps) {
   return (
     <CaseFigure tint={tint} caption={caption} reveal={false}>
       <div className="flex flex-col gap-4 rounded-field bg-surface p-4 text-ink md:gap-6 md:p-6">
@@ -358,7 +362,7 @@ export function CaseSteps({ pathName, items, caption, tint }: CaseStepsProps) {
               <div className="flex min-w-0 flex-col gap-1">
                 <p className="text-body font-semibold wrap-break-word">
                   {typeset(step)}
-                  {main && <span className="sr-only">{uiText.case.mainStep}</span>}
+                  {main && <span className="sr-only">{getText(lang, "work").case.mainStep}</span>}
                 </p>
                 {text && <p className="text-small text-balance whitespace-pre-line text-ink-muted">{typeset(text)}</p>}
               </div>

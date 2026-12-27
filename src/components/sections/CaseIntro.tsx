@@ -5,7 +5,7 @@ import pauseIcon from "@/assets/icon-pause.svg";
 import playIcon from "@/assets/icon-play.svg";
 import { Button } from "@/components/Button/Button";
 import { useIsDark, useIsDarkOnPage } from "@/components/Navigation/useTheme";
-import { uiText } from "@/lib/ui-text";
+import { useText } from "@/i18n/client";
 import { CoverScene, type Scene } from "./CoverScene";
 import "./CaseIntro.css";
 
@@ -140,19 +140,20 @@ export function CaseIntro({ files, start, still, alt }: CaseIntroProps) {
     setPhase("playing");
   }
 
+  const text = useText("work").video;
   const label = {
-    idle: uiText.video.playVideo,
-    failed: uiText.video.playVideo,
-    playing: uiText.video.pause,
-    paused: uiText.video.play,
-    ended: uiText.video.replay,
+    idle: text.playVideo,
+    failed: text.playVideo,
+    playing: text.pause,
+    paused: text.play,
+    ended: text.replay,
   }[phase];
 
   return (
     <div
       ref={rootRef}
       role="group"
-      aria-label={uiText.video.introLabel}
+      aria-label={text.introLabel}
       className="scene-stage relative isolate overflow-hidden rounded-field"
     >
       <CoverScene

@@ -76,7 +76,7 @@ export async function getPreviewWork(slug: string) {
     const work = await source.collections.work.read(slug, { resolveLinkedFiles: true });
     if (!work) return { problem: "notFound" as const };
     // Інший кейс із помилкою не має ламати превʼю цього.
-    const others = await getOtherWork(slug, source, slug).catch(() => []);
+    const others = await getOtherWork(slug, "uk", source, slug).catch(() => []);
     return {
       branch,
       work: withPreviewFiles(work, sha),

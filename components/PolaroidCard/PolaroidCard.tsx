@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import Image, { type StaticImageData } from "next/image";
+import { useText } from "@/i18n/client";
 import flipIcon from "@/assets/icon-flip.svg";
 
 export interface PolaroidCardProps {
@@ -50,6 +51,7 @@ export function PolaroidCard({
   defaultFlipped = false,
   className,
 }: PolaroidCardProps) {
+  const text = useText("common").polaroid;
   const [flipped, setFlipped] = useState(defaultFlipped);
   const descriptionId = useId();
   // Зворотний бік без свого підпису лишає назву сталою: стан каже aria-pressed.
@@ -59,7 +61,7 @@ export function PolaroidCard({
     <div className={["@container relative rotate-4", className].filter(Boolean).join(" ")}>
       <button
         type="button"
-        aria-label={`${visibleCaption} – перевернути фото`}
+        aria-label={text.flip(visibleCaption)}
         aria-pressed={flipped}
         aria-describedby={descriptionId}
         onClick={() => setFlipped((value) => !value)}

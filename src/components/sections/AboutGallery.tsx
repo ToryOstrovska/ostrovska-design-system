@@ -24,29 +24,18 @@ import fantasyBooksPhoto from "@/src/assets/gallery-6-fentezi-knyhy.jpg";
 import harryPotterPhoto from "@/src/assets/gallery-7-harry-potter.jpg";
 import elfPhoto from "@/src/assets/gallery-8-elf.jpg";
 import foxPixel from "@/assets/fox-pixel.svg";
+import { useText } from "@/i18n/client";
 import { Button } from "@/components/Button/Button";
 import "./AboutGallery.css";
 import { CarouselControls } from "./CarouselPaws";
 import { GalleryViewer } from "./GalleryViewer";
 
-/** Підписи — дослівно з docs/about.md, розділ about-outside. */
-const photos = [
-  { src: recordsPhoto, alt: "Моя колекція вінілу" },
-  { src: vyshyvankyPhoto, alt: "Ми з чоловіком у вишиванках" },
-  { src: lokiPhoto, alt: "Наш кіт Локі в саду" },
-  { src: cheesecakePhoto, alt: "Чізкейк з горішками – спекла сама" },
-  { src: animePhoto, alt: "Моя невелика колекція фігурок" },
-  { src: fantasyBooksPhoto, alt: "Моя книжкова полиця: фентезі й не тільки" },
-  { src: harryPotterPhoto, alt: "Полиця з «Гаррі Поттером» українською й німецькою" },
-  { src: elfPhoto, alt: "Я в образі ельфійки" },
-];
-const count = photos.length;
+/** Підписи до них — у словнику, у тому самому порядку (`about.outside.photos`). */
+const images = [recordsPhoto, vyshyvankyPhoto, lokiPhoto, cheesecakePhoto, animePhoto, fantasyBooksPhoto, harryPotterPhoto, elfPhoto];
+const count = images.length;
 
 /** Нахил поляроїдів. Три підряд (по колу) завжди різні: зі стосика видно краї двох нижніх. */
 const tilts = ["-rotate-3", "rotate-2", "-rotate-1", "rotate-4", "rotate-1", "-rotate-3", "rotate-3", "-rotate-1"];
-
-const position = (index: number) => `Фото ${index + 1} з ${count}`;
-const stops = photos.map(({ alt }, i) => ({ left: 0, label: `${position(i)}: ${alt}` }));
 
 /** Скільки місць праворуч від стосика (з 1024). П'яте фото лягає на перше, шосте – на друге й далі так само. */
 const PLACES = 4;
@@ -118,6 +107,10 @@ export interface AboutGalleryProps {
  * Рамка світла й у темній темі (`data-theme="light"`), як у `PolaroidCard`; контур фокусу – з теми сторінки.
  */
 export function AboutGallery({ defaultOpened = 0 }: AboutGalleryProps) {
+  const text = useText("about").outside;
+  const photos = images.map((src, i) => ({ src, alt: text.photos[i] }));
+  const position = (index: number) => text.position(index + 1, count);
+  const stops = photos.map(({ alt }, i) => ({ left: 0, label: `${position(i)}: ${alt}` }));
   const listId = useId();
   const countId = useId();
   const gallery = useRef<HTMLDivElement>(null);
@@ -184,7 +177,7 @@ export function AboutGallery({ defaultOpened = 0 }: AboutGalleryProps) {
     if (performance.now() - openedAt.current < SETTLE) return;
     setOpened(0);
     setMove(null);
-    setMessage(`Фото зібрано. Відкрито 0 з ${count}`);
+    setMessage(text.gathered(count));
     focusNext.current = "stack";
   }
 
@@ -257,7 +250,7 @@ export function AboutGallery({ defaultOpened = 0 }: AboutGalleryProps) {
         <button
           type="button"
           ref={mainButton}
-          aria-label={isTable ? "Відкрити наступне фото" : "Наступне фото"}
+          aria-label={isTable ? text.openNext : text.next}
           aria-describedby={isTable ? countId : undefined}
           aria-controls={listId}
           onKeyDown={ignoreRepeat}
@@ -272,7 +265,7 @@ export function AboutGallery({ defaultOpened = 0 }: AboutGalleryProps) {
         {/* Кнопка стоїть на місці стосика, коли він порожній. */}
         <div ref={gather} className="photo-gather">
           <Button variant="secondary" onKeyDown={ignoreRepeat} onClick={gatherAll}>
-            Зібрати знову
+            {text.gather}
           </Button>
         </div>
 
@@ -287,11 +280,11 @@ export function AboutGallery({ defaultOpened = 0 }: AboutGalleryProps) {
         ))}
         {hint && (
           <p aria-hidden="true" className="photo-hint p-3 text-center font-hand text-hand text-ink-muted">
-            натисніть на стосик
+            {text.hint}
           </p>
         )}
 
-        <ul id={listId} role="list" aria-label="Фото поза роботою" className="photo-list grid gap-8 md:grid-cols-2 lg:grid-cols-4 lg:gap-4 xl:gap-6">
+        <ul id={listId} role="list" aria-label={text.listLabel} className="photo-list grid gap-8 md:grid-cols-2 lg:grid-cols-4 lg:gap-4 xl:gap-6">
           {photos.map(({ src, alt }, i) => {
             const { place, z } = deckPlace(i);
             const open = i < opened;
@@ -340,7 +333,7 @@ export function AboutGallery({ defaultOpened = 0 }: AboutGalleryProps) {
                     ref={(node) => {
                       photoButtons.current[i] = node;
                     }}
-                    aria-label={`${stops[i].label} – відкрити на весь екран`}
+                    aria-label={text.fullscreen(stops[i].label)}
                     aria-haspopup="dialog"
                     onClick={() => setViewing(i)}
                     className="absolute inset-0 cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
@@ -356,15 +349,15 @@ export function AboutGallery({ defaultOpened = 0 }: AboutGalleryProps) {
           stops={stops}
           active={top}
           goTo={goTo}
-          prevLabel="Попереднє фото"
-          nextLabel="Наступне фото"
-          groupLabel="Гортання фото"
+          prevLabel={text.previous}
+          nextLabel={text.next}
+          groupLabel={text.controls}
           loop
           className="photo-controls"
         />
 
         <p id={countId} className="photo-count text-center text-small text-ink-muted">
-          Відкрито {opened} з {count}
+          {text.opened(opened, count)}
         </p>
       </div>
 

@@ -1,26 +1,18 @@
 /*
   Форма відгуку (/feedback): поля й перевірки. Спільне з формою заявки — lib/form.ts.
-  Без React і без браузерних API: ті самі перевірки повторює сервер (lib/feedback-action.ts). Тексти — docs/feedback.md.
+  Без React і без браузерних API: ті самі перевірки повторює сервер (lib/feedback-action.ts). Тексти — у словнику (i18n/).
 */
 
-import { cleanText, countCharacters, emailError, type FormErrors, type FormSubmitResult } from "./form";
+import { cleanText, countCharacters, emailError, type EmailErrors, type FormErrors, type FormSubmitResult } from "./form";
 
 /** Межі відгуку в символах, без пробілів по краях. */
 export const FEEDBACK_MIN_LENGTH = 150;
 export const FEEDBACK_MAX_LENGTH = 400;
 
-/** «Ми працювали разом як». Ті самі значення, що в полі «Звʼязок» колекції `reviews` (keystatic.config.ts). */
-export const RELATIONS = [
-  { value: "client", label: "Клієнт" },
-  { value: "colleague", label: "Колега" },
-  { value: "mentor", label: "Ментор" },
-  { value: "lecturer", label: "Лектор" },
-  { value: "other", label: "Інше" },
-] as const;
+/** «Ми працювали разом як»: ті самі значення, що в полі «Звʼязок» колекції `reviews` (keystatic.config.ts). Назви — `feedback.relations` у словнику. */
+export const RELATIONS = ["client", "colleague", "mentor", "lecturer", "other"] as const;
 
-/** Текст згоди біля галочки. Він же стоїть у листі: видно, на що саме погодилася людина. */
-export const CONSENT_TEXT =
-  "Погоджуюсь, що на сайті опублікують мій відгук, ім’я, посаду, компанію і те, як ми працювали разом. Згоду можна відкликати будь-коли.";
+export type Relation = (typeof RELATIONS)[number];
 
 /** Поля в порядку на сторінці (у цьому ж порядку йдуть рядки зведення помилок). */
 export const FEEDBACK_FIELDS = ["name", "position", "email", "relation", "relationOther", "message", "consent"] as const;
@@ -30,17 +22,18 @@ export type FeedbackValues = Record<Exclude<FeedbackField, "consent">, string> &
 export type FeedbackErrors = FormErrors<FeedbackField>;
 export type FeedbackSubmitResult = FormSubmitResult<FeedbackErrors>;
 
-/** Тексти помилок (docs/feedback.md); для пошти — `EMAIL_ERRORS` у lib/form.ts. */
-export const FEEDBACK_ERRORS = {
-  nameEmpty: "Введіть ім’я та прізвище",
-  positionEmpty: "Введіть посаду й компанію",
-  relationEmpty: "Виберіть, як ми працювали разом",
-  relationOtherEmpty: "Напишіть, як саме ми працювали разом",
-  messageEmpty: "Напишіть відгук",
-  messageTooShort: `Відгук має бути не коротшим за ${FEEDBACK_MIN_LENGTH} символів`,
-  messageTooLong: `Відгук має бути не довшим за ${FEEDBACK_MAX_LENGTH} символів`,
-  consentEmpty: "Підтвердьте згоду на публікацію відгуку",
-} as const;
+/** Тексти помилок мовою сторінки: `feedback.errors` і `common.form.emailErrors` у словнику. */
+export type FeedbackErrorTexts = Record<
+  | "nameEmpty"
+  | "positionEmpty"
+  | "relationEmpty"
+  | "relationOtherEmpty"
+  | "messageEmpty"
+  | "messageTooShort"
+  | "messageTooLong"
+  | "consentEmpty",
+  string
+> & { email: EmailErrors };
 
 /** Зчитує поля з FormData — однаково в браузері й на сервері. Свій текст звʼязку має сенс лише з «Інше». */
 export function readFeedbackForm(formData: FormData): FeedbackValues {
@@ -58,30 +51,30 @@ export function readFeedbackForm(formData: FormData): FeedbackValues {
 }
 
 /** Перевіряє відгук. Повертає помилки по полях; порожній обʼєкт — помилок немає. */
-export function validateFeedback(values: FeedbackValues): FeedbackErrors {
+export function validateFeedback(values: FeedbackValues, text: FeedbackErrorTexts): FeedbackErrors {
   const errors: FeedbackErrors = {};
 
-  if (!values.name) errors.name = FEEDBACK_ERRORS.nameEmpty;
-  if (!values.position) errors.position = FEEDBACK_ERRORS.positionEmpty;
+  if (!values.name) errors.name = text.nameEmpty;
+  if (!values.position) errors.position = text.positionEmpty;
 
-  const badEmail = emailError(values.email);
+  const badEmail = emailError(values.email, text.email);
   if (badEmail) errors.email = badEmail;
 
-  if (!RELATIONS.some(({ value }) => value === values.relation)) errors.relation = FEEDBACK_ERRORS.relationEmpty;
-  else if (values.relation === "other" && !values.relationOther) errors.relationOther = FEEDBACK_ERRORS.relationOtherEmpty;
+  if (!RELATIONS.some((value) => value === values.relation)) errors.relation = text.relationEmpty;
+  else if (values.relation === "other" && !values.relationOther) errors.relationOther = text.relationOtherEmpty;
 
   const length = countCharacters(values.message);
-  if (length === 0) errors.message = FEEDBACK_ERRORS.messageEmpty;
-  else if (length < FEEDBACK_MIN_LENGTH) errors.message = FEEDBACK_ERRORS.messageTooShort;
-  else if (length > FEEDBACK_MAX_LENGTH) errors.message = FEEDBACK_ERRORS.messageTooLong;
+  if (length === 0) errors.message = text.messageEmpty;
+  else if (length < FEEDBACK_MIN_LENGTH) errors.message = text.messageTooShort;
+  else if (length > FEEDBACK_MAX_LENGTH) errors.message = text.messageTooLong;
 
-  if (!values.consent) errors.consent = FEEDBACK_ERRORS.consentEmpty;
+  if (!values.consent) errors.consent = text.consentEmpty;
 
   return errors;
 }
 
 /** «Клієнт» або «Інше: разом навчались». */
-export function relationText({ relation, relationOther }: FeedbackValues): string {
-  const label = RELATIONS.find(({ value }) => value === relation)?.label ?? relation;
+export function relationText({ relation, relationOther }: FeedbackValues, labels: Record<Relation, string>): string {
+  const label = labels[relation as Relation];
   return relationOther ? `${label}: ${relationOther}` : label;
 }

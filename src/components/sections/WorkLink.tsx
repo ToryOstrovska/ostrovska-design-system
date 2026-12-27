@@ -1,7 +1,8 @@
-import Link from "next/link";
 import "@/components/Button/Arrow.css";
 import { NewTabHint } from "@/components/SocialLinks/SocialLinks";
-import { uiText } from "@/lib/ui-text";
+import { PageLink } from "@/components/PageLink/PageLink";
+import { getText } from "@/i18n/server";
+import type { Lang } from "@/lib/i18n";
 
 /** Поки кейсів автоматизації на сайті немає, посилання веде в портфоліо на Notion. */
 const AUTOMATION_PORTFOLIO = "https://ostrovska-portfolio.notion.site/Portfolio-AI-Automator-UA-40affa1116e281bfaed1e92f96241b09";
@@ -24,10 +25,10 @@ export function WorkLink({ href, external = false, children }: { href: string; e
   }
 
   return (
-    <Link href={href} className={linkClass}>
+    <PageLink href={href} className={linkClass}>
       {children}
       <span aria-hidden="true" className="arrow-nudge">→</span>
-    </Link>
+    </PageLink>
   );
 }
 
@@ -35,20 +36,22 @@ export function WorkLink({ href, external = false, children }: { href: string; e
  * «Мої автоматизації»: головна (FeaturedWork) і /about (AboutExperience). `published` – чи є опублікований кейс
  * автоматизації (`hasAutomation`): тоді веде на /automation, інакше – у портфоліо на Notion, у новій вкладці.
  */
-export function AutomationLink({ published }: { published: boolean }) {
+export function AutomationLink({ published, lang }: { published: boolean; lang: Lang }) {
+  const { title } = getText(lang, "common").automation;
   return published ? (
-    <WorkLink href="/automation">{uiText.automation.title}</WorkLink>
+    <WorkLink href="/automation">{title}</WorkLink>
   ) : (
-    <WorkLink href={AUTOMATION_PORTFOLIO} external>{uiText.automation.title}</WorkLink>
+    <WorkLink href={AUTOMATION_PORTFOLIO} external>{title}</WorkLink>
   );
 }
 
 /** «Ще я автоматизую рутину з n8n і AI. Мої автоматизації →»: під рамкою на /work, коли є що показати. */
-export function AutomationNote() {
+export function AutomationNote({ lang }: { lang: Lang }) {
+  const text = getText(lang, "common").automation;
   return (
     <p className="flex flex-wrap items-center gap-x-3 text-body">
-      <span>{uiText.automation.note}</span>
-      <WorkLink href="/automation">{uiText.automation.title}</WorkLink>
+      <span>{text.note}</span>
+      <WorkLink href="/automation">{text.title}</WorkLink>
     </p>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, type InputHTMLAttributes, type TextareaHTMLAttributes } from "react";
+import { useText } from "@/i18n/client";
 import { FieldError } from "./FieldError";
 
 interface FormFieldCommonProps {
@@ -68,6 +69,7 @@ const disabledStyle = "border-dashed border-ink-muted bg-canvas text-ink-muted c
  * Будується лише з токенів `@theme`.
  */
 export function FormField(props: FormFieldProps) {
+  const text = useText("common").field;
   const autoId = useId();
   const {
     label,
@@ -135,7 +137,7 @@ export function FormField(props: FormFieldProps) {
         <div className="flex items-start justify-between gap-4">
           <div>{messages}</div>
           <p id={counterId} className={`shrink-0 text-small ${counter.value > counter.max ? "text-danger" : "text-ink-muted"}`}>
-            <span className="sr-only">Введено символів: </span>
+            <span className="sr-only">{text.characters}</span>
             {counter.value} / {counter.max}
           </p>
         </div>

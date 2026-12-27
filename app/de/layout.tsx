@@ -7,7 +7,7 @@ export { rootMetadata as metadata } from "../RootDocument";
 export default function GermanLayout({ children }: { children: React.ReactNode }) {
   return (
     <RootDocument lang="de">
-      <SiteShell lang="uk">{children}</SiteShell>
+      <SiteShell lang="de">{children}</SiteShell>
     </RootDocument>
   );
 }
