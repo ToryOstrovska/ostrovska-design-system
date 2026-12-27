@@ -1,0 +1,4 @@
+/* Квадрат 24 px: із радіусом поля (12) він став би кругом, схожим на radio. */
+.checkbox-box {
+  border-radius: calc(var(--radius-field) / 2);
+}

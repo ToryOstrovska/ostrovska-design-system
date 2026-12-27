@@ -3,7 +3,7 @@ import { siteUrl } from "@/lib/seo";
 import { getPublishedWork, workHref } from "@/lib/work";
 import { hasAutomation, workCacheLife } from "@/lib/work-pages";
 
-const pages = ["/", "/work", "/about", "/contact", "/impressum", "/datenschutz"];
+const pages = ["/", "/work", "/about", "/contact", "/feedback", "/impressum", "/datenschutz"];
 
 /** Сторінки для пошуковиків: без /play, превʼю й адмінки. Кейси — кожен за адресою свого напряму, без чернеток. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

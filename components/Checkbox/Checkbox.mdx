@@ -1,0 +1,56 @@
+import { Meta, Canvas, Controls, Source } from "@storybook/addon-docs/blocks";
+import * as CheckboxStories from "./Checkbox.stories";
+
+<Meta of={CheckboxStories} />
+
+# Галочка (Checkbox)
+
+Згода або вибір «так / ні». Справжній `<input type="checkbox">` зі своїм виглядом: пробіл перемикає, клік по тексту теж.
+Згоду на обробку чи публікацію даних ніколи не вмикай наперед.
+
+## Параметри
+
+- `label` — текст біля галочки. Посилання став поруч із компонентом, а не всередину: клік по ньому не має перемикати галочку.
+- `checked` / `defaultChecked`, `onChange`, `name`, `value`, `required` — як у звичайного `<input>`.
+- `id` — сюди веде посилання зі зведення помилок.
+- `error`, `errorMessage` — стан помилки й текст під рядком.
+- `disabled` — вимкнена.
+
+## Стани
+
+- **default** — квадрат 24 px, `surface`, межа `ink-muted` 2 px, радіус — половина `radius-field`.
+- **hover** — межа `ink`.
+- **увімкнена** — заливка `action`, галочка `canvas`.
+- **focus** (з клавіатури) — контур `accent` 2 px з відступом 2.
+- **помилка** — межа `danger`, під текстом іконка й помилка, `aria-invalid` і `aria-describedby`.
+- **disabled** — `canvas`, пунктирна межа й текст `ink-muted`.
+
+Рядок від 44 px заввишки, і весь він натискається разом із текстом.
+
+## Як брати в код
+
+<Source
+  language="tsx"
+  dark
+  code={`import { Checkbox } from "@/components/Checkbox/Checkbox";
+
+<Checkbox
+  id="feedback-consent"
+  name="consent"
+  value="yes"
+  label="Погоджуюсь, що відгук опублікують на сайті."
+  required
+/>`}
+/>
+
+## Спробувати
+
+<Canvas of={CheckboxStories.Playground} />
+
+<Controls of={CheckboxStories.Playground} />
+
+## Стани окремо
+
+<Canvas of={CheckboxStories.Checked} />
+<Canvas of={CheckboxStories.WithError} />
+<Canvas of={CheckboxStories.Disabled} />

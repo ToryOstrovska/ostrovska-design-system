@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, type InputHTMLAttributes, type TextareaHTMLAttributes } from "react";
+import { FieldError } from "./FieldError";
 
 interface FormFieldCommonProps {
   /** Підпис поля. Завжди стоїть над полем і звʼязаний з ним через `<label for>`. Обовʼязковий. */
@@ -19,6 +20,8 @@ interface FormFieldCommonProps {
   errorMessage?: string;
   /** Рядок-підказка під полем («до 1000 символів»). Поки в полі помилка, замість підказки — текст помилки. */
   hint?: string;
+  /** Лічильник символів праворуч під полем: «120 / 400». Видно й разом із помилкою; понад `max` — колір `danger`. */
+  counter?: { value: number; max: number };
   /** Вимикає поле (атрибут `disabled`): у поле не можна ввести текст і перейти клавішею Tab. */
   disabled?: boolean;
   /**
@@ -59,26 +62,6 @@ const normalStyle = "border-ink-muted hover:border-ink";
 const errorStyle = "border-danger";
 const disabledStyle = "border-dashed border-ink-muted bg-canvas text-ink-muted cursor-not-allowed";
 
-/** Іконка помилки: коло зі знаком оклику. Колір береться з тексту (`currentColor`). */
-function ErrorIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      focusable="false"
-      viewBox="0 0 16 16"
-      className="size-4 shrink-0"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-    >
-      <circle cx="8" cy="8" r="6.75" />
-      <path d="M8 4.5v4" />
-      <circle cx="8" cy="11.25" r="0.75" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
-
 /**
  * Поле форми з підписом над ним: однорядкове (`<input>`) або багаторядкове (`multiline`, `<textarea>`).
  * Стани default, hover, focus, заповнене, помилка й disabled; рядок-підказка під полем.
@@ -92,6 +75,7 @@ export function FormField(props: FormFieldProps) {
     error = false,
     errorMessage,
     hint,
+    counter,
     disabled = false,
     className,
     grow,
@@ -103,6 +87,7 @@ export function FormField(props: FormFieldProps) {
   const fieldId = id ?? autoId;
   const errorId = `${fieldId}-error`;
   const hintId = `${fieldId}-hint`;
+  const counterId = `${fieldId}-counter`;
   const showError = error && !disabled;
   const hasMessage = showError && Boolean(errorMessage);
   // Підказку показуємо, лише поки в полі немає тексту помилки.
@@ -113,11 +98,22 @@ export function FormField(props: FormFieldProps) {
     disabled,
     "aria-invalid": showError || undefined,
     "aria-describedby":
-      [describedBy, hasMessage ? errorId : null, showHint ? hintId : null].filter(Boolean).join(" ") || undefined,
+      [describedBy, hasMessage ? errorId : null, showHint ? hintId : null, counter ? counterId : null].filter(Boolean).join(" ") || undefined,
     className: [base, multiline ? textareaShape : null, multiline && grow ? "flex-1" : null, disabled ? disabledStyle : showError ? errorStyle : normalStyle]
       .filter(Boolean)
       .join(" "),
   };
+
+  const messages = (
+    <>
+      {showHint ? (
+        <p id={hintId} className="text-small text-ink-muted">
+          {hint}
+        </p>
+      ) : null}
+      <FieldError id={errorId} message={hasMessage ? errorMessage : undefined} />
+    </>
+  );
 
   return (
     <div className={["flex flex-col gap-2", multiline && grow ? "flex-1" : null, className].filter(Boolean).join(" ")}>
@@ -135,25 +131,17 @@ export function FormField(props: FormFieldProps) {
         />
       )}
 
-      {showHint ? (
-        <p id={hintId} className="text-small text-ink-muted">
-          {hint}
-        </p>
-      ) : null}
-
-      {/* Контейнер завжди в DOM: так aria-live оголошує помилку, коли вона зʼявляється.
-          Префікс «Помилка: » чує лише читач екрана (як у GOV.UK Error message). */}
-      <p id={errorId} aria-live="polite" className="text-small text-danger empty:hidden">
-        {hasMessage ? (
-          <span className="flex items-center gap-2">
-            <ErrorIcon />
-            <span>
-              <span className="sr-only">Помилка: </span>
-              {errorMessage}
-            </span>
-          </span>
-        ) : null}
-      </p>
+      {counter ? (
+        <div className="flex items-start justify-between gap-4">
+          <div>{messages}</div>
+          <p id={counterId} className={`shrink-0 text-small ${counter.value > counter.max ? "text-danger" : "text-ink-muted"}`}>
+            <span className="sr-only">Введено символів: </span>
+            {counter.value} / {counter.max}
+          </p>
+        </div>
+      ) : (
+        messages
+      )}
     </div>
   );
 }

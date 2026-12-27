@@ -1,0 +1,59 @@
+import type { Ref } from "react";
+import { FormMessage } from "@/components/FormMessage/FormMessage";
+import { OWNER_EMAIL, TRAP_AUTOCOMPLETE, TRAP_FIELD } from "@/lib/form";
+
+/* Частини, спільні для форм заявки (ContactForm) і відгуку (FeedbackForm). */
+
+/** Біла картка форми. */
+export const formCard = "flex flex-col gap-6 rounded-card border border-line bg-surface p-6 md:p-8";
+
+export const formText = { sending: "Надсилаю…", summaryTitle: "Перевірте форму" } as const;
+
+/** Підкреслене посилання в тексті форми. */
+export const formLink =
+  "underline underline-fade decoration-1 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+
+export function MailLink() {
+  return (
+    <a href={`mailto:${OWNER_EMAIL}`} className={formLink}>
+      {OWNER_EMAIL}
+    </a>
+  );
+}
+
+/** Лист не пішов: повідомлення над формою із запасною поштою. */
+export function FormFailure({ title, ref }: { title: string; ref: Ref<HTMLDivElement> }) {
+  return (
+    <FormMessage ref={ref} tone="error" title={title}>
+      <p>
+        Спробуйте ще раз або напишіть мені на <MailLink />. Усе введене лишилось у формі.
+      </p>
+    </FormMessage>
+  );
+}
+
+/**
+ * Пастка для ботів: людина її не бачить і не потрапляє в неї клавішею Tab.
+ * inert — поле не фокусується, а Chrome автозаповнює лише поля, які можна сфокусувати;
+ * autocomplete — нерозпізнане значення, тип поля Chrome не вгадує. Підпис без слів
+ * «сайт», «компанія», «адреса» тощо. Бот, що читає HTML, поле однаково бачить і заповнює.
+ */
+export function TrapField() {
+  return (
+    <div aria-hidden="true" inert className="sr-only">
+      <label htmlFor="fox-snack">Залиште порожнім</label>
+      <input id="fox-snack" type="text" name={TRAP_FIELD} tabIndex={-1} autoComplete={TRAP_AUTOCOMPLETE} defaultValue="" />
+    </div>
+  );
+}
+
+/** Форми надсилає JavaScript: без нього кажемо про це одразу, з поштою. */
+export function NoScriptNote() {
+  return (
+    <noscript>
+      <p className="text-body text-ink">
+        Форма працює лише з увімкненим JavaScript. Без нього напишіть мені на <MailLink />.
+      </p>
+    </noscript>
+  );
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { useState, type ChangeEvent } from "react";
 import { Button } from "@/components/Button/Button";
 import { ErrorSummary } from "@/components/ErrorSummary/ErrorSummary";
 import { FormField } from "@/components/FormField/FormField";
@@ -10,15 +10,14 @@ import "@/components/Button/Arrow.css";
 import {
   CONTACT_FIELDS,
   MESSAGE_MAX_LENGTH,
-  TRAP_AUTOCOMPLETE,
-  TRAP_FIELD,
-  hasErrors,
+  readContactForm,
   validateContact,
-  type ContactErrors,
-  type ContactSubmitResult,
+  type ContactField,
   type ContactValues,
 } from "@/lib/contact-form";
 import { sendContact } from "@/lib/send-contact";
+import { FormFailure, formCard, formText, MailLink, NoScriptNote, TrapField } from "./FormParts";
+import { useFormSubmit } from "./useFormSubmit";
 
 /** Тексти форми — з docs/homepage.md, розділ «Тексти форми» (звертання «ви»). */
 const TEXT = {
@@ -31,29 +30,18 @@ const TEXT = {
   },
   messageHint: `до ${MESSAGE_MAX_LENGTH} символів`,
   submit: "Надіслати заявку",
-  sending: "Надсилаю…",
   replyTime: "Відповім протягом двох робочих днів.",
   privacy: "Дані з форми використаю лише для відповіді. Не любите форми? Пишіть на",
-  summaryTitle: "Перевірте форму",
   successTitle: "Дякую, заявку отримала",
   successText: "Відповім на вашу пошту протягом двох робочих днів.",
   successLink: "Поки чекаєте – мої кейси на Behance",
   failureTitle: "Заявка не надіслалась",
-  failureBefore: "Спробуйте ще раз або напишіть мені на",
-  failureAfter: ". Усе введене лишилось у формі.",
 } as const;
 
-const EMAIL = "viktoriiaostrovskade@gmail.com";
 const BEHANCE = "https://www.behance.net/viktoriiaostrovska";
 
 /** id полів: на них ведуть label for, aria-describedby і посилання зі зведення помилок. */
 const FIELD_IDS = { name: "contact-name", email: "contact-email", message: "contact-message" } as const;
-
-const linkStyle =
-  "underline underline-fade decoration-1 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
-
-type Status = "idle" | "sending" | "success" | "error";
-type FocusTarget = "summary" | "failure" | "success";
 
 export interface ContactFormProps {
   /**
@@ -70,85 +58,21 @@ export interface ContactFormProps {
   fill?: boolean;
 }
 
-function MailLink() {
-  return (
-    <a href={`mailto:${EMAIL}`} className={linkStyle}>
-      {EMAIL}
-    </a>
-  );
-}
-
 /**
- * Форма заявки секції contact. Перевірки — lib/contact-form.ts (той самий код повторить сервер),
+ * Форма заявки секції contact. Перевірки — lib/contact-form.ts (той самий код повторить сервер), стани й фокус — useFormSubmit,
  * надсилання — lib/send-contact.ts → серверна функція lib/contact-action.ts (лист через Resend). Помилки лише після натискання кнопки: зведення
  * над формою (фокус на нього) і текст біля кожного поля. Введене не стирається ніколи.
  */
 export function ContactForm({ simulateFailure = false, defaultValues, fill = false }: ContactFormProps) {
   const [values, setValues] = useState<ContactValues>({ name: "", email: "", message: "", ...defaultValues });
-  const [errors, setErrors] = useState<ContactErrors>({});
-  const [status, setStatus] = useState<Status>("idle");
-  const [focusRequest, setFocusRequest] = useState<{ target: FocusTarget; n: number } | null>(null);
-
-  // Прапорець «вже надсилаємо»: ставиться синхронно, тож друге натискання до перемальовки не пройде.
-  const sendingRef = useRef(false);
-  const summaryRef = useRef<HTMLDivElement>(null);
-  const failureRef = useRef<HTMLDivElement>(null);
-  const successRef = useRef<HTMLDivElement>(null);
-
-  // Фокус ставимо після рендеру, коли зведення чи повідомлення вже в DOM.
-  useEffect(() => {
-    if (!focusRequest) return;
-    const refs = { summary: summaryRef, failure: failureRef, success: successRef };
-    refs[focusRequest.target].current?.focus();
-  }, [focusRequest]);
-
-  function requestFocus(target: FocusTarget) {
-    setFocusRequest((previous) => ({ target, n: (previous?.n ?? 0) + 1 }));
-  }
+  const { errors, status, handleSubmit, summaryRef, failureRef, successRef } = useFormSubmit<ContactField>({
+    validate: (formData) => validateContact(readContactForm(formData)),
+    send: (formData) => sendContact(formData, { simulateFailure }),
+  });
 
   function handleChange(event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
     const { name, value } = event.target;
     setValues((previous) => ({ ...previous, [name]: value }));
-  }
-
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (sendingRef.current) return;
-    sendingRef.current = true;
-    // Поля й пастку читаємо зараз: після await event.currentTarget уже порожній.
-    // Пастку перевіряє лише сервер (submitContact): там вона пише рядок у лог Vercel,
-    // тож якщо колись спрацює на людині, це буде видно.
-    const formData = new FormData(event.currentTarget);
-
-    const nextErrors = validateContact(values);
-    setErrors(nextErrors);
-    if (hasErrors(nextErrors)) {
-      sendingRef.current = false;
-      setStatus("idle");
-      requestFocus("summary");
-      return;
-    }
-
-    setStatus("sending");
-    let result: ContactSubmitResult;
-    try {
-      result = await sendContact(formData, { simulateFailure });
-    } catch {
-      // Мережа впала або сервер не відповів — це теж збій.
-      result = { ok: false, reason: "failed" };
-    }
-    sendingRef.current = false;
-
-    // Сервер повторив перевірки й знайшов помилки: показуємо їх так само, як клієнтські.
-    if (!result.ok && result.reason === "invalid") {
-      setErrors(result.errors);
-      setStatus("idle");
-      requestFocus("summary");
-      return;
-    }
-
-    setStatus(result.ok ? "success" : "error");
-    requestFocus(result.ok ? "success" : "failure");
   }
 
   const summaryItems = CONTACT_FIELDS.filter((field) => errors[field]).map((field) => ({
@@ -156,7 +80,7 @@ export function ContactForm({ simulateFailure = false, defaultValues, fill = fal
     message: errors[field] as string,
   }));
 
-  const card = `flex flex-col gap-6 rounded-card border border-line bg-surface p-6 md:p-8${fill ? " lg:flex-1" : ""}`;
+  const card = `${formCard}${fill ? " lg:flex-1" : ""}`;
 
   if (status === "success") {
     return (
@@ -186,18 +110,14 @@ export function ContactForm({ simulateFailure = false, defaultValues, fill = fal
     <div className={card}>
       <p className="text-body text-ink-muted">{TEXT.lead}</p>
 
-      {status === "error" ? (
-        <FormMessage ref={failureRef} tone="error" title={TEXT.failureTitle}>
-          <p>
-            {TEXT.failureBefore} <MailLink />
-            {TEXT.failureAfter}
-          </p>
-        </FormMessage>
-      ) : null}
+      <NoScriptNote />
 
-      <ErrorSummary ref={summaryRef} title={TEXT.summaryTitle} errors={summaryItems} />
+      {status === "error" ? <FormFailure ref={failureRef} title={TEXT.failureTitle} /> : null}
 
-      <form noValidate onSubmit={handleSubmit} className={`flex flex-col gap-6${fill ? " lg:flex-1" : ""}`}>
+      <ErrorSummary ref={summaryRef} title={formText.summaryTitle} errors={summaryItems} />
+
+      {/* method="post": якщо натиснути, доки сторінка ще вантажить JavaScript, введене не потрапить в адресу. */}
+      <form method="post" noValidate onSubmit={handleSubmit} className={`flex flex-col gap-6${fill ? " lg:flex-1" : ""}`}>
         <div className="grid gap-6 md:grid-cols-2 md:gap-4">
           <FormField
             id={FIELD_IDS.name}
@@ -242,29 +162,13 @@ export function ContactForm({ simulateFailure = false, defaultValues, fill = fal
           errorMessage={errors.message}
         />
 
-        {/*
-          Пастка для ботів: людина її не бачить і не потрапляє в неї клавішею Tab.
-          inert — поле не фокусується, а Chrome автозаповнює лише поля, які можна сфокусувати;
-          autocomplete — нерозпізнане значення, тип поля Chrome не вгадує. Підпис без слів
-          «сайт», «компанія», «адреса» тощо. Бот, що читає HTML, поле однаково бачить і заповнює.
-        */}
-        <div aria-hidden="true" inert className="sr-only">
-          <label htmlFor="fox-snack">Залиште порожнім</label>
-          <input
-            id="fox-snack"
-            type="text"
-            name={TRAP_FIELD}
-            tabIndex={-1}
-            autoComplete={TRAP_AUTOCOMPLETE}
-            defaultValue=""
-          />
-        </div>
+        <TrapField />
 
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-6">
           <Button
             type="submit"
             loading={status === "sending"}
-            loadingText={TEXT.sending}
+            loadingText={formText.sending}
             className="w-full md:w-auto"
           >
             {TEXT.submit}

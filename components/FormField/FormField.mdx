@@ -21,6 +21,8 @@ import * as FormFieldStories from "./FormField.stories";
   `off` для повідомлення.
 - `hint` — рядок-підказка під полем (`text-small`, `ink-muted`), наприклад «до 1000 символів».
   Поки в полі помилка, підказки немає — замість неї текст помилки.
+- `counter` — `{ value, max }`: лічильник символів праворуч під полем, «120 / 400». Видно й разом із помилкою;
+  більше за `max` — колір `danger`. Рахує сторінка (`countCharacters` у `lib/form.ts`), поле лише показує.
 - `type` — тип однорядкового поля (`text`, `email`, `tel` тощо). За замовчуванням `text`.
 - `value` / `defaultValue` — значення поля. Порожнє — стан default, з текстом — заповнене.
 - `placeholder` — підказка в порожньому полі. Не заміняє підпис.
@@ -104,5 +106,6 @@ import * as FormFieldStories from "./FormField.stories";
 
 <Canvas of={FormFieldStories.WithError} />
 <Canvas of={FormFieldStories.Multiline} />
+<Canvas of={FormFieldStories.WithCounter} />
 <Canvas of={FormFieldStories.MultilineError} />
 <Canvas of={FormFieldStories.MultilineDisabled} />

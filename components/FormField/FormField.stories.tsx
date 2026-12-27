@@ -51,6 +51,11 @@ export const Multiline: Story = {
   },
 };
 
+/** Лічильник символів праворуч: лишається й тоді, коли замість підказки стоїть помилка. */
+export const WithCounter: Story = {
+  args: { ...Multiline.args, hint: "Від 150 до 400 символів", counter: { value: 120, max: 400 } },
+};
+
 /** Багаторядкове поле з помилкою: підказки немає, замість неї — текст помилки. */
 export const MultilineError: Story = {
   args: {

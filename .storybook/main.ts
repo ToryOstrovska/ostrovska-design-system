@@ -18,19 +18,18 @@ const config: StorybookConfig = {
   // тому додаємо Tailwind окремим плагіном.
   viteFinal: async (config) => {
     config.plugins = [...(config.plugins ?? []), tailwindcss(), selfHostedFonts()];
-    // Серверна функція форми (Resend, ключ) у Storybook не потрібна і не має туди потрапляти:
-    // підміняємо її заглушкою без листа.
-    const contactActionMock = fileURLToPath(new URL("./mocks/contact-action.ts", import.meta.url));
+    // Серверні функції форм (Resend, ключ) у Storybook не потрібні і не мають туди потрапляти:
+    // підміняємо їх заглушками без листа.
     const aliases = config.resolve?.alias;
-    const contactAlias = [
-      { find: /^@\/lib\/contact-action$/, replacement: contactActionMock },
-      { find: /^\.\/contact-action$/, replacement: contactActionMock },
-    ];
+    const actionAliases = ["contact-action", "feedback-action"].map((name) => ({
+      find: new RegExp(`^(@/lib|\\.)/${name}$`),
+      replacement: fileURLToPath(new URL(`./mocks/${name}.ts`, import.meta.url)),
+    }));
     config.resolve = {
       ...config.resolve,
       alias: Array.isArray(aliases)
-        ? [...contactAlias, ...aliases]
-        : [...contactAlias, ...Object.entries(aliases ?? {}).map(([find, replacement]) => ({ find, replacement }))],
+        ? [...actionAliases, ...aliases]
+        : [...actionAliases, ...Object.entries(aliases ?? {}).map(([find, replacement]) => ({ find, replacement }))],
     };
     // Маленькі SVG Vite вбудовує як data:-адресу, а <svg><use href="…#icon"> такої не відкриває
     // (браузер блокує). Тому SVG завжди лишаються окремими файлами, решта — як за замовчуванням.

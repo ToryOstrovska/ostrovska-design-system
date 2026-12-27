@@ -1,0 +1,71 @@
+import { Meta, Canvas, Controls, Source } from "@storybook/addon-docs/blocks";
+import * as RadioChipsStories from "./RadioChips.stories";
+
+<Meta of={RadioChipsStories} />
+
+# Вибір чипами (RadioChips)
+
+Один варіант із кількох. Усередині справжні `<input type="radio">`: Tab заходить у групу, стрілки перемикають варіант,
+читач екрана чує питання, назву й «вибрано».
+
+## Параметри
+
+- `legend` — питання над чипами, `<legend>` групи (`text-small font-medium`, як підпис поля). Обовʼязкове.
+- `name` — назва поля у формі.
+- `options` — варіанти `{ value, label }`.
+- `value` / `onChange` — вибране значення. Порожній рядок — нічого не вибрано.
+- `id` — `id` першого варіанта: сюди веде посилання зі зведення помилок.
+- `required` — обовʼязковий вибір (`aria-required`).
+- `error`, `errorMessage` — стан помилки й текст під чипами.
+- `disabled` — вимикає всю групу.
+
+## Стани
+
+- **default** — `surface`, межа `ink-muted` 2 px, текст `ink`.
+- **hover** — межа `ink`, фон `ink` 5 %, як у другорядної кнопки.
+- **вибрано** — заливка `action`, текст `canvas` і галочка: стан видно не лише кольором.
+- **focus** (з клавіатури) — контур `accent` 2 px з відступом 2 навколо чипа.
+- **помилка** — межа `danger`, під чипами іконка й текст, `aria-invalid` і `aria-describedby` на групі.
+- **disabled** — `canvas`, пунктирна межа й текст `ink-muted`.
+
+Чип 40 px заввишки, радіус `rounded-control`, проміжок 8. Не вміщуються — переносяться на новий рядок.
+
+## Коли використовувати
+
+- Два–шість коротких варіантів, які варто бачити всі одразу.
+- Не для кількох відповідей і не для довгого переліку. Одна згода «так / ні» — `Checkbox`.
+
+## Як брати в код
+
+<Source
+  language="tsx"
+  dark
+  code={`import { RadioChips } from "@/components/RadioChips/RadioChips";
+
+const [relation, setRelation] = useState("");
+
+<RadioChips
+  id="feedback-relation"
+  name="relation"
+  legend="Ми працювали разом як"
+  options={[
+    { value: "client", label: "Клієнт" },
+    { value: "colleague", label: "Колега" },
+  ]}
+  value={relation}
+  onChange={setRelation}
+  required
+/>`}
+/>
+
+## Спробувати
+
+<Canvas of={RadioChipsStories.Playground} />
+
+<Controls of={RadioChipsStories.Playground} />
+
+## Стани окремо
+
+<Canvas of={RadioChipsStories.Selected} />
+<Canvas of={RadioChipsStories.WithError} />
+<Canvas of={RadioChipsStories.Disabled} />

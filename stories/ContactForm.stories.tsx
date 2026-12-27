@@ -53,7 +53,7 @@ const sendFilled: Story["play"] = async ({ canvasElement }) => {
   const failure = await canvas.findByRole("group", { name: "Заявка не надіслалась" }, { timeout: 3000 });
   await waitFor(() => expect(failure).toHaveFocus());
   // Введене лишилось у формі.
-  await expect(canvas.getByLabelText("Імʼя")).toHaveValue("Олена");
+  await expect(canvas.getByLabelText("Ім’я")).toHaveValue("Олена");
 };
 
 /** Збій: над формою повідомлення з запасною поштою, введене лишається, фокус на повідомленні. */
