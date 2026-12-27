@@ -4,11 +4,20 @@
   Рух – transform і opacity, щоразу одного фото (data-move).
 */
 .photo-button,
-.photo-controls {
+.photo-controls,
+.photo-back,
+.photo-gather,
+.photo-place,
+.photo-hint,
+.photo-count {
   display: none;
 }
 
 @media print {
+  .photo-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .photo-card {
     break-inside: avoid;
   }
@@ -85,6 +94,142 @@
     animation:
       photo-arrive var(--duration-flip) var(--ease-linear),
       photo-over var(--duration-flip) step-end;
+  }
+}
+
+/* ---------- З 1024: стосик сорочкою догори й чотири місця ---------- */
+@media screen and (scripting: enabled) and (width >= 64rem) {
+  .photo-gallery {
+    --photo-gap: calc(var(--spacing) * 4);
+
+    display: grid;
+    gap: calc(var(--spacing) * 6) var(--photo-gap);
+  }
+
+  .photo-gallery,
+  .photo-list {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .photo-list {
+    grid-area: 1 / 1 / 2 / -1;
+    gap: var(--photo-gap);
+    pointer-events: none;
+  }
+
+  .photo-button {
+    display: block;
+    grid-area: 1 / 1;
+  }
+
+  .photo-gallery[data-done] .photo-button {
+    display: none;
+  }
+
+  .photo-gallery[data-done] .photo-gather {
+    display: flex;
+    grid-area: 1 / 1;
+    align-items: center;
+    justify-content: center;
+    z-index: 30;
+  }
+
+  .photo-place,
+  .photo-card {
+    grid-area: 1 / calc(var(--place) + 2);
+  }
+
+  .photo-place {
+    display: block;
+  }
+
+  .photo-place[data-filled] {
+    visibility: hidden;
+  }
+
+  .photo-hint {
+    display: block;
+    grid-area: 1 / 2;
+    align-self: center;
+  }
+
+  .photo-count {
+    display: block;
+    grid-area: 2 / 1;
+  }
+
+  /* Кожне фото стоїть на своєму місці, а закрите зсунуте звідти на стосик: відкриття – лише transform. */
+  .photo-card {
+    z-index: var(--table-z);
+    perspective: 1200px;
+  }
+
+  .photo-card:is([data-table="closed"], [data-table="deep"]) {
+    translate: calc((100% + var(--photo-gap)) * -1 * (var(--place) + 1));
+  }
+
+  .photo-card[data-table="deep"],
+  .photo-card[data-table="covered"] .photo-caption {
+    visibility: hidden;
+  }
+
+  .photo-card[data-table="open"] {
+    pointer-events: auto;
+  }
+
+  /* Наступне фото вантажиться, поки ще закрите, решта чекає. */
+  .photo-card[data-waiting] .photo-image {
+    display: none;
+  }
+
+  .photo-flip {
+    display: grid;
+    transform-style: preserve-3d;
+  }
+
+  .photo-card:is([data-table="closed"], [data-table="deep"]) .photo-flip {
+    transform: rotateY(-180deg);
+  }
+
+  .photo-face {
+    grid-area: 1 / 1;
+    backface-visibility: hidden;
+  }
+
+  .photo-back {
+    display: block;
+    transform: rotateY(180deg);
+  }
+
+  /* Контур фокусу – поверх сусідніх фото. */
+  .photo-card:has(:focus-visible) {
+    z-index: 25;
+  }
+
+  /* Картка вузька: найдовший підпис – чотири рядки на 1024 і три на 1440. */
+  .photo-caption {
+    min-height: calc(var(--spacing) * 20);
+  }
+}
+
+@media screen and (scripting: enabled) and (width >= 80rem) {
+  .photo-gallery {
+    --photo-gap: calc(var(--spacing) * 6);
+  }
+
+  .photo-caption {
+    min-height: calc(var(--spacing) * 18);
+  }
+}
+
+/* Перехід має лише те фото, яке щойно відкрили: попереднє в ту ж мить стає на місце. */
+@media screen and (scripting: enabled) and (width >= 64rem) and (prefers-reduced-motion: no-preference) {
+  .photo-card[data-move="open"] {
+    transition: translate var(--duration-flip) ease-in-out;
+  }
+
+  .photo-card[data-move="open"] .photo-flip {
+    transition: transform var(--duration-flip) ease-in-out;
   }
 }
 

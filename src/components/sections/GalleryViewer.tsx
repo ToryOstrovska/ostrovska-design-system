@@ -13,6 +13,8 @@ export interface GalleryPhoto {
 
 export interface GalleryViewerProps {
   photos: GalleryPhoto[];
+  /** Скільки фото всього, якщо показуємо ще не всі (закриті у стосику не відкриваємо). */
+  total?: number;
   /** Номер фото, яке показано, або `null`, коли перегляд закритий. */
   index: number | null;
   onIndexChange: (index: number) => void;
@@ -28,7 +30,7 @@ export interface GalleryViewerProps {
  * Тло `scrim` однакове в обох темах, тож кнопки й підпис — у світлих острівцях (`data-theme="light"`), як поляроїд у hero.
  * Контур фокусу на темному тлі — `canvas` світлого острівця, бо `accent` на `scrim` не дає контрасту 3:1.
  */
-export function GalleryViewer({ photos, index, onIndexChange, onClose }: GalleryViewerProps) {
+export function GalleryViewer({ photos, total = photos.length, index, onIndexChange, onClose }: GalleryViewerProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const lastIndex = useRef(0);
 
@@ -130,7 +132,7 @@ export function GalleryViewer({ photos, index, onIndexChange, onClose }: Gallery
       </div>
 
       <p className="sr-only" aria-live="polite">
-        {index !== null && `Фото ${index + 1} з ${photos.length}`}
+        {index !== null && `Фото ${index + 1} з ${total}`}
       </p>
     </dialog>
   );
