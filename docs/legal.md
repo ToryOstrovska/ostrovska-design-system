@@ -1,40 +1,48 @@
 # Impressum і Datenschutz
 
-Адреси: `/impressum` і `/datenschutz`. Макета немає: вигляд — за сторінкою «Про мене».
-Тексти затверджує Вікторія. Джерело — самі компоненти `Impressum.tsx` і `Datenschutz.tsx` (`src/components/sections/`): адресу й тексти в документацію не дублюємо. Тексти не перефразовуй; мовні версії змінюй разом.
+Одна мова на сторінку: українська — `/impressum` і `/datenschutz`, німецька — `/impressum/de` і `/datenschutz/de`, англійська — `/impressum/en` і `/datenschutz/en`. Макета немає: вигляд — за сторінкою «Про мене».
+Тексти затверджує Вікторія. Джерело — самі компоненти `Impressum.tsx` і `Datenschutz.tsx` (`src/components/sections/`): адресу й тексти в документацію не дублюємо. Тексти не перефразовуй; мовні версії змінюй разом: розділи трьома мовами збігаються за кількістю, номерами й закінченнями `id`. Англійська — переклад із німецької; закони в ній з німецькими назвами, поруч GDPR: «Art. 6(1)(f) GDPR (DSGVO)».
 
 Шапка й футер — спільні для всіх сторінок: [docs/layout.md](layout.md). Посилання на обидві сторінки — у футері.
 
-| Сторінка | `metadata.title` | Порядок мов |
+| Адреса | Заголовок `h1` | Компонент |
 | --- | --- | --- |
-| `/impressum` | «Impressum — Вікторія Островська» | німецька (юридично чинна), під нею українська |
-| `/datenschutz` | «Datenschutz — Вікторія Островська» | українська, під нею німецька |
+| `/impressum` | Правова інформація (Impressum) | `ImpressumUk` |
+| `/impressum/de` | Impressum | `ImpressumDe` |
+| `/impressum/en` | Legal Notice (Impressum) | `ImpressumEn` |
+| `/datenschutz` | Політика конфіденційності | `DatenschutzUk` |
+| `/datenschutz/de` | Datenschutzerklärung | `DatenschutzDe` |
+| `/datenschutz/en` | Privacy Policy | `DatenschutzEn` |
 
-## Секції
+«Юридично чинна – німецька версія» з посиланням на `/impressum/de` стоїть в українській та англійській версіях Impressum.
 
-| Сторінка | Секція | id | Компонент |
-| --- | --- | --- | --- |
-| `/impressum` | Німецька версія, `lang="de"` | `impressum-de` | `ImpressumDe` |
-| `/impressum` | Українська версія | `impressum-uk` | `ImpressumUk` |
-| `/datenschutz` | Українська версія | `datenschutz-uk` | `DatenschutzUk` |
-| `/datenschutz` | Німецька версія, `lang="de"` | `datenschutz-de` | `DatenschutzDe` |
+## Мови
 
-Розділи всередині версії теж мають `id`, на них можна дати посилання:
+Список мов, адреси, title, description і hreflang — [lib/legal.ts](../lib/legal.ts); звідти ж адреси бере sitemap.
 
-- `/impressum`: `impressum-de-kontakt`, `impressum-de-bildnachweise`, `impressum-uk-contacts`, `impressum-uk-images`;
-- `/datenschutz`: `datenschutz-uk-…` і `datenschutz-de-…` з однаковими закінченнями — `controller`, `summary`, `hosting`, `form`, `email`, `storage`, `fonts`, `rights`, `encryption`, `changes`.
+- **Title** — «{заголовок} – Вікторія Островська», німецькою й англійською — «… – Viktoriia Ostrovska». `x-default` — українська.
+- **`lang`** — на `<main>` (діє й без JavaScript) і на `<html>`. Кореневий layout один на весь сайт, тож сервер віддає `<html lang="uk">`, а мову сторінки ставить скрипт у `<head>` ще до показу; після переходу — `PageLang` ([app/page-lang.ts](../app/page-lang.ts)). Шапка й футер лишаються українськими, з `lang="uk"`.
+- **Нова мова** — запис у `legalLangs`, тексти в `lib/legal.ts`, компонент, сторінка в `app/(site)/` і мова в `PATTERN` (`app/page-lang.ts`).
+
+## Розділи
+
+Секція сторінки має `id` `impressum-<мова>` або `datenschutz-<мова>`. Розділи всередині теж мають `id`, на них можна дати посилання:
+
+- Impressum: `impressum-de-kontakt`, `impressum-de-bildnachweise`, `impressum-uk-contacts`, `impressum-uk-images`, `impressum-en-contact`, `impressum-en-images`;
+- Datenschutz, 11 розділів: `datenschutz-<мова>-…` з закінченнями `controller`, `summary`, `hosting`, `form`, `feedback`, `email`, `storage`, `fonts`, `rights`, `encryption`, `changes`.
 
 ## Вигляд
 
-Спільні частини — `src/components/sections/Legal.tsx` (`LegalVersion`, `LegalPart`, `LegalMail`, `LegalContactLink`).
+Спільні частини — `src/components/sections/Legal.tsx` (`LegalPage`, `LegalPart`, `LegalMail`, `LegalContactLink`, `LegalGermanLink`).
 
+- **Вибір мови** — над заголовком: Українська, Deutsch, English. Звичайні посилання (`<nav>`, без JavaScript) у вигляді чипів `RadioChips` (`chipShape`), 40 px заввишки; поточна — `bg-action` з галочкою й `aria-current="page"`; у кожного `lang` і `hreflang`. На 360 усі три в одному рядку.
 - **Фон** — однотонний `canvas`, без клітинки й зірочок: довгий текст ([layout.md, «Клітинка»](layout.md#клітинка)).
 - **Колонка** — до 760 px, токен `max-w-form`, від лівого краю контенту, як текст на /about. На 375 і 768 — уся ширина контенту.
-- **Заголовок версії** — `SectionHeading`, як на /about: перша версія — `h1` сторінки, друга — `h2`.
-- **Заголовки розділів** — вигляд `h3` з /about (16 / 600, з 768 — 20 / 400). Рівень — на один нижче за заголовок версії: `h2` у першій, `h3` у другій, тож рівні не перестрибують.
-- **Мʼякий перенос** (`&shy;`) у «Datenschutzerklärung» в заголовках: на 375 слово ширше за колонку.
+- **Заголовок** — `SectionHeading`, `h1`, як на /about.
+- **Заголовки розділів** — `h2`, вигляд `h3` з /about (16 / 600, з 768 — 20 / 400).
+- **Мʼякий перенос** (`&shy;`) у заголовку «Datenschutzerklärung»: на телефоні слово ширше за колонку. Решта слів на 360 вміщується.
 - **Нерозривний пробіл** (`&nbsp;`) після «§», «ст.», «Art.»: номер не відривається від знака.
-- Німецькі назви в українському тексті — у `<span lang="de">`.
+- Німецькі назви й адреси в українському та англійському тексті — у `<span lang="de">`.
 - Пошта — `mailto:`, сторінка з формою — `next/link` на `/contact`. На /impressum це окремі рядки з проміжком 8, зона натискання від 24 px (`py-2`, проп `row`); на /datenschutz пошта стоїть у реченні, без відступів.
 
 ## Коли оновлювати
@@ -43,6 +51,7 @@
 
 - сховище браузера (зараз лише `theme` у localStorage, після кліку) або cookies;
 - аналітику чи інші сторонні сервіси (зараз немає; відео Vimeo або Loom у кейсі — теж сторонній сервіс, хоч і вантажиться лише після натискання);
-- хостинг (Vercel), надсилання листів (Resend), поля форми;
+- хостинг (Vercel), надсилання листів (Resend), поля форми заявки й форми відгуку, що саме з відгуку видно на сайті;
+- сервіси, на які ведуть посилання (LinkedIn, Behance, Telegram, Figma, Notion, DOU);
 - шрифти (зараз із цього ж сервера: на сайті через `next/font`, у /storybook — `.storybook/self-hosted-fonts.ts`);
 - гру з рейтингом на /play.

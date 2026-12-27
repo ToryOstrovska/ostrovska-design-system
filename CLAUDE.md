@@ -127,7 +127,7 @@
 
 Секції сторінок — у `src/components/sections/` (історії — `stories/`, «Sections/…»):
 
-- **Footer** — `showGame` (без значення — за адресою, `usePathname`: є всюди, крім /play): прямокутна бульбашка «Лисичка-бігунка» з посиланням «Грати» → `/play`. У мобільному меню бульбашки немає. Між соцмережами й «©» — `<nav aria-label="Сторінки сайту">`: «Роботи» → `/work`, «Про мене» → `/about`, «Контакти» → `/contact`, «Impressum» → `/impressum`, «Datenschutz» → `/datenschutz` (дві групи: на 375 — два ряди; `next/link`, `linkClass` без іконок, 48 px до `lg`, 24 — з `lg`).
+- **Footer** — `showGame` (без значення — за адресою, `usePathname`: є всюди, крім /play): прямокутна бульбашка «Лисичка-бігунка» з посиланням «Грати» → `/play`. У мобільному меню бульбашки немає. Між соцмережами й «©» — `<nav aria-label="Сторінки сайту">`: «Роботи» → `/work`, «Про мене» → `/about`, «Контакти» → `/contact`, «Правова інформація (Impressum)» → `/impressum`, «Політика конфіденційності» → `/datenschutz` (дві групи: на 375 — три ряди, на 768 — два; `next/link`, `linkClass` без іконок, 48 px до `lg`, 24 — з `lg`).
 - **StatusPage** — вміст службової сторінки (`<main>`: зірки, стікер Тоші з бульбашкою, `h1`, текст, кнопки на всю ширину блоку 520; шапка й футер — з layout): `sticker`, `stickerAlt`, `bubble`, `title`, `text`, `actions`. Використовують `app/not-found.tsx` (404) і `app/(site)/play/page.tsx` («Скоро», `noindex`).
 - **PreviewBanner** — плашка «Превʼю чернетки» з кнопкою виходу, лише на сторінці превʼю.
 - **CaseView** — уся сторінка кейсу, спільна для /work/[slug], /automation/[slug] (**CasePage**) і превʼю (**CasePreview**).
@@ -220,6 +220,6 @@
 - Сторінка «Контакти», `/contact` (секції, тексти, поведінка на ширинах): [docs/contact.md](docs/contact.md)
 - «Мої роботи», `/work`, і сторінка кейсу, `/work/[slug]` (як писати текст, публікація, розкладка): [docs/work.md](docs/work.md)
 - «Залишити відгук», `/feedback` (тексти, помилки, лист, код): [docs/feedback.md](docs/feedback.md)
-- Impressum і Datenschutz, `/impressum` і `/datenschutz` (мови, секції, вигляд, коли оновлювати тексти): [docs/legal.md](docs/legal.md)
+- Impressum і Datenschutz, `/impressum` і `/datenschutz`, німецькою — `…/de`, англійською — `…/en` (мови, секції, вигляд, коли оновлювати тексти): [docs/legal.md](docs/legal.md)
 - Рішення щодо токенів: [docs/tokens-draft.md](docs/tokens-draft.md)
 - Storybook: https://ostrovska-design-system.vercel.app/storybook/ (живий); локально `npm run storybook` → http://localhost:6006 (Docs кожного компонента, сторінка «Токени»); збірка — `npm run build-storybook`
