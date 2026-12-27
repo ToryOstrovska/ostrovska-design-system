@@ -16,7 +16,7 @@ export function ExitPreview({ size, className }: { size?: "md" | "lg"; className
 /** Плашка вгорі кейсу в режимі превʼю (docs/work.md, «Превʼю»). */
 export function PreviewBanner({ branch }: { branch: string }) {
   return (
-    <aside aria-label={previewText.title} className={`border-y-2 border-accent bg-surface py-4 ${pageGutters}`}>
+    <aside lang="uk" aria-label={previewText.title} className={`border-y-2 border-accent bg-surface py-4 ${pageGutters}`}>
       <div className={`${pageContainer} flex flex-col items-start gap-3 md:flex-row md:items-center md:justify-between md:gap-6`}>
         <div className="flex min-w-0 flex-col gap-2">
           <p className="text-lead font-semibold text-accent">{previewText.title}</p>

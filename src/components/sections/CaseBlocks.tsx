@@ -18,6 +18,8 @@ import { defaultLang, type Lang } from "@/lib/i18n";
 export interface Row {
   label: string;
   text: string;
+  /** Лише в «Рішенні»: рядок, який до `md` видно одразу. */
+  main?: boolean;
 }
 
 /** Ширина колонки з блоками без полів підкладки: мокап пристрою й відео. */
@@ -90,7 +92,7 @@ export interface CaseDecisionProps {
  * з назвою із їхніх підписів («Чому, гіпотеза»). Якщо головного рядка немає, видно перший.
  */
 export function CaseDecision({ number, title, rows, children, lang = defaultLang }: CaseDecisionProps) {
-  const main = rows.find(isMainRow) ?? rows[0];
+  const main = rows.find(({ main }) => main) ?? rows.find(isMainRow) ?? rows[0];
   const rest = rows.filter((row) => row !== main);
 
   return (

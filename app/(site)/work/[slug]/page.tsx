@@ -6,7 +6,7 @@ import { CasePage } from "@/src/components/sections/CasePage";
 /** Сторінки готові зі збірки, а зайві адреси відсікає next.config.ts (`rewrites`): заглушка на час завантаження не потрібна. */
 export const instant = false;
 
-export const generateStaticParams = () => caseParams("design");
+export const generateStaticParams = () => caseParams("design", "uk");
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   return caseMetadata("uk", "design", (await params).slug);

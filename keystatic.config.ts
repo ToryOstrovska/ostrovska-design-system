@@ -1,6 +1,8 @@
 import { collection, config, fields } from "@keystatic/core";
 import { workComponents, workImages } from "./keystatic.components";
+import { dictionaries } from "./i18n";
 import { uk } from "./i18n/uk";
+import { localePath, type Lang } from "./lib/i18n";
 import { isGitHubMode } from "./lib/keystatic-mode";
 
 /** Адреса запису: латиницею, бо з неї складається назва файлу й посилання з кейсів. */
@@ -14,26 +16,18 @@ const slugOptions = {
   },
 };
 
-/** Довідник з однією назвою (теги, інструменти). Кейс зберігає адресу, а не назву. */
-const dictionary = (label: string, path: `${string}/*`) =>
-  collection({
-    label,
-    slugField: "name",
-    path,
-    schema: {
-      name: fields.slug({
-        name: {
-          label: "Назва",
-          description: "Можна перейменовувати: кейси памʼятають адресу, а не назву.",
-          validation: { isRequired: true },
-        },
-        slug: {
-          ...slugOptions,
-          description: "Не змінюйте після створення: кейси загублять звʼязок.",
-        },
-      }),
-    },
-  });
+/** Назва в довіднику (теги, інструменти). Кейс зберігає адресу, а не назву. */
+const dictionaryName = fields.slug({
+  name: {
+    label: "Назва",
+    description: "Можна перейменовувати: кейси памʼятають адресу, а не назву.",
+    validation: { isRequired: true },
+  },
+  slug: {
+    ...slugOptions,
+    description: "Не змінюйте після створення: кейси загублять звʼязок.",
+  },
+});
 
 /** Відео на початку кейсу для одного пристрою й однієї теми: файл і два його кадри. */
 const introVideo = (label: string) =>
@@ -42,17 +36,17 @@ const introVideo = (label: string) =>
       file: fields.file({
         label: "Відео (mp4)",
         description: "1280×720, без звуку, до 10 МБ.",
-        ...workImages,
+        ...workImages.uk,
       }),
       start: fields.image({
         label: "Перший кадр",
         description: "Видно, поки відео завантажується. Той самий розмір, що й відео.",
-        ...workImages,
+        ...workImages.uk,
       }),
       still: fields.image({
         label: "Кадр з увімкненим екраном",
         description: "Видно замість відео, якщо людина вимкнула анімації. Той самий розмір, що й відео.",
-        ...workImages,
+        ...workImages.uk,
       }),
     },
     { label },
@@ -65,6 +59,103 @@ const options = <Value extends string>(labels: Record<Value, string>) =>
 /** Місяці в підписі відгуку: «грудень 2026». Значення — «01»…«12». */
 const months = uk.home.reviews.months.map((label, i) => ({ label, value: String(i + 1).padStart(2, "0") }));
 
+/** Вставні блоки тексту кейсу: картинки — у теці своєї мови, підписи повзунка — її словами, коли є переклад. */
+const caseBlocks = (lang: Lang) => workComponents(workImages[lang], (dictionaries[lang].work ?? uk.work).beforeAfter);
+
+/** Кнопка превʼю біля кейсу (app/preview/start). Дані читаються з гілки на GitHub, тож у режимі local кнопки немає. */
+const previewUrl = (lang: Lang) =>
+  isGitHubMode ? `/preview/start?branch={branch}&to=${localePath(lang, "/work/{slug}")}` : undefined;
+
+/**
+ * Переклад кейсу: лише те, що залежить від мови. Решту (напрям, тип, рік, теги, обкладинку, відео, посилання, порядок)
+ * сайт бере з українського кейсу з тією самою адресою (lib/work.ts). Чернетка чи немає перекладу — сторінки цією мовою немає.
+ */
+const translatedWork = (lang: Exclude<Lang, "uk">, label: string) =>
+  collection({
+    label,
+    slugField: "title",
+    path: `src/content/work-${lang}/*/`,
+    format: { contentField: "content" },
+    entryLayout: "content",
+    previewUrl: previewUrl(lang),
+    columns: ["title", "draft"],
+    schema: {
+      title: fields.slug({
+        name: { label: "Назва", description: "Назва кейсу цією мовою.", validation: { isRequired: true } },
+        slug: {
+          ...slugOptions,
+          description: "Точно така сама, як в українського кейсу, напр. new-dawn: за нею сайт поєднує переклад з оригіналом.",
+        },
+      }),
+      summary: fields.text({
+        label: "Короткий опис",
+        description: "1–2 речення: картка, вступ кейсу й Google.",
+        multiline: true,
+        validation: { isRequired: true },
+      }),
+      role: fields.text({ label: "Роль", description: "Порожньо — рядка немає." }),
+      team: fields.text({ label: "Команда", description: "Порожньо — рядка немає." }),
+      duration: fields.text({ label: "Тривалість", description: "Порожньо — рядка немає." }),
+      coverDesktopAlt: fields.text({
+        label: "Опис екрана компʼютера (alt)",
+        description: "Сама картинка — з українського кейсу.",
+        validation: { isRequired: true },
+      }),
+      coverPhoneAlt: fields.text({
+        label: "Опис екрана телефона (alt)",
+        description: "Заповніть, якщо в українського кейсу є екран телефона.",
+      }),
+      ogImage: fields.image({
+        label: "Картинка для шерингу",
+        description: "1200×630, JPG або PNG. Порожньо — та сама, що в українського кейсу.",
+        ...workImages[lang],
+      }),
+      disclaimer: fields.text({
+        label: "Дрібний рядок у кінці",
+        description: "Необовʼязково. Переклад застереження після кнопок.",
+        multiline: true,
+      }),
+      draft: fields.checkbox({
+        label: "Чернетка",
+        description: "Увімкнено — сторінки цією мовою на сайті немає.",
+        defaultValue: true,
+      }),
+      content: fields.markdoc({
+        label: "Текст кейсу",
+        description: "Заголовки, абзаци, списки, картинки та вставні блоки.",
+        options: { image: false },
+        components: caseBlocks(lang),
+      }),
+    },
+  });
+
+/** Переклад відгуку в тій самій картці. Порожня «Головна думка» — цією мовою відгуку на сайті немає. */
+const translatedReview = (label: string) =>
+  fields.object(
+    {
+      headline: fields.text({
+        label: "Головна думка",
+        description: "Без лапок і крапки в кінці. Порожньо — на сайті цією мовою відгуку немає.",
+        multiline: true,
+      }),
+      rest: fields.text({
+        label: "Решта відгуку",
+        description: "Порожній рядок починає новий абзац.",
+        multiline: true,
+      }),
+      position: fields.text({ label: "Посада і компанія", description: "Порожньо — як в українській версії." }),
+      relation: fields.text({
+        label: "Зв’язок",
+        description: "Лише якщо вище вибрано «Інше»: той самий текст цією мовою. Порожньо — на картці звʼязку немає.",
+      }),
+      language: fields.text({
+        label: "З якої мови",
+        description: "Лише якщо мова оригіналу «Інша»: той самий текст цією мовою.",
+      }),
+    },
+    { label },
+  );
+
 export default config({
   storage: isGitHubMode
     ? { kind: "github", repo: "ToryOstrovska/ostrovska-design-system" }
@@ -76,8 +167,7 @@ export default config({
       path: "src/content/work/*/",
       format: { contentField: "content" },
       entryLayout: "content",
-      // Кнопка превʼю біля кейсу (app/preview/start). Дані читаються з гілки на GitHub, тож у режимі local кнопки немає.
-      previewUrl: isGitHubMode ? "/preview/start?branch={branch}&to=/work/{slug}" : undefined,
+      previewUrl: previewUrl("uk"),
       columns: ["title", "status", "order"],
       // Порядок ключів = порядок полів збоку в адмінці.
       schema: {
@@ -170,7 +260,7 @@ export default config({
           label: "Екран компʼютера",
           description: "Для обкладинки: звичайний скрін без рамки, близько 5:3, напр. 1504×904.",
           validation: { isRequired: true },
-          ...workImages,
+          ...workImages.uk,
         }),
         coverDesktopAlt: fields.text({
           label: "Опис екрана компʼютера (alt)",
@@ -180,7 +270,7 @@ export default config({
         coverPhone: fields.image({
           label: "Екран телефона",
           description: "Необовʼязково: скрін без рамки, напр. 780×1688.",
-          ...workImages,
+          ...workImages.uk,
         }),
         coverPhoneAlt: fields.text({
           label: "Опис екрана телефона (alt)",
@@ -192,12 +282,12 @@ export default config({
             day: fields.image({
               label: "Обкладинка, світла тема",
               description: "Мокап 1920×1080.",
-              ...workImages,
+              ...workImages.uk,
             }),
             night: fields.image({
               label: "Обкладинка, темна тема",
               description: "Мокап 1920×1080. Якщо порожньо, в обох темах буде світла.",
-              ...workImages,
+              ...workImages.uk,
             }),
           },
           {
@@ -221,7 +311,7 @@ export default config({
         ogImage: fields.image({
           label: "Картинка для шерингу",
           description: "1200×630, JPG або PNG: видно, коли діляться посиланням.",
-          ...workImages,
+          ...workImages.uk,
         }),
         prototypeUrl: fields.url({
           label: "Посилання на прототип",
@@ -251,10 +341,12 @@ export default config({
           // Стандартну картинку редактора вимкнено: вона затирає файли з однаковою назвою
           // й не вимагає alt. Картинки — лише блоками «Картинка» й «Повзунок».
           options: { image: false },
-          components: workComponents,
+          components: caseBlocks("uk"),
         }),
       },
     }),
+    workEn: translatedWork("en", "Кейси EN"),
+    workDe: translatedWork("de", "Кейси DE"),
     // Секція «Відгуки» на головній (lib/reviews.ts, docs/homepage.md, `reviews`).
     reviews: collection({
       label: "Відгуки",
@@ -335,6 +427,8 @@ export default config({
             }),
           },
         ),
+        en: translatedReview("Англійською"),
+        de: translatedReview("Німецькою"),
         original: fields.text({
           label: "Оригінал",
           description: "Необов’язково. Текст мовою автора. На сайті поки не показується.",
@@ -378,7 +472,21 @@ export default config({
         }),
       },
     }),
-    tags: dictionary("Теги", "src/content/tags/*"),
-    tools: dictionary("Інструменти", "src/content/tools/*"),
+    tags: collection({
+      label: "Теги",
+      slugField: "name",
+      path: "src/content/tags/*",
+      schema: {
+        name: dictionaryName,
+        nameEn: fields.text({ label: "Назва англійською", description: "Порожньо — на англійських картках цього тегу немає." }),
+        nameDe: fields.text({ label: "Назва німецькою", description: "Порожньо — на німецьких картках цього тегу немає." }),
+      },
+    }),
+    tools: collection({
+      label: "Інструменти",
+      slugField: "name",
+      path: "src/content/tools/*",
+      schema: { name: dictionaryName },
+    }),
   },
 });

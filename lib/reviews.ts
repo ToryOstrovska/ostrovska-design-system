@@ -13,14 +13,32 @@ type ReviewEntry = Awaited<ReturnType<typeof reader.collections.reviews.all>>[nu
 
 type ReviewTexts = Texts["home"]["reviews"];
 
-const relationLabel = ({ relation }: ReviewEntry, text: ReviewTexts) =>
-  relation.discriminant === "other" ? relation.value.trim() : text.relations[relation.discriminant];
+/** Тексти відгуку мовою сторінки, або `null`: перекладу немає. Українські — самі поля картки. */
+function reviewTexts(entry: ReviewEntry, lang: Lang) {
+  if (lang === "uk") {
+    const { relation, language } = entry;
+    return {
+      headline: entry.headline,
+      rest: entry.rest,
+      position: entry.position,
+      relation: relation.discriminant === "other" ? relation.value : "",
+      language: language.discriminant === "other" ? language.value : "",
+    };
+  }
+  const text = entry[lang];
+  return text.headline.trim() ? { ...text, position: text.position.trim() || entry.position } : null;
+}
 
-/** «переклад з англійської»; для української підпису немає. Слово «переклад», вписане в адмінці, не повторюємо. */
-function translationLabel({ language }: ReviewEntry, { translation }: ReviewTexts) {
-  if (language.discriminant === "uk") return undefined;
+type ReviewTranslation = NonNullable<ReturnType<typeof reviewTexts>>;
+
+const relationLabel = ({ relation }: ReviewEntry, own: ReviewTranslation, text: ReviewTexts) =>
+  relation.discriminant === "other" ? own.relation.trim() : text.relations[relation.discriminant];
+
+/** «переклад з англійської»; відгук мовою сторінки — без підпису. Слово «переклад», вписане в адмінці, не повторюємо. */
+function translationLabel({ language }: ReviewEntry, own: ReviewTranslation, { translation }: ReviewTexts, lang: Lang) {
+  if (language.discriminant === lang) return undefined;
   if (language.discriminant !== "other") return translation[language.discriminant];
-  const from = language.value.trim().replace(/^переклад\s+/i, "");
+  const from = own.language.trim().replace(/^переклад\s+/i, "");
   return from ? typeset(translation.other(from)) : undefined;
 }
 
@@ -44,19 +62,23 @@ export async function getReviews(lang: Lang): Promise<ReviewCardData[]> {
         written(b.entry).localeCompare(written(a.entry)) ||
         a.slug.localeCompare(b.slug),
     )
-    .map(({ slug, entry }) => ({
+    .flatMap(({ slug, entry }) => {
+      const own = reviewTexts(entry, lang);
+      return own ? [{ slug, entry, own }] : [];
+    })
+    .map(({ slug, entry, own }) => ({
       id: slug,
       name: entry.name,
-      position: entry.position,
-      relation: relationLabel(entry, text),
-      headline: typeset(entry.headline.trim()),
-      rest: entry.rest
+      position: own.position,
+      relation: relationLabel(entry, own, text),
+      headline: typeset(own.headline.trim()),
+      rest: own.rest
         .split(/\n\s*\n/)
         .map((paragraph) => typeset(paragraph.trim()))
         .filter(Boolean),
       source: text.sources[entry.source],
       date: text.date(text.months[Number(entry.month) - 1], entry.year),
       // Поля «Оригінал» і «Посилання на оригінал» сюди не передаємо: на сайті їх не показуємо.
-      translation: translationLabel(entry, text),
+      translation: translationLabel(entry, own, text, lang),
     }));
 }

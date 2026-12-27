@@ -1,7 +1,8 @@
 import { createGitHubReader } from "@keystatic/core/reader/github";
 import { cookies } from "next/headers";
 import keystaticConfig from "../keystatic.config";
-import { getOtherWork, type Work } from "./work";
+import { splitLocale, type Lang } from "./i18n";
+import { getOtherWork, readWork, type Work } from "./work";
 
 /**
  * Превʼю чернеток (docs/work.md, «Превʼю»). Лише на сервері.
@@ -17,8 +18,12 @@ export const branchCookie = "case-preview";
 
 const slugPattern = "[a-z0-9]+(?:-[a-z0-9]+)*";
 
-/** Адреса кейсу з `/work/<slug>` чи `/automation/<slug>`, або `null`: будь-яку іншу адресу, зокрема чужий сайт, не приймаємо. */
-export const slugFromPath = (path: string | null) => path?.match(new RegExp(`^/(?:work|automation)/(${slugPattern})$`))?.[1] ?? null;
+/** Кейс і мова з `/work/<slug>` чи `/en/automation/<slug>`, або `null`: будь-яку іншу адресу, зокрема чужий сайт, не приймаємо. */
+export function caseFromPath(address: string | null): { slug: string; lang: Lang } | null {
+  const { lang, path } = splitLocale(address ?? "");
+  const slug = path.match(new RegExp(`^/(?:work|automation)/(${slugPattern})$`))?.[1];
+  return slug ? { slug, lang } : null;
+}
 
 export type PreviewProblem = "signedOut" | "forbidden" | "noBranch" | "notFound" | "broken" | "unavailable";
 
@@ -65,18 +70,18 @@ export async function getPreviewAccess(branch?: string) {
 }
 
 /** Кейс (і чернетка) з гілки на GitHub разом з «Іншими роботами», або причина, чому його не показати. */
-export async function getPreviewWork(slug: string) {
+export async function getPreviewWork(slug: string, lang: Lang) {
   const access = await getPreviewAccess();
   if ("problem" in access) return { problem: access.problem };
-  if (!slugFromPath(`/work/${slug}`)) return { problem: "notFound" as const };
+  if (!caseFromPath(`/work/${slug}`)) return { problem: "notFound" as const };
 
   const { token, branch, sha } = access;
   const source = createGitHubReader(keystaticConfig, { repo: `${owner}/${name}`, ref: sha, token });
   try {
-    const work = await source.collections.work.read(slug, { resolveLinkedFiles: true });
+    const work = await readWork(slug, lang, source);
     if (!work) return { problem: "notFound" as const };
     // Інший кейс із помилкою не має ламати превʼю цього.
-    const others = await getOtherWork(slug, "uk", source, slug).catch(() => []);
+    const others = await getOtherWork(slug, lang, source, slug).catch(() => []);
     return {
       branch,
       work: withPreviewFiles(work, sha),
@@ -89,7 +94,8 @@ export async function getPreviewWork(slug: string) {
   }
 }
 
-const publicFiles = "/images/work/";
+/** Теки картинок кейсів і їхніх перекладів: `/images/work/`, `/images/work-en/`, `/images/work-de/`. */
+const publicFiles = /^\/images\/(?=work(?:-en|-de)?\/)/;
 const previewFiles = "/preview/files/";
 
 /**
@@ -98,10 +104,10 @@ const previewFiles = "/preview/files/";
  * Справжній тип файлу ставить app/preview/files.
  */
 const toPreviewFile = (src: string, sha: string) =>
-  `${previewFiles}${sha}/${src.slice(publicFiles.length).split("/").map(encodeURIComponent).join("/")}${src.endsWith(".mp4") ? "" : ".svg"}`;
+  `${previewFiles}${sha}/${src.replace(publicFiles, "").split("/").map(encodeURIComponent).join("/")}${src.endsWith(".mp4") ? "" : ".svg"}`;
 
 function replaceFiles<T>(value: T, sha: string): T {
-  if (typeof value === "string") return (value.startsWith(publicFiles) ? toPreviewFile(value, sha) : value) as T;
+  if (typeof value === "string") return (publicFiles.test(value) ? toPreviewFile(value, sha) : value) as T;
   if (Array.isArray(value)) return value.map((item) => replaceFiles(item, sha)) as T;
   if (value && Object.getPrototypeOf(value) === Object.prototype) {
     return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, replaceFiles(item, sha)])) as T;
@@ -133,7 +139,7 @@ const fileTypes: Record<string, string> = {
   webp: "image/webp",
 };
 
-/** Адреса `/preview/files/<коміт>/<кейс>/<файл>` → файл на GitHub. Лише картинки й mp4 з теки кейсів. */
+/** Адреса `/preview/files/<коміт>/work/<кейс>/<файл>` → файл на GitHub. Лише картинки й mp4 з теки кейсів. */
 function parsePreviewFile(src: string) {
   const [, sha, rest] = src.match(/^\/preview\/files\/([0-9a-f]{40})\/(.+)$/) ?? [];
   if (!rest) return null;
@@ -145,8 +151,9 @@ function parsePreviewFile(src: string) {
   }
   const type = fileTypes[segments.at(-1)!.split(".").at(-1)!.toLowerCase()];
   if (!type || segments.some((segment) => !segment || /^\.+$|[/\\]/.test(segment))) return null;
+  if (!publicFiles.test(`/images/${segments.join("/")}`)) return null;
   const path = segments.map(encodeURIComponent).join("/");
-  return { type, url: `https://raw.githubusercontent.com/${owner}/${name}/${sha}/public${publicFiles}${path}` };
+  return { type, url: `https://raw.githubusercontent.com/${owner}/${name}/${sha}/public/images/${path}` };
 }
 
 /** Файл превʼю з GitHub; `null` — адреса не з превʼю. Доступ перевіряє той, хто викликає. */

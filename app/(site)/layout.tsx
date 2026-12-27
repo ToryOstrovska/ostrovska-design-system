@@ -1,4 +1,5 @@
 import { RootDocument } from "../RootDocument";
+import { UkTexts } from "@/i18n/uk/provider";
 import { SiteShell } from "../SiteShell";
 
 export { rootMetadata as metadata } from "../RootDocument";
@@ -7,7 +8,7 @@ export { rootMetadata as metadata } from "../RootDocument";
 export default function UkrainianLayout({ children }: { children: React.ReactNode }) {
   return (
     <RootDocument lang="uk">
-      <SiteShell lang="uk">{children}</SiteShell>
+      <SiteShell Texts={UkTexts}>{children}</SiteShell>
     </RootDocument>
   );
 }

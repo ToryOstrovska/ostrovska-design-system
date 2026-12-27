@@ -1,7 +1,7 @@
 import { createReader } from "@keystatic/core/reader";
 import type { CaseCardData } from "@/src/components/sections/CaseCover";
 import keystaticConfig from "../keystatic.config";
-import { defaultLang, type Lang } from "./i18n";
+import type { Lang } from "./i18n";
 import { typeset } from "./typography";
 
 /** Читає src/content/ під час збірки (сторінки кейсів статичні). */
@@ -10,12 +10,35 @@ const reader = createReader(process.cwd(), keystaticConfig);
 /** Звідки читати кейси: файли збірки або гілка на GitHub (превʼю, lib/preview.ts). */
 type WorkSource = Pick<typeof reader, "collections">;
 
+/** Колекції перекладів у Keystatic. */
+const translations = { en: "workEn", de: "workDe" } as const;
+
+/**
+ * Кейс іншою мовою: переклад поверх українського з тією самою адресою. Обкладинка, відео, теги й посилання — з українського.
+ * Чернетка будь-якого з двох — чернетка й тут.
+ */
+const translate = <Original extends { draft: boolean; ogImage: string | null }, Text extends { draft: boolean; ogImage: string | null }>(
+  original: Original,
+  text: Text,
+) => ({ ...original, ...text, draft: original.draft || text.draft, ogImage: text.ogImage ?? original.ogImage });
+
+type Originals = Awaited<ReturnType<typeof reader.collections.work.all>>;
+
+async function translateAll(originals: Originals, source: WorkSource["collections"][(typeof translations)["en" | "de"]]): Promise<Originals> {
+  const texts = new Map((await source.all()).map(({ slug, entry }) => [slug, entry]));
+  return originals.flatMap(({ slug, entry }) => {
+    const text = texts.get(slug);
+    return text ? [{ slug, entry: translate(entry, text) }] : [];
+  });
+}
+
 /**
  * Опубліковані кейси за полем «Порядок»; без порядку — в кінці. Чернетки сюди не потрапляють,
  * крім однієї, `previewSlug`, — у її власному превʼю.
  */
-export async function getPublishedWork(source: WorkSource = reader, previewSlug?: string) {
-  const all = await source.collections.work.all();
+export async function getPublishedWork(lang: Lang, source: WorkSource = reader, previewSlug?: string) {
+  const originals = await source.collections.work.all();
+  const all = lang === "uk" ? originals : await translateAll(originals, source.collections[translations[lang]]);
   return all
     .filter(({ slug, entry }) => !entry.draft || slug === previewSlug)
     .sort(
@@ -30,17 +53,14 @@ export const sectionPath: Record<Work["direction"], string> = { design: "/work",
 export const workHref = (direction: Work["direction"], slug: string) => `${sectionPath[direction]}/${slug}`;
 
 /** Опубліковані кейси одного напряму, за «Порядком»: списки на /work і /automation. */
-export async function getWorkList(direction: Work["direction"], lang: Lang = defaultLang) {
-  // Місця для перекладів кейсів ще немає.
-  if (lang !== defaultLang) return [];
-  return (await getPublishedWork()).filter(({ entry }) => entry.direction === direction);
+export async function getWorkList(direction: Work["direction"], lang: Lang) {
+  return (await getPublishedWork(lang)).filter(({ entry }) => entry.direction === direction);
 }
 
-/** Назви тегів за адресою: кейс зберігає лише адресу. */
+/** Назви тегів за адресою: кейс зберігає лише адресу. Тегу без перекладу в списку немає, тож на картці його не видно. */
 export async function getTagNames(lang: Lang): Promise<Record<string, string>> {
-  void lang;
   const tags = await reader.collections.tags.all();
-  return Object.fromEntries(tags.map(({ slug, entry }) => [slug, entry.name]));
+  return Object.fromEntries(tags.map(({ slug, entry }) => [slug, { uk: entry.name, en: entry.nameEn, de: entry.nameDe }[lang]]));
 }
 
 /** Тег, який повторює роль: на картці /work його не показуємо. */
@@ -54,21 +74,27 @@ export const cardTags = (tags: Work["tags"], names: Record<string, string>) =>
     .filter(Boolean)
     .slice(0, 2);
 
-const readWork = (slug: string) => reader.collections.work.read(slug, { resolveLinkedFiles: true });
+const readOriginal = (slug: string, source: WorkSource) => source.collections.work.read(slug, { resolveLinkedFiles: true });
+
+/** Кейс із текстом потрібною мовою, разом із чернетками; `null` — немає його або перекладу. */
+export async function readWork(slug: string, lang: Lang, source: WorkSource = reader): Promise<Work | null> {
+  const original = await readOriginal(slug, source);
+  if (!original || lang === "uk") return original;
+  const text = await source.collections[translations[lang]].read(slug, { resolveLinkedFiles: true });
+  return text && translate(original, text);
+}
 
 /** Кейс за адресою, або `null`: такого немає, це чернетка або інший напрям. */
 export async function getWork(slug: string, direction: Work["direction"], lang: Lang) {
-  if (lang !== defaultLang) return null;
-  const entry = await readWork(slug);
+  const entry = await readWork(slug, lang);
   return entry && !entry.draft && entry.direction === direction ? entry : null;
 }
 
-export type Work = NonNullable<Awaited<ReturnType<typeof readWork>>>;
+export type Work = NonNullable<Awaited<ReturnType<typeof readOriginal>>>;
 
 /** «Інші роботи» в кінці кейсу: усі опубліковані кейси того самого напряму за «Порядком», починаючи з наступного; після останнього — перший. */
 export async function getOtherWork(slug: string, lang: Lang, source?: WorkSource, previewSlug?: string) {
-  void lang;
-  const published = await getPublishedWork(source, previewSlug);
+  const published = await getPublishedWork(lang, source, previewSlug);
   const current = published.find((work) => work.slug === slug);
   if (!current) return [];
   const siblings = published.filter(({ entry }) => entry.direction === current.entry.direction);

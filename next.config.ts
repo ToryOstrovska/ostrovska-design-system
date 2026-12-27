@@ -31,11 +31,13 @@ const nextConfig: NextConfig = {
   // Режим превʼю (cookie `case-preview` ставить app/preview/start): та сама адреса показує сторінку превʼю,
   // а вона вже сама перевіряє доступ. Без cookie діють лише звичайні правила.
   async rewrites() {
-    const preview = Object.values(sectionPath).map((path) => ({
-      source: `${path}/:slug`,
-      has: [{ type: "cookie" as const, key: "case-preview" }],
-      destination: `/preview${path}/:slug`,
-    }));
+    const preview = langs.flatMap((lang) =>
+      Object.values(sectionPath).map((path) => ({
+        source: localePath(lang, `${path}/:slug`),
+        has: [{ type: "cookie" as const, key: "case-preview" }],
+        destination: localePath(lang, `/preview${path}/:slug`),
+      })),
+    );
     if (process.env.NODE_ENV === "development") return { beforeFiles: preview, afterFiles: [], fallback: [] };
     const pages = await readSitePages();
     // Кожен розділ знає лише кейси свого напряму й мови, тож кейс автоматизації за адресою /work/<slug> — теж 404.
@@ -63,15 +65,21 @@ const nextConfig: NextConfig = {
   // Шапка кожної сторінки знає, які кейси є (`getSitePages`), тож тексти потрібні всім.
   outputFileTracingIncludes: {
     "/*": ["./src/content/**/*"],
-    "/work/*": ["./public/images/work/**/*.{png,jpg,jpeg,webp}"],
-    "/automation/*": ["./public/images/work/**/*.{png,jpg,jpeg,webp}"],
+    ...Object.fromEntries(
+      langs.flatMap((lang) =>
+        Object.values(sectionPath).map((path) => [localePath(lang, `${path}/*`), ["./public/images/work*/**/*.{png,jpg,jpeg,webp}"]]),
+      ),
+    ),
   },
   // Захисні заголовки для всіх шляхів. SAMEORIGIN, а не DENY: Storybook
   // на /storybook/ відкривається в iframe того самого сайту.
   // CSP поки не додаємо.
   headers() {
     return [
-      { source: "/preview/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      ...langs.map((lang) => ({
+        source: localePath(lang, "/preview/:path*"),
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      })),
       {
         source: "/:path*",
         headers: [

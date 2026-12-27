@@ -19,7 +19,7 @@ export function workCacheLife() {
   else cacheLife("max");
 }
 
-export async function caseParams(direction: Direction, lang: Lang = "uk") {
+export async function caseParams(direction: Direction, lang: Lang) {
   const work = await getWorkList(direction, lang);
   return work.length > 0 ? work.map(({ slug }) => ({ slug })) : [{ slug: PLACEHOLDER }];
 }

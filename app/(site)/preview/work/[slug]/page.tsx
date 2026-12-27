@@ -12,5 +12,5 @@ export const instant = false;
 
 /** У режимі превʼю сюди веде адреса /work/<slug>: правило з cookie в next.config.ts. */
 export default async function Page({ params }: PageProps<"/preview/work/[slug]">) {
-  return <CasePreview direction="design" slug={(await params).slug} />;
+  return <CasePreview direction="design" lang="uk" slug={(await params).slug} />;
 }

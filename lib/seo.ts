@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { dictionaries } from "../i18n";
+import { uk } from "../i18n/uk";
 import { defaultLang, localePath, ogLocales, type Lang } from "./i18n";
 
 export const siteUrl = "https://ostrovska-design-system.vercel.app";
@@ -17,9 +19,11 @@ const ukrainianImage = {
   url: "/og-default.jpg",
   width: 1200,
   height: 630,
-  alt: "Вікторія Островська, UX/UI дизайнерка. Поруч піксельна лисичка",
 };
 const defaultImages: Record<Lang, typeof ukrainianImage> = { uk: ukrainianImage, de: ukrainianImage, en: ukrainianImage };
+
+/** Опис картинки — мовою сторінки, доки словника немає — український. */
+const defaultImage = (lang: Lang) => ({ ...defaultImages[lang], alt: (dictionaries[lang].common ?? uk.common).shareImageAlt });
 
 export interface PageSeo {
   title: string;
@@ -45,7 +49,7 @@ export const languageAlternates = (path: string, langs: readonly Lang[]) =>
  * Next зливає metadata поверхнево, і без власного `openGraph` сторінка взяла б заголовок головної.
  * Повні адреси картинок Next складає з `metadataBase` (app/RootDocument.tsx).
  */
-export function pageMetadata({ title, description, path, lang = defaultLang, langs = [lang], image = defaultImages[lang] }: PageSeo): Metadata {
+export function pageMetadata({ title, description, path, lang = defaultLang, langs = [lang], image = defaultImage(lang) }: PageSeo): Metadata {
   const url = path && localePath(lang, path);
   return {
     title,
