@@ -134,6 +134,12 @@
     z-index: 30;
   }
 
+  /* Напис в один рядок: на 1024 колонка вузька, тож поля кнопки менші (12 замість 24). */
+  .photo-gather .button {
+    padding-inline: calc(var(--spacing) * 3);
+    white-space: nowrap;
+  }
+
   .photo-place,
   .photo-card {
     grid-area: 1 / calc(var(--place) + 2);
@@ -215,6 +221,10 @@
 @media screen and (scripting: enabled) and (width >= 80rem) {
   .photo-gallery {
     --photo-gap: calc(var(--spacing) * 6);
+  }
+
+  .photo-gather .button {
+    padding-inline: calc(var(--spacing) * 6);
   }
 
   .photo-caption {
