@@ -13,6 +13,8 @@ interface MobileMenuProps {
   dialogRef: RefObject<HTMLDialogElement | null>;
   /** Адреса поточної сторінки: її пункт активний. */
   pathname: string | null;
+  /** Чи показувати пункт «Автоматизації». */
+  automation: boolean;
   /** Меню закрилося будь-яким способом (подія `close` діалогу). */
   onClose: () => void;
 }
@@ -53,7 +55,8 @@ const CLOSE_TIMEOUT_MARGIN = 50;
  * Решту сторінки браузер робить недоступною (inert), прокрутку блокує `html:has(dialog:modal)` у globals.css.
  * Рух — у `MobileMenu.css`; закриття: `data-closing` → кінець переходу → `dialog.close()`.
  */
-export function MobileMenu({ id, dialogRef, pathname, onClose }: MobileMenuProps) {
+export function MobileMenu({ id, dialogRef, pathname, automation, onClose }: MobileMenuProps) {
+  const items = navigationItems.filter((item) => automation || !item.automationOnly);
   const closeTimer = useRef<number | undefined>(undefined);
 
   /** Анімоване закриття. Переходу немає (prefers-reduced-motion) — закриває одразу. */
@@ -147,7 +150,7 @@ export function MobileMenu({ id, dialogRef, pathname, onClose }: MobileMenuProps
         </NavigationLink>
         <nav aria-label="Мобільне меню" className="mt-3">
           <ul className="flex flex-col">
-            {navigationItems.map((item, index) => (
+            {items.map((item, index) => (
               <li key={item.id}>
                 <NavigationLink
                   ref={index === 0 ? markAutofocus : undefined}

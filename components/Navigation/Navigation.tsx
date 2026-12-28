@@ -16,6 +16,8 @@ export { navigationItems } from "./shared";
 export type { NavigationItem, NavigationItemId } from "./shared";
 
 export interface NavigationProps {
+  /** Чи опубліковано хоч один кейс автоматизації (`hasAutomation`): тоді в мобільному меню є «Автоматизації». */
+  automation?: boolean;
   /** Додаткові класи на `<header>`. */
   className?: string;
 }
@@ -28,7 +30,7 @@ export interface NavigationProps {
  * До `lg` замість пунктів — бургер, який відкриває `MobileMenu` (`<dialog>`).
  * Будується лише з токенів `@theme`.
  */
-export function Navigation({ className }: NavigationProps) {
+export function Navigation({ automation = false, className }: NavigationProps) {
   // Для ботів (PageSpeed, прев’ю посилань) Vercel рендерить головну за внутрішньою адресою /index, а в браузері це «/»:
   // без заміни підписи шапки й меню різнилися б, і React давав би помилку #418.
   const path = usePathname();
@@ -152,7 +154,7 @@ export function Navigation({ className }: NavigationProps) {
         <LandingLayer />
         <PekmenLayer pathname={pathname} />
       </header>
-      <MobileMenu id={menuId} dialogRef={dialogRef} pathname={pathname} onClose={onMenuClose} />
+      <MobileMenu id={menuId} dialogRef={dialogRef} pathname={pathname} automation={automation} onClose={onMenuClose} />
     </>
   );
 }

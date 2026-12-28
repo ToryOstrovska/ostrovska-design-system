@@ -96,5 +96,13 @@ export const MenuOpenContact: Story = {
 export const MenuOpenLight: Story = { name: "Меню відкрито · 375 · світла", globals: at("w375", "light"), play: openMenu };
 export const MenuOpenDark: Story = { name: "Меню відкрито · 375 · темна", globals: at("w375", "dark"), play: openMenu };
 
+/** Опубліковано кейс автоматизації: після «Роботи» є «Автоматизації». */
+export const MenuOpenAutomation: Story = {
+  name: "Меню відкрито · 375 · з «Автоматизаціями»",
+  globals: at("w375", "light"),
+  args: { automation: true },
+  play: openMenu,
+};
+
 export const DrawerOpenLight: Story = { name: "Шухляда відкрита · 768 · світла", globals: at("w768", "light"), play: openMenu };
 export const DrawerOpenDark: Story = { name: "Шухляда відкрита · 768 · темна", globals: at("w768", "dark"), play: openMenu };

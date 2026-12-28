@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ComponentProps } from "react";
 
-export type NavigationItemId = "work" | "services" | "about" | "process" | "contact";
+export type NavigationItemId = "work" | "automation" | "services" | "about" | "process" | "contact";
 
 export interface NavigationItem {
   id: NavigationItemId;
@@ -9,11 +9,14 @@ export interface NavigationItem {
   href: string;
   /** Лише в мобільному меню (до `lg`), у рядку на широкому екрані не показується. */
   mobileOnly?: boolean;
+  /** Лише коли опубліковано хоч один кейс автоматизації (проп `automation` шапки). */
+  automationOnly?: boolean;
 }
 
-/** Пункти меню: секції головної (`/#…`) і окремі сторінки. «Як я працюю» — лише в мобільному меню. */
+/** Пункти меню: секції головної (`/#…`) і окремі сторінки. «Автоматизації» і «Як я працюю» — лише в мобільному меню. */
 export const navigationItems: NavigationItem[] = [
   { id: "work", label: "Роботи", href: "/work" },
+  { id: "automation", label: "Автоматизації", href: "/automation", mobileOnly: true, automationOnly: true },
   { id: "services", label: "Послуги", href: "/#services" },
   { id: "about", label: "Про мене", href: "/about" },
   { id: "process", label: "Як я працюю", href: "/#process", mobileOnly: true },

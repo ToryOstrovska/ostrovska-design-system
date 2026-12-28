@@ -47,14 +47,11 @@ const nextConfig: NextConfig = {
     };
   },
   // Кейси читаються з файлів і після збірки, коли Next оновлює кеш сторінки. Картинки — заради їхніх розмірів.
+  // «/*» — усі сторінки: пункт «Автоматизації» в мобільному меню залежить від кейсів (`hasAutomation` у SiteShell).
   outputFileTracingIncludes: {
-    "/": ["./src/content/**/*"],
-    "/about": ["./src/content/**/*"],
-    "/work": ["./src/content/**/*"],
-    "/work/*": ["./src/content/**/*", "./public/images/work/**/*.{png,jpg,jpeg,webp}"],
-    "/automation": ["./src/content/**/*"],
-    "/automation/*": ["./src/content/**/*", "./public/images/work/**/*.{png,jpg,jpeg,webp}"],
-    "/sitemap.xml": ["./src/content/**/*"],
+    "/*": ["./src/content/**/*"],
+    "/work/*": ["./public/images/work/**/*.{png,jpg,jpeg,webp}"],
+    "/automation/*": ["./public/images/work/**/*.{png,jpg,jpeg,webp}"],
   },
   // Захисні заголовки для всіх шляхів. SAMEORIGIN, а не DENY: Storybook
   // на /storybook/ відкривається в iframe того самого сайту.
