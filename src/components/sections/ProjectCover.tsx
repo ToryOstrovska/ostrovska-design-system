@@ -3,7 +3,7 @@ import type { CaseCardData } from "./CaseCover";
 import { CoverScene } from "./CoverScene";
 import "./ProjectCover.css";
 
-export interface ProjectCoverProps extends Pick<CaseCardData, "scene" | "cover" | "alt" | "coverColor" | "automation"> {
+export interface ProjectCoverProps extends Pick<CaseCardData, "scene" | "cover" | "alt" | "tint" | "coverColor" | "automation"> {
   /** `sizes`: яку ширину займають екран компʼютера (76 % обкладинки), телефон (19,5 %) і сцена (уся обкладинка). */
   sizes: { desktop: string; phone: string; scene: string };
 }
@@ -11,14 +11,16 @@ export interface ProjectCoverProps extends Pick<CaseCardData, "scene" | "cover" 
 /**
  * Обкладинка кейсу без тексту: чисті екрани компʼютера й телефона на кольорі проєкту, однакова в обох темах.
  * Стоїть на головній (`FeaturedWork`) і в «Інших роботах» (`OtherWork`). Кадр 16:9, а якщо батько вищий, колір заповнює його весь.
- * Автоматизація екранів не має: там обкладинка-сцена кейсу, якщо вона є. Так само в дизайн-кейсі без екрана компʼютера. Картинки — lazy.
+ * Автоматизація екранів не має: там обкладинка-сцена кейсу, якщо вона є, теж ціла, на підкладці `tint`. Так само в дизайн-кейсі без екрана компʼютера. Картинки — lazy.
  */
-export function ProjectCover({ scene, cover, alt, coverColor, automation, sizes }: ProjectCoverProps) {
+export function ProjectCover({ scene, cover, alt, tint, coverColor, automation, sizes }: ProjectCoverProps) {
   if (scene && (automation || !cover)) {
     return (
-      <div className={`relative h-full ${coverColor}`}>
-        <div className="project-cover-stage" />
-        <CoverScene scene={{ day: { wide: scene.day.wide }, night: { wide: scene.night.wide } }} alt={alt} sizes={{ wide: sizes.scene }} />
+      // Сцену видно цілою; у вищому місці («Інші роботи» на 1024) поля над і під нею — підкладка кейсу за темою.
+      <div className={`flex h-full items-center ${tint}`}>
+        <div className="project-cover-stage">
+          <CoverScene scene={{ day: { wide: scene.day.wide }, night: { wide: scene.night.wide } }} alt={alt} sizes={{ wide: sizes.scene }} />
+        </div>
       </div>
     );
   }

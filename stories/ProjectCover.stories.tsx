@@ -17,6 +17,7 @@ const meta = {
   args: {
     cover: screens,
     alt: "Приклад обкладинки",
+    tint: "bg-tint-blue",
     coverColor: "bg-cover-blue",
     sizes: { desktop: "460px", phone: "120px", scene: "600px" },
   },
@@ -37,5 +38,5 @@ export const Playground: Story = {};
 export const NoPhone: Story = { name: "Без телефона", args: { cover: { desktop: screens.desktop }, coverColor: "bg-cover-cream" } };
 export const Automation: Story = {
   name: "Автоматизація: обкладинка-сцена",
-  args: { automation: true, scene: { day: { wide: cover.src }, night: { wide: cover.src } }, coverColor: "bg-cover-green" },
+  args: { automation: true, scene: { day: { wide: cover.src }, night: { wide: cover.src } }, coverColor: "bg-cover-green", tint: "bg-tint-green" },
 };
