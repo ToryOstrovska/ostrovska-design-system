@@ -1,11 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import cover from "@/src/assets/about-page.jpg";
 import { ProjectCover } from "@/src/components/sections/ProjectCover";
-
-const screens = {
-  desktop: { src: cover.src, alt: "Приклад екрана компʼютера" },
-  phone: { src: cover.src, alt: "Приклад екрана телефона" },
-};
+import { scene, screens } from "./placeholder";
 
 /**
  * Обкладинка кейсу без тексту: екрани компʼютера й телефона на кольорі проєкту. Стоїть на головній і в «Інших роботах».
@@ -38,5 +33,5 @@ export const Playground: Story = {};
 export const NoPhone: Story = { name: "Без телефона", args: { cover: { desktop: screens.desktop }, coverColor: "bg-cover-cream" } };
 export const Automation: Story = {
   name: "Автоматизація: обкладинка-сцена",
-  args: { automation: true, scene: { day: { wide: cover.src }, night: { wide: cover.src } }, coverColor: "bg-cover-green", tint: "bg-tint-green" },
+  args: { automation: true, scene, coverColor: "bg-cover-green", tint: "bg-tint-green" },
 };

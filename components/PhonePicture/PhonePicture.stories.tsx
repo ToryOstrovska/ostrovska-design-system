@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import wide from "@/src/assets/about-page.jpg";
+import { screenshot } from "@/stories/placeholder";
 import { PhonePicture } from "./PhonePicture";
 
 const meta = {
@@ -11,13 +11,11 @@ const meta = {
     alt: { control: "text", description: "Що зображено, спільне для обох кадрів" },
   },
   args: {
-    src: wide.src,
-    width: wide.width,
-    height: wide.height,
+    ...screenshot(),
     alt: "Приклад картинки",
     sizes: "100vw",
     className: "h-auto w-full rounded-field",
-    phone: { src: wide.src, width: 600, height: 600 },
+    phone: screenshot(600, 600),
   },
 } satisfies Meta<typeof PhonePicture>;
 

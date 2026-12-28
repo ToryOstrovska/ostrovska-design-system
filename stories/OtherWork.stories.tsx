@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import cover from "@/src/assets/about-page.jpg";
 import { OtherWork, type OtherWorkItem } from "@/src/components/sections/OtherWork";
+import * as placeholder from "./placeholder";
 import { at, viewports } from "./viewports";
 
 const longSummary =
@@ -10,11 +10,8 @@ const item = (title: string, slug: string, tint: string, withScene = true): Othe
   title,
   summary: slug === "two" ? longSummary : "Одне-два речення про те, що це за проєкт і для кого.",
   href: `/work/${slug}`,
-  scene: withScene ? { day: { wide: cover.src }, night: { wide: cover.src } } : undefined,
-  cover: {
-    desktop: { src: cover.src, alt: "Приклад екрана компʼютера" },
-    phone: { src: cover.src, alt: "Приклад екрана телефона" },
-  },
+  scene: withScene ? placeholder.scene : undefined,
+  cover: placeholder.screens,
   alt: "Приклад обкладинки",
   tint,
   coverColor: tint.replace("tint", "cover"),

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import cover from "@/src/assets/about-page.jpg";
 import { CaseHeader } from "@/src/components/sections/CaseHeader";
+import * as placeholder from "./placeholder";
 import { at, viewports } from "./viewports";
 
 /** Шапка сторінки кейсу (`/work/[slug]`). На сайті всі значення — з Keystatic, тут — приклад. */
@@ -21,10 +21,7 @@ const meta = {
       { label: "Період", value: "4 тижні" },
       { label: "Статус", value: "Концепція" },
     ],
-    cover: {
-      desktop: { src: cover.src, alt: "Приклад екрана компʼютера" },
-      phone: { src: cover.src, alt: "Приклад екрана телефона" },
-    },
+    cover: placeholder.screens,
     alt: "Приклад обкладинки",
     tint: "bg-tint-blue",
   },
@@ -50,7 +47,7 @@ export const Automation: Story = {
   args: {
     section: { label: "Автоматизації", href: "/automation" },
     cover: undefined,
-    scene: { day: { wide: cover.src }, night: { wide: cover.src } },
+    scene: placeholder.scene,
     note: "Клієнт вигаданий, заявки тестові.",
   },
 };

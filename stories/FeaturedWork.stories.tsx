@@ -1,18 +1,15 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import cover from "@/src/assets/about-page.jpg";
 import type { CaseCardData } from "@/src/components/sections/CaseCover";
 import { FeaturedWork } from "@/src/components/sections/FeaturedWork";
+import * as placeholder from "./placeholder";
 import { at, viewports } from "./viewports";
 
 const item = (title: string, slug: string, tint: string, withScene = true): CaseCardData => ({
   title,
   href: `/work/${slug}`,
   summary: "Одне-два речення про те, що це за проєкт, для кого він і що змінилося для людей.",
-  scene: withScene ? { day: { wide: cover.src }, night: { wide: cover.src } } : undefined,
-  cover: {
-    desktop: { src: cover.src, alt: "Приклад екрана компʼютера" },
-    phone: { src: cover.src, alt: "Приклад екрана телефона" },
-  },
+  scene: withScene ? placeholder.scene : undefined,
+  cover: placeholder.screens,
   alt: "Приклад обкладинки",
   tint,
   coverColor: tint.replace("tint", "cover"),

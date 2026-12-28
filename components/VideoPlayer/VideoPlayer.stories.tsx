@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import poster from "@/src/assets/about-page.jpg";
+import { screenshot } from "@/stories/placeholder";
 import { VideoPlayer } from "./VideoPlayer";
 
 const meta = {
@@ -17,7 +17,7 @@ const meta = {
   },
   args: {
     file: new URL("./sample.mp4", import.meta.url).href,
-    poster: poster.src,
+    poster: screenshot(1680, 1050).src,
     alt: "Жовте коло рухається синім тлом",
     width: 1680,
     height: 1050,
