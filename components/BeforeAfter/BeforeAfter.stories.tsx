@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import after from "@/src/assets/about-page.jpg";
-import before from "@/src/assets/about.jpg";
+import { screenshot } from "@/stories/placeholder";
 import { BeforeAfter } from "./BeforeAfter";
 
 const meta = {
@@ -16,14 +15,22 @@ const meta = {
     sizes: { control: false },
   },
   args: {
-    before: { src: before.src, alt: "Приклад картинки «було»" },
-    after: { src: after.src, alt: "Приклад картинки «стало»" },
+    before: { src: "", alt: "Приклад картинки «було»" },
+    after: { src: "", alt: "Приклад картинки «стало»" },
     beforeLabel: "Було",
     afterLabel: "Стало",
     width: 1680,
     height: 1050,
     sizes: "836px",
   },
+  // Заглушки малюються під час рендеру: їхні кольори читаються зі стилів сторінки.
+  render: ({ before, after, ...args }) => (
+    <BeforeAfter
+      {...args}
+      before={{ ...before, src: screenshot(args.width, args.height, "before").src }}
+      after={{ ...after, src: screenshot(args.width, args.height).src }}
+    />
+  ),
 } satisfies Meta<typeof BeforeAfter>;
 
 export default meta;

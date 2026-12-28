@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import photo from "@/src/assets/about-page.jpg";
 import { CaseCards, CaseContrast, CaseDecision, CaseHypotheses, CasePicture, CaseRows, CaseScreens, CaseSteps } from "@/src/components/sections/CaseBlocks";
 import { CaseChat, CaseChecklist, CaseTools } from "@/src/components/sections/CaseAutomation";
 import { CaseScheme } from "@/src/components/sections/CaseScheme";
+import * as placeholder from "./placeholder";
 import { at, viewports } from "./viewports";
 
 const rows = [
@@ -13,9 +13,10 @@ const rows = [
 
 /** Вставні блоки сторінки кейсу. Повзунок і відео — окремі компоненти: BeforeAfter, VideoPlayer. */
 function Blocks({ tint }: { tint: string }) {
-  const screen = { src: photo.src, width: 1200, height: 750 };
-  const drawing = { src: photo.src, width: 160, height: 204 };
-  const picture = { src: photo.src, alt: "Приклад екрана", width: 1200, height: 750, tint };
+  const screen = placeholder.screenshot();
+  const phoneScreen = placeholder.screenshot(390, 844);
+  const drawing = placeholder.drawing();
+  const picture = { ...screen, alt: "Приклад екрана", tint };
   return (
     <div className="flex flex-col gap-8 bg-canvas p-4 text-ink md:p-8">
       <CaseRows items={rows} />
@@ -31,13 +32,13 @@ function Blocks({ tint }: { tint: string }) {
       <CaseDecision number={1} title="Назва рішення" rows={rows}>
         <CasePicture {...picture} frame="monitor" caption="Підпис під картинкою." />
       </CaseDecision>
-      <CasePicture {...picture} frame="monitor" phone={photo.src} phoneAlt="Приклад екрана телефона" />
-      <CasePicture {...picture} frame="phone" />
+      <CasePicture {...picture} frame="monitor" phone={phoneScreen.src} phoneAlt="Приклад екрана телефона" />
+      <CasePicture {...picture} {...phoneScreen} frame="phone" />
       <CasePicture {...picture} frame="none" />
       <CasePicture
         {...picture}
-        phoneCrop={{ src: photo.src, width: 600, height: 600 }}
-        full={{ src: photo.src, width: 1200, height: 750 }}
+        phoneCrop={placeholder.screenshot(600, 600)}
+        full={screen}
         caption="На телефоні — свій кадр, на весь екран — повна картинка."
       />
       <CaseScreens
@@ -47,7 +48,7 @@ function Blocks({ tint }: { tint: string }) {
         items={[
           { image: screen, alt: "Приклад форми", title: "Форма на сайті", text: "Клієнт залишає контакти." },
           { image: screen, alt: "Приклад чату", title: "Telegram", text: "Команда бачить заявку за кілька секунд." },
-          { image: { ...screen, height: 300 }, alt: "Приклад списків", title: "Klaviyo", text: "Три списки клієнтів.", wide: true },
+          { image: placeholder.screenshot(1200, 300), alt: "Приклад списків", title: "Klaviyo", text: "Три списки клієнтів.", wide: true },
         ]}
         caption="Натисніть на екран, щоб збільшити."
         phoneCaption="Тут видно частину кожного екрана."
@@ -85,7 +86,7 @@ function Blocks({ tint }: { tint: string }) {
       <CasePicture
         {...picture}
         frame="monitor"
-        phone={photo.src}
+        phone={phoneScreen.src}
         phoneAlt="Приклад екрана телефона"
         frames={false}
         caption="Ті самі скріни в кейсі з обкладинкою-сценою: без рамок і підкладки."
@@ -93,8 +94,8 @@ function Blocks({ tint }: { tint: string }) {
       <CaseChat
         tint={tint}
         messages={[
-          { keyword: "insta", text: "короткий запит", image: { src: photo.src, width: 1024, height: 1536 }, alt: "Приклад картинки", format: "Instagram", size: "вертикальна" },
-          { keyword: "fb", text: "інший короткий запит", image: { src: photo.src, width: 1536, height: 1024 }, alt: "Приклад картинки", format: "Facebook", size: "горизонтальна" },
+          { keyword: "insta", text: "короткий запит", image: placeholder.screenshot(1024, 1536), alt: "Приклад картинки", format: "Instagram", size: "вертикальна" },
+          { keyword: "fb", text: "інший короткий запит", image: placeholder.screenshot(1536, 1024), alt: "Приклад картинки", format: "Facebook", size: "горизонтальна" },
         ]}
       />
       <CaseChat
