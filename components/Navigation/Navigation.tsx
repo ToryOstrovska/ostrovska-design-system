@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
-import { FoxLogoButton } from "./FoxLogo";
+import { FoxLogoLink } from "./FoxLogo";
 import { LandingLayer } from "./Landing";
 import { finishLanding } from "./landing-run";
 import { MobileMenu } from "./MobileMenu";
@@ -21,7 +21,7 @@ export interface NavigationProps {
 }
 
 /**
- * Шапка сайту з головним меню, одна на всі сторінки — в app/layout.tsx: лисичка (клік перемикає тему), імʼя (посилання на головну),
+ * Шапка сайту з головним меню, одна на всі сторінки — в app/layout.tsx: лисичка й імʼя (посилання на головну),
  * пункти меню і кнопка теми. Поточну сторінку визначає сама за адресою (`usePathname`). `<header id="nav">` — одна шапка на сторінку, закріплена вгорі (`sticky top-0`).
  * Вгорі сторінки фон прозорий: крізь шапку видно клітинку першої зони (`under-header`) або однотонний `canvas`.
  * Коли сторінку прокручено (`data-scrolled`), фон — суцільний `canvas`, знизу зʼявляються лінія `line` і тінь `shadow-header`.
@@ -103,7 +103,7 @@ export function Navigation({ className }: NavigationProps) {
           .join(" ")}
       >
         <div className="flex min-w-0 items-center gap-6">
-          <FoxLogoButton />
+          <FoxLogoLink pathname={pathname} />
           {/* До md імені немає (макет 375), там на головну веде імʼя в мобільному меню. На самій головній — на початок сторінки. */}
           <NavigationLink
             href="/"

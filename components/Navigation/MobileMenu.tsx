@@ -3,7 +3,7 @@
 import { useEffect, useEffectEvent, useRef, type KeyboardEvent, type MouseEvent, type RefObject, type SyntheticEvent, type TransitionEvent } from "react";
 import { PixelFooterStrip } from "@/components/PixelFooterStrip/PixelFooterStrip";
 import { SocialLinks } from "@/components/SocialLinks/SocialLinks";
-import { FoxLogoButton } from "./FoxLogo";
+import { FoxLogoLink } from "./FoxLogo";
 import "./MobileMenu.css";
 import { focusRing, iconButtonClass, itemClass, MenuIcon, navigationItems, NavigationLink } from "./shared";
 import { ThemeButton } from "./ThemeButton";
@@ -22,10 +22,10 @@ function markAutofocus(node: HTMLElement | null) {
   node?.setAttribute("autofocus", "");
 }
 
-/** Tab по колу: без цього після останнього елемента фокус іде в панель браузера. Лисичка (tabindex -1) не рахується. */
+/** Tab по колу: без цього після останнього елемента фокус іде в панель браузера. */
 function loopTab(event: KeyboardEvent<HTMLDialogElement>) {
   if (event.key !== "Tab") return;
-  const focusable = event.currentTarget.querySelectorAll<HTMLElement>("a[href], button:not([tabindex='-1'])");
+  const focusable = event.currentTarget.querySelectorAll<HTMLElement>("a[href], button");
   const first = focusable[0];
   const last = focusable[focusable.length - 1];
   const from = event.shiftKey ? first : last;
@@ -129,7 +129,7 @@ export function MobileMenu({ id, dialogRef, pathname, onClose }: MobileMenuProps
       {/* Рядок шапки: ті самі розміри й відступи, що в Navigation, тож хрестик стоїть на місці бургера.
           Закріплений: на низькому екрані хрестик видно й після прокрутки меню. */}
       <div className="sticky top-0 z-10 flex shrink-0 items-center justify-between gap-4 bg-canvas pr-4">
-        <FoxLogoButton />
+        <FoxLogoLink pathname={pathname} onClick={close} />
         <div className="flex items-center gap-3">
           <ThemeButton />
           <button type="button" aria-label="Закрити меню" onClick={close} className={iconButtonClass}>
