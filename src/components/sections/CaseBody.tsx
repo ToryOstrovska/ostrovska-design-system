@@ -9,14 +9,17 @@ import {
   CaseCards,
   CaseContrast,
   CaseDecision,
+  CaseHypotheses,
   CasePicture,
   CaseRows,
   CaseScreens,
   CaseSteps,
   CaseVideo,
+  type CaseHypothesesProps,
   type CaseScreensProps,
   type CaseVideoProps,
 } from "./CaseBlocks";
+import { CaseChat, CaseChecklist, CaseTools, type CaseChatProps, type CaseChecklistProps, type CaseToolsProps } from "./CaseAutomation";
 import { CaseScheme, type CaseSchemeProps, type SchemeItem } from "./CaseScheme";
 
 /** Колонка тексту: з `md` підпис зліва 220 px і проміжок 24, текст — справа. */
@@ -54,7 +57,8 @@ const sized = async (src?: string | null) => (src ? { src, ...(await getImageSiz
 
 /** Компоненти вставних блоків. Картинкам і відео розмір читаємо з файлу: місце під них є ще до завантаження. */
 const components = {
-  Rows: ({ items = [] }: Partial<Parameters<typeof CaseRows>[0]>) => <CaseRows items={items} />,
+  Rows: ({ items = [], hypotheses, title, intro }: Partial<CaseHypothesesProps> & { hypotheses?: boolean }) =>
+    hypotheses ? <CaseHypotheses items={items} title={title} intro={intro} /> : <CaseRows items={items} />,
   Cards: CaseCards,
   Decision: ({ rows = [], ...props }: Parameters<typeof CaseDecision>[0]) => <CaseDecision rows={rows} {...props} />,
   Steps: CaseSteps,
@@ -98,6 +102,26 @@ const components = {
       )}
     />
   ),
+  Chat: async ({ messages = [], groups = [], full, ...props }: ChatAttributes) => (
+    <CaseChat
+      {...props}
+      messages={await Promise.all(messages.map(async ({ image, ...message }) => ({ ...message, image: await sized(image) })))}
+      groups={await Promise.all(
+        groups.map(async ({ images = [], ...group }) => ({
+          ...group,
+          images: (await Promise.all(images.map(sized))).filter((image) => image !== undefined),
+        })),
+      )}
+      full={await sized(full)}
+    />
+  ),
+  Tools: async ({ main, items = [], tint }: ToolsAttributes) => {
+    const withIcon = async ({ icon, ...tool }: ToolAttributes) => ({ ...tool, icon: await sized(icon) });
+    return <CaseTools tint={tint} main={main && (await withIcon(main))} items={await Promise.all(items.map(withIcon))} />;
+  },
+  Checklist: ({ groups = [], tint }: Partial<CaseChecklistProps> & { tint: string }) => (
+    <CaseChecklist tint={tint} groups={groups.map(({ items = [], ...group }) => ({ ...group, items }))} />
+  ),
   BeforeAfter: async ({ before, beforeAlt, after, afterAlt, beforeLabel, afterLabel, caption }: BeforeAfterAttributes) => (
     <CaseBeforeAfter
       caption={caption}
@@ -126,6 +150,15 @@ type SchemeAttributes = Omit<CaseSchemeProps, "steps" | "action"> & {
     items?: (Omit<SchemeItem, "image"> & { image?: string | null })[];
   })[];
 };
+
+type ChatAttributes = Omit<CaseChatProps, "messages" | "groups" | "full"> & {
+  messages?: (Omit<CaseChatProps["messages"][number], "image"> & { image?: string | null })[];
+  groups?: { images?: (string | null)[]; title: string; text?: string }[];
+  full?: string | null;
+};
+
+type ToolAttributes = Omit<CaseToolsProps["items"][number], "icon"> & { icon?: string | null };
+type ToolsAttributes = { main?: ToolAttributes; items?: ToolAttributes[]; tint: string };
 
 interface BeforeAfterAttributes {
   before: string;
@@ -180,6 +213,9 @@ const config: Config = {
     picture: block("Picture"),
     screens: block("Screens"),
     scheme: block("Scheme"),
+    chat: block("Chat"),
+    tools: block("Tools"),
+    checklist: block("Checklist"),
     beforeAfter: block("BeforeAfter"),
     accordion: block("Accordion", { nested: true }),
     steps: block("Steps"),

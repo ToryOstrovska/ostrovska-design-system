@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import photo from "@/src/assets/about-page.jpg";
-import { CaseCards, CaseContrast, CaseDecision, CasePicture, CaseRows, CaseScreens, CaseSteps } from "@/src/components/sections/CaseBlocks";
+import { CaseCards, CaseContrast, CaseDecision, CaseHypotheses, CasePicture, CaseRows, CaseScreens, CaseSteps } from "@/src/components/sections/CaseBlocks";
+import { CaseChat, CaseChecklist, CaseTools } from "@/src/components/sections/CaseAutomation";
 import { CaseScheme } from "@/src/components/sections/CaseScheme";
 import { at, viewports } from "./viewports";
 
@@ -88,6 +89,40 @@ function Blocks({ tint }: { tint: string }) {
         phoneAlt="Приклад екрана телефона"
         frames={false}
         caption="Ті самі скріни в кейсі з обкладинкою-сценою: без рамок і підкладки."
+      />
+      <CaseChat
+        tint={tint}
+        messages={[
+          { keyword: "insta", text: "короткий запит", image: { src: photo.src, width: 1024, height: 1536 }, alt: "Приклад картинки", format: "Instagram", size: "вертикальна" },
+          { keyword: "fb", text: "інший короткий запит", image: { src: photo.src, width: 1536, height: 1024 }, alt: "Приклад картинки", format: "Facebook", size: "горизонтальна" },
+        ]}
+      />
+      <CaseChat
+        tint={tint}
+        messages={[
+          { from: "Людина питає", text: "Запитання звичайними словами", right: true },
+          { from: "Агент відповідає", text: "Відповідь із числами." },
+        ]}
+        groups={[
+          { images: [drawing, drawing, drawing], title: "3 перші", text: "пояснення" },
+          { images: [drawing, drawing], title: "2 інші", text: "пояснення" },
+        ]}
+        full={screen}
+        fullAlt="Приклад повного скріна"
+        caption="На телефоні під блоком є кнопка з повним скріном."
+      />
+      <CaseTools
+        tint={tint}
+        main={{ icon: { ...drawing, width: 52, height: 52 }, name: "Головний інструмент", text: "Що він робить." }}
+        items={["Перший", "Другий", "Третій"].map((name) => ({ icon: { ...drawing, width: 52, height: 52 }, name, text: "Що він робить." }))}
+      />
+      <CaseHypotheses title="Гіпотези на основі цього кейсу" intro="Це припущення: їх ще треба перевірити." items={rows} />
+      <CaseChecklist
+        tint={tint}
+        groups={[
+          { title: "Вже зроблено", state: "done", items: [{ title: "Перший пункт", text: "Коротке пояснення." }, { title: "Другий пункт" }] },
+          { title: "Додати перед запуском", state: "todo", items: [{ title: "Третій пункт", text: "Коротке пояснення." }] },
+        ]}
       />
       <CaseContrast
         sample="Текст на зеленій смузі"

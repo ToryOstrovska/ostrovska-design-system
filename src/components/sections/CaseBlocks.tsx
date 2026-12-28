@@ -23,6 +23,12 @@ export interface Row {
   text: string;
 }
 
+export interface CaseHypothesesProps {
+  items: Row[];
+  title?: string;
+  intro?: string;
+}
+
 /** Ширина колонки з блоками без полів підкладки: мокап пристрою й відео. */
 const mediaSizes = "(min-width: 1440px) 836px, (min-width: 1024px) 60vw, 86vw";
 
@@ -45,6 +51,21 @@ export function CaseRows({ items, lines = true }: { items: Row[]; lines?: boolea
         </div>
       ))}
     </dl>
+  );
+}
+
+/** Рядки-припущення: пунктирна рамка, заголовок і пояснення, що це ще не результат. */
+export function CaseHypotheses({ items, title, intro }: CaseHypothesesProps) {
+  return (
+    <div className="flex flex-col gap-6 rounded-field border border-dashed border-ink-muted p-4 md:p-8">
+      {(title || intro) && (
+        <div className="flex flex-col gap-3">
+          {title && <h3 className="text-lead font-semibold text-balance">{typeset(title)}</h3>}
+          {intro && <p className="text-body text-pretty text-ink-muted md:text-lead">{typeset(intro, { wide: true })}</p>}
+        </div>
+      )}
+      <CaseRows items={items} lines={false} />
+    </div>
   );
 }
 

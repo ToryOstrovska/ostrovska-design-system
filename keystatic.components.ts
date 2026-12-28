@@ -67,6 +67,12 @@ const rows = fields.array(
   },
 );
 
+const tool = {
+  icon: image("Іконка", "SVG 52×52 з фоном, необовʼязково. Декор, опис не потрібен.", false),
+  name: fields.text({ label: "Назва", description: "Напр. «n8n»." }),
+  text: fields.text({ label: "Що робить", description: "Одне коротке речення, необовʼязково." }),
+};
+
 /**
  * Вставні блоки тексту кейсу: поля адмінки. Вигляд на сайті — src/components/sections/CaseBlocks.tsx.
  * Назви ключів = назви тегів Markdoc у .mdoc і ключі `tags` у CaseBody.tsx.
@@ -74,8 +80,13 @@ const rows = fields.array(
 export const workComponents = {
   rows: block({
     label: "Рядки",
-    description: "Список «підпис + текст».",
-    schema: { items: rows },
+    description: "Список «підпис + текст». З галочкою «Гіпотези» — панель із пунктирною рамкою.",
+    schema: {
+      items: rows,
+      hypotheses: fields.checkbox({ label: "Гіпотези", description: "Це припущення, а не результати: рядки стоять у пунктирній рамці." }),
+      title: fields.text({ label: "Заголовок гіпотез", description: "Лише з галочкою «Гіпотези», напр. «Гіпотези на основі цього кейсу»." }),
+      intro: fields.text({ label: "Пояснення гіпотез", description: "Лише з галочкою «Гіпотези», напр. «Це припущення: їх ще треба перевірити».", multiline: true }),
+    },
   }),
   cards: block({
     label: "Картки",
@@ -217,6 +228,96 @@ export const workComponents = {
       ),
       caption: fields.text({ label: "Підпис під схемою", description: "Необовʼязково." }),
       phoneCaption: fields.text({ label: "Підпис на телефоні", description: "Необовʼязково: замість звичайного підпису на екранах до 768 px." }),
+    },
+  }),
+  chat: block({
+    label: "Повідомлення чату",
+    description: "Запити й відповіді бульбашками, з картинками або рядом малюнків під ними.",
+    schema: {
+      messages: fields.array(
+        fields.object({
+          from: fields.text({ label: "Хто пише", description: "Над бульбашкою, необовʼязково. Напр. «Керівник питає»." }),
+          keyword: fields.text({ label: "Перше слово кольором", description: "Команда на початку повідомлення, необовʼязково. Напр. «insta»." }),
+          text: fields.text({ label: "Повідомлення", description: "Текст у бульбашці, без слова кольором.", validation: { isRequired: true } }),
+          right: fields.checkbox({ label: "Праворуч", description: "Бульбашка справа: так видно, що це запитання, а не відповідь." }),
+          image: image("Картинка у відповідь", "Необовʼязково. Повідомлення з картинками на компʼютері стоять колонками.", false),
+          alt: fields.text({ label: "Опис картинки (alt)", description: "Що зображено: для скрінрідерів. Заповніть, якщо є картинка." }),
+          format: fields.text({ label: "Назва під картинкою", description: "Необовʼязково, напр. «Instagram»." }),
+          size: fields.text({ label: "Розмір під картинкою", description: "Необовʼязково, напр. «вертикальна, 1024 × 1536»." }),
+        }),
+        {
+          label: "Повідомлення",
+          description: "По порядку.",
+          validation: { length: { min: 1 } },
+          itemLabel: (props) => props.fields.from.value || props.fields.text.value || "Повідомлення",
+        },
+      ),
+      groups: fields.array(
+        fields.object({
+          images: fields.array(image("Малюнок", "SVG або PNG, декор без опису.", false), {
+            label: "Малюнки",
+            description: "До трьох у групі.",
+            validation: { length: { max: 3 } },
+            itemLabel: () => "Малюнок",
+          }),
+          title: fields.text({ label: "Підпис", description: "Напр. «3 негативні»." }),
+          text: fields.text({ label: "Пояснення", description: "Необовʼязково, напр. «шоколадні кекси»." }),
+        }),
+        {
+          label: "Групи малюнків",
+          description: "Ряд під повідомленнями, необовʼязково. Найкраще дві групи.",
+          itemLabel: (props) => props.fields.title.value || "Група",
+        },
+      ),
+      caption: fields.text({ label: "Підпис під блоком", description: "Необовʼязково." }),
+      phoneCaption: fields.text({ label: "Підпис на телефоні", description: "Необовʼязково: замість звичайного підпису на екранах до 768 px." }),
+      full: image("Повний скрін чату", "Необовʼязково. На телефоні під блоком буде кнопка «На весь екран».", false),
+      fullAlt: fields.text({ label: "Опис повного скріна (alt)", description: "Що на скріні: для скрінрідерів. Заповніть, якщо скрін є." }),
+    },
+  }),
+  tools: block({
+    label: "Картки інструментів",
+    description: "Головний інструмент на всю ширину, решта по три в ряд.",
+    schema: {
+      main: fields.object(tool, { label: "Головний інструмент", description: "Необовʼязково: порожня назва — картки немає." }),
+      items: fields.array(fields.object(tool), {
+        label: "Інструменти",
+        description: "По порядку, по три в ряд. Рівний ряд — 3 або 6.",
+        itemLabel: (props) => props.fields.name.value || "Інструмент",
+      }),
+    },
+  }),
+  checklist: block({
+    label: "Чек-лист",
+    description: "Що вже зроблено і що ще треба: одна картка на всю ширину або дві поруч.",
+    schema: {
+      groups: fields.array(
+        fields.object({
+          title: fields.text({ label: "Заголовок", description: "Необовʼязково, напр. «Додати перед запуском»." }),
+          state: fields.select({
+            label: "Стан",
+            description: "Сайт напише його словами. Якщо заголовок такий самий, напис не повторюється.",
+            options: [
+              { label: "Вже зроблено", value: "done" },
+              { label: "Ще не зроблено", value: "todo" },
+            ],
+            defaultValue: "done",
+          }),
+          items: fields.array(
+            fields.object({
+              title: fields.text({ label: "Пункт", description: "Напр. «Захист від спаму»." }),
+              text: fields.text({ label: "Пояснення", description: "Необовʼязково, одне-два речення.", multiline: true }),
+            }),
+            { label: "Пункти", description: "По порядку.", itemLabel: (props) => props.fields.title.value || "Пункт" },
+          ),
+        }),
+        {
+          label: "Картки",
+          description: "Одна або дві.",
+          validation: { length: { min: 1, max: 2 } },
+          itemLabel: (props) => props.fields.title.value || (props.fields.state.value === "done" ? "Вже зроблено" : "Ще не зроблено"),
+        },
+      ),
     },
   }),
   contrast: block({
