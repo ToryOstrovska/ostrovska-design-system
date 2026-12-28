@@ -26,7 +26,7 @@ export interface ReviewCardProps {
   expanded: boolean;
   /** Чи є що показувати: думку обрізано або є «Решта відгуку». */
   expandable: boolean;
-  /** Місце під кнопку є в усіх картках, якщо вона потрібна хоч одній: тоді імена стоять на одному рівні. */
+  /** Місце під кнопку є в усіх картках, якщо вона потрібна хоч одній. */
   reserveToggle: boolean;
   /** Те саме для рядка «переклад з …»: джерело й дата в усіх картках на одному рівні. */
   reserveTranslation: boolean;
@@ -36,7 +36,7 @@ export interface ReviewCardProps {
 }
 
 /**
- * Картка відгуку. Головна думка займає рівно чотири рядки, довша обрізається; решту відкриває «Показати повністю», єдина дія в картці.
+ * Картка відгуку. Головна думка займає стільки рядків, скільки є, але не більше чотирьох: довша обрізається; решту відкриває «Показати повністю», єдина дія в картці.
  * Повний текст завжди є в HTML: згорнутий його ховає лише CSS на екрані (Reviews.css), тож без JavaScript і на папері видно все.
  */
 export function ReviewCard({
@@ -69,7 +69,7 @@ export function ReviewCard({
         <p
           ref={headlineRef}
           data-clamped={expanded ? undefined : ""}
-          className="review-headline min-h-24 text-body font-semibold text-ink wrap-break-word"
+          className="review-headline text-body font-semibold text-ink wrap-break-word"
         >
           {quoted(headline)}
         </p>

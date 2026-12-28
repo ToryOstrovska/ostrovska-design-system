@@ -49,11 +49,6 @@
   }
 }
 
-/* Вирівнювати одну картку ні з чим, тож і запасу на чотири рядки немає. */
-.reviews-strip[data-count="1"] .review-headline {
-  min-height: 0;
-}
-
 /* Обрізаємо й ховаємо лише на екрані. */
 @media screen {
   .review-headline[data-clamped] {
@@ -76,10 +71,6 @@
     flex-direction: column;
     gap: calc(var(--spacing) * 4);
     overflow: visible;
-  }
-
-  .review-headline {
-    min-height: 0;
   }
 
   .review-headline[data-clamped] {
@@ -109,10 +100,6 @@
 
   .reviews-strip > li {
     break-inside: avoid;
-  }
-
-  .review-headline {
-    min-height: 0;
   }
 
   .review-toggle,
