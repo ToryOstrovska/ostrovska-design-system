@@ -11,6 +11,7 @@ import { VideoPlayer, type VideoPlayerProps } from "@/components/VideoPlayer/Vid
 import { FullscreenView } from "@/components/FullscreenView/FullscreenView";
 import { typeset } from "@/lib/typography";
 import { uiText } from "@/lib/ui-text";
+import { parseVideoUrl } from "@/lib/video-embed";
 
 /*
   Вигляд вставних блоків кейсу (поля — keystatic.components.ts, правила — docs/work.md).
@@ -429,16 +430,17 @@ export function CaseBeforeAfter({ caption, ...props }: CaseBeforeAfterProps) {
   );
 }
 
-export interface CaseVideoProps extends Omit<VideoPlayerProps, "sizes"> {
+export interface CaseVideoProps extends Omit<VideoPlayerProps, "sizes" | "note"> {
   caption?: string;
   tint: string;
 }
 
-/** Відео на підкладці. */
+/** Відео на підкладці. Підпис mp4 — під ним, Vimeo і Loom — у віконці кнопки «i». */
 export function CaseVideo({ caption, tint, ...props }: CaseVideoProps) {
+  const embedded = !props.file && parseVideoUrl(props.url) !== null;
   return (
-    <CaseFigure tint={tint} caption={caption}>
-      <VideoPlayer {...props} sizes={mediaSizes} />
+    <CaseFigure tint={tint} caption={embedded ? undefined : caption}>
+      <VideoPlayer {...props} note={embedded && caption ? typeset(caption, { wide: true }) : undefined} sizes={mediaSizes} />
     </CaseFigure>
   );
 }

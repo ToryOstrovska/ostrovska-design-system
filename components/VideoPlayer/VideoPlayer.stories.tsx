@@ -11,6 +11,7 @@ const meta = {
     poster: { control: "text", description: "Заставка" },
     phonePoster: { control: "text", description: "Заставка до 768 px" },
     demo: { control: "boolean", description: "Кнопка «Дивитися демо» (Vimeo, Loom)" },
+    note: { control: "text", description: "Підпис у віконці кнопки «i» (Vimeo, Loom)" },
     alt: { control: "text", description: "Що видно у відео" },
     width: { control: "number" },
     height: { control: "number" },
@@ -41,5 +42,7 @@ type Story = StoryObj<typeof meta>;
 /** Свій mp4: грає без звуку, поки його видно. */
 export const Playground: Story = {};
 
-/** Vimeo: до натискання — лише заставка, запитів до Vimeo немає. */
-export const Vimeo: Story = { args: { file: undefined, url: "https://vimeo.com/76979871" } };
+/** Vimeo: до натискання — лише заставка, запитів до Vimeo немає. Подробиці — за кнопкою «i». */
+export const Vimeo: Story = {
+  args: { file: undefined, url: "https://vimeo.com/76979871", note: "Озвучка згенерована AI, англійською, з субтитрами." },
+};
