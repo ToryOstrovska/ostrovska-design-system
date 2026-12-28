@@ -41,9 +41,12 @@ export const uiText = {
     leave: "Залишити відгук",
     listLabel: "Відгуки",
     expand: "Показати повністю",
-    collapse: "Згорнути",
     /** Для скрінрідера, після тексту кнопки. */
-    toggleHint: (name: string) => `: відгук, ${name}`,
+    expandHint: (name: string) => `: відгук, ${name}`,
+    /** Назва вікна з повним текстом. */
+    dialogLabel: (name: string) => `Відгук, ${name}`,
+    /** Для скрінрідера: частина вікна, що гортається. */
+    textLabel: "Текст відгуку",
     previous: "Попередній відгук",
     next: "Наступний відгук",
     controls: "Гортання відгуків",

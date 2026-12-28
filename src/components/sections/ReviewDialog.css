@@ -1,0 +1,68 @@
+/*
+  Вікно з повним відгуком. Рух – лише transform і opacity, токени --duration-* і --ease-*.
+  Закриття теж суто в CSS, як у панелі змісту: display і overlay чекають кінця переходу. Браузер цього не знає – вікно зникає одразу.
+  З prefers-reduced-motion: reduce переходів немає. 48rem – це md.
+*/
+@media (width >= 48rem) {
+  .review-dialog {
+    max-height: 85dvh;
+  }
+}
+
+/* На весь екран затемнення не потрібне: воно блимало б, поки вікно напівпрозоре. */
+@media (width < 48rem) {
+  .review-dialog::backdrop {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .review-dialog {
+    opacity: 0;
+    transform: translateY(calc(var(--spacing) * 2));
+    transition:
+      opacity var(--duration-fast) var(--ease-in),
+      transform var(--duration-fast) var(--ease-in),
+      display var(--duration-fast) allow-discrete,
+      overlay var(--duration-fast) allow-discrete;
+  }
+
+  .review-dialog::backdrop {
+    opacity: 0;
+    transition:
+      opacity var(--duration-fast) var(--ease-in),
+      display var(--duration-fast) allow-discrete,
+      overlay var(--duration-fast) allow-discrete;
+  }
+
+  .review-dialog[open] {
+    opacity: 1;
+    transform: none;
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--ease-out);
+  }
+
+  .review-dialog[open]::backdrop {
+    opacity: 1;
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--ease-out);
+  }
+
+  @starting-style {
+    .review-dialog[open] {
+      opacity: 0;
+      transform: translateY(calc(var(--spacing) * 2));
+    }
+
+    .review-dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
+
+/* Друкують із відкритим вікном: повний текст уже є в картках. */
+@media print {
+  .review-dialog {
+    display: none !important;
+  }
+}

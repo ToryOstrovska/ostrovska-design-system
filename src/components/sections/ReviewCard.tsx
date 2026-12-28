@@ -1,6 +1,8 @@
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useDialog } from "@/components/FullscreenView/useDialog";
 import { quoted } from "@/lib/typography";
 import { uiText } from "@/lib/ui-text";
+import { ReviewDialog } from "./ReviewDialog";
 import "./Reviews.css";
 
 /** Відгук для картки: готує `getReviews` (lib/reviews.ts). */
@@ -23,96 +25,103 @@ export interface ReviewCardData {
 
 export interface ReviewCardProps {
   review: ReviewCardData;
-  expanded: boolean;
   /** Чи є що показувати: думку обрізано або є «Решта відгуку». */
   expandable: boolean;
   /** Місце під кнопку є в усіх картках, якщо вона потрібна хоч одній. */
   reserveToggle: boolean;
   /** Те саме для рядка «переклад з …»: джерело й дата в усіх картках на одному рівні. */
   reserveTranslation: boolean;
-  onToggle: () => void;
   /** Чи обрізано головну думку на цій ширині. */
   onClampChange: (id: string, clamped: boolean) => void;
 }
 
 /**
- * Картка відгуку. Головна думка займає стільки рядків, скільки є, але не більше чотирьох: довша обрізається; решту відкриває «Показати повністю», єдина дія в картці.
- * Повний текст завжди є в HTML: згорнутий його ховає лише CSS на екрані (Reviews.css), тож без JavaScript і на папері видно все.
+ * Картка відгуку. Головна думка займає стільки рядків, скільки є, але не більше чотирьох: довша обрізається. «Показати повністю», єдина дія в картці, відкриває вікно з усім текстом (ReviewDialog).
+ * Повний текст завжди є в HTML: решту ховає лише CSS на екрані (Reviews.css), тож без JavaScript і на папері видно все.
  */
 export function ReviewCard({
   review,
-  expanded,
   expandable,
   reserveToggle,
   reserveTranslation,
-  onToggle,
   onClampChange,
 }: ReviewCardProps) {
   const { id, name, position, relation, headline, rest, source, date, translation } = review;
-  const textId = useId();
+  const dialog = useDialog();
+  const { open, show, openerRef } = dialog;
+  const [opens, setOpens] = useState(0);
   const headlineRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
     const element = headlineRef.current;
-    // У розгорнутій картці обрізання немає: міряти нічого, кнопка «Згорнути» лишається.
-    if (!element || expanded) return;
+    // Під відкритим вікном не міряємо: телефон повернули, думка вмістилася – і кнопка, на яку повертається фокус, зникла б.
+    if (!element || open) return;
     const measure = () => onClampChange(id, element.scrollHeight > element.clientHeight + 1);
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(element);
     return () => observer.disconnect();
-  }, [id, headline, expanded, onClampChange]);
+  }, [id, headline, open, onClampChange]);
+
+  // Смуга прокрутки сторінки зникає під вікном і повертається: на мить стрічка ширша, і біля правого краю її зсуває на ці пікселі.
+  useEffect(() => {
+    const strip = openerRef.current?.closest("ul");
+    if (!open || !strip) return;
+    const { scrollLeft: left, clientWidth } = strip;
+    return () => {
+      // Телефон повернули – місце вже інше, його тримає scroll-snap.
+      if (strip.clientWidth === clientWidth) strip.scrollTo({ left, behavior: "instant" });
+    };
+  }, [open, openerRef]);
 
   return (
-    <figure className="flex w-full flex-col rounded-card border border-line bg-surface p-6">
-      <blockquote id={textId} className="flex flex-col gap-3">
-        <p
-          ref={headlineRef}
-          data-clamped={expanded ? undefined : ""}
-          className="review-headline text-body font-semibold text-ink wrap-break-word"
-        >
-          {quoted(headline)}
-        </p>
-        {rest.length > 0 && (
-          <div
-            data-closed={expanded ? undefined : ""}
-            className="review-rest flex flex-col gap-2 text-small text-ink-muted wrap-break-word"
-          >
-            {rest.map((paragraph, i) => (
-              <p key={i}>{paragraph}</p>
-            ))}
+    <>
+      <figure className="flex w-full flex-col rounded-card border border-line bg-surface p-6">
+        <blockquote className="flex flex-col gap-3">
+          <p ref={headlineRef} className="review-headline text-body font-semibold text-ink wrap-break-word">
+            {quoted(headline)}
+          </p>
+          {rest.length > 0 && (
+            <div className="review-rest flex flex-col gap-2 text-small text-ink-muted wrap-break-word">
+              {rest.map((paragraph, i) => (
+                <p key={i}>{paragraph}</p>
+              ))}
+            </div>
+          )}
+        </blockquote>
+
+        {reserveToggle && (
+          <div ref={openerRef} className="review-toggle flex min-h-11 items-center">
+            {expandable && (
+              <button
+                type="button"
+                aria-haspopup="dialog"
+                onClick={() => {
+                  setOpens(opens + 1);
+                  show();
+                }}
+                className="min-h-11 cursor-pointer text-small font-semibold text-ink underline decoration-1 underline-offset-4 underline-fade hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                {uiText.reviews.expand}
+                <span className="sr-only">{uiText.reviews.expandHint(name)}</span>
+              </button>
+            )}
           </div>
         )}
-      </blockquote>
 
-      {reserveToggle && (
-        <div className="review-toggle flex min-h-11 items-center">
-          {expandable && (
-            <button
-              type="button"
-              aria-expanded={expanded}
-              aria-controls={textId}
-              onClick={onToggle}
-              className="min-h-11 cursor-pointer text-small font-semibold text-ink underline decoration-1 underline-offset-4 underline-fade hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              {expanded ? uiText.reviews.collapse : uiText.reviews.expand}
-              <span className="sr-only">{uiText.reviews.toggleHint(name)}</span>
-            </button>
-          )}
-        </div>
-      )}
-
-      <figcaption className={`${reserveToggle ? "mt-2" : "mt-4"} flex flex-1 flex-col gap-2 border-t border-line pt-4`}>
-        <span className="text-body font-semibold text-ink">{name}</span>
-        <span className="text-small text-ink-muted">
-          {`${position}\u00a0· ${relation}`}
-        </span>
-        {/* Джерело й дата – біля низу: посади різної довжини не збивають їх із рівня. */}
-        <span className="mt-auto flex flex-col text-small text-ink-muted">
-          <span>{`${source}\u00a0· ${date}`}</span>
-          {reserveTranslation && <span className="min-h-5">{translation}</span>}
-        </span>
-      </figcaption>
-    </figure>
+        <figcaption className={`${reserveToggle ? "mt-2" : "mt-4"} flex flex-1 flex-col gap-2 border-t border-line pt-4`}>
+          <span className="text-body font-semibold text-ink">{name}</span>
+          <span className="text-small text-ink-muted">
+            {`${position}\u00a0· ${relation}`}
+          </span>
+          {/* Джерело й дата – біля низу: посади різної довжини не збивають їх із рівня. */}
+          <span className="mt-auto flex flex-col text-small text-ink-muted">
+            <span>{`${source}\u00a0· ${date}`}</span>
+            {reserveTranslation && <span className="min-h-5">{translation}</span>}
+          </span>
+        </figcaption>
+      </figure>
+      <ReviewDialog review={review} dialog={dialog} opens={opens} />
+    </>
   );
 }

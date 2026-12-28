@@ -1,20 +1,6 @@
-/*
-  «Відгуки»: картки в один ряд.
-  Два рядки сітки: згорнуті картки стоять у першому й однакові заввишки, розгорнута займає обидва. Її зайва висота
-  йде в другий рядок (1fr), тож сусідні картки не розтягуються.
-*/
+/* «Відгуки»: картки в один ряд, однаково високі. */
 .reviews-strip {
   grid-auto-flow: column;
-  grid-template-rows: auto 1fr;
-}
-
-.reviews-strip > li {
-  grid-row: 1;
-}
-
-.reviews-strip > li[data-expanded] {
-  grid-row: 1 / span 2;
-  align-self: start;
 }
 
 /* Ширина картки. До 1024 – стрічка, видно край наступної; з 1024 – завжди третина контейнера, скільки б відгуків не було. */
@@ -51,7 +37,7 @@
 
 /* Обрізаємо й ховаємо лише на екрані. */
 @media screen {
-  .review-headline[data-clamped] {
+  .review-headline {
     display: -webkit-box;
     overflow: hidden;
     -webkit-box-orient: vertical;
@@ -59,12 +45,12 @@
     line-clamp: 4;
   }
 
-  .review-rest[data-closed] {
+  .review-rest {
     display: none;
   }
 }
 
-/* Без JavaScript і на папері розгорнути нічим: картки одна під одною, весь текст видно, кнопок немає. */
+/* Без JavaScript і на папері вікна немає: картки одна під одною, весь текст видно, кнопок немає. */
 @media (scripting: none) {
   .reviews-strip {
     display: flex;
@@ -73,14 +59,14 @@
     overflow: visible;
   }
 
-  .review-headline[data-clamped] {
+  .review-headline {
     display: block;
     overflow: visible;
     -webkit-line-clamp: none;
     line-clamp: none;
   }
 
-  .review-rest[data-closed] {
+  .review-rest {
     display: flex;
   }
 
