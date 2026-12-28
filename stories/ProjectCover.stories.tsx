@@ -16,6 +16,7 @@ const meta = {
   component: ProjectCover,
   args: {
     cover: screens,
+    alt: "Приклад обкладинки",
     coverColor: "bg-cover-blue",
     sizes: { desktop: "460px", phone: "120px", scene: "600px" },
   },

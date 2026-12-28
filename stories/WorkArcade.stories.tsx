@@ -15,6 +15,7 @@ const item = (title: string, slug: string, tint: string, withScene = true): Arca
     desktop: { src: cover.src, alt: "Приклад екрана компʼютера" },
     phone: { src: cover.src, alt: "Приклад екрана телефона" },
   },
+  alt: "Приклад обкладинки",
   tint,
   coverColor: tint.replace("tint", "cover"),
 });

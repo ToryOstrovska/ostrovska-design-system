@@ -25,6 +25,7 @@ const meta = {
       desktop: { src: cover.src, alt: "Приклад екрана компʼютера" },
       phone: { src: cover.src, alt: "Приклад екрана телефона" },
     },
+    alt: "Приклад обкладинки",
     tint: "bg-tint-blue",
   },
   decorators: [
@@ -44,3 +45,12 @@ export const W375Dark: Story = { name: "375 · темна", globals: at("w375", 
 export const W768Light: Story = { name: "768 · світла", globals: at("w768", "light") };
 export const W1440Light: Story = { name: "1440 · світла", globals: at("w1440", "light") };
 export const W1440Dark: Story = { name: "1440 · темна", globals: at("w1440", "dark") };
+export const Automation: Story = {
+  name: "Автоматизація: сцена й рядок під нею",
+  args: {
+    section: { label: "Автоматизації", href: "/automation" },
+    cover: undefined,
+    scene: { day: { wide: cover.src }, night: { wide: cover.src } },
+    note: "Клієнт вигаданий, заявки тестові.",
+  },
+};

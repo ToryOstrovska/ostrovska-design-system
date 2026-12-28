@@ -8,7 +8,10 @@ export interface CaseCardData {
   summary: string;
   /** Готовий мокап для обох тем. Без нього – `cover` у рамках пристроїв на підкладці `tint`. */
   scene?: Scene;
-  cover: { desktop: DeviceScreen; phone?: DeviceScreen };
+  /** Екрани. Немає — є `scene`: без обох збірка не проходить (`assertCover` у lib/work.ts). */
+  cover?: { desktop: DeviceScreen; phone?: DeviceScreen };
+  /** Опис обкладинки-сцени для скрінрідера. */
+  alt: string;
   /** Клас підкладки: `bg-tint-blue`. */
   tint: string;
   /** Клас кольору проєкту для обкладинки без тексту (`ProjectCover`): `bg-cover-blue`. */
@@ -17,7 +20,7 @@ export interface CaseCardData {
   automation?: boolean;
 }
 
-export interface CaseCoverProps extends Pick<CaseCardData, "scene" | "cover" | "tint"> {
+export interface CaseCoverProps extends Pick<CaseCardData, "scene" | "cover" | "alt" | "tint"> {
   /** `sizes` сцени й мокапа. */
   sizes: { scene: { wide: string; phone?: string }; desktop: string; phone: string };
   /** Головна картинка першого екрана: завантажити раніше за решту. Інакше – lazy. */
@@ -25,13 +28,13 @@ export interface CaseCoverProps extends Pick<CaseCardData, "scene" | "cover" | "
 }
 
 /** Обкладинка кейсу за темою сайту: сцена або екрани в рамках пристроїв на підкладці. Заповнює батька (`relative`). */
-export function CaseCover({ scene, cover, tint, sizes, first }: CaseCoverProps) {
-  if (scene) return <CoverScene scene={scene} alt={cover.desktop.alt} sizes={sizes.scene} first={first} />;
+export function CaseCover({ scene, cover, alt, tint, sizes, first }: CaseCoverProps) {
+  if (scene) return <CoverScene scene={scene} alt={alt} sizes={sizes.scene} first={first} />;
 
   return (
     <div className={`flex size-full items-center justify-center ${tint}`}>
       <div className="w-3/5">
-        <DeviceMockup {...cover} sizes={{ desktop: sizes.desktop, phone: sizes.phone }} />
+        {cover && <DeviceMockup {...cover} sizes={{ desktop: sizes.desktop, phone: sizes.phone }} />}
       </div>
     </div>
   );

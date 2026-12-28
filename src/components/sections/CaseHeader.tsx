@@ -1,5 +1,7 @@
 import Link from "next/link";
+import infoIcon from "@/assets/icon-info.svg";
 import { DeviceMockup, type DeviceScreen } from "@/components/DeviceFrame/DeviceFrame";
+import { Icon } from "@/components/SocialLinks/SocialLinks";
 import { uiText } from "@/lib/ui-text";
 import { CaseIntro, type CaseIntroProps } from "./CaseIntro";
 import { CoverScene, type Scene } from "./CoverScene";
@@ -18,13 +20,17 @@ export interface CaseHeaderProps {
   /** Обкладинка-сцена за темою. */
   scene?: Scene;
   /** Обкладинка: екран компʼютера і, якщо є, телефона. Рамки малює `DeviceMockup`. */
-  cover: { desktop: DeviceScreen; phone?: DeviceScreen };
+  cover?: { desktop: DeviceScreen; phone?: DeviceScreen };
+  /** Опис відео й обкладинки-сцени для скрінрідера. */
+  alt: string;
   /** Клас підкладки обкладинки: `bg-tint-blue`, `bg-tint-green` або `bg-tint-cream`. */
   tint: string;
+  /** Рядок під обкладинкою: в автоматизації — про вигаданого клієнта (поле `disclaimer`). */
+  note?: string;
 }
 
 /** Шапка кейсу: хлібні крихти, назва, опис, поля проєкту й відео, обкладинка-сцена або екрани на підкладці. Без появи: усе видно одразу. */
-export function CaseHeader({ section, title, kicker, summary, facts, intro, scene, cover, tint }: CaseHeaderProps) {
+export function CaseHeader({ section, title, kicker, summary, facts, intro, scene, cover, alt, tint, note }: CaseHeaderProps) {
   return (
     <header className="flex flex-col gap-6 md:gap-8">
       <nav aria-label={uiText.case.breadcrumbsLabel}>
@@ -61,17 +67,17 @@ export function CaseHeader({ section, title, kicker, summary, facts, intro, scen
       </dl>
 
       {intro ? (
-        <CaseIntro {...intro} alt={cover.desktop.alt} />
+        <CaseIntro {...intro} alt={alt} />
       ) : scene ? (
         <div className="scene-stage relative overflow-hidden rounded-field">
           <CoverScene
             scene={scene}
-            alt={cover.desktop.alt}
+            alt={alt}
             sizes={{ wide: "(min-width: 1440px) 1152px, (min-width: 640px) 90vw, 135vw", phone: "135vw" }}
             first
           />
         </div>
-      ) : (
+      ) : cover ? (
         // Поля довкола мокапа — з макета: 16 / 22 на телефоні, 110 / 50 на 1440.
         <div className={`rounded-field px-4 py-6 md:px-12 md:py-8 xl:py-12 ${tint}`}>
           <div className="mx-auto max-w-233">
@@ -85,6 +91,12 @@ export function CaseHeader({ section, title, kicker, summary, facts, intro, scen
             />
           </div>
         </div>
+      ) : null}
+      {note && (
+        <p className={`flex items-center gap-3 rounded-field p-4 text-body md:px-6 ${tint}`}>
+          <Icon src={infoIcon.src} size={20} />
+          <span className="min-w-0">{note}</span>
+        </p>
       )}
     </header>
   );

@@ -67,6 +67,11 @@
   .arcade-scene img {
     object-position: 90% center;
   }
+
+  /* Автоматизація: малюнок зібрано посередині кадру, тож ріжемо порівну з обох боків. */
+  .arcade-scene[data-centered] img {
+    object-position: center;
+  }
 }
 
 /* Підкреслення назви є завжди, прозоре: при наведенні проявляється колір. */

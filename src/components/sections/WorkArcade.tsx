@@ -149,9 +149,10 @@ export function WorkArcade({ title, cases, note }: WorkArcadeProps) {
                   key={item.href}
                   data-active={index === active || undefined}
                   aria-hidden={index !== active}
+                  data-centered={item.automation || undefined}
                   className="arcade-scene absolute inset-0"
                 >
-                  <CaseCover scene={item.scene} cover={item.cover} tint={item.tint} sizes={coverSizes} first={index === 0} />
+                  <CaseCover scene={item.scene} cover={item.cover} alt={item.alt} tint={item.tint} sizes={coverSizes} first={index === 0} />
                 </div>
               ))}
               {/* Для миші й пальця: клавіатура й скрінрідер мають ті самі посилання в назві й кнопці, а опис картинки лишається в alt. */}

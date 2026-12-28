@@ -52,10 +52,13 @@ export function CaseView({
   const scene = workScene(work);
   // Є обкладинка-сцена — мокап уже на початку, тож у тексті скріни чисті.
   const look = { tint, frames: !scene };
+  const disclaimer = work.disclaimer ? typeset(work.disclaimer, { wide: true }) : undefined;
+  // В автоматизації клієнт вигаданий, і це має бути видно одразу: рядок стоїть під обкладинкою, а не в кінці.
+  const noteOnTop = work.direction === "automation";
   const ending = (
     <>
       <CaseLinks prototypeUrl={work.prototypeUrl} behanceUrl={work.behanceUrl} />
-      {work.disclaimer && <p className="text-small text-ink-muted">{typeset(work.disclaimer, { wide: true })}</p>}
+      {!noteOnTop && disclaimer && <p className="text-small text-ink-muted">{disclaimer}</p>}
     </>
   );
   const tocItems = sections.map(({ id, title }) => ({ id, title }));
@@ -88,6 +91,8 @@ export function CaseView({
               intro={workIntro(work)}
               scene={scene}
               cover={workCover(work)}
+              alt={work.coverDesktopAlt}
+              note={noteOnTop ? disclaimer : undefined}
               tint={tint}
             />
 

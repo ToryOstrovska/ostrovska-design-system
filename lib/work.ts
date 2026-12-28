@@ -15,12 +15,24 @@ type WorkSource = Pick<typeof reader, "collections">;
  */
 export async function getPublishedWork(source: WorkSource = reader, previewSlug?: string) {
   const all = await source.collections.work.all();
-  return all
-    .filter(({ slug, entry }) => !entry.draft || slug === previewSlug)
+  const published = all.filter(({ slug, entry }) => !entry.draft || slug === previewSlug);
+  for (const { slug, entry } of published) assertCover(slug, entry);
+  return published
     .sort(
       (a, b) =>
         (a.entry.order ?? Infinity) - (b.entry.order ?? Infinity) || a.slug.localeCompare(b.slug),
     );
+}
+
+/**
+ * «Екран компʼютера» в адмінці необовʼязковий, бо в автоматизації його немає. Але без екрана й без сцени
+ * обкладинки не буде зовсім: збірка (і превʼю) спиняється з поясненням, що заповнити.
+ */
+export function assertCover(slug: string, { title, coverDesktop, coverScene }: Pick<Work, "title" | "coverDesktop" | "coverScene">) {
+  if (coverDesktop || coverScene.day || coverScene.night) return;
+  throw new Error(
+    `Кейс «${title}» (src/content/work/${slug}) не має обкладинки. Додайте в адмінці «Екран компʼютера» або «Обкладинка-сцена → Обкладинка, світла тема», або поверніть галочку «Чернетка».`,
+  );
 }
 
 /** Розділ сайту за полем «Напрям». Кейс відкривається лише за адресою свого розділу. */
@@ -72,23 +84,30 @@ export async function getOtherWork(slug: string, source?: WorkSource, previewSlu
 
 export type OtherWorkEntry = Awaited<ReturnType<typeof getOtherWork>>[number];
 
-/** Екрани обкладинки: компʼютер обовʼязковий, телефон — якщо доданий. */
-export const workCover = (work: Pick<Work, "coverDesktop" | "coverDesktopAlt" | "coverPhone" | "coverPhoneAlt">) => ({
-  desktop: { src: work.coverDesktop, alt: work.coverDesktopAlt },
-  phone: work.coverPhone ? { src: work.coverPhone, alt: work.coverPhoneAlt } : undefined,
-});
+/** Екрани обкладинки: компʼютер і телефон, якщо доданий. `undefined` — екрана компʼютера немає, тоді є сцена (`assertCover`). */
+export const workCover = (work: Pick<Work, "coverDesktop" | "coverDesktopAlt" | "coverPhone" | "coverPhoneAlt">) =>
+  work.coverDesktop
+    ? {
+        desktop: { src: work.coverDesktop, alt: work.coverDesktopAlt },
+        phone: work.coverPhone ? { src: work.coverPhone, alt: work.coverPhoneAlt } : undefined,
+      }
+    : undefined;
 
 /**
- * Обкладинка-сцена: готовий мокап для обох тем і, якщо є, кадр телефона для вузького екрана.
+ * Обкладинка-сцена: готовий мокап для обох тем і, якщо є, кадр телефона для вузького екрана:
+ * власний (`coverScene.phoneDay`, `phoneNight`), а без нього — з відео на початку кейсу.
  * `undefined` — полів немає, тоді екрани кейсу стоять у рамках пристроїв (`workCover`).
  */
 export const workScene = ({ coverScene, introVideo }: Pick<Work, "coverScene" | "introVideo">) => {
   const day = coverScene.day ?? coverScene.night;
   if (!day) return undefined;
-  const phoneDay = introVideo.phoneDay.still ?? introVideo.phoneNight.still ?? undefined;
+  const own = coverScene.phoneDay ?? coverScene.phoneNight;
+  const [phoneDay, phoneNight] = own
+    ? [own, coverScene.phoneNight ?? own]
+    : [introVideo.phoneDay.still ?? introVideo.phoneNight.still, introVideo.phoneNight.still ?? introVideo.phoneDay.still];
   return {
-    day: { wide: day, phone: phoneDay },
-    night: { wide: coverScene.night ?? day, phone: introVideo.phoneNight.still ?? phoneDay },
+    day: { wide: day, phone: phoneDay ?? undefined },
+    night: { wide: coverScene.night ?? day, phone: phoneNight ?? undefined },
   };
 };
 
@@ -136,6 +155,7 @@ export const workCard = ({ slug, entry }: OtherWorkEntry): CaseCardData => ({
   href: workHref(entry.direction, slug),
   scene: workScene(entry),
   cover: workCover(entry),
+  alt: entry.coverDesktopAlt,
   tint: tintClass[entry.tint],
   coverColor: coverColorClass[entry.tint],
   automation: entry.direction === "automation",
