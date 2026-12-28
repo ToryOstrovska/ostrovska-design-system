@@ -16,7 +16,7 @@ import {
   type ContactValues,
 } from "@/lib/contact-form";
 import { sendContact } from "@/lib/send-contact";
-import { FormFailure, formCard, formText, MailLink, NoScriptNote, TrapField } from "./FormParts";
+import { FormFailure, formCard, formText, MailLink, NoScriptNote, PrivacyLink, TrapField } from "./FormParts";
 import { useFormSubmit } from "./useFormSubmit";
 
 /** Тексти форми — з docs/homepage.md, розділ «Тексти форми» (звертання «ви»). */
@@ -176,9 +176,12 @@ export function ContactForm({ simulateFailure = false, defaultValues, fill = fal
           <p className="text-small text-ink-muted">{TEXT.replyTime}</p>
         </div>
 
-        <p className="text-caption text-ink-muted">
-          {TEXT.privacy} <MailLink />
-        </p>
+        <div className="flex flex-col items-start gap-2">
+          <p className="text-caption text-ink-muted">
+            {TEXT.privacy} <MailLink />
+          </p>
+          <PrivacyLink />
+        </div>
       </form>
     </div>
   );

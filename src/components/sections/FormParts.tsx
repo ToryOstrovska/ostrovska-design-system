@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Ref } from "react";
 import { FormMessage } from "@/components/FormMessage/FormMessage";
 import { OWNER_EMAIL, TRAP_AUTOCOMPLETE, TRAP_FIELD } from "@/lib/form";
@@ -7,11 +8,24 @@ import { OWNER_EMAIL, TRAP_AUTOCOMPLETE, TRAP_FIELD } from "@/lib/form";
 /** Біла картка форми. */
 export const formCard = "flex flex-col gap-6 rounded-card border border-line bg-surface p-6 md:p-8";
 
-export const formText = { sending: "Надсилаю…", summaryTitle: "Перевірте форму" } as const;
+export const formText = {
+  sending: "Надсилаю…",
+  summaryTitle: "Перевірте форму",
+  privacyPolicy: "Політика конфіденційності",
+} as const;
 
 /** Підкреслене посилання в тексті форми. */
 export const formLink =
   "underline underline-fade decoration-1 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+
+/** Посилання на /datenschutz, зона натискання від 24 px. */
+export function PrivacyLink({ className = "" }: { className?: string }) {
+  return (
+    <Link href="/datenschutz" className={`inline-flex min-h-6 items-center text-small ${formLink} ${className}`}>
+      {formText.privacyPolicy}
+    </Link>
+  );
+}
 
 export function MailLink() {
   return (

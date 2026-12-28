@@ -191,7 +191,7 @@
 
 ## Форма заявки
 
-**Спільне з формою відгуку** (/feedback, [docs/feedback.md](docs/feedback.md)) — не дублюй: [lib/form.ts](lib/form.ts) (пастка, перевірка пошти, лічба символів, вигляд відповіді), [lib/form-mail.ts](lib/form-mail.ts) (пастка → перевірки → Resend, лог), [lib/send-form.ts](lib/send-form.ts), `useFormSubmit.ts` (стани, фокус, одна відправка) і `FormParts.tsx` (збій, пастка, рядок без JavaScript) у `src/components/sections/`. `method="post"` на обох формах: натиснуто, доки JavaScript вантажиться, — введене не потрапляє в адресу.
+**Спільне з формою відгуку** (/feedback, [docs/feedback.md](docs/feedback.md)) — не дублюй: [lib/form.ts](lib/form.ts) (пастка, перевірка пошти, лічба символів, вигляд відповіді), [lib/form-mail.ts](lib/form-mail.ts) (пастка → перевірки → Resend, лог), [lib/send-form.ts](lib/send-form.ts), `useFormSubmit.ts` (стани, фокус, одна відправка) і `FormParts.tsx` (збій, пастка, рядок без JavaScript, `PrivacyLink` — «Політика конфіденційності» → `/datenschutz`) у `src/components/sections/`. `method="post"` на обох формах: натиснуто, доки JavaScript вантажиться, — введене не потрапляє в адресу.
 
 Секція `contact` (`id="contact"`): [src/components/sections/Contact.tsx](src/components/sections/Contact.tsx) — заголовок і обгортка `w-full max-w-form mx-auto`; сама форма — [src/components/sections/ContactForm.tsx](src/components/sections/ContactForm.tsx). Той самий `ContactForm` стоїть і на сторінці /contact (`id="contact-form"`, [src/components/sections/ContactFormSection.tsx](src/components/sections/ContactFormSection.tsx)); `id` секції дає обгортка, не форма.
 
