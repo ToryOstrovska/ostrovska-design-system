@@ -149,8 +149,8 @@ export function WorkArcade({ title, cases, note }: WorkArcadeProps) {
                   key={item.href}
                   data-active={index === active || undefined}
                   aria-hidden={index !== active}
-                  data-centered={item.automation || undefined}
-                  className="arcade-scene absolute inset-0"
+                  data-whole={item.automation || undefined}
+                  className={`arcade-scene absolute inset-0 ${item.automation ? item.tint : ""}`}
                 >
                   <CaseCover scene={item.scene} cover={item.cover} alt={item.alt} tint={item.tint} sizes={coverSizes} first={index === 0} />
                 </div>

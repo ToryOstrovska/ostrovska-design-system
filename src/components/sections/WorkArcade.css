@@ -68,8 +68,9 @@
     object-position: 90% center;
   }
 
-  /* Автоматизація: малюнок зібрано посередині кадру, тож ріжемо порівну з обох боків. */
-  .arcade-scene[data-centered] img {
+  /* Автоматизація: малюнок займає весь кадр, тож видно його цілим, а зайва висота — підкладка кейсу, як в «Інших роботах». */
+  .arcade-scene[data-whole] img {
+    object-fit: contain;
     object-position: center;
   }
 }

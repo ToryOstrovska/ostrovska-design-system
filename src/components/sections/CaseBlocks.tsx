@@ -169,11 +169,13 @@ export function CaseCaption({ caption, phoneCaption }: { caption?: string; phone
 function CaseFigure({
   tint,
   caption,
+  phoneCaption,
   reveal = true,
   children,
 }: {
   tint?: string;
   caption?: string;
+  phoneCaption?: string;
   /** Проявляється при гортанні (docs/motion.md, «Поява при гортанні»): картинки, повзунок і відео. */
   reveal?: boolean;
   children: ReactNode;
@@ -183,7 +185,13 @@ function CaseFigure({
       <div data-reveal={reveal ? "photo" : undefined} className={tint ? `rounded-field border border-line p-3 md:p-8 ${tint}` : "flex flex-col gap-3"}>
         {children}
       </div>
-      {caption && <figcaption className="text-small text-ink-muted">{typeset(caption, { wide: true })}</figcaption>}
+      {phoneCaption ? (
+        <figcaption>
+          <CaseCaption caption={caption} phoneCaption={phoneCaption} />
+        </figcaption>
+      ) : (
+        caption && <figcaption className="text-small text-ink-muted">{typeset(caption, { wide: true })}</figcaption>
+      )}
     </figure>
   );
 }
@@ -243,6 +251,8 @@ export interface CasePictureProps {
   src: string;
   alt: string;
   caption?: string;
+  /** Замість `caption` до 768 px. */
+  phoneCaption?: string;
   frame?: "none" | "monitor" | "phone";
   /** Екран телефона поруч із монітором (лише `frame="monitor"`). */
   phone?: string;
@@ -285,6 +295,7 @@ export function CasePicture({
   src,
   alt,
   caption,
+  phoneCaption,
   frame = "none",
   phone,
   phoneAlt = "",
@@ -300,7 +311,7 @@ export function CasePicture({
 
   if (!frames || frame === "none") {
     return (
-      <CaseFigure caption={caption}>
+      <CaseFigure caption={caption} phoneCaption={phoneCaption}>
         <CleanScreen {...screen} phoneCrop={phoneCrop} full={full} narrow={frame === "phone"} />
         {frame === "monitor" && phone && <CleanScreen src={phone} alt={phoneAlt} {...(phoneSize ?? phoneScreen)} narrow />}
       </CaseFigure>
@@ -308,7 +319,7 @@ export function CasePicture({
   }
 
   return (
-    <CaseFigure tint={tint} caption={caption}>
+    <CaseFigure tint={tint} caption={caption} phoneCaption={phoneCaption}>
       {frame === "monitor" && phone ? (
         // До `md` телефон під монітором, з `md` — поруч.
         <div className="flex flex-col items-center gap-6 md:flex-row md:gap-8">

@@ -10,7 +10,7 @@ export interface SchemeItem {
   handLabel?: string;
   label?: string;
   note?: string;
-  /** Пояснення лише до 768 px: «2 дзвінки». */
+  /** Пояснення до 768 px: «2 дзвінки». На ширших екранах це видно з малюнка, а текст чує скрінрідер. */
   phoneNote?: string;
 }
 
@@ -72,7 +72,7 @@ function Item({ image, handLabel, label, note, phoneNote, rope, compact }: Schem
       <div className={`min-w-0 text-balance @lg:w-auto @lg:text-body ${compact ? "w-min text-small" : "text-body"}`}>
         {label && <p className="font-semibold">{compact ? label.replaceAll(" · ", "\u00a0· ") : typeset(label)}</p>}
         {note && <p className={`whitespace-pre-line ${label ? "text-ink-muted" : ""}`}>{typeset(keepNumbers(note))}</p>}
-        {phoneNote && <p className="text-ink-muted md:hidden">{typeset(phoneNote)}</p>}
+        {phoneNote && <p className="text-ink-muted md:sr-only">{typeset(phoneNote)}</p>}
       </div>
     </li>
   );

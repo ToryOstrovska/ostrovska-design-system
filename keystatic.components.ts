@@ -130,6 +130,7 @@ export const workComponents = {
       src: image("Файл", "PNG, JPG або WebP."),
       alt: alt(),
       caption: fields.text({ label: "Підпис", description: "Під картинкою, необовʼязково." }),
+      phoneCaption: fields.text({ label: "Підпис на телефоні", description: "Необовʼязково: замість звичайного підпису на екранах до 768 px." }),
       frame: fields.select({
         label: "Рамка",
         description: "Чим обрамити картинку. У кейсі з обкладинкою-сценою рамки не показуємо: лише скрін.",
@@ -196,7 +197,7 @@ export const workComponents = {
               handLabel: fields.text({ label: "Напис від руки", description: "Лише для фотокартки: коротке слово на її нижньому білому полі, напр. «холодна»." }),
               label: fields.text({ label: "Підпис", description: "Жирним, напр. «Позитивний»." }),
               note: fields.text({ label: "Пояснення", description: "Під підписом, напр. «білий кекс».", multiline: true }),
-              phoneNote: fields.text({ label: "Пояснення лише на телефоні", description: "Необовʼязково, напр. «2 дзвінки»: видно до 768 px." }),
+              phoneNote: fields.text({ label: "Пояснення лише на телефоні", description: "Необовʼязково, напр. «2 дзвінки»: видно до 768 px, на ширших екранах його чує лише скрінрідер." }),
             }),
             {
               label: "Малюнки в ряд",

@@ -1,0 +1,171 @@
+---
+title: Customer Call Evaluation Agent
+summary: >-
+  Дзвінки кондитерської самі стають текстом, а AI визначає їхній настрій і тему.
+  Керівник питає в чаті й отримує статистику за 6–10 секунд.
+cardNote: Аналіз дзвінків кондитерської
+direction: automation
+type: study
+role: AI Automator
+team: Соло
+platform: []
+duration: Жовтень 2026
+status: done
+year: 2026
+tags:
+  - ai-agent
+  - automation
+  - call-analysis
+tools:
+  - n8n
+  - assemblyai
+  - openrouter
+  - google-sheets
+  - google-drive
+  - n8n-data-tables
+  - google-ai-studio
+tint: cream
+coverDesktopAlt: >-
+  Малюнок кондитерської: вітрина з трьома кексами з підписами «позитивний»,
+  «нейтральний» і «негативний», поруч телефон, що дзвонить, і миска з тістом
+coverScene:
+  day: /images/work/customer-call-agent/coverScene/day.webp
+  night: /images/work/customer-call-agent/coverScene/night.webp
+  phoneDay: /images/work/customer-call-agent/coverScene/phoneDay.webp
+  phoneNight: /images/work/customer-call-agent/coverScene/phoneNight.webp
+introVideo:
+  laptopDay: {}
+  laptopNight: {}
+  phoneDay: {}
+  phoneNight: {}
+ogImage: /images/work/customer-call-agent/ogImage.jpg
+disclaimer: Кондитерська «Солодкий Дім» вигадана, тестові дзвінки згенеровані.
+order: 2
+draft: true
+---
+## Коротко
+
+{% rows
+   items=[{label: "Проблема", text: "Клієнти дзвонять із відгуками про торти й доставку, але дзвінки ніхто не аналізує. Керівник не знає, скільки відгуків негативні і на що скаржаться."}, {label: "Що я зробила", text: "Автоматизацію в n8n, яка сама розбирає кожен дзвінок, і AI-агента, який відповідає керівнику в чаті."}, {label: "Результат", text: "Кожен дзвінок отримує настрій і тему без ручного прослуховування. Перевірено на 6 тестових дзвінках."}]
+   hypotheses=false /%}
+
+{% cards
+   items=[{title: "≈ 20 с", text: "на один дзвінок, у тестах від 10 до 30 с"}, {title: "6 з 6", text: "тестових дзвінків класифіковано правильно"}, {title: "6–10 с", text: "на відповідь агента керівнику"}]
+   bigNumbers=true /%}
+
+## Дзвінок
+
+### Уявіть кухню кондитерської: кожен дзвінок — це кекс, а AI розкладає кекси за смаком.
+
+{% scheme
+   steps=[{title: "Тісто: клієнт телефонує", text: "Запис розмови стає в чергу в Google Sheets.", image: "/images/work/customer-call-agent/phone-and-dough-6cc0ea85.svg", items: [], rope: false}, {title: "Духовка: голос стає текстом", text: "Кожні 2 хвилини n8n бере один дзвінок, а AssemblyAI перетворює його на текст.", image: "/images/work/customer-call-agent/oven-and-text-73028597.svg", items: [], rope: false}, {title: "Смак: AI визначає настрій дзвінка", items: [{image: "/images/work/customer-call-agent/cupcake-positive-7158256a.svg", label: "Позитивний", note: "білий кекс"}, {image: "/images/work/customer-call-agent/cupcake-neutral-b19ac7e5.svg", label: "Нейтральний", note: "мармуровий кекс"}, {image: "/images/work/customer-call-agent/cupcake-negative-8887cbfa.svg", label: "Негативний", note: "шоколадний кекс"}], rope: false}, {title: "Коробка: AI визначає тему дзвінка", items: [{image: "/images/work/customer-call-agent/box-cake-quality-2544e02b.svg", label: "Якість торта", phoneNote: "2 дзвінки"}, {image: "/images/work/customer-call-agent/box-delivery-quality-26a0c66a.svg", label: "Якість доставки", phoneNote: "3 дзвінки"}, {image: "/images/work/customer-call-agent/box-other-3f232d97.svg", label: "Інше", phoneNote: "1 дзвінок"}], rope: false}]
+   panelTitle="Два правила цієї кухні"
+   panelItems=[{title: "Похвала і скарга разом", text: "Клієнт хвалить торт, але скаржиться на доставку? AI обирає тему скарги."}, {title: "Кожен дзвінок рахуємо раз", text: "Після обробки він отримує статус Done, і вдруге n8n його не бере."}]
+   caption="У коробках — усі 6 тестових дзвінків: 2 позитивні, 1 нейтральний і 3 негативні." /%}
+
+{% screens
+   title="Ті самі кроки на справжніх екранах"
+   items=[{image: "/images/work/customer-call-agent/google-drive-61b28e6a.webp", alt: "Папка «Calls – кондитерська» на Google Drive з аудіозаписами дзвінків", title: "Google Drive", text: "Записи дзвінків лежать в одній папці.", wide: false, phoneCrop: "/images/work/customer-call-agent/google-drive-phone-a4a3ac87.webp"}, {image: "/images/work/customer-call-agent/calls-queue-ca877810.webp", alt: "Таблиця «Calls queue»: шість дзвінків зі статусом Done, посилання на записи приховано", title: "Google Sheets", text: "Оброблений дзвінок отримує статус Done.", wide: false, phoneCrop: "/images/work/customer-call-agent/calls-queue-phone-2ba5ffc5.webp"}, {image: "/images/work/customer-call-agent/executions-f319479f.webp", alt: "Список успішних запусків у n8n з інтервалом близько двох хвилин", title: "n8n", text: "Запуски за розкладом, кожні 2 хвилини.", wide: false, phoneCrop: "/images/work/customer-call-agent/executions-phone-3d91a525.webp", full: "/images/work/customer-call-agent/executions-full-66e54f0a.webp"}, {image: "/images/work/customer-call-agent/call-results-a07b8a80.webp", alt: "Таблиця результатів: колонки sentiment і category для шести дзвінків", title: "Data Table", text: "Настрій і тема кожного дзвінка.", wide: false, phoneCrop: "/images/work/customer-call-agent/call-results-phone-13c3ef29.webp", full: "/images/work/customer-call-agent/call-results-full-125fecbd.webp"}]
+   caption="Натисніть на екран, щоб збільшити. Посилання на записи приховано."
+   phoneCaption="Тут видно частину кожного екрана. Посилання на записи приховано." /%}
+
+## Агент
+
+### Кекси розкладено. Тепер керівник питає, а агент відповідає.
+
+{% rows
+   items=[{label: "Що питає", text: "Звичайними словами: про «цей місяць» або «минулий місяць». Агент знає поточну дату й сам перетворює це на точні дати."}, {label: "Що отримує", text: "Коротку відповідь людською мовою: скільки дзвінків оброблено, скільки з них негативні і який це відсоток."}, {label: "Звідки цифри", text: "Їх рахує звичайний код, а не AI. Агент бере готовий результат і пам’ятає контекст розмови."}]
+   hypotheses=false /%}
+
+{% chat
+   messages=[{from: "Керівник питає", text: "Дай мені статистику по негативних відгуках за цей місяць", right: true}, {from: "Агент відповідає", text: "З 2026-10-01 по 2026-10-31 оброблено 6 дзвінків, з них 3 негативних (50%).", right: false}]
+   groups=[{images: ["/images/work/customer-call-agent/cupcake-negative-8887cbfa.svg", "/images/work/customer-call-agent/cupcake-negative-8887cbfa.svg", "/images/work/customer-call-agent/cupcake-negative-8887cbfa.svg"], title: "3 негативні", text: "шоколадні кекси"}, {images: ["/images/work/customer-call-agent/cupcake-positive-7158256a.svg", "/images/work/customer-call-agent/cupcake-positive-7158256a.svg", "/images/work/customer-call-agent/cupcake-neutral-b19ac7e5.svg"], title: "3 інші", text: "2 позитивні, 1 нейтральний"}]
+   caption="Питання й відповідь — справжні, зі скріна чату на тестових дзвінках."
+   phoneCaption="Питання й відповідь — справжні, зі скріна чату. Увесь скрін — на весь екран." /%}
+
+{% picture
+   src="/images/work/customer-call-agent/agent-chat-6a8a1c31.webp"
+   alt="Чат «Аналітика дзвінків»: за цей місяць 6 дзвінків, 3 негативні, 50 %; за минулий — 0 дзвінків"
+   caption="Чат агента. Порожнє місце посередині вирізано, щоб текст було видно."
+   frame="none" /%}
+
+## Демо
+
+### А тепер наживо: обробка дзвінків за розкладом і агент у чаті.
+
+{% video
+   url="https://www.loom.com/share/ef610c0920e6496b964ce5d023d8c862"
+   poster="/images/work/customer-call-agent/demo-poster-8d6a6173.webp"
+   phonePoster="/images/work/customer-call-agent/demo-poster-phone-cea214c8.webp"
+   alt="Вікно чату «Аналітика дзвінків»: керівник питає про негативні відгуки, агент відповідає" /%}
+
+## Схеми n8n
+
+### Три схеми: обробка дзвінків, агент і підрахунок.
+
+{% picture
+   src="/images/work/customer-call-agent/call-processing-fe38bb1e.webp"
+   alt="Схема в n8n: дзвінок із таблиці йде в AssemblyAI, цикл чекає на текст, AI класифікує, результат зберігається"
+   caption="Workflow «Call processing»: від черги в Google Sheets до статусу Done."
+   phoneCaption="Фрагмент «Call processing»: AI оцінює дзвінок і зберігає результат."
+   frame="none"
+   phoneCrop="/images/work/customer-call-agent/call-processing-phone-d6d04cb4.webp" /%}
+
+{% screens
+   items=[{image: "/images/work/customer-call-agent/call-stats-agent-9f8809c4.webp", alt: "Схема в n8n: повідомлення з чату йде до AI Agent, до нього під’єднані модель, памʼять і Get call stats", title: "Call stats agent", text: "Агент, який відповідає керівнику.", wide: false, phoneCrop: "/images/work/customer-call-agent/call-stats-agent-phone-079042d0.webp", full: "/images/work/customer-call-agent/call-stats-agent-full-ee1a4b21.webp"}, {image: "/images/work/customer-call-agent/get-call-stats-dcc56233.webp", alt: "Схема в n8n з трьох нод: виклик з іншого workflow, Get results і Calculate stats", title: "Get call stats", text: "Рахує дзвінки за вибраний період.", wide: false, phoneCrop: "/images/work/customer-call-agent/get-call-stats-phone-63b09d7f.webp", full: "/images/work/customer-call-agent/get-call-stats-full-53b67ee2.webp"}] /%}
+
+## Рішення
+
+### Три найважливіші, решта — нижче.
+
+{% decision
+   number=1
+   title="Рахує код, а не AI"
+   rows=[{label: "Що обрала", text: "Статистику рахує Code node з чіткими правилами."}, {label: "Чому", text: "Правило просте: якщо можна кодом — робимо кодом. Агент лише передає керівнику готові цифри."}] /%}
+
+{% decision
+   number=2
+   title="Скарга важливіша за похвалу"
+   rows=[{label: "Що обрала", text: "Якщо клієнт хвалить торт, але скаржиться на доставку, AI обирає тему скарги."}, {label: "Чому", text: "Керівнику треба знати, на що саме скаржаться: на якість торта чи на доставку."}, {label: "Перевірка", text: "Такий змішаний дзвінок був серед тестових, і AI визначив його правильно."}] /%}
+
+{% decision
+   number=3
+   title="Один дзвінок — один раз"
+   rows=[{label: "Що я зробила", text: "За один запуск n8n бере лише 1 дзвінок, а після обробки ставить йому статус Done."}, {label: "Чому", text: "Щоб той самий дзвінок не обробився двічі."}] /%}
+
+{% accordion title="Ще 4 рішення" open=false %}
+{% rows
+   items=[{label: "Асинхронний AssemblyAI", text: "Сервіс спершу повертає номер задачі. Далі цикл: зачекати 5 секунд, перевірити статус і, якщо ще не готово, чекати знову."}, {label: "Модель Universal 2", text: "З українською мовою (language_code: uk), бо Universal 3 Pro її не підтримує."}, {label: "Одна нода замість агента", text: "Для класифікації вистачає Information Extractor. Так дешевше й надійніше, бо пам’ять тут не потрібна."}, {label: "Тестові дані", text: "6 сценаріїв дзвінків, озвучених двома голосами через Google AI Studio (Gemini TTS)."}]
+   hypotheses=false /%}
+{% /accordion %}
+
+## Інструменти
+
+### Сім інструментів, а в центрі — n8n.
+
+{% tools
+   main={icon: "/images/work/customer-call-agent/n8n-c2926253.svg", name: "n8n", text: "Тут живуть усі workflow, агент і підрахунок статистики."}
+   items=[{icon: "/images/work/customer-call-agent/assemblyai-a08144fe.svg", name: "AssemblyAI", text: "Перетворює дзвінок на текст українською"}, {icon: "/images/work/customer-call-agent/openrouter-fc311018.svg", name: "OpenRouter", text: "Безкоштовна модель для класифікації й агента"}, {icon: "/images/work/customer-call-agent/google-sheets-2f389d35.svg", name: "Google Sheets", text: "Черга дзвінків зі статусами"}, {icon: "/images/work/customer-call-agent/google-drive-518039dc.svg", name: "Google Drive", text: "Зберігає аудіозаписи"}, {icon: "/images/work/customer-call-agent/n8n-data-tables-6c9bc2ac.svg", name: "n8n Data Tables", text: "Результати аналізу кожного дзвінка"}, {icon: "/images/work/customer-call-agent/google-ai-studio-693e550b.svg", name: "Google AI Studio", text: "Озвучила тестові дзвінки"}] /%}
+
+## Результати
+
+### Цифри з тестів і гіпотези для бізнесу — окремо.
+
+### Виміряно на тестах
+
+{% rows
+   items=[{label: "≈ 20 секунд", text: "Від запису дзвінка до результату в таблиці, за логами від 10 до 30 с. Вручну прослуховування займає кілька хвилин."}, {label: "6 з 6", text: "Настрій і тему визначено правильно, навіть у дзвінку, де клієнт хвалить торт і скаржиться на доставку."}, {label: "6–10 секунд", text: "Стільки часу потрібно агенту, щоб відповісти на питання керівника."}, {label: "≈ 0,87", text: "Упевненість розпізнавання (confidence). Український текст тестового дзвінка вийшов майже дослівним."}]
+   hypotheses=false /%}
+
+{% rows
+   items=[{label: "≈ 66–70 годин", text: "Стільки часу на місяць звільнилося б при 500 дзвінках. Слухати їх вручну — це ≈ 3 години на день."}, {label: "≈ 35 $ на місяць", text: "Стільки коштуватиме робота автоматизації."}, {label: "Окупність", text: "≈ 1 місяць: звільнені години коштують більше за витрати вже в перший місяць."}, {label: "Час для людей", text: "Команда швидше відповідає на скарги й має час на постійних клієнтів і корпоративні замовлення."}]
+   hypotheses=true
+   title="Гіпотези на основі цього кейсу"
+   intro="Це розрахунок, а не виміряний результат." /%}
+
+## Запуск
+
+### Цього ще немає: що додати перед реальним запуском.
+
+{% checklist
+   groups=[{state: "todo", items: [{title: "Помилки розпізнавання", text: "Якщо запис не вдалося розпізнати, відкладати його на перевірку. Зараз такий дзвінок іде на оцінку разом з іншими."}, {title: "Закриті записи", text: "Дати доступ до записів лише системі. Зараз тестові записи відкриті за посиланням: вони згенеровані, справжніх клієнтів у них немає."}, {title: "Згода на запис", text: "Попереджати клієнта, що розмову записують і аналізують, і питати згоду. Перед запуском перевірити вимоги GDPR і закони країни."}]}] /%}
