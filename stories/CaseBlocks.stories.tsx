@@ -72,7 +72,7 @@ function Blocks({ tint }: { tint: string }) {
             items: [
               { image: drawing, label: "Назва", note: "пояснення" },
               { image: drawing, label: "Назва", note: "пояснення" },
-              { image: drawing, label: "Назва", phoneNote: "лише на телефоні" },
+              { image: drawing, alt: "Опис малюнка для скрінрідера", label: "Назва", phoneNote: "лише на телефоні" },
             ],
           },
         ]}

@@ -26,8 +26,9 @@ tools:
   - google-ai-studio
 tint: cream
 coverDesktopAlt: >-
-  Малюнок кондитерської: вітрина з трьома кексами з підписами «позитивний»,
-  «нейтральний» і «негативний», поруч телефон, що дзвонить, і миска з тістом
+  Малюнок кондитерської: вітрина з трьома кексами – полуничним, ванільним і
+  лимонним – з підписами «позитивний», «нейтральний» і «негативний», поруч
+  телефон, що дзвонить, і миска з тістом
 coverScene:
   day: /images/work/customer-call-agent/coverScene/day.webp
   night: /images/work/customer-call-agent/coverScene/night.webp
@@ -58,7 +59,7 @@ draft: true
 ### Уявіть кухню кондитерської: кожен дзвінок — це кекс, а AI розкладає кекси за смаком.
 
 {% scheme
-   steps=[{title: "Тісто: клієнт телефонує", text: "Запис розмови стає в чергу в Google Sheets.", image: "/images/work/customer-call-agent/phone-and-dough-6cc0ea85.svg", items: [], rope: false}, {title: "Духовка: голос стає текстом", text: "Кожні 2 хвилини n8n бере один дзвінок, а AssemblyAI перетворює його на текст.", image: "/images/work/customer-call-agent/oven-and-text-73028597.svg", items: [], rope: false}, {title: "Смак: AI визначає настрій дзвінка", items: [{image: "/images/work/customer-call-agent/cupcake-positive-7158256a.svg", label: "Позитивний", note: "білий кекс"}, {image: "/images/work/customer-call-agent/cupcake-neutral-b19ac7e5.svg", label: "Нейтральний", note: "мармуровий кекс"}, {image: "/images/work/customer-call-agent/cupcake-negative-8887cbfa.svg", label: "Негативний", note: "шоколадний кекс"}], rope: false}, {title: "Коробка: AI визначає тему дзвінка", items: [{image: "/images/work/customer-call-agent/box-cake-quality-2544e02b.svg", label: "Якість торта", phoneNote: "2 дзвінки"}, {image: "/images/work/customer-call-agent/box-delivery-quality-26a0c66a.svg", label: "Якість доставки", phoneNote: "3 дзвінки"}, {image: "/images/work/customer-call-agent/box-other-3f232d97.svg", label: "Інше", phoneNote: "1 дзвінок"}], rope: false}]
+   steps=[{title: "Тісто: клієнт телефонує", text: "Запис розмови стає в чергу в Google Sheets.", image: "/images/work/customer-call-agent/phone-and-dough-6cc0ea85.svg", items: [], rope: false}, {title: "Духовка: голос стає текстом", text: "Кожні 2 хвилини n8n бере один дзвінок, а AssemblyAI перетворює його на текст.", image: "/images/work/customer-call-agent/oven-and-text-73028597.svg", items: [], rope: false}, {title: "Смак: AI визначає настрій дзвінка", items: [{image: "/images/work/customer-call-agent/cupcake-positive-cc9d5a31.svg", label: "Позитивний", note: "солодкий, полуничний"}, {image: "/images/work/customer-call-agent/cupcake-neutral-97006178.svg", label: "Нейтральний", note: "простий, ванільний"}, {image: "/images/work/customer-call-agent/cupcake-negative-7751abce.svg", label: "Негативний", note: "кислий, лимонний"}], rope: false}, {title: "Коробка: AI визначає тему дзвінка", items: [{image: "/images/work/customer-call-agent/box-cake-quality-e01d2343.svg", alt: "полуничний і лимонний кекс", label: "Якість торта", phoneNote: "2 дзвінки"}, {image: "/images/work/customer-call-agent/box-delivery-quality-f18006b1.svg", alt: "два лимонні кекси й полуничний", label: "Якість доставки", phoneNote: "3 дзвінки"}, {image: "/images/work/customer-call-agent/box-other-32ddb80a.svg", alt: "один ванільний кекс", label: "Інше", phoneNote: "1 дзвінок"}], rope: false}]
    panelTitle="Два правила цієї кухні"
    panelItems=[{title: "Похвала і скарга разом", text: "Клієнт хвалить торт, але скаржиться на доставку? AI обирає тему скарги."}, {title: "Кожен дзвінок рахуємо раз", text: "Після обробки він отримує статус Done, і вдруге n8n його не бере."}]
    caption="У коробках — усі 6 тестових дзвінків: 2 позитивні, 1 нейтральний і 3 негативні." /%}
@@ -79,7 +80,7 @@ draft: true
 
 {% chat
    messages=[{from: "Керівник питає", text: "Дай мені статистику по негативних відгуках за цей місяць", right: true}, {from: "Агент відповідає", text: "З 2026-10-01 по 2026-10-31 оброблено 6 дзвінків, з них 3 негативних (50%).", right: false}]
-   groups=[{images: ["/images/work/customer-call-agent/cupcake-negative-8887cbfa.svg", "/images/work/customer-call-agent/cupcake-negative-8887cbfa.svg", "/images/work/customer-call-agent/cupcake-negative-8887cbfa.svg"], title: "3 негативні", text: "шоколадні кекси"}, {images: ["/images/work/customer-call-agent/cupcake-positive-7158256a.svg", "/images/work/customer-call-agent/cupcake-positive-7158256a.svg", "/images/work/customer-call-agent/cupcake-neutral-b19ac7e5.svg"], title: "3 інші", text: "2 позитивні, 1 нейтральний"}]
+   groups=[{images: ["/images/work/customer-call-agent/cupcake-negative-7751abce.svg", "/images/work/customer-call-agent/cupcake-negative-7751abce.svg", "/images/work/customer-call-agent/cupcake-negative-7751abce.svg"], title: "3 негативні", text: "лимонні кекси"}, {images: ["/images/work/customer-call-agent/cupcake-positive-cc9d5a31.svg", "/images/work/customer-call-agent/cupcake-positive-cc9d5a31.svg", "/images/work/customer-call-agent/cupcake-neutral-97006178.svg"], title: "3 інші", text: "2 позитивні, 1 нейтральний"}]
    caption="Питання й відповідь — справжні, зі скріна чату на тестових дзвінках."
    phoneCaption="Питання й відповідь — справжні, зі скріна чату. Увесь скрін — на весь екран." /%}
 

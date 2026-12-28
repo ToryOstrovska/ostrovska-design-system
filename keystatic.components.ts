@@ -193,10 +193,11 @@ export const workComponents = {
           image: image("Малюнок кроку", "Один малюнок SVG або PNG, необовʼязково. Два предмети поруч — в одному файлі.", false),
           items: fields.array(
             fields.object({
-              image: image("Малюнок", "SVG або PNG. Це декор, опис не потрібен: зміст пишіть у підписах.", false),
+              image: image("Малюнок", "SVG або PNG. Зміст пишіть у підписах.", false),
+              alt: fields.text({ label: "Опис малюнка (alt)", description: "Необовʼязково, для скрінрідерів: лише те, чого немає в підписах, напр. «полуничний і лимонний кекс»." }),
               handLabel: fields.text({ label: "Напис від руки", description: "Лише для фотокартки: коротке слово на її нижньому білому полі, напр. «холодна»." }),
               label: fields.text({ label: "Підпис", description: "Жирним, напр. «Позитивний»." }),
-              note: fields.text({ label: "Пояснення", description: "Під підписом, напр. «білий кекс».", multiline: true }),
+              note: fields.text({ label: "Пояснення", description: "Під підписом, напр. «простий, ванільний».", multiline: true }),
               phoneNote: fields.text({ label: "Пояснення лише на телефоні", description: "Необовʼязково, напр. «2 дзвінки»: видно до 768 px, на ширших екранах його чує лише скрінрідер." }),
             }),
             {
@@ -262,7 +263,7 @@ export const workComponents = {
             itemLabel: () => "Малюнок",
           }),
           title: fields.text({ label: "Підпис", description: "Напр. «3 негативні»." }),
-          text: fields.text({ label: "Пояснення", description: "Необовʼязково, напр. «шоколадні кекси»." }),
+          text: fields.text({ label: "Пояснення", description: "Необовʼязково, напр. «лимонні кекси»." }),
         }),
         {
           label: "Групи малюнків",

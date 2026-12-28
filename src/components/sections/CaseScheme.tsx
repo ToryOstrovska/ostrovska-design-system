@@ -6,6 +6,8 @@ import "./CaseScheme.css";
 
 export interface SchemeItem {
   image?: SizedImage;
+  /** Опис малюнка, коли в ньому є те, чого немає в підписах: «полуничний і лимонний кекс». */
+  alt?: string;
   /** Від руки на нижньому полі фотокартки: «холодна». */
   handLabel?: string;
   label?: string;
@@ -34,9 +36,9 @@ export interface CaseSchemeProps {
   tint: string;
 }
 
-/** Малюнок — декор: зміст уже є в підписах, тож alt порожній. */
-const Drawing = ({ image, className = "" }: { image: SizedImage; className?: string }) => (
-  <Image {...image} alt="" sizes="400px" className={`h-auto max-w-full object-contain object-left ${className}`} />
+/** Малюнок зазвичай декор: зміст уже є в підписах, тож alt порожній. */
+const Drawing = ({ image, alt = "", className = "" }: { image: SizedImage; alt?: string; className?: string }) => (
+  <Image {...image} alt={alt} sizes="400px" className={`h-auto max-w-full object-contain object-left ${className}`} />
 );
 
 const Rope = ({ className }: { className: string }) => (
@@ -49,7 +51,7 @@ const Rope = ({ className }: { className: string }) => (
 const keepNumbers = (text: string) => text.replace(/(\d) (?=\p{L})/gu, "$1\u00a0");
 
 /** Малюнок із підписом. `compact` — підпис під малюнком і у вузькому блоці, інакше там він праворуч. */
-function Item({ image, handLabel, label, note, phoneNote, rope, compact }: SchemeItem & { rope?: boolean; compact: boolean }) {
+function Item({ image, alt, handLabel, label, note, phoneNote, rope, compact }: SchemeItem & { rope?: boolean; compact: boolean }) {
   return (
     <li
       className={`relative flex items-center @lg:flex-1 @lg:flex-col @lg:gap-3 @lg:text-center ${
@@ -59,7 +61,7 @@ function Item({ image, handLabel, label, note, phoneNote, rope, compact }: Schem
       {rope && <Rope className="@lg:hidden" />}
       {image && (
         <div className={`relative flex shrink-0 justify-center @lg:w-auto ${compact ? "" : "w-28"}`}>
-          <Drawing image={image} />
+          <Drawing image={image} alt={alt} />
           {handLabel && (
             // Фотокартка біла в обох темах, тож і напис на ній завжди темний.
             <p data-theme="light" className="scheme-hand absolute inset-x-0 flex items-center justify-center font-hand text-hand text-ink">
