@@ -133,6 +133,16 @@ export function CaseDecision({ number, title, rows, children }: CaseDecisionProp
   );
 }
 
+/** Підпис під блоком; `phoneCaption` — замість нього до 768 px. */
+export function CaseCaption({ caption, phoneCaption }: { caption?: string; phoneCaption?: string }) {
+  return (
+    <span className="text-small text-ink-muted">
+      {phoneCaption && <span className="md:hidden">{typeset(phoneCaption, { wide: true })}</span>}
+      {caption && <span className={phoneCaption ? "hidden md:inline" : undefined}>{typeset(caption, { wide: true })}</span>}
+    </span>
+  );
+}
+
 /** Блок із підписом: спільний для картинки, повзунка, кроків і відео. З `tint` — на підкладці з полями, без нього — на всю ширину. */
 function CaseFigure({
   tint,
@@ -377,9 +387,8 @@ export function CaseScreens({ title, linkLabel, linkUrl, items, caption, phoneCa
         ))}
       </ul>
       {(caption || phoneCaption) && (
-        <figcaption className="text-small text-ink-muted">
-          {phoneCaption && <span className="md:hidden">{typeset(phoneCaption, { wide: true })}</span>}
-          {caption && <span className={phoneCaption ? "hidden md:inline" : undefined}>{typeset(caption, { wide: true })}</span>}
+        <figcaption>
+          <CaseCaption caption={caption} phoneCaption={phoneCaption} />
         </figcaption>
       )}
     </figure>

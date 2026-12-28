@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import photo from "@/src/assets/about-page.jpg";
 import { CaseCards, CaseContrast, CaseDecision, CasePicture, CaseRows, CaseScreens, CaseSteps } from "@/src/components/sections/CaseBlocks";
+import { CaseScheme } from "@/src/components/sections/CaseScheme";
 import { at, viewports } from "./viewports";
 
 const rows = [
@@ -12,6 +13,7 @@ const rows = [
 /** Вставні блоки сторінки кейсу. Повзунок і відео — окремі компоненти: BeforeAfter, VideoPlayer. */
 function Blocks({ tint }: { tint: string }) {
   const screen = { src: photo.src, width: 1200, height: 750 };
+  const drawing = { src: photo.src, width: 160, height: 204 };
   const picture = { src: photo.src, alt: "Приклад екрана", width: 1200, height: 750, tint };
   return (
     <div className="flex flex-col gap-8 bg-canvas p-4 text-ink md:p-8">
@@ -48,6 +50,36 @@ function Blocks({ tint }: { tint: string }) {
         ]}
         caption="Натисніть на екран, щоб збільшити."
         phoneCaption="Тут видно частину кожного екрана."
+      />
+      <CaseScheme
+        tint={tint}
+        steps={[
+          { title: "Перший крок", text: "Коротке пояснення кроку.", image: drawing },
+          { title: "Другий крок", text: "Коротке пояснення кроку.", image: drawing },
+          {
+            title: "Крок із малюнками в ряд",
+            rope: true,
+            items: [
+              { image: drawing, handLabel: "перше", note: "«Перша цитата»" },
+              { image: drawing, handLabel: "друге", note: "«Друга цитата, трохи довша за першу»" },
+              { image: drawing, handLabel: "третє", note: "«Третя цитата»" },
+            ],
+          },
+          {
+            title: "Крок із підписами",
+            items: [
+              { image: drawing, label: "Назва", note: "пояснення" },
+              { image: drawing, label: "Назва", note: "пояснення" },
+              { image: drawing, label: "Назва", phoneNote: "лише на телефоні" },
+            ],
+          },
+        ]}
+        panelTitle="Панель під кроками"
+        panelItems={[
+          { title: "Перша колонка", text: "короткий текст" },
+          { title: "Друга колонка", text: "короткий текст" },
+        ]}
+        caption="Підпис під схемою."
       />
       <CasePicture
         {...picture}

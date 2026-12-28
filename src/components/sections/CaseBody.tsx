@@ -17,6 +17,7 @@ import {
   type CaseScreensProps,
   type CaseVideoProps,
 } from "./CaseBlocks";
+import { CaseScheme, type CaseSchemeProps, type SchemeItem } from "./CaseScheme";
 
 /** Колонка тексту: з `md` підпис зліва 220 px і проміжок 24, текст — справа. */
 const textColumn = "md:ml-61";
@@ -85,6 +86,18 @@ const components = {
       )}
     />
   ),
+  Scheme: async ({ steps = [], ...props }: SchemeAttributes) => (
+    <CaseScheme
+      {...props}
+      steps={await Promise.all(
+        steps.map(async ({ image, items = [], ...step }) => ({
+          ...step,
+          image: await sized(image),
+          items: await Promise.all(items.map(async ({ image, ...item }) => ({ ...item, image: await sized(image) }))),
+        })),
+      )}
+    />
+  ),
   BeforeAfter: async ({ before, beforeAlt, after, afterAlt, beforeLabel, afterLabel, caption }: BeforeAfterAttributes) => (
     <CaseBeforeAfter
       caption={caption}
@@ -105,6 +118,13 @@ type Files = { phoneCrop?: string | null; full?: string | null };
 type PictureAttributes = Omit<Parameters<typeof CasePicture>[0], "width" | "height" | "phoneSize" | keyof Files> & Files;
 type ScreensAttributes = Omit<CaseScreensProps, "items"> & {
   items?: (Omit<CaseScreensProps["items"][number], "image" | keyof Files> & Files & { image: string })[];
+};
+
+type SchemeAttributes = Omit<CaseSchemeProps, "steps" | "action"> & {
+  steps?: (Omit<CaseSchemeProps["steps"][number], "image" | "items"> & {
+    image?: string | null;
+    items?: (Omit<SchemeItem, "image"> & { image?: string | null })[];
+  })[];
 };
 
 interface BeforeAfterAttributes {
@@ -159,6 +179,7 @@ const config: Config = {
     decision: block("Decision"),
     picture: block("Picture"),
     screens: block("Screens"),
+    scheme: block("Scheme"),
     beforeAfter: block("BeforeAfter"),
     accordion: block("Accordion", { nested: true }),
     steps: block("Steps"),

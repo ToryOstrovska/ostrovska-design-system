@@ -131,6 +131,7 @@ const fileTypes: Record<string, string> = {
   jpg: "image/jpeg",
   mp4: "video/mp4",
   png: "image/png",
+  svg: "image/svg+xml",
   webp: "image/webp",
 };
 

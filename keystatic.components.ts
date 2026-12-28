@@ -170,6 +170,55 @@ export const workComponents = {
       phoneCaption: fields.text({ label: "Підпис на телефоні", description: "Необовʼязково: замість звичайного підпису на екранах до 768 px." }),
     },
   }),
+  scheme: block({
+    label: "Схема з малюнками",
+    description: "Шлях крок за кроком із намальованими картинками й підписами.",
+    schema: {
+      steps: fields.array(
+        fields.object({
+          title: fields.text({ label: "Назва кроку", description: "Напр. «Зйомка: клієнт пише». Номер сайт поставить сам." }),
+          text: fields.text({ label: "Пояснення", description: "Одне-два речення, необовʼязково.", multiline: true }),
+          image: image("Малюнок кроку", "Один малюнок SVG або PNG, необовʼязково. Два предмети поруч — в одному файлі.", false),
+          items: fields.array(
+            fields.object({
+              image: image("Малюнок", "SVG або PNG. Це декор, опис не потрібен: зміст пишіть у підписах.", false),
+              handLabel: fields.text({ label: "Напис від руки", description: "Лише для фотокартки: коротке слово на її нижньому білому полі, напр. «холодна»." }),
+              label: fields.text({ label: "Підпис", description: "Жирним, напр. «Позитивний»." }),
+              note: fields.text({ label: "Пояснення", description: "Під підписом, напр. «білий кекс».", multiline: true }),
+              phoneNote: fields.text({ label: "Пояснення лише на телефоні", description: "Необовʼязково, напр. «2 дзвінки»: видно до 768 px." }),
+            }),
+            {
+              label: "Малюнки в ряд",
+              description: "Необовʼязково, найкраще три. Крок із ними займає цілий ряд, без них — половину.",
+              itemLabel: (props) => props.fields.label.value || props.fields.handLabel.value || "Малюнок",
+            },
+          ),
+          rope: fields.checkbox({ label: "Мотузка", description: "Намалювати мотузку за малюнками, ніби фото сушаться." }),
+        }),
+        {
+          label: "Кроки",
+          description: "По порядку.",
+          validation: { length: { min: 1 } },
+          itemLabel: (props) => props.fields.title.value || "Крок",
+        },
+      ),
+      panelTitle: fields.text({ label: "Заголовок панелі", description: "Світла панель під кроками, необовʼязково." }),
+      panelItems: fields.array(
+        fields.object({
+          title: fields.text({ label: "Заголовок", description: "Напр. «Google Sheets»." }),
+          text: fields.text({ label: "Текст", description: "Напр. «новий рядок у таблиці».", multiline: true }),
+        }),
+        {
+          label: "Колонки панелі",
+          description: "Дві або три, необовʼязково.",
+          validation: { length: { max: 3 } },
+          itemLabel: (props) => props.fields.title.value || "Колонка",
+        },
+      ),
+      caption: fields.text({ label: "Підпис під схемою", description: "Необовʼязково." }),
+      phoneCaption: fields.text({ label: "Підпис на телефоні", description: "Необовʼязково: замість звичайного підпису на екранах до 768 px." }),
+    },
+  }),
   contrast: block({
     label: "Контраст «було і стало»",
     description: "Той самий текст двома кольорами на одному тлі.",

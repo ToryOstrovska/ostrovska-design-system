@@ -50,8 +50,8 @@ const nextConfig: NextConfig = {
   // «/*» — усі сторінки: пункт «Автоматизації» в мобільному меню залежить від кейсів (`hasAutomation` у SiteShell).
   outputFileTracingIncludes: {
     "/*": ["./src/content/**/*"],
-    "/work/*": ["./public/images/work/**/*.{png,jpg,jpeg,webp}"],
-    "/automation/*": ["./public/images/work/**/*.{png,jpg,jpeg,webp}"],
+    "/work/*": ["./public/images/work/**/*.{png,jpg,jpeg,webp,svg}"],
+    "/automation/*": ["./public/images/work/**/*.{png,jpg,jpeg,webp,svg}"],
   },
   // Захисні заголовки для всіх шляхів. SAMEORIGIN, а не DENY: Storybook
   // на /storybook/ відкривається в iframe того самого сайту.

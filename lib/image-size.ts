@@ -7,7 +7,18 @@ export interface ImageSize {
   height: number;
 }
 
-/** Розмір із заголовка файлу: PNG, JPEG або WebP. Інший формат — `null`. */
+/** Розмір SVG: `width` і `height` тегу `<svg>`, а без них — `viewBox`. */
+function parseSvgSize(data: Buffer): ImageSize | null {
+  const tag = data.toString("utf8", 0, 4096).match(/<svg\b[^>]*>/i)?.[0];
+  if (!tag) return null;
+  const side = (name: string) => Number(tag.match(new RegExp(`\\s${name}=["']([\\d.]+)(?:px)?["']`, "i"))?.[1]);
+  const box = tag.match(/\sviewBox=["']([^"']+)["']/i)?.[1].trim().split(/[\s,]+/).map(Number);
+  const width = side("width") || box?.[2];
+  const height = side("height") || box?.[3];
+  return width && height ? { width: Math.round(width), height: Math.round(height) } : null;
+}
+
+/** Розмір із заголовка файлу: PNG, JPEG, WebP або SVG. Інший формат — `null`. */
 export function parseImageSize(data: Buffer): ImageSize | null {
   if (data.length < 30) return null;
 
@@ -34,8 +45,9 @@ export function parseImageSize(data: Buffer): ImageSize | null {
       }
       offset += 2 + data.readUInt16BE(offset + 2);
     }
+    return null;
   }
-  return null;
+  return parseSvgSize(data);
 }
 
 /** Якщо розмір не прочитався: екран 16:10, щоб місце під картинку все одно було. */
