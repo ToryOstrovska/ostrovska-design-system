@@ -1,0 +1,47 @@
+import { Meta, Canvas, Controls, Source } from "@storybook/addon-docs/blocks";
+import * as PhonePictureStories from "./PhonePicture.stories";
+
+<Meta of={PhonePictureStories} />
+
+# Картинка з кадром для телефона (PhonePicture)
+
+`next/image`, у якого до 768 px може бути інший кадр: на вузькому екрані широкий скрін дрібний, а кадр показує головне.
+Стоїть у вставних блоках кейсу «Картинка», «Екрани» й на заставці відео.
+
+## Параметри
+
+- `phone` — кадр для телефона: `src`, `width`, `height`, `sizes`. Без нього це звичайний `next/image`.
+- Решта — як у `next/image`: `src`, `alt`, `width` і `height` або `fill`, `sizes`, `className`.
+
+## Поведінка
+
+- Браузер завантажує лише один кадр, відповідний до ширини.
+- `alt` спільний: на обох кадрах має бути те саме, інакше опис неправдивий.
+
+## Коли не брати
+
+- Кадр такий самий, лише менший: `next/image` сам добирає розмір, досить `sizes`.
+
+## Як брати в код
+
+<Source
+  language="tsx"
+  dark
+  code={`import { PhonePicture } from "@/components/PhonePicture/PhonePicture";
+
+<PhonePicture
+  src="/images/work/fox-shop/table.webp"
+  width={1062}
+  height={664}
+  alt="Таблиця замовлень"
+  sizes="441px"
+  phone={{ src: "/images/work/fox-shop/table-phone.webp", width: 975, height: 608, sizes: "92vw" }}
+  className="h-auto w-full"
+/>`}
+/>
+
+## Спробувати
+
+<Canvas of={PhonePictureStories.Playground} />
+
+<Controls of={PhonePictureStories.Playground} />

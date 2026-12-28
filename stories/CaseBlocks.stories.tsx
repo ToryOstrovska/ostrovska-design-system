@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import photo from "@/src/assets/about-page.jpg";
-import { CaseCards, CaseContrast, CaseDecision, CasePicture, CaseRows, CaseSteps } from "@/src/components/sections/CaseBlocks";
+import { CaseCards, CaseContrast, CaseDecision, CasePicture, CaseRows, CaseScreens, CaseSteps } from "@/src/components/sections/CaseBlocks";
 import { at, viewports } from "./viewports";
 
 const rows = [
@@ -11,6 +11,7 @@ const rows = [
 
 /** Вставні блоки сторінки кейсу. Повзунок і відео — окремі компоненти: BeforeAfter, VideoPlayer. */
 function Blocks({ tint }: { tint: string }) {
+  const screen = { src: photo.src, width: 1200, height: 750 };
   const picture = { src: photo.src, alt: "Приклад екрана", width: 1200, height: 750, tint };
   return (
     <div className="flex flex-col gap-8 bg-canvas p-4 text-ink md:p-8">
@@ -30,6 +31,24 @@ function Blocks({ tint }: { tint: string }) {
       <CasePicture {...picture} frame="monitor" phone={photo.src} phoneAlt="Приклад екрана телефона" />
       <CasePicture {...picture} frame="phone" />
       <CasePicture {...picture} frame="none" />
+      <CasePicture
+        {...picture}
+        phoneCrop={{ src: photo.src, width: 600, height: 600 }}
+        full={{ src: photo.src, width: 1200, height: 750 }}
+        caption="На телефоні — свій кадр, на весь екран — повна картинка."
+      />
+      <CaseScreens
+        title="Ті самі кроки на справжніх екранах"
+        linkLabel="Відкрити сайт"
+        linkUrl="https://example.com"
+        items={[
+          { image: screen, alt: "Приклад форми", title: "Форма на сайті", text: "Клієнт залишає контакти." },
+          { image: screen, alt: "Приклад чату", title: "Telegram", text: "Команда бачить заявку за кілька секунд." },
+          { image: { ...screen, height: 300 }, alt: "Приклад списків", title: "Klaviyo", text: "Три списки клієнтів.", wide: true },
+        ]}
+        caption="Натисніть на екран, щоб збільшити."
+        phoneCaption="Тут видно частину кожного екрана."
+      />
       <CasePicture
         {...picture}
         frame="monitor"

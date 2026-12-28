@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import pauseIcon from "@/assets/icon-pause.svg";
 import playIcon from "@/assets/icon-play.svg";
 import { Button } from "@/components/Button/Button";
+import { PhonePicture } from "@/components/PhonePicture/PhonePicture";
 import { uiText } from "@/lib/ui-text";
 import { parseVideoUrl, type VideoEmbed } from "@/lib/video-embed";
 
@@ -14,6 +14,8 @@ export interface VideoPlayerProps {
   /** Посилання Vimeo або Loom. */
   url?: string | null;
   poster: string;
+  /** Заставка до 768 px: ближчий кадр тих самих пропорцій. */
+  phonePoster?: string | null;
   /** Що видно у відео: для скрінрідерів. */
   alt: string;
   /** Розмір заставки: задає пропорцію блока. */
@@ -31,10 +33,15 @@ const Icon = ({ href }: { href: string }) => (
 
 const reducedMotion = "(prefers-reduced-motion: reduce)";
 
-type PlayerProps = Pick<VideoPlayerProps, "poster" | "alt" | "sizes">;
+type PlayerProps = Pick<VideoPlayerProps, "poster" | "phonePoster" | "alt" | "sizes">;
+
+/** Заставка: next/image, а не атрибут poster, — стискається і вантажиться, лише коли до неї догортали. */
+const Poster = ({ poster, phonePoster, alt, sizes }: PlayerProps) => (
+  <PhonePicture src={poster} phone={phonePoster ? { src: phonePoster, sizes } : undefined} alt={alt} fill sizes={sizes} className="object-cover" />
+);
 
 /** Свій файл: без звуку, по колу. Грає, поки видно на екрані; із prefers-reduced-motion — лише після кнопки. */
-function FileVideo({ file, poster, alt, sizes }: PlayerProps & { file: string }) {
+function FileVideo({ file, alt, ...poster }: PlayerProps & { file: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const pausedByUser = useRef(false);
   const [playing, setPlaying] = useState(false);
@@ -88,8 +95,7 @@ function FileVideo({ file, poster, alt, sizes }: PlayerProps & { file: string })
         onPause={() => setPlaying(false)}
         className="absolute inset-0 size-full object-cover"
       />
-      {/* Заставка — next/image, а не poster: стискається і вантажиться, лише коли до неї догортали. */}
-      {!started && <Image src={poster} alt="" fill sizes={sizes} className="object-cover" />}
+      {!started && <Poster {...poster} alt="" />}
       <div data-keep-clear="" className="absolute right-3 bottom-3">
         <Button variant="secondary" onClick={toggle}>
           <Icon href={playing ? pauseIcon.src : playIcon.src} />
@@ -101,7 +107,7 @@ function FileVideo({ file, poster, alt, sizes }: PlayerProps & { file: string })
 }
 
 /** Vimeo або Loom: до натискання — лише заставка з нашого сервера, жодного запиту до сервісу (GDPR). */
-function EmbedVideo({ embed, poster, alt, sizes }: PlayerProps & { embed: VideoEmbed }) {
+function EmbedVideo({ embed, alt, ...poster }: PlayerProps & { embed: VideoEmbed }) {
   const [open, setOpen] = useState(false);
   const frameRef = useRef<HTMLIFrameElement>(null);
 
@@ -125,7 +131,7 @@ function EmbedVideo({ embed, poster, alt, sizes }: PlayerProps & { embed: VideoE
 
   return (
     <>
-      <Image src={poster} alt={alt} fill sizes={sizes} className="object-cover" />
+      <Poster {...poster} alt={alt} />
       <div className="absolute inset-0 flex items-center justify-center">
         <Button variant="secondary" onClick={() => setOpen(true)}>
           <Icon href={playIcon.src} />
@@ -153,7 +159,7 @@ export function VideoPlayer({ file, url, width, height, ...player }: VideoPlayer
         ) : embed ? (
           <EmbedVideo embed={embed} {...player} />
         ) : (
-          <Image src={player.poster} alt={player.alt} fill sizes={player.sizes} className="object-cover" />
+          <Poster {...player} />
         )}
       </div>
       {embed && (

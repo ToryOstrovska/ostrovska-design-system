@@ -129,11 +129,45 @@ export const workComponents = {
         ],
         defaultValue: "none",
       }),
+      phoneCrop: image(
+        "Кадр для телефона",
+        "Необовʼязково: ближчий кадр замість картинки на екранах до 768 px, коли на вузькому екрані вона надто дрібна. Лише без рамки пристрою.",
+        false,
+      ),
+      full: image("Картинка для повного екрана", "Необовʼязково: повна або чіткіша версія. Порожньо — відкривається основна.", false),
       phone: image("Екран телефона поруч", "Необовʼязково: лише з рамкою «Монітор».", false),
       phoneAlt: fields.text({
         label: "Опис екрана телефона (alt)",
         description: "Заповніть, якщо додали екран телефона.",
       }),
+    },
+  }),
+  screens: block({
+    label: "Екрани",
+    description: "Скріни по два в ряд із назвою й поясненням. Клік відкриває скрін на весь екран.",
+    schema: {
+      title: fields.text({ label: "Заголовок", description: "Над скрінами, необовʼязково. Напр. «Ті самі кроки на справжніх екранах»." }),
+      linkLabel: fields.text({ label: "Напис на кнопці", description: "Необовʼязково, напр. «Відкрити сайт студії». Стрілку ↗ сайт додасть сам." }),
+      linkUrl: fields.url({ label: "Посилання кнопки", description: "Відкриється в новій вкладці. Кнопка є, лише коли заповнені і напис, і посилання." }),
+      items: fields.array(
+        fields.object({
+          image: image("Картинка", "PNG, JPG або WebP. Для скрінів в одному ряду беріть однакові пропорції, напр. 882×552."),
+          alt: alt(),
+          title: fields.text({ label: "Назва", description: "Під картинкою, напр. «Telegram»." }),
+          text: fields.text({ label: "Пояснення", description: "Одне коротке речення.", multiline: true }),
+          wide: fields.checkbox({ label: "На всю ширину", description: "Займає цілий ряд: для широких скрінів." }),
+          phoneCrop: image("Кадр для телефона", "Необовʼязково: ближчий кадр для екранів до 768 px.", false),
+          full: image("Картинка для повного екрана", "Необовʼязково: повна або чіткіша версія. Порожньо — відкривається основна.", false),
+        }),
+        {
+          label: "Скріни",
+          description: "По порядку, по два в ряд.",
+          validation: { length: { min: 1 } },
+          itemLabel: (props) => props.fields.title.value || "Скрін",
+        },
+      ),
+      caption: fields.text({ label: "Підпис під блоком", description: "Необовʼязково, напр. «Натисніть на екран, щоб збільшити»." }),
+      phoneCaption: fields.text({ label: "Підпис на телефоні", description: "Необовʼязково: замість звичайного підпису на екранах до 768 px." }),
     },
   }),
   contrast: block({
@@ -228,6 +262,7 @@ export const workComponents = {
         },
       }),
       poster: image("Заставка", "Кадр із відео того самого розміру: видно, поки відео не грає."),
+      phonePoster: image("Заставка для телефона", "Необовʼязково: ближчий кадр тих самих пропорцій для екранів до 768 px.", false),
       alt: alt("Опис відео"),
       caption: fields.text({ label: "Підпис", description: "Під відео, необовʼязково." }),
     },

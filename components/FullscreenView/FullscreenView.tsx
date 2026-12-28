@@ -17,13 +17,20 @@ export interface FullscreenViewProps {
   label: string;
   /** Клік по самій картинці теж відкриває. Для повзунка — ні: там клік рухає ручку. */
   openOnClick?: boolean;
+  /**
+   * `button` — під вмістом видима кнопка «На весь екран». `picture` — кнопкою стає сама картинка, а видима кнопка
+   * є лише до 768 px, під `caption`: для ряду карток, де кнопка під кожною заважала б.
+   */
+  trigger?: "button" | "picture";
+  /** Підпис між картинкою і кнопкою (лише `trigger="picture"`). */
+  caption?: ReactNode;
 }
 
 /**
  * Перегляд на весь екран: під картинкою кнопка «На весь екран», вміст відкривається у `<dialog>`.
  * Закривають хрестик, Escape, «назад» на Android і клік поза вмістом; фокус повертається на кнопку.
  */
-export function FullscreenView({ children, content, ratio, label, openOnClick }: FullscreenViewProps) {
+export function FullscreenView({ children, content, ratio, label, openOnClick, trigger = "button", caption }: FullscreenViewProps) {
   const [open, setOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const openerRef = useRef<HTMLDivElement>(null);
@@ -37,26 +44,8 @@ export function FullscreenView({ children, content, ratio, label, openOnClick }:
     if (open) dialogRef.current?.showModal();
   }, [open]);
 
-  return (
-    <div>
-      {openOnClick ? (
-        // З клавіатури те саме робить кнопка під картинкою, тож ще одна зупинка Tab не потрібна.
-        <div onClick={() => setOpen(true)} className="cursor-zoom-in">
-          {children}
-        </div>
-      ) : (
-        children
-      )}
-
-      <div ref={openerRef} data-keep-clear="" className="mx-auto mt-3 w-fit">
-        <Button variant="secondary" aria-haspopup="dialog" onClick={() => setOpen(true)}>
-          <span className="whitespace-nowrap">
-            {uiText.fullscreen.open}
-            <span className="sr-only">: {label}</span>
-          </span>
-        </Button>
-      </div>
-
+  const dialog = (
+    <>
       {/* Вікно займає весь екран, тож затемнення (`::backdrop`) під ним не видно і `closedby="any"` не спрацював би. */}
       <dialog
         ref={dialogRef}
@@ -95,6 +84,54 @@ export function FullscreenView({ children, content, ratio, label, openOnClick }:
           </>
         )}
       </dialog>
+    </>
+  );
+
+  if (trigger === "picture") {
+    return (
+      <div ref={openerRef}>
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          aria-label={`${uiText.fullscreen.open}: ${label}`}
+          onClick={() => setOpen(true)}
+          className="group block w-full cursor-zoom-in rounded-field focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          {children}
+        </button>
+        {caption}
+        {/* Підказка для пальця. Клавіатура й скрінрідер мають ту саму дію на картинці, тож друга зупинка не потрібна. */}
+        <div data-keep-clear="" className="mt-3 w-fit md:hidden">
+          <Button variant="secondary" aria-hidden="true" tabIndex={-1} onClick={() => setOpen(true)}>
+            {uiText.fullscreen.open}
+          </Button>
+        </div>
+        {dialog}
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      {openOnClick ? (
+        // З клавіатури те саме робить кнопка під картинкою, тож ще одна зупинка Tab не потрібна.
+        <div onClick={() => setOpen(true)} className="cursor-zoom-in">
+          {children}
+        </div>
+      ) : (
+        children
+      )}
+
+      <div ref={openerRef} data-keep-clear="" className="mx-auto mt-3 w-fit">
+        <Button variant="secondary" aria-haspopup="dialog" onClick={() => setOpen(true)}>
+          <span className="whitespace-nowrap">
+            {uiText.fullscreen.open}
+            <span className="sr-only">: {label}</span>
+          </span>
+        </Button>
+      </div>
+
+      {dialog}
     </div>
   );
 }

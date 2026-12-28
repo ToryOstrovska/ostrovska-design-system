@@ -2,7 +2,11 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { Accordion } from "@/components/Accordion/Accordion";
 import { BeforeAfter, type BeforeAfterProps } from "@/components/BeforeAfter/BeforeAfter";
+import "@/components/Button/Arrow.css";
+import { Button } from "@/components/Button/Button";
 import { DeviceFrame } from "@/components/DeviceFrame/DeviceFrame";
+import { PhonePicture } from "@/components/PhonePicture/PhonePicture";
+import { NewTabHint } from "@/components/SocialLinks/SocialLinks";
 import { VideoPlayer, type VideoPlayerProps } from "@/components/VideoPlayer/VideoPlayer";
 import { FullscreenView } from "@/components/FullscreenView/FullscreenView";
 import { typeset } from "@/lib/typography";
@@ -160,11 +164,29 @@ interface ImageSize {
   height: number;
 }
 
-/** Картинка з кнопкою «На весь екран»; там — увесь скрін, без рамки пристрою. */
-function Zoomable({ src, alt, width, height, children }: ImageSize & { src: string; alt: string; children: ReactNode }) {
+/** Файл картинки з його розміром. */
+export interface SizedImage extends ImageSize {
+  src: string;
+}
+
+interface ZoomableProps extends SizedImage {
+  alt: string;
+  /** Інша картинка для повного екрана: повна або чіткіша. */
+  full?: SizedImage;
+  /** Відкриває сама картинка, а не кнопка під нею (`FullscreenView`); `caption` — підпис під картинкою. */
+  trigger?: "picture";
+  caption?: ReactNode;
+  children: ReactNode;
+}
+
+/** Картинка, яку можна відкрити на весь екран; там — увесь скрін, без рамки пристрою. */
+function Zoomable({ alt, full, trigger, caption, children, ...image }: ZoomableProps) {
+  const { src, width, height } = full ?? image;
   return (
     <FullscreenView
       openOnClick
+      trigger={trigger}
+      caption={caption}
       label={alt}
       ratio={width / height}
       content={
@@ -194,6 +216,10 @@ export interface CasePictureProps {
   phone?: string;
   phoneAlt?: string;
   phoneSize?: ImageSize;
+  /** Кадр замість картинки до 768 px (лише без рамки пристрою). */
+  phoneCrop?: SizedImage;
+  /** Картинка для повного екрана. */
+  full?: SizedImage;
   width: number;
   height: number;
   tint: string;
@@ -202,13 +228,18 @@ export interface CasePictureProps {
 }
 
 /** Чистий скрін: на всю ширину колонки; екран телефона (`narrow`) — по центру, не ширший за справжній екран (390 px). */
-function CleanScreen({ narrow, ...screen }: ImageSize & { src: string; alt: string; narrow?: boolean }) {
+function CleanScreen({
+  narrow,
+  phoneCrop,
+  full,
+  ...screen
+}: SizedImage & Pick<CasePictureProps, "phoneCrop" | "full"> & { alt: string; narrow?: boolean }) {
   return (
     <div className={narrow ? "mx-auto w-full max-w-97.5" : undefined}>
-      <Zoomable {...screen}>
-        <Image
+      <Zoomable {...screen} full={full}>
+        <PhonePicture
           {...screen}
-          alt={screen.alt}
+          phone={phoneCrop && { ...phoneCrop, sizes: "92vw" }}
           sizes={narrow ? "(min-width: 768px) 390px, 92vw" : wideSizes}
           className="h-auto w-full rounded-field border border-ink-muted/40"
         />
@@ -226,6 +257,8 @@ export function CasePicture({
   phone,
   phoneAlt = "",
   phoneSize,
+  phoneCrop,
+  full,
   width,
   height,
   tint,
@@ -236,7 +269,7 @@ export function CasePicture({
   if (!frames || frame === "none") {
     return (
       <CaseFigure caption={caption}>
-        <CleanScreen {...screen} narrow={frame === "phone"} />
+        <CleanScreen {...screen} phoneCrop={phoneCrop} full={full} narrow={frame === "phone"} />
         {frame === "monitor" && phone && <CleanScreen src={phone} alt={phoneAlt} {...(phoneSize ?? phoneScreen)} narrow />}
       </CaseFigure>
     );
@@ -248,7 +281,7 @@ export function CasePicture({
         // До `md` телефон під монітором, з `md` — поруч.
         <div className="flex flex-col items-center gap-6 md:flex-row md:gap-8">
           <div className="w-full min-w-0 md:flex-1">
-            <Zoomable {...screen}>
+            <Zoomable {...screen} full={full}>
               <DeviceFrame device="monitor" src={src} alt={alt} sizes="(min-width: 768px) 540px, 86vw" />
             </Zoomable>
           </div>
@@ -260,7 +293,7 @@ export function CasePicture({
         </div>
       ) : (
         <div className={`mx-auto ${frame === "phone" ? "max-w-50 md:max-w-65" : "max-w-184"}`}>
-          <Zoomable {...screen}>
+          <Zoomable {...screen} full={full}>
             <DeviceFrame
               device={frame}
               src={src}
@@ -271,6 +304,85 @@ export function CasePicture({
         </div>
       )}
     </CaseFigure>
+  );
+}
+
+export interface CaseScreensProps {
+  title?: string;
+  /** Кнопка справа від заголовка: інший сайт, нова вкладка. */
+  linkLabel?: string;
+  linkUrl?: string | null;
+  items: {
+    image: SizedImage;
+    alt: string;
+    title?: string;
+    text?: string;
+    /** На цілий ряд. */
+    wide?: boolean;
+    phoneCrop?: SizedImage;
+    full?: SizedImage;
+  }[];
+  caption?: string;
+  /** Підпис до 768 px замість `caption`. */
+  phoneCaption?: string;
+}
+
+/**
+ * Справжні екрани: з `md` по два в ряд, `wide` — на цілий ряд; до `md` стовпчиком, під кожним кнопка «На весь екран».
+ * З `md` кнопкою є сама картинка.
+ */
+export function CaseScreens({ title, linkLabel, linkUrl, items, caption, phoneCaption }: CaseScreensProps) {
+  return (
+    <figure className="flex flex-col gap-6">
+      {(title || (linkLabel && linkUrl)) && (
+        <div className="flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between md:gap-6">
+          {title && <h3 className="text-lead font-semibold text-balance">{typeset(title)}</h3>}
+          {linkLabel && linkUrl && (
+            <Button href={linkUrl} target="_blank" rel="noopener noreferrer" variant="secondary" className="shrink-0">
+              <span>
+                {linkLabel}
+                <NewTabHint />
+              </span>
+              <span aria-hidden="true" className="arrow-nudge">↗</span>
+            </Button>
+          )}
+        </div>
+      )}
+      <ul role="list" className="grid gap-8 md:grid-cols-2 md:gap-x-4 md:gap-y-6">
+        {items.map(({ image, alt, title, text, wide, phoneCrop, full }, index) => (
+          <li key={index} data-reveal="photo" className={wide ? "md:col-span-2" : undefined}>
+            <Zoomable
+              {...image}
+              alt={alt}
+              full={full}
+              trigger="picture"
+              caption={
+                (title || text) && (
+                  <div className="mt-3 text-body">
+                    {title && <p className="font-semibold">{typeset(title)}</p>}
+                    {text && <p className="whitespace-pre-line text-ink-muted">{typeset(text)}</p>}
+                  </div>
+                )
+              }
+            >
+              <PhonePicture
+                {...image}
+                alt={alt}
+                sizes={wide ? wideSizes : "(min-width: 1440px) 443px, (min-width: 1024px) 33vw, (min-width: 768px) 46vw, 92vw"}
+                phone={phoneCrop && { ...phoneCrop, sizes: "92vw" }}
+                className="h-auto w-full rounded-field border border-ink-muted/40 transition-fade group-hover:border-ink-muted group-active:border-ink"
+              />
+            </Zoomable>
+          </li>
+        ))}
+      </ul>
+      {(caption || phoneCaption) && (
+        <figcaption className="text-small text-ink-muted">
+          {phoneCaption && <span className="md:hidden">{typeset(phoneCaption, { wide: true })}</span>}
+          {caption && <span className={phoneCaption ? "hidden md:inline" : undefined}>{typeset(caption, { wide: true })}</span>}
+        </figcaption>
+      )}
+    </figure>
   );
 }
 

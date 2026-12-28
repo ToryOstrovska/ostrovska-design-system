@@ -11,8 +11,10 @@ import {
   CaseDecision,
   CasePicture,
   CaseRows,
+  CaseScreens,
   CaseSteps,
   CaseVideo,
+  type CaseScreensProps,
   type CaseVideoProps,
 } from "./CaseBlocks";
 
@@ -46,6 +48,9 @@ const block = (name: string, variables?: Record<string, unknown>) => ({
     ),
 });
 
+/** Файл картинки разом із розміром; порожнє поле — `undefined`. */
+const sized = async (src?: string | null) => (src ? { src, ...(await getImageSize(src)) } : undefined);
+
 /** Компоненти вставних блоків. Картинкам і відео розмір читаємо з файлу: місце під них є ще до завантаження. */
 const components = {
   Rows: ({ items = [] }: Partial<Parameters<typeof CaseRows>[0]>) => <CaseRows items={items} />,
@@ -58,11 +63,26 @@ const components = {
       <div className="flex flex-col gap-4">{children}</div>
     </Accordion>
   ),
-  Picture: async (props: Omit<Parameters<typeof CasePicture>[0], "width" | "height" | "phoneSize">) => (
+  Picture: async ({ phoneCrop, full, ...props }: PictureAttributes) => (
     <CasePicture
       {...props}
+      phoneCrop={await sized(phoneCrop)}
+      full={await sized(full)}
       {...await getImageSize(props.src)}
       phoneSize={props.phone ? await getImageSize(props.phone) : undefined}
+    />
+  ),
+  Screens: async ({ items = [], ...props }: ScreensAttributes) => (
+    <CaseScreens
+      {...props}
+      items={await Promise.all(
+        items.map(async ({ image, phoneCrop, full, ...item }) => ({
+          ...item,
+          image: { src: image, ...(await getImageSize(image)) },
+          phoneCrop: await sized(phoneCrop),
+          full: await sized(full),
+        })),
+      )}
     />
   ),
   BeforeAfter: async ({ before, beforeAlt, after, afterAlt, beforeLabel, afterLabel, caption }: BeforeAfterAttributes) => (
@@ -78,6 +98,13 @@ const components = {
   Video: async (props: Omit<CaseVideoProps, "width" | "height">) => (
     <CaseVideo {...props} {...await getImageSize(props.poster)} />
   ),
+};
+
+/** Поля з .mdoc: замість картинок із розміром — лише адреси. */
+type Files = { phoneCrop?: string | null; full?: string | null };
+type PictureAttributes = Omit<Parameters<typeof CasePicture>[0], "width" | "height" | "phoneSize" | keyof Files> & Files;
+type ScreensAttributes = Omit<CaseScreensProps, "items"> & {
+  items?: (Omit<CaseScreensProps["items"][number], "image" | keyof Files> & Files & { image: string })[];
 };
 
 interface BeforeAfterAttributes {
@@ -131,6 +158,7 @@ const config: Config = {
     cards: block("Cards"),
     decision: block("Decision"),
     picture: block("Picture"),
+    screens: block("Screens"),
     beforeAfter: block("BeforeAfter"),
     accordion: block("Accordion", { nested: true }),
     steps: block("Steps"),
