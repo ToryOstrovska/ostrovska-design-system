@@ -109,7 +109,7 @@ export function Hero() {
             </Button>
             {/* Ghost-кнопка: другорядна дія для рекрутера. з download Button рендерить звичайний <a> без prefetch (не next/link). */}
             <Button size="lg" variant="secondary" href="/Viktoriia-Ostrovska-CV.pdf" download className="w-full md:w-auto">
-              Завантажити CV
+              Завантажити резюме
             </Button>
           </div>
         </div>

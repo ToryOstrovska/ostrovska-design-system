@@ -49,7 +49,7 @@ export function AboutIntro() {
           {/* 375 — кнопки одна під одною на всю ширину; з md — у рядок (на 1024 колонка вузька, друга переноситься). */}
           <div className="flex flex-col gap-4 md:flex-row md:flex-wrap">
             <Button size="lg" href="/Viktoriia-Ostrovska-CV.pdf" download className="w-full md:w-auto">
-              Завантажити CV
+              Завантажити резюме
             </Button>
             <Button
               size="lg"
