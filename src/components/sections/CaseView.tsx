@@ -51,7 +51,7 @@ export function CaseView({
   const tint = tintClass[work.tint];
   const scene = workScene(work);
   // Є обкладинка-сцена — мокап уже на початку, тож у тексті скріни чисті.
-  const look = { tint, frames: !scene };
+  const look = { tint, frames: !scene, demo: work.direction === "automation" };
   const disclaimer = work.disclaimer ? typeset(work.disclaimer, { wide: true }) : undefined;
   // В автоматизації клієнт вигаданий, і це має бути видно одразу: рядок стоїть під обкладинкою, а не в кінці.
   const noteOnTop = work.direction === "automation";

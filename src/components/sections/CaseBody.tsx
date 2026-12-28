@@ -40,6 +40,8 @@ export interface CaseLook {
   tint: string;
   /** Рамки монітора й телефона навколо скрінів (`CasePicture`). */
   frames: boolean;
+  /** Кнопка відео — «Дивитися демо» (`CaseVideo`): кейс автоматизації. */
+  demo: boolean;
 }
 
 /** Вставний блок: атрибути з .mdoc і вигляд кейсу (`CaseLook`) стають пропсами компонента. */
@@ -47,7 +49,7 @@ const block = (name: string, variables?: Record<string, unknown>) => ({
   transform: (node: Node, config: Config) =>
     new Markdoc.Tag(
       name,
-      { ...node.attributes, tint: config.variables?.tint, frames: config.variables?.frames },
+      { ...node.attributes, tint: config.variables?.tint, frames: config.variables?.frames, demo: config.variables?.demo },
       node.transformChildren({ ...config, variables: { ...config.variables, ...variables } }),
     ),
 });

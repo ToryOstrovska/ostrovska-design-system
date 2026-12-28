@@ -16,6 +16,8 @@ export interface VideoPlayerProps {
   poster: string;
   /** Заставка до 768 px: ближчий кадр тих самих пропорцій. */
   phonePoster?: string | null;
+  /** Кнопка Vimeo / Loom каже «Дивитися демо», а не «Дивитися відео»: кейси автоматизації. */
+  demo?: boolean;
   /** Що видно у відео: для скрінрідерів. */
   alt: string;
   /** Розмір заставки: задає пропорцію блока. */
@@ -107,7 +109,7 @@ function FileVideo({ file, alt, ...poster }: PlayerProps & { file: string }) {
 }
 
 /** Vimeo або Loom: до натискання — лише заставка з нашого сервера, жодного запиту до сервісу (GDPR). */
-function EmbedVideo({ embed, alt, ...poster }: PlayerProps & { embed: VideoEmbed }) {
+function EmbedVideo({ embed, demo, alt, ...poster }: PlayerProps & { embed: VideoEmbed; demo?: boolean }) {
   const [open, setOpen] = useState(false);
   const frameRef = useRef<HTMLIFrameElement>(null);
 
@@ -135,7 +137,7 @@ function EmbedVideo({ embed, alt, ...poster }: PlayerProps & { embed: VideoEmbed
       <div className="absolute inset-0 flex items-center justify-center">
         <Button variant="secondary" onClick={() => setOpen(true)}>
           <Icon href={playIcon.src} />
-          {uiText.video.watch}
+          {demo ? uiText.video.watchDemo : uiText.video.watch}
         </Button>
       </div>
     </>
@@ -143,7 +145,7 @@ function EmbedVideo({ embed, alt, ...poster }: PlayerProps & { embed: VideoEmbed
 }
 
 /** Відео в кейсі: свій mp4 або Vimeo / Loom після натискання. Без файлу й посилання — лише заставка. */
-export function VideoPlayer({ file, url, width, height, ...player }: VideoPlayerProps) {
+export function VideoPlayer({ file, url, demo, width, height, ...player }: VideoPlayerProps) {
   const embed = file ? null : parseVideoUrl(url);
 
   return (
@@ -157,7 +159,7 @@ export function VideoPlayer({ file, url, width, height, ...player }: VideoPlayer
         {file ? (
           <FileVideo file={file} {...player} />
         ) : embed ? (
-          <EmbedVideo embed={embed} {...player} />
+          <EmbedVideo embed={embed} demo={demo} {...player} />
         ) : (
           <Poster {...player} />
         )}

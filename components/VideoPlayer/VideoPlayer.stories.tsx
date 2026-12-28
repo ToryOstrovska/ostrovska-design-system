@@ -10,6 +10,7 @@ const meta = {
     url: { control: "text", description: "Посилання Vimeo або Loom" },
     poster: { control: "text", description: "Заставка" },
     phonePoster: { control: "text", description: "Заставка до 768 px" },
+    demo: { control: "boolean", description: "Кнопка «Дивитися демо» (Vimeo, Loom)" },
     alt: { control: "text", description: "Що видно у відео" },
     width: { control: "number" },
     height: { control: "number" },
