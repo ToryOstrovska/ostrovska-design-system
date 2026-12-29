@@ -78,7 +78,7 @@ const services = [
     title: "Сайт або застосунок для магазину",
     text: "Від каталогу до оплати. Спершу розбираюся, що заважає вашим покупцям, потім малюю екрани й збираю прототип, який можна поклацати.",
     // 8, 10 і 12 px на піксель: ціле число, тож пікселі рівні.
-    drawing: <PixelDrawing {...cart} className="h-40 w-52 md:h-50 md:w-65 lg:h-60 lg:w-78" />,
+    drawing: <PixelDrawing {...cart} className="h-40 w-52 md:h-50 md:w-65 lg:h-60 lg:w-78 lg:self-center" />,
     large: true,
   },
   {
@@ -124,7 +124,7 @@ export function Services() {
           </li>
         ))}
       </ul>
-      <div data-reveal="text" className="services-cta flex flex-col gap-4">
+      <div data-reveal="text" className="services-cta mt-4 flex flex-col gap-4 lg:mt-0">
         <p className="text-body text-pretty text-ink-muted">
           {typeset("Не знаєте, що саме вам треба? Напишіть, розберемося разом.")}
         </p>
