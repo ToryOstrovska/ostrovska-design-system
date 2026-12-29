@@ -6,8 +6,8 @@
 import { cleanText, countCharacters, emailError, type FormErrors, type FormSubmitResult } from "./form";
 
 /** Межі відгуку в символах, без пробілів по краях. */
-export const FEEDBACK_MIN_LENGTH = 150;
-export const FEEDBACK_MAX_LENGTH = 400;
+export const FEEDBACK_MIN_LENGTH = 40;
+export const FEEDBACK_MAX_LENGTH = 3500;
 
 /** «Ми працювали разом як». Ті самі значення, що в полі «Звʼязок» колекції `reviews` (keystatic.config.ts). */
 export const RELATIONS = [

@@ -40,20 +40,20 @@ export const WithError: Story = {
   args: { error: true, defaultValue: "olena@" },
 };
 
-/** Багаторядкове поле (textarea) з підказкою «до 1000 символів». */
+/** Багаторядкове поле (textarea) з підказкою «до 2000 символів». */
 export const Multiline: Story = {
   args: {
     multiline: true,
     label: "Повідомлення",
     placeholder: "Що за продукт, що треба зробити, терміни…",
-    hint: "до 1000 символів",
+    hint: "до 2000 символів",
     autoComplete: "off",
   },
 };
 
 /** Лічильник символів праворуч: лишається й тоді, коли замість підказки стоїть помилка. */
 export const WithCounter: Story = {
-  args: { ...Multiline.args, hint: "Від 150 до 400 символів", counter: { value: 120, max: 400 } },
+  args: { ...Multiline.args, hint: "Від 40 до 3500 символів", counter: { value: 120, max: 3500 } },
 };
 
 /** Багаторядкове поле з помилкою: підказки немає, замість неї — текст помилки. */

@@ -7,7 +7,7 @@
 import { cleanText, countCharacters, emailError, type FormErrors, type FormSubmitResult } from "./form";
 
 /** Ліміт повідомлення в символах (docs/homepage.md). Атрибут maxLength не ставимо: він мовчки обрізає текст. */
-export const MESSAGE_MAX_LENGTH = 1000;
+export const MESSAGE_MAX_LENGTH = 2000;
 
 /** Поля форми в порядку на сторінці (у цьому ж порядку йдуть рядки зведення помилок). */
 export const CONTACT_FIELDS = ["name", "email", "message"] as const;
@@ -35,7 +35,7 @@ export function readContactForm(formData: FormData): ContactValues {
 
 /**
  * Перевіряє заявку: порожнє імʼя, порожня пошта, пошта не у форматі name@example.com,
- * порожнє повідомлення, повідомлення понад 1000 символів.
+ * порожнє повідомлення, повідомлення понад 2000 символів.
  * Повертає помилки по полях; порожній обʼєкт — помилок немає.
  */
 export function validateContact({ name, email, message }: ContactValues): ContactErrors {
