@@ -18,7 +18,7 @@ export interface ReviewDialogProps {
 
 /**
  * Вікно з повним відгуком. До `md` – на весь екран, далі – по центру, до 85 % висоти екрана.
- * Імʼя, посада і хрестик стоять на місці, гортається лише текст.
+ * Імʼя, повна посада, звʼязок і хрестик стоять на місці, гортається лише текст.
  */
 export function ReviewDialog({ review, dialog, opens }: ReviewDialogProps) {
   const { dialogRef, contentRef, dialogProps, close } = dialog;
@@ -38,7 +38,10 @@ export function ReviewDialog({ review, dialog, opens }: ReviewDialogProps) {
           <div className="flex shrink-0 items-start justify-between gap-4 border-b border-line py-4 pr-4 pl-4 md:pl-8">
             <div className="flex min-w-0 flex-col gap-2 wrap-break-word">
               <h2 className="text-body font-semibold">{name}</h2>
-              <p className="text-small text-ink-muted">{`${position}\u00a0· ${relation}`}</p>
+              <p className="flex flex-col text-small text-ink-muted">
+                <span>{position}</span>
+                <span>{relation}</span>
+              </p>
             </div>
             <button
               type="button"

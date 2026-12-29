@@ -10,7 +10,7 @@ export interface ReviewCardData {
   id: string;
   name: string;
   position: string;
-  /** «клієнт», «колега» або свій текст автора. */
+  /** «Клієнт», «Колега» або свій текст автора; окремий рядок під посадою. */
   relation: string;
   /** Головна думка, без лапок: їх і крапку після них додає `quoted`. */
   headline: string;
@@ -25,18 +25,18 @@ export interface ReviewCardData {
 
 export interface ReviewCardProps {
   review: ReviewCardData;
-  /** Чи є що показувати: думку обрізано або є «Решта відгуку». */
+  /** Чи є що показувати: думку чи посаду обрізано або є «Решта відгуку». */
   expandable: boolean;
   /** Місце під кнопку є в усіх картках, якщо вона потрібна хоч одній. */
   reserveToggle: boolean;
   /** Те саме для рядка «переклад з …»: джерело й дата в усіх картках на одному рівні. */
   reserveTranslation: boolean;
-  /** Чи обрізано головну думку на цій ширині. */
+  /** Чи обрізано головну думку або посаду на цій ширині. */
   onClampChange: (id: string, clamped: boolean) => void;
 }
 
 /**
- * Картка відгуку. Головна думка займає стільки рядків, скільки є, але не більше чотирьох: довша обрізається. «Показати повністю», єдина дія в картці, відкриває вікно з усім текстом (ReviewDialog).
+ * Картка відгуку. Головна думка займає стільки рядків, скільки є, але не більше чотирьох: довша обрізається; посада – не більше двох. «Показати повністю», єдина дія в картці, відкриває вікно з усім текстом (ReviewDialog).
  * Повний текст завжди є в HTML: решту ховає лише CSS на екрані (Reviews.css), тож без JavaScript і на папері видно все.
  */
 export function ReviewCard({
@@ -51,17 +51,18 @@ export function ReviewCard({
   const { open, show, openerRef } = dialog;
   const [opens, setOpens] = useState(0);
   const headlineRef = useRef<HTMLParagraphElement>(null);
+  const positionRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const element = headlineRef.current;
+    const elements = [headlineRef.current, positionRef.current].filter((element) => element !== null);
     // Під відкритим вікном не міряємо: телефон повернули, думка вмістилася – і кнопка, на яку повертається фокус, зникла б.
-    if (!element || open) return;
-    const measure = () => onClampChange(id, element.scrollHeight > element.clientHeight + 1);
+    if (open) return;
+    const measure = () => onClampChange(id, elements.some((element) => element.scrollHeight > element.clientHeight + 1));
     measure();
     const observer = new ResizeObserver(measure);
-    observer.observe(element);
+    elements.forEach((element) => observer.observe(element));
     return () => observer.disconnect();
-  }, [id, headline, open, onClampChange]);
+  }, [id, headline, position, open, onClampChange]);
 
   // Смуга прокрутки сторінки зникає під вікном і повертається: на мить стрічка ширша, і біля правого краю її зсуває на ці пікселі.
   useEffect(() => {
@@ -111,8 +112,11 @@ export function ReviewCard({
 
         <figcaption className={`${reserveToggle ? "mt-2" : "mt-4"} flex flex-1 flex-col gap-2 border-t border-line pt-4`}>
           <span className="text-body font-semibold text-ink">{name}</span>
-          <span className="text-small text-ink-muted">
-            {`${position}\u00a0· ${relation}`}
+          <span className="flex flex-col text-small text-ink-muted">
+            <span ref={positionRef} className="review-position wrap-break-word">
+              {position}
+            </span>
+            <span>{relation}</span>
           </span>
           {/* Джерело й дата – біля низу: посади різної довжини не збивають їх із рівня. */}
           <span className="mt-auto flex flex-col text-small text-ink-muted">

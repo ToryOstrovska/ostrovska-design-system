@@ -37,12 +37,19 @@
 
 /* Обрізаємо й ховаємо лише на екрані. */
 @media screen {
-  .review-headline {
+  .review-headline,
+  .review-position {
     display: -webkit-box;
     overflow: hidden;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 4;
     line-clamp: 4;
+  }
+
+  /* Довга посада не ховає рядок зі звʼязком. Повна – у вікні відгуку. */
+  .review-position {
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
   }
 
   .review-rest {
@@ -59,7 +66,8 @@
     overflow: visible;
   }
 
-  .review-headline {
+  .review-headline,
+  .review-position {
     display: block;
     overflow: visible;
     -webkit-line-clamp: none;

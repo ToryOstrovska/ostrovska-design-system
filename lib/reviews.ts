@@ -15,10 +15,14 @@ const { schema } = keystaticConfig.collections.reviews;
 const labelOf = (options: readonly { label: string; value: string }[], value: string) =>
   options.find((option) => option.value === value)?.label ?? value;
 
-const relationLabel = ({ relation }: ReviewEntry) =>
-  relation.discriminant === "other"
-    ? relation.value.trim()
-    : labelOf(schema.relation.discriminant.options, relation.discriminant).toLowerCase();
+/** Окремий рядок під посадою, тож із великої літери, зокрема й свій текст («Інше»). */
+const relationLabel = ({ relation }: ReviewEntry) => {
+  const label =
+    relation.discriminant === "other"
+      ? relation.value.trim()
+      : labelOf(schema.relation.discriminant.options, relation.discriminant);
+  return label.charAt(0).toUpperCase() + label.slice(1);
+};
 
 /** «переклад з англійської»; для української підпису немає. Слово «переклад», вписане в адмінці, не повторюємо. */
 function translationLabel({ language }: ReviewEntry) {
