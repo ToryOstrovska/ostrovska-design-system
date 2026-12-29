@@ -15,7 +15,7 @@ const { schema } = keystaticConfig.collections.reviews;
 const labelOf = (options: readonly { label: string; value: string }[], value: string) =>
   options.find((option) => option.value === value)?.label ?? value;
 
-/** Окремий рядок під посадою, тож із великої літери, зокрема й свій текст («Інше»). */
+/** Окремий рядок під імʼям, тож із великої літери, зокрема й свій текст («Інше»). */
 const relationLabel = ({ relation }: ReviewEntry) => {
   const label =
     relation.discriminant === "other"

@@ -10,7 +10,7 @@ export interface ReviewCardData {
   id: string;
   name: string;
   position: string;
-  /** «Клієнт», «Колега» або свій текст автора; окремий рядок під посадою. */
+  /** «Клієнт», «Колега» або свій текст автора; окремий рядок під імʼям. */
   relation: string;
   /** Головна думка, без лапок: їх і крапку після них додає `quoted`. */
   headline: string;
@@ -36,7 +36,8 @@ export interface ReviewCardProps {
 }
 
 /**
- * Картка відгуку. Головна думка займає стільки рядків, скільки є, але не більше чотирьох: довша обрізається; посада – не більше двох. «Показати повністю», єдина дія в картці, відкриває вікно з усім текстом (ReviewDialog).
+ * Картка відгуку. Головна думка займає стільки рядків, скільки є, але не більше чотирьох: довша обрізається; посада – не більше трьох. «Показати повністю», єдина дія в картці, відкриває вікно з усім текстом (ReviewDialog).
+ * Рядки картки – спільні для всієї стрічки (subgrid, `.reviews-strip`): імена, звʼязок і джерело на одному рівні в усіх картках.
  * Повний текст завжди є в HTML: решту ховає лише CSS на екрані (Reviews.css), тож без JavaScript і на папері видно все.
  */
 export function ReviewCard({
@@ -77,51 +78,51 @@ export function ReviewCard({
 
   return (
     <>
-      <figure className="flex w-full flex-col rounded-card border border-line bg-surface p-6">
-        <blockquote className="flex flex-col gap-3">
-          <p ref={headlineRef} className="review-headline text-body font-semibold text-ink wrap-break-word">
-            {quoted(headline)}
-          </p>
-          {rest.length > 0 && (
-            <div className="review-rest flex flex-col gap-2 text-small text-ink-muted wrap-break-word">
-              {rest.map((paragraph, i) => (
-                <p key={i}>{paragraph}</p>
-              ))}
+      <figure className="row-span-5 grid grid-cols-1 grid-rows-subgrid rounded-card border border-line bg-surface p-6">
+        <div>
+          <blockquote className="flex flex-col gap-3">
+            <p ref={headlineRef} className="review-headline text-body font-semibold text-ink wrap-break-word">
+              {quoted(headline)}
+            </p>
+            {rest.length > 0 && (
+              <div className="review-rest flex flex-col gap-2 text-small text-ink-muted wrap-break-word">
+                {rest.map((paragraph, i) => (
+                  <p key={i}>{paragraph}</p>
+                ))}
+              </div>
+            )}
+          </blockquote>
+
+          {reserveToggle && (
+            <div ref={openerRef} className="review-toggle flex min-h-11 items-center">
+              {expandable && (
+                <button
+                  type="button"
+                  aria-haspopup="dialog"
+                  onClick={() => {
+                    setOpens(opens + 1);
+                    show();
+                  }}
+                  className="min-h-11 cursor-pointer text-small font-semibold text-ink underline decoration-1 underline-offset-4 underline-fade hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  {uiText.reviews.expand}
+                  <span className="sr-only">{uiText.reviews.expandHint(name)}</span>
+                </button>
+              )}
             </div>
           )}
-        </blockquote>
+        </div>
 
-        {reserveToggle && (
-          <div ref={openerRef} className="review-toggle flex min-h-11 items-center">
-            {expandable && (
-              <button
-                type="button"
-                aria-haspopup="dialog"
-                onClick={() => {
-                  setOpens(opens + 1);
-                  show();
-                }}
-                className="min-h-11 cursor-pointer text-small font-semibold text-ink underline decoration-1 underline-offset-4 underline-fade hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              >
-                {uiText.reviews.expand}
-                <span className="sr-only">{uiText.reviews.expandHint(name)}</span>
-              </button>
-            )}
-          </div>
-        )}
-
-        <figcaption className={`${reserveToggle ? "mt-2" : "mt-4"} flex flex-1 flex-col gap-2 border-t border-line pt-4`}>
+        <figcaption className={`${reserveToggle ? "mt-2" : "mt-4"} row-span-4 grid grid-cols-1 grid-rows-subgrid border-t border-line pt-4`}>
           <span className="text-body font-semibold text-ink">{name}</span>
-          <span className="flex flex-col text-small text-ink-muted">
-            <span ref={positionRef} className="review-position wrap-break-word">
-              {position}
-            </span>
-            <span>{relation}</span>
+          <span className="mt-1 text-small font-semibold text-ink wrap-break-word">{relation}</span>
+          <span ref={positionRef} className="review-position mt-2 self-start text-small text-ink-muted wrap-break-word">
+            {position}
           </span>
-          {/* Джерело й дата – біля низу: посади різної довжини не збивають їх із рівня. */}
-          <span className="mt-auto flex flex-col text-small text-ink-muted">
+          {/* Останній спільний рядок сітки: посади різної довжини не збивають джерело з рівня. */}
+          <span className="flex flex-col pt-4 text-caption text-ink-muted">
             <span>{`${source}\u00a0· ${date}`}</span>
-            {reserveTranslation && <span className="min-h-5">{translation}</span>}
+            {reserveTranslation && <span className="min-h-4">{translation}</span>}
           </span>
         </figcaption>
       </figure>

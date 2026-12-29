@@ -18,7 +18,7 @@ export interface ReviewDialogProps {
 
 /**
  * Вікно з повним відгуком. До `md` – на весь екран, далі – по центру, до 85 % висоти екрана.
- * Імʼя, повна посада, звʼязок і хрестик стоять на місці, гортається лише текст.
+ * Імʼя, звʼязок, повна посада і хрестик стоять на місці, гортається лише текст.
  */
 export function ReviewDialog({ review, dialog, opens }: ReviewDialogProps) {
   const { dialogRef, contentRef, dialogProps, close } = dialog;
@@ -36,12 +36,10 @@ export function ReviewDialog({ review, dialog, opens }: ReviewDialogProps) {
       {opens > 0 && (
         <div ref={contentRef} className="flex min-h-0 flex-1 flex-col">
           <div className="flex shrink-0 items-start justify-between gap-4 border-b border-line py-4 pr-4 pl-4 md:pl-8">
-            <div className="flex min-w-0 flex-col gap-2 wrap-break-word">
+            <div className="flex min-w-0 flex-col wrap-break-word">
               <h2 className="text-body font-semibold">{name}</h2>
-              <p className="flex flex-col text-small text-ink-muted">
-                <span>{position}</span>
-                <span>{relation}</span>
-              </p>
+              <p className="mt-1 text-small font-semibold">{relation}</p>
+              <p className="mt-2 text-small text-ink-muted">{position}</p>
             </div>
             <button
               type="button"
@@ -90,7 +88,7 @@ function ReviewText({ review }: { review: ReviewCardData }) {
           <p key={i}>{paragraph}</p>
         ))}
       </blockquote>
-      <p className="flex flex-col text-small text-ink-muted">
+      <p className="flex flex-col text-caption text-ink-muted">
         <span>{`${source}\u00a0· ${date}`}</span>
         {translation && <span>{translation}</span>}
       </p>

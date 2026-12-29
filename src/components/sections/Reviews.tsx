@@ -75,7 +75,7 @@ function ReviewStrip({ reviews }: { reviews: ReviewCardData[] }) {
         className={`reviews-strip relative -mx-gutter-mobile -my-2 grid snap-x snap-mandatory scroll-px-gutter-mobile gap-x-4 overflow-x-auto overscroll-x-contain px-gutter-mobile py-2 scrollbar-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent md:-mx-gutter-tablet md:scroll-px-gutter-tablet md:gap-x-6 md:px-gutter-tablet ${wide ? toEdges : inContainer}`}
       >
         {reviews.map((review) => (
-          <li key={review.id} className="flex min-w-0 snap-start">
+          <li key={review.id} className="row-span-5 grid min-w-0 snap-start grid-cols-1 grid-rows-subgrid">
             <ReviewCard
               review={review}
               expandable={isExpandable(review)}
