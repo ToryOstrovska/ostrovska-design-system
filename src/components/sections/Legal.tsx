@@ -121,3 +121,12 @@ export function LegalGermanLink({ page, children }: { page: LegalPageId; childre
     </Link>
   );
 }
+
+/** Посилання на інший сайт, у реченні: політика стороннього сервісу. Відкривається в тій самій вкладці. */
+export function LegalExternalLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a href={href} className={linkStyle}>
+      {children}
+    </a>
+  );
+}
