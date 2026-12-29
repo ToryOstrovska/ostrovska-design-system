@@ -136,6 +136,7 @@ export const workComponents = {
         description: "Чим обрамити картинку. У кейсі з обкладинкою-сценою рамки не показуємо: лише скрін.",
         options: [
           { label: "Без рамки", value: "none" },
+          { label: "Без рамки й межі (прозоре тло)", value: "clean" },
           { label: "Монітор", value: "monitor" },
           { label: "Телефон", value: "phone" },
         ],

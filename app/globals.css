@@ -96,8 +96,8 @@
   --text-hand--line-height: 1.75rem; /* 28 */
   --text-hand--font-weight: 700;
 
-  --text-title-sm: 2.5rem; /* 40, разом із font-display: назва кейсу до xl */
-  --text-title-sm--line-height: 2.875rem; /* 46 */
+  --text-title-sm: clamp(2rem, 10vw, 2.5rem); /* 32–40, разом із font-display: назва кейсу до xl; вужча за 400 px, щоб «Старого Лева» не рвалося */
+  --text-title-sm--line-height: 1.15; /* 46 при 40 */
 
   --text-title: 5rem; /* 80, разом із font-display: назва кейсу з xl */
   --text-title--line-height: 5.5rem; /* 88 */

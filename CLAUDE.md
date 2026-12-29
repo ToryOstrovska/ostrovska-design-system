@@ -65,7 +65,7 @@
 | `text-status` | 96 / 120 | `font-display` (лише «404» і «Скоро», з `md`) |
 | `text-status-sm` | 64 / 80 | `font-display` (те саме на 375) |
 | `text-title` | 80 / 88 | `font-display` (назва кейсу, з `xl`) |
-| `text-title-sm` | 40 / 46 | `font-display` (назва кейсу до `xl`) |
+| `text-title-sm` | 32–40 / 1,15 | `font-display` (назва кейсу до `xl`; до 400 px — 10 % ширини екрана) |
 | `text-button` | 16 / 20, жирність 600 | — |
 | `text-small` | 14 / 20 | — |
 | `text-hand` | 24 / 28, жирність 700 | `font-hand` |

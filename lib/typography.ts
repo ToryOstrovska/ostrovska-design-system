@@ -35,6 +35,8 @@ export function typeset(text: string, { wide = false, title = false } = {}) {
   return text
     .replace(afterShortWord, "$1\u00a0")
     .replace(/ (?=[—–] )/g, "\u00a0")
+    // Число не рветься: «2 000», «24 %».
+    .replace(/(\d) (?=\d{3}(?!\d)|%)/g, "$1\u00a0")
     .replace(lastTwoGroups, (all, start: string, first: string, last: string) =>
       first.length + last.length < (title ? inTitle : wide ? inWide : inNarrow) ? `${start}${first}\u00a0${last}` : all,
     )

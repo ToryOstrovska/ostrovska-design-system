@@ -253,7 +253,8 @@ export interface CasePictureProps {
   caption?: string;
   /** Замість `caption` до 768 px. */
   phoneCaption?: string;
-  frame?: "none" | "monitor" | "phone";
+  /** `clean` — без рамки пристрою й без межі: картинка з прозорим тлом або своїми заокругленнями. */
+  frame?: "none" | "monitor" | "phone" | "clean";
   /** Екран телефона поруч із монітором (лише `frame="monitor"`). */
   phone?: string;
   phoneAlt?: string;
@@ -272,10 +273,11 @@ export interface CasePictureProps {
 /** Чистий скрін: на всю ширину колонки; екран телефона (`narrow`) — по центру, не ширший за справжній екран (390 px). */
 function CleanScreen({
   narrow,
+  bare,
   phoneCrop,
   full,
   ...screen
-}: SizedImage & Pick<CasePictureProps, "phoneCrop" | "full"> & { alt: string; narrow?: boolean }) {
+}: SizedImage & Pick<CasePictureProps, "phoneCrop" | "full"> & { alt: string; narrow?: boolean; bare?: boolean }) {
   return (
     <div className={narrow ? "mx-auto w-full max-w-97.5" : undefined}>
       <Zoomable {...screen} full={full}>
@@ -283,7 +285,7 @@ function CleanScreen({
           {...screen}
           phone={phoneCrop && { ...phoneCrop, sizes: "92vw" }}
           sizes={narrow ? "(min-width: 768px) 390px, 92vw" : wideSizes}
-          className="h-auto w-full rounded-field border border-ink-muted/40"
+          className={`h-auto w-full ${bare ? "" : "rounded-field border border-ink-muted/40"}`}
         />
       </Zoomable>
     </div>
@@ -309,10 +311,10 @@ export function CasePicture({
 }: CasePictureProps) {
   const screen = { src, alt, width, height };
 
-  if (!frames || frame === "none") {
+  if (!frames || frame === "none" || frame === "clean") {
     return (
       <CaseFigure caption={caption} phoneCaption={phoneCaption}>
-        <CleanScreen {...screen} phoneCrop={phoneCrop} full={full} narrow={frame === "phone"} />
+        <CleanScreen {...screen} phoneCrop={phoneCrop} full={full} narrow={frame === "phone"} bare={frame === "clean"} />
         {frame === "monitor" && phone && <CleanScreen src={phone} alt={phoneAlt} {...(phoneSize ?? phoneScreen)} narrow />}
       </CaseFigure>
     );
