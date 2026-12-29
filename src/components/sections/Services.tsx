@@ -108,7 +108,9 @@ const services = [
 export function Services() {
   return (
     <Section id="services" labelledBy="services-title" tone="surface" className="services gap-4 xl:gap-6">
-      <div className="services-title">
+      {/* З lg заголовок і заклик разом – як невидима картка, заввишки з «Редизайн». -mt-2.5: над літерами Caveat у рядку
+          порожньо, а верх літер має стояти на лінії верху карток. */}
+      <div className="services-title lg:-mt-2.5">
         <SectionHeading id="services-title">З чим допомагаю</SectionHeading>
       </div>
       <ul role="list" data-reveal="text" className="services-cards">
@@ -124,11 +126,11 @@ export function Services() {
           </li>
         ))}
       </ul>
-      <div data-reveal="text" className="services-cta mt-4 flex flex-col gap-4 lg:mt-0">
+      <div data-reveal="text" className="services-cta mt-4 flex flex-col gap-4 lg:mt-0 lg:gap-6 lg:pt-2 xl:pt-0">
         <p className="text-body text-pretty text-ink-muted">
           {typeset("Не знаєте, що саме вам треба? Напишіть, розберемося разом.")}
         </p>
-        <Button size="lg" href="#contact" className="w-full">
+        <Button size="lg" href="#contact" className="w-full lg:mt-auto">
           Обговорити проєкт
         </Button>
       </div>
