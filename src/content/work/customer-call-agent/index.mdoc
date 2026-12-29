@@ -58,13 +58,13 @@ draft: true
 
 ## Дзвінок
 
-### Уявіть кухню кондитерської: кожен дзвінок — це кекс, а AI розкладає кекси за смаком.
+### Уявіть кухню кондитерської: кожен дзвінок – це кекс, а AI розкладає кекси за смаком.
 
 {% scheme
    steps=[{title: "Тісто: клієнт телефонує", text: "Запис розмови стає в чергу в Google Sheets.", image: "/images/work/customer-call-agent/phone-and-dough-6cc0ea85.svg", items: [], rope: false}, {title: "Духовка: голос стає текстом", text: "Кожні 2 хвилини n8n бере один дзвінок, а AssemblyAI перетворює його на текст.", image: "/images/work/customer-call-agent/oven-and-text-73028597.svg", items: [], rope: false}, {title: "Смак: AI визначає настрій дзвінка", items: [{image: "/images/work/customer-call-agent/cupcake-positive-cc9d5a31.svg", label: "Позитивний", note: "солодкий, полуничний"}, {image: "/images/work/customer-call-agent/cupcake-neutral-97006178.svg", label: "Нейтральний", note: "простий, ванільний"}, {image: "/images/work/customer-call-agent/cupcake-negative-7751abce.svg", label: "Негативний", note: "кислий, лимонний"}], rope: false}, {title: "Коробка: AI визначає тему дзвінка", items: [{image: "/images/work/customer-call-agent/box-cake-quality-e01d2343.svg", alt: "полуничний і лимонний кекс", label: "Якість торта", phoneNote: "2 дзвінки"}, {image: "/images/work/customer-call-agent/box-delivery-quality-f18006b1.svg", alt: "два лимонні кекси й полуничний", label: "Якість доставки", phoneNote: "3 дзвінки"}, {image: "/images/work/customer-call-agent/box-other-32ddb80a.svg", alt: "один ванільний кекс", label: "Інше", phoneNote: "1 дзвінок"}], rope: false}]
    panelTitle="Два правила цієї кухні"
    panelItems=[{title: "Похвала і скарга разом", text: "Клієнт хвалить торт, але скаржиться на доставку? AI обирає тему скарги."}, {title: "Кожен дзвінок рахуємо раз", text: "Після обробки він отримує статус Done, і вдруге n8n його не бере."}]
-   caption="У коробках — усі 6 тестових дзвінків: 2 позитивні, 1 нейтральний і 3 негативні." /%}
+   caption="У коробках – усі 6 тестових дзвінків: 2 позитивні, 1 нейтральний і 3 негативні." /%}
 
 {% screens
    title="Ті самі кроки на справжніх екранах"
@@ -83,12 +83,12 @@ draft: true
 {% chat
    messages=[{from: "Керівник питає", text: "Дай мені статистику по негативних відгуках за цей місяць", right: true}, {from: "Агент відповідає", text: "З 2026-10-01 по 2026-10-31 оброблено 6 дзвінків, з них 3 негативних (50%).", right: false}]
    groups=[{images: ["/images/work/customer-call-agent/cupcake-negative-7751abce.svg", "/images/work/customer-call-agent/cupcake-negative-7751abce.svg", "/images/work/customer-call-agent/cupcake-negative-7751abce.svg"], title: "3 негативні", text: "лимонні кекси"}, {images: ["/images/work/customer-call-agent/cupcake-positive-cc9d5a31.svg", "/images/work/customer-call-agent/cupcake-positive-cc9d5a31.svg", "/images/work/customer-call-agent/cupcake-neutral-97006178.svg"], title: "3 інші", text: "2 позитивні, 1 нейтральний"}]
-   caption="Питання й відповідь — справжні, зі скріна чату на тестових дзвінках."
-   phoneCaption="Питання й відповідь — справжні, зі скріна чату. Увесь скрін — на весь екран." /%}
+   caption="Питання й відповідь – справжні, зі скріна чату на тестових дзвінках."
+   phoneCaption="Питання й відповідь – справжні, зі скріна чату. Увесь скрін – на весь екран." /%}
 
 {% picture
    src="/images/work/customer-call-agent/agent-chat-6a8a1c31.webp"
-   alt="Чат «Аналітика дзвінків»: за цей місяць 6 дзвінків, 3 негативні, 50 %; за минулий — 0 дзвінків"
+   alt="Чат «Аналітика дзвінків»: за цей місяць 6 дзвінків, 3 негативні, 50 %; за минулий – 0 дзвінків"
    caption="Чат агента. Порожнє місце посередині вирізано, щоб текст було видно."
    frame="none" /%}
 
@@ -119,7 +119,7 @@ draft: true
 
 ## Рішення
 
-### Три найважливіші, решта — нижче.
+### Три найважливіші, решта – нижче.
 
 {% decision
    number=1
@@ -150,7 +150,7 @@ draft: true
 
 ## Інструменти
 
-### Сім інструментів, а в центрі — n8n.
+### Сім інструментів, а в центрі – n8n.
 
 {% tools
    main={icon: "/images/work/customer-call-agent/n8n-c2926253.svg", name: "n8n", text: "Тут живуть усі workflow, агент і підрахунок статистики."}
@@ -158,7 +158,7 @@ draft: true
 
 ## Результати
 
-### Цифри з тестів і гіпотези для бізнесу — окремо.
+### Цифри з тестів і гіпотези для бізнесу – окремо.
 
 ### Виміряно на тестах
 
@@ -167,7 +167,7 @@ draft: true
    hypotheses=false /%}
 
 {% rows
-   items=[{label: "≈ 66–70 годин", text: "Стільки часу на місяць звільнилося б при 500 дзвінках. Слухати їх вручну — це ≈ 3 години на день."}, {label: "≈ 35 $ на місяць", text: "Стільки коштуватиме робота автоматизації."}, {label: "Окупність", text: "≈ 1 місяць: звільнені години коштують більше за витрати вже в перший місяць."}, {label: "Час для людей", text: "Команда швидше відповідає на скарги й має час на постійних клієнтів і корпоративні замовлення."}]
+   items=[{label: "≈ 66–70 годин", text: "Стільки часу на місяць звільнилося б при 500 дзвінках. Слухати їх вручну – це ≈ 3 години на день."}, {label: "≈ 35 $ на місяць", text: "Стільки коштуватиме робота автоматизації."}, {label: "Окупність", text: "≈ 1 місяць: звільнені години коштують більше за витрати вже в перший місяць."}, {label: "Час для людей", text: "Команда швидше відповідає на скарги й має час на постійних клієнтів і корпоративні замовлення."}]
    hypotheses=true
    title="Гіпотези на основі цього кейсу"
    intro="Це розрахунок, а не виміряний результат." /%}
