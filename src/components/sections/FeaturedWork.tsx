@@ -1,6 +1,7 @@
 import Link from "next/link";
 import arrowIcon from "@/assets/icon-arrow-right.svg";
 import pawIcon from "@/assets/icon-paw.svg";
+import robotPixel from "@/assets/robot-pixel.svg";
 import "@/components/Button/Arrow.css";
 import { Icon } from "@/components/SocialLinks/SocialLinks";
 import { firstSentence } from "@/lib/typography";
@@ -95,7 +96,14 @@ export function FeaturedWork({ cases, total = cases.length, automation = false }
           data-reveal="text"
           className={`flex flex-col gap-x-6 px-4 py-3 text-body md:flex-row md:items-center md:justify-between md:px-6 ${frame}`}
         >
-          <p>{uiText.automation.note}</p>
+          <div className="flex items-center gap-4">
+            {/* Піксельний робот, декор: власні кольори, однакові в обох темах. 42×54 – рівно 3 px на піксель. */}
+            <svg viewBox="0 0 14 18" className="h-13.5 w-10.5 shrink-0" shapeRendering="crispEdges" aria-hidden="true">
+              <use href={`${robotPixel.src}#robot`} />
+            </svg>
+            {/* text-balance: на телефоні рядки рівні, у другому не лишається саме «і AI.». */}
+            <p className="text-balance">{uiText.automation.note}</p>
+          </div>
           <AutomationLink published={automation} />
         </div>
       </div>
