@@ -202,6 +202,18 @@ const config: Config = {
           config,
         ),
     },
+    // Цитата (промпти в акордеонах): лінія зліва, текст — як в абзацах довкола. Довгі слова переносяться на 375.
+    blockquote: {
+      transform: (node, config) =>
+        tag(
+          "blockquote",
+          {
+            className: `flex flex-col gap-4 border-l-2 border-ink-muted pl-4 wrap-break-word ${config.variables?.nested ? "" : textColumn}`,
+          },
+          node,
+          { ...config, variables: { ...config.variables, nested: true } },
+        ),
+    },
     strong: { transform: (node, config) => tag("strong", { className: "font-semibold text-ink" }, node, config) },
     link: {
       attributes: { href: {}, title: {} },
