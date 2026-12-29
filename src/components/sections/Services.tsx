@@ -19,7 +19,7 @@ function Cart() {
       viewBox="0 0 26 20"
       shapeRendering="crispEdges"
       aria-hidden="true"
-      className="m-auto block h-40 w-52 shrink-0 md:h-50 md:w-65 lg:h-60 lg:w-78"
+      className="my-auto block h-40 w-52 shrink-0 md:h-50 md:w-65 lg:h-60 lg:w-78"
     >
       {cart.map(([fill, d]) => (
         <path key={fill} className={fill} d={d} />
@@ -46,7 +46,8 @@ const services = [
 
 /**
  * Секція «З чим допомагаю»: велика картка з візком, три малі без малюнків і рядок із посиланням на #contact.
- * Картки не клікабельні. З md — дві рівні колонки: велика ліворуч на всю висоту, малі праворуч, однакової висоти.
+ * Картки не клікабельні. До md три малі послуги — в одній спільній картці з лініями між ними (не акордеон).
+ * З md — дві рівні колонки: велика ліворуч на всю висоту, праворуч три окремі картки однакової висоти.
  */
 export function Services() {
   return (
@@ -54,8 +55,8 @@ export function Services() {
       <SectionHeading id="services-title">З чим допомагаю</SectionHeading>
 
       <div data-reveal="text" className="flex flex-col gap-6">
-        <ul role="list" className="grid gap-4 md:grid-cols-2 md:grid-rows-3 md:gap-6">
-          <li className="flex flex-col gap-6 rounded-card bg-canvas p-6 md:row-span-3 xl:p-8">
+        <div className="grid gap-4 md:grid-cols-2 md:gap-6">
+          <article className="flex flex-col gap-6 rounded-card bg-canvas p-6 xl:p-8">
             <Cart />
             <div className="flex flex-col gap-3">
               <h3 className="font-display text-heading-sm text-balance text-ink md:text-heading">
@@ -67,14 +68,24 @@ export function Services() {
                 )}
               </p>
             </div>
-          </li>
-          {services.map(({ title, text }) => (
-            <li key={title} className="flex flex-col justify-center gap-2 rounded-card bg-canvas p-6">
-              <h3 className="text-lead font-semibold text-ink">{title}</h3>
-              <p className="text-body text-pretty text-ink-muted">{typeset(text)}</p>
-            </li>
-          ))}
-        </ul>
+          </article>
+
+          {/* Та сама розмітка: до md картка — весь список, з md — кожен пункт. */}
+          <ul
+            role="list"
+            className="divide-y divide-line rounded-card bg-canvas p-6 md:grid md:grid-rows-3 md:gap-6 md:divide-y-0 md:bg-transparent md:p-0"
+          >
+            {services.map(({ title, text }) => (
+              <li
+                key={title}
+                className="flex flex-col justify-center gap-2 py-5 first:pt-0 last:pb-0 md:rounded-card md:bg-canvas md:p-6 md:first:pt-6 md:last:pb-6"
+              >
+                <h3 className="text-lead font-semibold text-ink">{title}</h3>
+                <p className="text-body text-pretty text-ink-muted">{typeset(text)}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         {/* Якір на цій сторінці — звичайний <a>, як у Button: next/link не прокручує до того самого якоря вдруге. */}
         <p className="text-body text-pretty text-ink-muted">
