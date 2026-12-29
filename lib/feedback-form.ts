@@ -9,6 +9,9 @@ import { cleanText, countCharacters, emailError, type FormErrors, type FormSubmi
 export const FEEDBACK_MIN_LENGTH = 40;
 export const FEEDBACK_MAX_LENGTH = 3500;
 
+/** Межа посади й компанії в символах. Та сама в адмінці (keystatic.config.ts). */
+export const POSITION_MAX_LENGTH = 220;
+
 /** «Ми працювали разом як». Ті самі значення, що в полі «Звʼязок» колекції `reviews` (keystatic.config.ts). */
 export const RELATIONS = [
   { value: "client", label: "Клієнт" },
@@ -34,6 +37,7 @@ export type FeedbackSubmitResult = FormSubmitResult<FeedbackErrors>;
 export const FEEDBACK_ERRORS = {
   nameEmpty: "Введіть ім’я та прізвище",
   positionEmpty: "Введіть посаду й компанію",
+  positionTooLong: `Посада й компанія мають бути не довшими за ${POSITION_MAX_LENGTH} символів`,
   relationEmpty: "Виберіть, як ми працювали разом",
   relationOtherEmpty: "Напишіть, як саме ми працювали разом",
   messageEmpty: "Напишіть відгук",
@@ -63,6 +67,7 @@ export function validateFeedback(values: FeedbackValues): FeedbackErrors {
 
   if (!values.name) errors.name = FEEDBACK_ERRORS.nameEmpty;
   if (!values.position) errors.position = FEEDBACK_ERRORS.positionEmpty;
+  else if (countCharacters(values.position) > POSITION_MAX_LENGTH) errors.position = FEEDBACK_ERRORS.positionTooLong;
 
   const badEmail = emailError(values.email);
   if (badEmail) errors.email = badEmail;

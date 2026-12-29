@@ -1,5 +1,6 @@
 import { collection, config, fields } from "@keystatic/core";
 import { workComponents, workImages } from "./keystatic.components";
+import { POSITION_MAX_LENGTH } from "./lib/feedback-form";
 import { isGitHubMode } from "./lib/keystatic-mode";
 
 /** Адреса запису: латиницею, бо з неї складається назва файлу й посилання з кейсів. */
@@ -309,13 +310,13 @@ export default config({
         }),
         position: fields.text({
           label: "Посада і компанія",
-          description: "Напр. Product Manager, Shop.ua.",
-          validation: { isRequired: true },
+          description: `До ${POSITION_MAX_LENGTH} символів. На картці видно три рядки, повністю – у вікні відгуку.`,
+          validation: { isRequired: true, length: { max: POSITION_MAX_LENGTH } },
         }),
         relation: fields.conditional(
           fields.select({
             label: "Зв’язок",
-            description: "Ким ця людина була у спільній роботі. На картці стоїть після посади.",
+            description: "Ким ця людина була у спільній роботі. На картці стоїть під імʼям.",
             options: [
               { label: "Клієнт", value: "client" },
               { label: "Колега", value: "colleague" },

@@ -14,6 +14,7 @@ import {
   FEEDBACK_FIELDS,
   FEEDBACK_MAX_LENGTH,
   FEEDBACK_MIN_LENGTH,
+  POSITION_MAX_LENGTH,
   readFeedbackForm,
   RELATIONS,
   validateFeedback,
@@ -31,7 +32,11 @@ const TEXT = {
   title: "Залишити відгук",
   lead: "Відгук з’явиться на сайті після мого підтвердження. Дякую за ваш час!",
   name: { label: "Ім’я та прізвище", placeholder: "Олена Коваль" },
-  position: { label: "Посада і компанія", placeholder: "Product Manager, Shop.ua" },
+  position: {
+    label: "Посада і компанія",
+    placeholder: "Product Manager, Shop.ua",
+    hint: `До ${POSITION_MAX_LENGTH} символів`,
+  },
   email: {
     label: "Ваша пошта",
     placeholder: "name@company.com",
