@@ -124,6 +124,7 @@ export default config({
             { label: "Навчальний проєкт", value: "study" },
             { label: "Реальний бриф", value: "brief" },
             { label: "Комерційний проєкт", value: "commercial" },
+            { label: "Власний проєкт", value: "own" },
           ],
           defaultValue: "concept",
         }),
