@@ -1,11 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type ChangeEvent } from "react";
 import { Button } from "@/components/Button/Button";
 import { ErrorSummary } from "@/components/ErrorSummary/ErrorSummary";
 import { FormField } from "@/components/FormField/FormField";
 import { FormMessage } from "@/components/FormMessage/FormMessage";
-import iconArrow from "@/assets/icon-arrow-up-right.svg";
 import "@/components/Button/Arrow.css";
 import {
   CONTACT_FIELDS,
@@ -34,11 +34,10 @@ const TEXT = {
   privacy: "Дані з форми використаю лише для відповіді. Не любите форми? Пишіть на",
   successTitle: "Дякую, заявку отримала",
   successText: "Відповім на вашу пошту протягом двох робочих днів.",
-  successLink: "Поки чекаєте – мої кейси на Behance",
+  /** Останнє слово окремо: стрілка стоїть біля нього й сама на новий рядок не переходить. */
+  successLink: ["Поки чекаєте – подивіться мої", "роботи"],
   failureTitle: "Заявка не надіслалась",
 } as const;
-
-const BEHANCE = "https://www.behance.net/viktoriiaostrovska";
 
 /** id полів: на них ведуть label for, aria-describedby і посилання зі зведення помилок. */
 const FIELD_IDS = { name: "contact-name", email: "contact-email", message: "contact-message" } as const;
@@ -88,18 +87,15 @@ export function ContactForm({ simulateFailure = false, defaultValues, fill = fal
         <FormMessage ref={successRef} tone="success" title={TEXT.successTitle}>
           <p>{TEXT.successText}</p>
           <p>
-            <a
-              href={BEHANCE}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-small font-semibold text-accent decoration-2 underline-offset-4 underline-reveal hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            <Link
+              href="/work"
+              className="text-small font-semibold text-accent decoration-2 underline-offset-4 underline-reveal hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
-              {TEXT.successLink}
-              <svg viewBox="0 0 16 16" className="arrow-nudge size-4 shrink-0" aria-hidden="true">
-                <use href={`${iconArrow.src}#icon`} />
-              </svg>
-              <span className="sr-only"> (відкривається в новій вкладці)</span>
-            </a>
+              {TEXT.successLink[0]}{" "}
+              <span className="whitespace-nowrap">
+                {TEXT.successLink[1]} <span aria-hidden="true" className="arrow-nudge">→</span>
+              </span>
+            </Link>
           </p>
         </FormMessage>
       </div>
