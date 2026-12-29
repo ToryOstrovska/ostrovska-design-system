@@ -5,17 +5,14 @@ import { Section, SectionHeading } from "./Section";
 /** Тексти — дослівно з docs/homepage.md, розділ services. */
 const services = [
   {
-    number: "01",
     title: "Сайт або застосунок для магазину",
     text: "Від дослідження покупців до клікабельного прототипу: каталог, картка товару, кошик і оформлення замовлення з телефона.",
   },
   {
-    number: "02",
     title: "Редизайн кошика й оформлення",
     text: "Знаходжу, де покупці зупиняються, і перемальовую ці екрани з усіма станами: помилка оплати, порожній пошук, мобільна версія.",
   },
   {
-    number: "03",
     title: "Лендинг, який можна запустити",
     text: "Макет у Figma і, якщо треба, живий сайт, зібраний разом з AI, як цей.",
   },
@@ -32,17 +29,17 @@ export function Services() {
       <SectionHeading id="services-title">З чим допомагаю</SectionHeading>
       <div data-reveal="text">
         <ul role="list" className="divide-y divide-line overflow-hidden rounded-card bg-canvas lg:hidden">
-          {services.map(({ number, title, text }, index) => (
-            <li key={number}>
-              <Accordion variant="row" number={number} title={title} headingLevel={3} defaultOpen={index === 0}>
-                <p className="text-body text-ink-muted">{text}</p>
+          {services.map(({ title, text }, index) => (
+            <li key={title}>
+              <Accordion variant="row" title={title} headingLevel={3} defaultOpen={index === 0}>
+                <p className="text-body text-pretty text-ink-muted">{text}</p>
               </Accordion>
             </li>
           ))}
         </ul>
         <ul role="list" className="hidden grid-cols-3 gap-6 lg:grid">
           {services.map((service) => (
-            <li key={service.number} className="flex">
+            <li key={service.title} className="flex">
               <InfoCard {...service} className="w-full" />
             </li>
           ))}

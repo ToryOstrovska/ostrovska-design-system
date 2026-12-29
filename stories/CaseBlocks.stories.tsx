@@ -42,7 +42,7 @@ function Blocks({ tint }: { tint: string }) {
         caption="На телефоні — свій кадр, на весь екран — повна картинка."
       />
       <CaseScreens
-        title="Ті самі кроки на справжніх екранах"
+        title="Ті самі кроки у формі, Telegram і CRM"
         linkLabel="Відкрити сайт"
         linkUrl="https://example.com"
         items={[

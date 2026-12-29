@@ -74,7 +74,7 @@ export function SectionHeading({
     <Heading
       id={id}
       {...(headingLevel === 1 ? { "data-enter": "title" } : { "data-reveal": "title" })}
-      className="font-hand text-display font-bold text-ink"
+      className="font-hand text-display font-bold text-balance text-ink"
     >
       {children}
     </Heading>

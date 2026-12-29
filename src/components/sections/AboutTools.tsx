@@ -103,7 +103,7 @@ export function AboutTools() {
                     </span>
                     <div className="min-w-0">
                       <p className="text-body font-semibold text-ink">{tool.name}</p>
-                      <p className="text-small text-ink-muted">{keepHyphens(tool.note)}</p>
+                      <p className="text-small text-balance text-ink-muted">{keepHyphens(tool.note)}</p>
                     </div>
                   </li>
                 ))}
@@ -123,7 +123,7 @@ export function AboutTools() {
           className="tools-controls lg:hidden"
         />
 
-        <p className="text-body text-ink-muted">
+        <p className="text-body text-pretty text-ink-muted">
           Також працюю з ChatGPT, NotebookLM, Telegram Bot API, Google Sheets і OpenRouter.
         </p>
       </div>

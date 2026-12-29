@@ -85,7 +85,7 @@ export function CaseView({
             <CaseHeader
               section={{ label: uiText.case.breadcrumbs[work.direction], href: sectionPath[work.direction] }}
               title={typeset(work.title, { title: true })}
-              kicker={[uiText.case.kicker, typeLabel(work.type), work.year].filter(Boolean).join(" · ")}
+              kicker={[typeLabel(work.type), work.year].filter(Boolean).join(", ")}
               summary={typeset(work.summary)}
               facts={facts}
               intro={workIntro(work)}

@@ -10,7 +10,7 @@ export interface CaseHeaderProps {
   /** Перша хлібна крихта: «Роботи» → /work або «Автоматизації» → /automation. */
   section: { label: string; href: string };
   title: string;
-  /** Рядок над назвою: «Кейс · Концепція сайту · 2026». */
+  /** Рядок над назвою: «Концепція сайту, 2026». */
   kicker: string;
   summary: string;
   /** Роль, Команда, Платформа, Період, Статус. Порожні поля сторінка сюди не передає. */

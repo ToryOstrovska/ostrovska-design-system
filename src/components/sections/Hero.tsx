@@ -103,7 +103,7 @@ export function Hero() {
           </span>
         </h1>
         <div data-enter="text" className="flex w-full flex-col items-center gap-6 lg:items-start">
-          <p className="text-lead text-ink-muted">Щоб покупець не кинув кошик на півдорозі.</p>
+          <p className="text-lead text-balance text-ink-muted">Щоб покупець не кинув кошик на півдорозі.</p>
 
           {/* 375 — кнопки одна під одною на всю ширину; з md — у рядок. */}
           <div className="flex w-full flex-col gap-3 pt-4 md:w-auto md:flex-row md:flex-wrap md:justify-center lg:justify-start">

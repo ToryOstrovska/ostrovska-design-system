@@ -1,6 +1,6 @@
 export interface InfoCardProps {
-  /** Номер пункту, наприклад `01`. Показується над заголовком акцентним кольором. */
-  number: string;
+  /** Номер пункту, наприклад `01`: над заголовком, акцентним кольором. Без значення рядка немає. */
+  number?: string;
   /** Заголовок картки. */
   title: string;
   /** Текст: одне-два речення. Не обрізається. */
@@ -12,7 +12,7 @@ export interface InfoCardProps {
 }
 
 /**
- * Інформаційна картка: номер, заголовок і текст. Не клікабельна, тож без hover і focus.
+ * Інформаційна картка: номер (якщо є), заголовок і текст. Не клікабельна, тож без hover і focus.
  * Для переліків на зразок «З чим допомагаю» і «Як я працюю».
  * Фон `canvas` — картка стоїть на секції з фоном `surface`.
  */
@@ -23,9 +23,9 @@ export function InfoCard({ number, title, text, headingLevel = 3, className }: I
     <article
       className={["flex flex-col gap-3 rounded-card bg-canvas p-6", className].filter(Boolean).join(" ")}
     >
-      <p className="text-small font-semibold text-accent">{number}</p>
+      {number && <p className="text-small font-semibold text-accent">{number}</p>}
       <Heading className="text-body font-semibold text-ink">{title}</Heading>
-      <p className="text-body text-ink-muted">{text}</p>
+      <p className="text-body text-pretty text-ink-muted">{text}</p>
     </article>
   );
 }

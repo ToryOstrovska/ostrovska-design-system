@@ -66,7 +66,6 @@ export const uiText = {
     breadcrumbsLabel: "Хлібні крихти",
     /** Ключі — поле «Напрям». */
     breadcrumbs: { design: "Роботи", automation: "Автоматизації" },
-    kicker: "Кейс",
     facts: {
       role: "Роль",
       team: "Команда",
