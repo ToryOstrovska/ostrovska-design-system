@@ -9,7 +9,7 @@ const defaultImage = {
   url: "/og-default.jpg",
   width: 1200,
   height: 630,
-  alt: "Вікторія Островська, UX/UI дизайнерка. Поруч піксельна лисичка",
+  alt: "Вікторія Островська, UX/UI-дизайнерка. Поруч піксельна лисичка",
 };
 
 export interface PageSeo {

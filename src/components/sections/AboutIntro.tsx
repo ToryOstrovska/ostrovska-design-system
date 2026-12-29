@@ -35,8 +35,8 @@ export function AboutIntro() {
         </SectionHeading>
         {/* Без data-enter: найбільший текст першого екрана видно одразу (docs/motion.md, «Перший екран»). */}
         <div className="flex flex-col gap-6">
-          <p className="text-lead text-ink">
-            Я Вікторія, для друзів Торі. UX/UI дизайнерка: проєктую сайти й застосунки для{" "}
+          <p className="text-lead text-pretty text-ink">
+            Я Вікторія, для друзів Торі. <span className="whitespace-nowrap">UX/UI-дизайнерка</span>: проєктую сайти й застосунки для{" "}
             {/* Без розриву рядка після «e-». */}
             <span className="whitespace-nowrap">e-commerce</span>-команд, від дослідження й user flow до
             макетів у Figma, дизайн-системи і мобільної версії з усіма станами.

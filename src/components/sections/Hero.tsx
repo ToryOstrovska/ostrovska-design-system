@@ -85,7 +85,9 @@ export function Hero() {
 
       {/* Текст */}
       <div className="flex w-full min-w-0 flex-col items-center gap-6 text-center lg:w-auto lg:flex-1 lg:items-start lg:text-left xl:w-155 xl:flex-initial">
-        <p data-enter="title" className="text-small font-medium uppercase text-accent">UX/UI дизайнерка · Німеччина</p>
+        <p data-enter="title" className="text-small font-medium uppercase text-accent">
+          <span className="whitespace-nowrap">UX/UI-дизайнерка</span> · Німеччина
+        </p>
         {/* До md — text-heading-sm (26, як у макеті 375): так «e-commerce-команд» уміщається в рядок.
             «e-commerce-» не рветься: звичайні дефіси у whitespace-nowrap (U+2011 у шрифтах сайту немає);
             місце переносу перед «команд» дає wbr, сам браузер після nowrap його не ставить.

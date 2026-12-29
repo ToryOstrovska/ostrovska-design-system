@@ -14,7 +14,7 @@ const projects: { title: string; text: string; automation?: boolean }[] = [
   },
   {
     title: "Видавництво Старого Лева",
-    text: "MVP застосунку, де можна слухати аудіокниги й читати електронні.",
+    text: "Дизайн MVP застосунку, де можна слухати аудіокниги й читати електронні.",
   },
   {
     title: "Family Flowers, навчальний кейс",

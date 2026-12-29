@@ -3,8 +3,8 @@ import { Section, SectionHeading } from "./Section";
 /** Тексти — дослівно з docs/about.md, розділ about-languages. */
 const languages = [
   { name: "Українська", level: "рідна", note: "мова роботи й спілкування" },
-  { name: "Англійська", level: "A2", note: "вільно листуюся, вчу далі" },
-  { name: "Німецька", level: "A2", note: "для щоденного життя й роботи" },
+  { name: "Англійська", level: "A2", note: "покращую" },
+  { name: "Німецька", level: "A2", note: "покращую" },
 ];
 
 /**

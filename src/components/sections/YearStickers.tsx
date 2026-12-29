@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useId, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import "./YearStickers.css";
 
 export interface YearStep {
@@ -9,7 +9,7 @@ export interface YearStep {
   /** Підпис від руки на стікері: «підтримка». */
   note: string;
   title: string;
-  text: string;
+  text: ReactNode;
 }
 
 export interface YearStickersProps {

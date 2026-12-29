@@ -13,9 +13,9 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   ...pageMetadata({
-    title: "Вікторія Островська – UX/UI дизайнерка",
+    title: "Вікторія Островська – UX/UI-дизайнерка",
     description:
-      "UX/UI дизайнерка. Проєктую сайти й застосунки для e-commerce-команд, щоб покупець не кинув кошик на півдорозі.",
+      "UX/UI-дизайнерка. Проєктую сайти й застосунки для e-commerce-команд, щоб покупець не кинув кошик на півдорозі.",
   }),
 };
 
