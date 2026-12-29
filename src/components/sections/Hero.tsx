@@ -68,6 +68,7 @@ function Stars() {
  * 1024 — текст від краю контейнера на всю вільну ширину, проміжок 48 (section-mobile),
  * колонка поляроїда 320 (у макеті 333); 1440 — відступ тексту 64 (у макеті 65), текст 620,
  * проміжок 96, колонка поляроїда 448 (у макеті 450), тож картка стоїть на x≈780.
+ * З lg низ кнопок і найнижчий кутик нахиленого поляроїда — на одній лінії (docs/homepage.md, `hero`).
  */
 export function Hero() {
   return (
@@ -76,7 +77,7 @@ export function Hero() {
       labelledBy="hero-title"
       tone="none"
       decor={<Stars />}
-      className="flex flex-col items-center gap-8 lg:flex-row lg:gap-section-mobile xl:gap-24 xl:pl-16"
+      className="flex flex-col items-center gap-8 lg:flex-row lg:items-end lg:gap-section-mobile xl:gap-24 xl:pl-16"
     >
       <StarLayer items={phoneStars} className="md:hidden" />
       <StarLayer items={gutterStars} className="hidden lg:block xl:hidden" />
@@ -135,9 +136,10 @@ export function Hero() {
 
         {/* Картка-поляроїд (фото ↔ стікер), компонент системи. Без тіні: тінь у макеті має колір
             поза токенами. Ширина: 256 (375) → 268 (768) → 200 (1024) → 268 (1440), відступ зліва
-            в колонці 20 (1024) і 48 (1440).
+            в колонці 20 (1024) і 48 (1440). Відступ знизу 7 (1024) і 9 (1440) — на стільки нахилений кутик
+            виходить нижче за рамку: з ним найнижча точка картки стоїть рівно на лінії низу кнопок.
             Без data-enter: найбільший елемент першого екрана видно одразу (docs/motion.md, «Перший екран»). */}
-        <div className="-mt-8 w-64 md:w-67 lg:ml-5 lg:w-50 xl:ml-12 xl:w-67">
+        <div className="-mt-8 w-64 md:w-67 lg:mb-1.75 lg:ml-5 lg:w-50 xl:mb-2.25 xl:ml-12 xl:w-67">
           <PolaroidCard
             photo={heroPhoto}
             photoAlt="Вікторія Островська"

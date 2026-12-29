@@ -16,7 +16,7 @@ const stars = [
 /**
  * Вступ сторінки /about: H1, лід, абзац, дві кнопки й фото. Тексти — дослівно з docs/about.md, розділ about-intro.
  *
- * 1024 і 1440 — текст ліворуч, фото 400×480 праворуч, проміжок 96 (макет 446:151128).
+ * 1024 і 1440 — текст ліворуч, фото 400×480 праворуч, проміжок 96 (макет 446:151128); низ кнопок і низ фото — на одній лінії.
  * 768 — одна колонка, під текстом фото 360 ліворуч; 375 — фото й кнопки на всю ширину.
  */
 export function AboutIntro() {
@@ -26,7 +26,7 @@ export function AboutIntro() {
       labelledBy="about-intro-title"
       tone="none"
       stars={stars}
-      className="flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:gap-24"
+      className="flex flex-col items-start gap-8 lg:flex-row lg:items-end lg:gap-24"
     >
       <div className="flex w-full min-w-0 flex-col gap-6 lg:w-auto lg:flex-1">
         <SectionHeading id="about-intro-title" headingLevel={1}>
