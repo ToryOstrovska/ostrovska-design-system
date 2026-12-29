@@ -158,6 +158,7 @@ export const workCard = ({ slug, entry }: OtherWorkEntry): CaseCardData => ({
   alt: entry.coverDesktopAlt,
   tint: tintClass[entry.tint],
   coverColor: coverColorClass[entry.tint],
+  coverReady: entry.coverReady,
   automation: entry.direction === "automation",
 });
 

@@ -16,6 +16,8 @@ export interface CaseCardData {
   tint: string;
   /** Клас кольору проєкту для обкладинки без тексту (`ProjectCover`): `bg-cover-blue`. */
   coverColor: string;
+  /** Галочка «Готова обкладинка»: у `cover.desktop` вже є мокапи, тож `ProjectCover` показує лише його, на всю рамку. */
+  coverReady?: boolean;
   /** Кейс автоматизації: замість екранів на такій обкладинці — сцена. */
   automation?: boolean;
 }
