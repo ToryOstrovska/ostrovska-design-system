@@ -34,7 +34,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-/** Без номера, як «З чим допомагаю» на головній. */
+/** Без номера: рівноправні пункти. */
 export const WithoutNumber: Story = {
   name: "Без номера",
   args: {

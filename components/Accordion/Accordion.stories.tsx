@@ -35,7 +35,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-/** Три пункти в спільній картці, як «З чим допомагаю» до 1024. */
+/** Три пункти в спільній картці. */
 export const Rows: Story = {
   name: "Рядки спільної картки",
   decorators: [

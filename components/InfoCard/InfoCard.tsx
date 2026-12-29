@@ -13,7 +13,7 @@ export interface InfoCardProps {
 
 /**
  * Інформаційна картка: номер (якщо є), заголовок і текст. Не клікабельна, тож без hover і focus.
- * Для переліків на зразок «З чим допомагаю» і «Як я працюю».
+ * Для переліків на зразок «Як я працюю».
  * Фон `canvas` — картка стоїть на секції з фоном `surface`.
  */
 export function InfoCard({ number, title, text, headingLevel = 3, className }: InfoCardProps) {

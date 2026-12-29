@@ -1,0 +1,63 @@
+/*
+  Розкладка «З чим допомагаю». Порядок у коді: заголовок, картки, заклик.
+  Картки — окремий список, а стоять у тій самій сітці, що й заголовок із закликом: з lg список займає її всю
+  (subgrid), а заголовок і заклик лежать у його порожніх місцях.
+*/
+.services,
+.services-cards {
+  display: grid;
+}
+
+.services-cards {
+  gap: inherit;
+}
+
+@media (width >= 48rem) {
+  .services-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      "shop shop shop"
+      "redesign landing automation";
+  }
+
+  .services-shop {
+    grid-area: shop;
+  }
+
+  .services-redesign {
+    grid-area: redesign;
+  }
+
+  .services-landing {
+    grid-area: landing;
+  }
+
+  .services-automation {
+    grid-area: automation;
+  }
+}
+
+@media (width >= 64rem) {
+  .services {
+    grid-template:
+      "title shop redesign" auto
+      "cta shop redesign" 1fr
+      "landing shop automation" auto / minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1fr);
+  }
+
+  .services-title {
+    grid-area: title;
+  }
+
+  /* Імена місць список бере від .services. */
+  .services-cards {
+    grid-area: 1 / 1 / -1 / -1;
+    grid-template: subgrid / subgrid;
+    grid-template-areas: none;
+  }
+
+  /* Лежить над порожнім місцем списку, тож кнопку видно й можна натиснути. */
+  .services-cta {
+    grid-area: cta;
+  }
+}
