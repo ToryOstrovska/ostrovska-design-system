@@ -54,7 +54,7 @@ export function About() {
         <SectionHeading id="about-title">Про мене</SectionHeading>
         <div data-reveal="text" className="flex flex-col gap-4">
           <p className="text-body text-ink-muted">
-            Я Вікторія, <span className="whitespace-nowrap">UX/UI-дизайнерка</span>, живу в Німеччині й закладаю європейські вимоги до сайтів (DSGVO / GDPR) у дизайн
+            Я Вікторія, <span className="whitespace-nowrap">UX/UI-дизайнерка</span>, живу в Німеччині й закладаю європейські вимоги до сайтів <span className="whitespace-nowrap">(DSGVO / GDPR)</span> у дизайн
             із самого початку.
           </p>
           <p className="text-body text-ink-muted">
