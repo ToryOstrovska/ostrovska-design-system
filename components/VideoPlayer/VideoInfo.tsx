@@ -81,7 +81,7 @@ export function VideoInfo({ service, note }: VideoInfoProps) {
       >
         <p>{uiText.video.ipNote(service)}</p>
         <Link
-          href="/datenschutz"
+          href="/datenschutz#datenschutz-uk-video"
           className="inline-flex min-h-6 items-center underline underline-fade decoration-1 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           {uiText.video.policy}

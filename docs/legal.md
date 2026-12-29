@@ -31,7 +31,7 @@
 Секція сторінки має `id` `impressum-<мова>` або `datenschutz-<мова>`. Розділи всередині теж мають `id`, на них можна дати посилання:
 
 - Impressum: `impressum-de-kontakt`, `impressum-de-bildnachweise`, `impressum-uk-contacts`, `impressum-uk-images`, `impressum-en-contact`, `impressum-en-images`;
-- Datenschutz, 12 розділів: `datenschutz-<мова>-…` з закінченнями `controller`, `summary`, `hosting`, `form`, `feedback`, `email`, `video`, `storage`, `fonts`, `rights`, `encryption`, `changes`. На розділ 7 (`video`) посилаються за номером розділи 2 і 8: змінюєш нумерацію — онови й їх, трьома мовами.
+- Datenschutz, 12 розділів: `datenschutz-<мова>-…` з закінченнями `controller`, `summary`, `hosting`, `form`, `feedback`, `email`, `video`, `storage`, `fonts`, `rights`, `encryption`, `changes`. На розділ 7 (`video`) посилаються за номером розділи 2 і 8: змінюєш нумерацію — онови й їх, трьома мовами. На `datenschutz-uk-video` веде посилання з віконця «i» під відео (`VideoInfo`).
 
 ## Вигляд
 
