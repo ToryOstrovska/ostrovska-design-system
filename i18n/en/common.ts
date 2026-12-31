@@ -3,7 +3,7 @@ import { tuple } from "../tuple";
 
 export const common = {
   name: "Viktoriia Ostrovska",
-  cv: "/Viktoriia-Ostrovska-CV.pdf",
+  cv: "/Viktoriia-Ostrovska-CV-EN.pdf",
   shareImageAlt: "Viktoriia Ostrovska, UX/UI Designer, next to a pixel fox",
   newTab: " (opens in a new tab)",
   close: "Close",
