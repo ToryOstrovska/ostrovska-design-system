@@ -22,7 +22,7 @@ const translated = (lang: Lang, section: TextSection) => Boolean(dictionaries[la
 /**
  * Які сторінки якими мовами є. Одне джерело для 404, sitemap, hreflang, посилань і перемикача мов.
  * Сторінка мовою зʼявляється, коли є переклад `common` і її розділу словника; кейс — коли є ще й опублікований переклад
- * у Keystatic, а список робіт — коли є хоч один такий кейс. Українські списки: /work є завжди, /automation — з кейсами.
+ * у Keystatic. /work є, щойно перекладено словник: без кейсів там порожній стан; /automation — лише з кейсами.
  * Без кешу: її читає й next.config.ts. На сторінках — `getSitePages` (lib/work-pages.ts).
  */
 export async function readSitePages(): Promise<SitePages> {
@@ -34,12 +34,21 @@ export async function readSitePages(): Promise<SitePages> {
     if (!translated(lang, "work")) continue;
     for (const direction of directions) {
       const work = await getWorkList(direction, lang);
-      if (work.length > 0 || (lang === "uk" && direction === "design")) add(sectionPath[direction], lang);
+      if (work.length > 0 || direction === "design") add(sectionPath[direction], lang);
       for (const { slug } of work) add(workHref(direction, slug), lang);
     }
   }
   return pages;
 }
+
+/** Мови, якими сторінку варто показувати пошуковикам: /work без жодного кейсу цією мовою — порожній стан, тож його в sitemap і hreflang немає. */
+export const indexedLangs = (pages: SitePages, path: string): Lang[] =>
+  (pages[path] ?? []).filter(
+    (lang) =>
+      path !== sectionPath.design ||
+      lang === "uk" ||
+      Object.keys(pages).some((page) => page.startsWith(`${sectionPath.design}/`) && pages[page]?.includes(lang)),
+  );
 
 /** Адреси, які взагалі бувають, крім самих кейсів: у next.config.ts за ними відсікаються сторінки без перекладу. */
 export const staticPaths = [...Object.keys(textPages), ...Object.values(sectionPath)];

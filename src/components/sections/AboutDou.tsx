@@ -3,6 +3,7 @@ import "@/components/Button/Arrow.css";
 import { Icon, NewTabHint } from "@/components/SocialLinks/SocialLinks";
 import { getText } from "@/i18n/server";
 import type { Lang } from "@/lib/i18n";
+import { NoWrap } from "./NoWrap";
 import { Section, SectionHeading } from "./Section";
 
 /** Дописи, у порядку назв у словнику (`about.dou.posts`). */
@@ -28,7 +29,7 @@ export function AboutDou({ lang }: { lang: Lang }) {
             >
               <span className="flex min-w-0 flex-col gap-2">
                 <span className="text-body font-semibold text-pretty text-ink decoration-2 underline-offset-4 underline-reveal group-hover:decoration-current md:text-lead md:font-semibold">
-                  {title}
+                  <NoWrap>{title}</NoWrap>
                 </span>
                 <span className="text-small text-ink-muted">
                   {kind} · {date}

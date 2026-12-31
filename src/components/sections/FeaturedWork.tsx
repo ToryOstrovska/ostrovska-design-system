@@ -73,11 +73,11 @@ export interface FeaturedWorkProps {
 
 /**
  * Секція «Мої роботи» на головній (docs/homepage.md, `work`): два кейси в рамках «Ігрового автомата», посилання на /work
- * у рядку заголовка і смуга про автоматизацію. 375 — картки одна під одною, з 768 — дві картки поруч, однакової висоти. Кейсів немає — немає й секції.
+ * у рядку заголовка і смуга про автоматизацію. 375 — картки одна під одною, з 768 — дві картки поруч, однакової висоти. Кейсів немає — у рамці
+ * рядок «Перші кейси вже готуються» (`work.list.empty`), без посилання на /work.
  * Фон дає обгортка в page.tsx, спільна з першим екраном: клітинка йде без стику.
  */
 export function FeaturedWork({ cases, total = cases.length, automation = false, lang = defaultLang }: FeaturedWorkProps) {
-  if (cases.length === 0) return null;
   const text = getText(lang, "common");
   const allWork = <WorkLink href="/work">{text.work.all(total > cases.length ? total : undefined)}</WorkLink>;
 
@@ -85,16 +85,24 @@ export function FeaturedWork({ cases, total = cases.length, automation = false, 
     <Section id="work" labelledBy="work-title" tone="none" stars={stars} className="flex flex-col gap-6 lg:gap-8">
       <div className="flex items-end justify-between gap-3 md:gap-6">
         <SectionHeading id="work-title">{text.work.title}</SectionHeading>
-        <div data-reveal="text" className="shrink-0">{allWork}</div>
+        {cases.length > 0 && <div data-reveal="text" className="shrink-0">{allWork}</div>}
       </div>
       <div className="flex flex-col gap-4 md:gap-6">
-        <ul role="list" className="grid auto-rows-fr gap-4 md:grid-cols-2 md:gap-6">
-          {cases.map((item) => (
-            <li key={item.href} data-reveal="card" className="flex min-w-0">
-              <FeaturedCard {...item} readCase={text.readCase} />
-            </li>
-          ))}
-        </ul>
+        {cases.length === 0 ? (
+          <div data-reveal="card" className={`p-4 ${frame}`}>
+            <p className="rounded-field bg-surface px-4 py-6 text-lead text-pretty theme-dark:bg-canvas md:px-6 md:py-8">
+              {getText(lang, "work").list.empty}
+            </p>
+          </div>
+        ) : (
+          <ul role="list" className="grid auto-rows-fr gap-4 md:grid-cols-2 md:gap-6">
+            {cases.map((item) => (
+              <li key={item.href} data-reveal="card" className="flex min-w-0">
+                <FeaturedCard {...item} readCase={text.readCase} />
+              </li>
+            ))}
+          </ul>
+        )}
         <div
           data-reveal="text"
           className={`flex flex-col gap-x-6 px-4 py-3 text-body md:flex-row md:items-center md:justify-between md:px-6 ${frame}`}

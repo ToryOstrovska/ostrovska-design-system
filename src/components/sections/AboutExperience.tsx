@@ -1,6 +1,6 @@
 import { Section, SectionHeading } from "./Section";
 import { getText } from "@/i18n/server";
-import type { Lang } from "@/lib/i18n";
+import { defaultLang, type Lang } from "@/lib/i18n";
 import { AutomationLink } from "./WorkLink";
 
 /** Зірочки на полях (docs/layout.md, «Зірочки»). 1024 — ліве поле; 1440 — праворуч від колонки 960. */
@@ -31,7 +31,7 @@ export function AboutExperience({ automation = false, lang }: { automation?: boo
           <li key={title} className="flex flex-col gap-2">
             <h3 className="text-body font-bold text-ink">{title}</h3>
             <p className="text-body text-ink-muted">{text}</p>
-            {index === AUTOMATION_ITEM && (
+            {index === AUTOMATION_ITEM && (automation || lang === defaultLang) && (
               <div className="text-accent">
                 <AutomationLink lang={lang} published={automation} />
               </div>

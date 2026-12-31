@@ -1,5 +1,6 @@
 import { getText } from "@/i18n/server";
 import type { Lang } from "@/lib/i18n";
+import { NoWrap } from "./NoWrap";
 import { Section, SectionHeading } from "./Section";
 
 /** Зірочки на полях (docs/layout.md, «Зірочки»). З 1024 — ліве поле. */
@@ -20,7 +21,7 @@ export function AboutLooking({ lang }: { lang: Lang }) {
     >
       <SectionHeading id="about-looking-title">{text.title}</SectionHeading>
       <p data-reveal="text" className="max-w-240 rounded-card bg-decor-stone-soft p-6 text-lead text-pretty text-ink md:p-8">
-        {text.text}
+        <NoWrap>{text.text}</NoWrap>
       </p>
     </Section>
   );

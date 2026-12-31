@@ -10,6 +10,7 @@ import { Icon, NewTabHint } from "@/components/SocialLinks/SocialLinks";
 import { getText } from "@/i18n/server";
 import type { Lang } from "@/lib/i18n";
 import { CopyEmailButton } from "./CopyEmailButton";
+import { NoWrap } from "./NoWrap";
 
 const EMAIL = "viktoriiaostrovskade@gmail.com";
 const ADDRESS_ID = "contact-email-address";
@@ -61,7 +62,7 @@ export function ContactChannels({ lang }: { lang: Lang }) {
           {text.openTitle}
         </h3>
         <p className="text-body text-ink-muted">
-          {text.openText}
+          <NoWrap>{text.openText}</NoWrap>
         </p>
         {/* ink, а не accent: у світлій темі accent на decor-stone-soft — 4,1:1, замало для тексту 14 px. */}
         <PageLink

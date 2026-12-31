@@ -2,9 +2,9 @@ import "@/components/Button/Arrow.css";
 import { NewTabHint } from "@/components/SocialLinks/SocialLinks";
 import { PageLink } from "@/components/PageLink/PageLink";
 import { getText } from "@/i18n/server";
-import type { Lang } from "@/lib/i18n";
+import { defaultLang, type Lang } from "@/lib/i18n";
 
-/** Поки кейсів автоматизації на сайті немає, посилання веде в портфоліо на Notion. */
+/** Поки кейсів автоматизації на сайті немає, посилання веде в портфоліо на Notion. Воно українською, тож лише для українських сторінок. */
 const AUTOMATION_PORTFOLIO = "https://ostrovska-portfolio.notion.site/Portfolio-AI-Automator-UA-40affa1116e281bfaed1e92f96241b09";
 
 const linkClass =
@@ -35,9 +35,11 @@ export function WorkLink({ href, external = false, children }: { href: string; e
 /**
  * «Мої автоматизації»: головна (FeaturedWork) і /about (AboutExperience). `published` – чи є опублікований кейс
  * автоматизації (`hasAutomation`): тоді веде на /automation, інакше – у портфоліо на Notion, у новій вкладці.
+ * Іншою мовою без кейсів посилання немає.
  */
 export function AutomationLink({ published, lang }: { published: boolean; lang: Lang }) {
   const { title } = getText(lang, "common").automation;
+  if (!published && lang !== defaultLang) return null;
   return published ? (
     <WorkLink href="/automation">{title}</WorkLink>
   ) : (

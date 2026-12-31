@@ -19,7 +19,7 @@ const readLang = () => {
 
 /**
  * Мова 404. Сторінка одна на всі адреси, і сервер не знає, яку саме шукали, тож віддає українську; у браузері вона
- * одразу стає мовою адреси (`/en/…`, `/de/…`), якщо є переклад `common`. Разом із нею міняються `<html lang>` і назва вкладки.
+ * одразу стає мовою адреси (`/en/…`, `/de/…`), якщо є переклад `common`. Разом із нею міняються `<html lang>`, назва вкладки й опис.
  */
 export function NotFoundTexts({ pages, children }: { pages: SitePages; children: ReactNode }) {
   const lang = useSyncExternalStore(subscribe, readLang, () => "uk" as const);
@@ -27,7 +27,9 @@ export function NotFoundTexts({ pages, children }: { pages: SitePages; children:
   useEffect(() => {
     if (lang === "uk") return;
     document.documentElement.lang = lang;
-    document.title = texts[lang].common!.notFound.meta.title;
+    const { title, description } = texts[lang].common!.notFound.meta;
+    document.title = title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", description);
   }, [lang]);
 
   return (

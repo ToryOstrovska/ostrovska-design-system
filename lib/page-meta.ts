@@ -3,12 +3,16 @@ import { dictionaries } from "../i18n";
 import type { Texts } from "../i18n/types";
 import type { Lang } from "./i18n";
 import { pageMetadata, type PageSeo } from "./seo";
+import { indexedLangs } from "./site-pages";
 import { sectionPath } from "./work";
 import { getCaseMeta, getSitePages } from "./work-pages";
 
-/** Метадані сторінки сайту: canonical і hreflang — за мовами, якими вона є. */
+/** Метадані сторінки сайту: canonical і hreflang — за мовами, якими вона є. Порожній список робіт — `noindex`. */
 export async function localizedMetadata(lang: Lang, page: Omit<PageSeo, "lang" | "langs"> & { path: string }): Promise<Metadata> {
-  return pageMetadata({ ...page, lang, langs: (await getSitePages())[page.path] });
+  const pages = await getSitePages();
+  const langs = indexedLangs(pages, page.path);
+  const isEmpty = Boolean(pages[page.path]?.includes(lang)) && !langs.includes(lang);
+  return { ...pageMetadata({ ...page, lang, langs: isEmpty ? [lang] : langs }), ...(isEmpty && { robots: { index: false } }) };
 }
 
 /** Те саме для сторінки, у якої title й description лежать у словнику (`meta`). Перекладу немає — сторінка віддасть 404. */

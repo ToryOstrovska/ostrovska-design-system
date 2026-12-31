@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { langs, localePath } from "@/lib/i18n";
 import { languageAlternates, siteUrl } from "@/lib/seo";
+import { indexedLangs } from "@/lib/site-pages";
 import { getSitePages } from "@/lib/work-pages";
 
 const absolute = (path: string) => new URL(path, siteUrl).href;
@@ -12,10 +13,12 @@ const rank = (path: string) => (last.includes(path) ? 200 + last.indexOf(path) :
 
 /**
  * Сторінки для пошуковиків: без /play, превʼю й адмінки. Кожна мова — окрема адреса з посиланнями на решту (hreflang).
- * Мови беремо з `getSitePages`: сторінки без перекладу й чернеток тут немає.
+ * Мови беремо з `getSitePages`: сторінок без перекладу, чернеток і порожнього /work тут немає.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const pages = Object.entries(await getSitePages())
+  const sitePages = await getSitePages();
+  const pages = Object.keys(sitePages)
+    .map((path) => [path, indexedLangs(sitePages, path)] as const)
     .filter(([path]) => path !== "/play")
     .sort(([a], [b]) => rank(a) - rank(b));
 

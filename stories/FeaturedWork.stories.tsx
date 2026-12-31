@@ -42,3 +42,4 @@ export const W1440Light: Story = { name: "1440 · світла", globals: at("w1
 export const W1440Dark: Story = { name: "1440 · темна", globals: at("w1440", "dark") };
 export const ManyCases: Story = { name: "Кейсів більше двох", globals: at("w1440", "light"), args: { total: 3 } };
 export const WithAutomation: Story = { name: "Є кейс автоматизації", globals: at("w1440", "light"), args: { automation: true } };
+export const NoCases: Story = { name: "Кейсів ще немає", globals: at("w1440", "light"), args: { cases: [], lang: "de" } };
