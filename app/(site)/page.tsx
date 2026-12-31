@@ -14,7 +14,7 @@ import { Services } from "@/src/components/sections/Services";
 export const instant = false;
 
 /**
- * Головна: секції в порядку з docs/homepage.md — hero, work, services, about, process, tools, reviews, contact. Шапка й футер — в app/layout.tsx.
+ * Головна: секції в порядку з docs/homepage.md — hero, work, services, process, tools, reviews, about, contact. Шапка й футер — в app/layout.tsx.
  * Кожна секція сама дає фон на всю ширину й контейнер 1296 px. Клітинка — під hero й work (одна обгортка, тож без стику),
  * у tools і в contact; з contact вона переходить у верх футера без стику (`grid-end`).
  */
@@ -27,10 +27,10 @@ export default async function Home() {
         <FeaturedWork cases={cases} total={total} automation={automation} />
       </div>
       <Services />
-      <About />
       <Process />
       <HomeTools />
       <Reviews reviews={reviews} />
+      <About />
       <Contact />
     </MotionMain>
   );

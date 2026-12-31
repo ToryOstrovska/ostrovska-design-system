@@ -7,7 +7,7 @@ const tones = {
   none: "",
   canvas: "bg-canvas",
   surface: "bg-surface",
-  /** Пісочна смуга «Відгуки» на головній: між білою process і клітинкою contact. */
+  /** Пісочна смуга «Відгуки» на головній: між клітинкою tools і білою about. */
   cabinet: "bg-cabinet",
   /** `canvas` у клітинку для першого екрана (hero): `bg-grid`, що починається ще під шапкою (`under-header`), app/globals.css. */
   grid: "bg-grid under-header",
