@@ -18,7 +18,8 @@ const ipKey = (hash: string) => `play:ip:${hash}`;
 
 const MARK_SECONDS = MARK_HOURS * 3600;
 const IP_SECONDS = 3600;
-const SAVES_PER_HOUR = 5;
+/** Не менше: у спільному Wi-Fi (презентація, клас) кілька людей мають одну адресу. */
+const SAVES_PER_HOUR = 20;
 
 /** Запис рейтингу: рівно те, що назване в /datenschutz, розділ 8. */
 export interface Entry extends Score {
