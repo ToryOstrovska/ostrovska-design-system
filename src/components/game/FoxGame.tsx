@@ -1,0 +1,214 @@
+"use client";
+
+import { useCallback, useEffect, useId, useRef, useState } from "react";
+import closeIcon from "@/assets/icon-close.svg";
+import fullscreenIcon from "@/assets/icon-fullscreen.svg";
+import { Button } from "@/components/Button/Button";
+import { useText } from "@/i18n/client";
+import { createGame, type Game, type GamePhase, type GameResult } from "./engine";
+import "./FoxGame.css";
+import { paneClass, paneTitleClass } from "./GameWindow";
+import { EndWindow, PauseWindow } from "./GameWindows";
+import { FULLSCREEN_EVENTS, fullscreenElement, useFullscreen } from "./useFullscreen";
+
+const JUMP_KEYS = ["Space", "ArrowUp", "KeyW"];
+const isPress = (code: string) => code === "Space" || code === "Enter";
+
+/** Чи видно на екрані хоча б половину гри: лише тоді пробіл починає забіг, а не гортає сторінку. */
+function isMostlyVisible(element: Element) {
+  const { top, bottom, height } = element.getBoundingClientRect();
+  return Math.min(bottom, window.innerHeight) - Math.max(top, 0) >= height / 2;
+}
+
+/**
+ * Гра «Лисичка-бігунка»: корпус, полотно й вікна. Саму гру веде рушій (engine.ts), тут – клавіатура, повний екран,
+ * поворот телефона й фокус. Гра завжди йде на весь екран; вихід з нього – пауза.
+ * Людина пішла зі сторінки – рушій знищено, а після повернення знову «Готові бігти?».
+ */
+export function FoxGame() {
+  const text = useText("play");
+  const titleId = useId();
+  const screenRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const startRef = useRef<HTMLDivElement>(null);
+  const gameRef = useRef<Game | null>(null);
+  const previousPhase = useRef<GamePhase>("start");
+  const [view, setView] = useState<{ phase: GamePhase; result: GameResult | null }>({ phase: "start", result: null });
+  const { full, enter, leave } = useFullscreen(screenRef);
+
+  const run = useCallback(() => {
+    gameRef.current?.start();
+    enter();
+  }, [enter]);
+
+  const resume = useCallback(() => {
+    if (gameRef.current?.phase !== "pause") return;
+    gameRef.current.resume();
+    enter();
+  }, [enter]);
+
+  const exit = useCallback(() => {
+    gameRef.current?.pause();
+    leave();
+  }, [leave]);
+
+  const quit = () => gameRef.current?.finish();
+
+  function backToStart() {
+    if (gameRef.current?.phase === "end") gameRef.current.reset();
+  }
+
+  useEffect(() => {
+    const screen = screenRef.current!;
+    const coarse = window.matchMedia("(pointer: coarse)");
+    const landscape = window.matchMedia("(orientation: landscape)");
+    const game = createGame(canvasRef.current!, {
+      texts: text,
+      touch: coarse.matches,
+      onPhase: (phase, result = undefined) => setView({ phase, result: result ?? null }),
+    });
+    gameRef.current = game;
+    const listeners = new AbortController();
+    const { signal } = listeners;
+    /** Клавішу тримали, коли зʼявилося вікно «Кінець гри»: її відпускання не має натиснути кнопку. */
+    let swallowed: string | null = null;
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      const { code, repeat } = event;
+      const target = event.target as Element;
+      if (game.phase === "end") {
+        if (repeat && isPress(code)) {
+          event.preventDefault();
+          swallowed = code;
+        }
+        return;
+      }
+      if (isPress(code) && target.closest("a, button")) return;
+      const jumps = JUMP_KEYS.includes(code);
+
+      if (game.phase === "start") {
+        if (code === "Escape" && screen.hasAttribute("data-full")) leave();
+        const inside = screen.contains(target);
+        if (!(jumps && inside) && !(code === "Space" && target === document.body && isMostlyVisible(screen))) return;
+        event.preventDefault();
+        if (!repeat) run();
+      } else if (game.phase === "pause") {
+        // Escape тут обробляє саме вікно.
+        if (!jumps && code !== "KeyP") return;
+        event.preventDefault();
+        if (!repeat) resume();
+      } else if (jumps) {
+        event.preventDefault();
+        if (!repeat) game.press();
+      } else if (code === "ArrowDown") {
+        event.preventDefault();
+        game.drop();
+      } else if (code === "KeyP" && !repeat) game.pause();
+      else if (code === "Escape") {
+        // Без preventDefault той самий Escape одразу закрив би вікно паузи.
+        event.preventDefault();
+        exit();
+      }
+    }
+
+    function onKeyUp(event: KeyboardEvent) {
+      if (event.code === swallowed) {
+        event.preventDefault();
+        swallowed = null;
+      }
+      if (JUMP_KEYS.includes(event.code)) game.release();
+    }
+
+    /** Повернули телефон чи планшет: горизонтально – бігти, вертикально – пауза. Вікно ноутбука це не стосується. */
+    function onTurn() {
+      if (!coarse.matches) return;
+      if (!landscape.matches) {
+        exit();
+        return;
+      }
+      const dialog = document.querySelector("dialog[open]");
+      if (dialog && !screen.contains(dialog)) return;
+      if (game.phase === "start") run();
+      else if (game.phase === "pause") resume();
+      else enter();
+    }
+
+    window.addEventListener("keydown", onKeyDown, { signal });
+    window.addEventListener("keyup", onKeyUp, { signal });
+    landscape.addEventListener("change", onTurn, { signal });
+    for (const name of FULLSCREEN_EVENTS) document.addEventListener(name, () => !fullscreenElement() && exit(), { signal });
+
+    return () => {
+      listeners.abort();
+      game.destroy();
+      gameRef.current = null;
+      previousPhase.current = "start";
+      setView({ phase: "start", result: null });
+    };
+  }, [text, run, resume, exit, enter, leave]);
+
+  // Фокус веде гра: під час бігу – на полотні, після «Кінця гри» – на «Бігти!». На щойно відкритій сторінці його не чіпаємо.
+  useEffect(() => {
+    const previous = previousPhase.current;
+    previousPhase.current = view.phase;
+    if (view.phase === "run") canvasRef.current?.focus({ preventScroll: true });
+    else if (view.phase === "start" && previous !== "start") startRef.current?.querySelector("button")?.focus({ preventScroll: true });
+  }, [view.phase]);
+
+  return (
+    <div className="rounded-card border border-line bg-scrim p-2 md:p-4">
+      <div className="game-frame relative">
+        <div ref={screenRef} data-full={full || undefined} className="game-screen absolute inset-0 rounded-field bg-scrim">
+          <div className="relative size-full overflow-hidden rounded-field">
+            <canvas
+              ref={canvasRef}
+              role="application"
+              aria-label={text.canvas}
+              tabIndex={view.phase === "run" ? 0 : -1}
+              className="game-canvas absolute inset-0 size-full cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+            />
+
+            {view.phase === "start" && (
+              <div ref={startRef} role="group" aria-labelledby={titleId} className="absolute inset-0 grid place-items-center overflow-y-auto bg-scrim/45 p-3">
+                <div data-theme="dark" className={paneClass}>
+                  <h2 id={titleId} className={paneTitleClass}>
+                    {text.ready}
+                  </h2>
+                  <p className="game-turn items-center gap-3 text-left text-small text-ink-muted">
+                    <span aria-hidden="true" className="game-turn-phone shrink-0" />
+                    <span className="game-turn-text">{text.turnPhone}</span>
+                    <span className="game-turn-text-tablet">{text.turnTablet}</span>
+                  </p>
+                  <Button size="lg" aria-label={text.runLabel} onClick={run}>
+                    {text.run}
+                    <svg viewBox="0 0 20 20" aria-hidden="true" className="size-5">
+                      <use href={`${fullscreenIcon.src}#icon`} />
+                    </svg>
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {full && (
+              <button
+                type="button"
+                data-theme="dark"
+                aria-label={text.exitFull}
+                onClick={exit}
+                className="absolute right-2 bottom-2 flex size-11 cursor-pointer items-center justify-center rounded-field bg-canvas/75 text-ink transition-press hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                <svg viewBox="0 0 20 20" aria-hidden="true" className="size-5">
+                  <use href={`${closeIcon.src}#icon`} />
+                </svg>
+              </button>
+            )}
+          </div>
+
+          <PauseWindow open={view.phase === "pause"} onResume={resume} onQuit={quit} />
+          <EndWindow result={view.result} onAgain={run} onClose={backToStart} />
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -7,7 +7,9 @@ const meta = {
   argTypes: {
     title: { control: "text", description: "Заголовок, він же кнопка" },
     defaultOpen: { control: "boolean", description: "Розгорнутий одразу" },
-    headingLevel: { control: "select", options: [undefined, 3, 4], description: "Рівень заголовка довкола кнопки" },
+    open: { control: false, description: "Стан веде батьківський компонент, разом з `onOpenChange`" },
+    onOpenChange: { control: false },
+    headingLevel: { control: "select", options: [undefined, 2, 3, 4], description: "Рівень заголовка довкола кнопки" },
     variant: { control: "inline-radio", options: ["card", "row"], description: "Окремий блок чи рядок спільної картки" },
     children: { control: "text", description: "Згорнутий вміст" },
     className: { control: false },

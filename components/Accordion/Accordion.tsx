@@ -9,8 +9,11 @@ export interface AccordionProps {
   title: string;
   /** Показати розгорнутим одразу. */
   defaultOpen?: boolean;
+  /** Стан веде батьківський компонент, разом з `onOpenChange` (/play: правила відкриває ще й кнопка «?»). Без нього – сам блок. */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
   /** Рівень заголовка довкола кнопки. Без значення кнопка стоїть без заголовка (зміст кейсу). */
-  headingLevel?: 3 | 4;
+  headingLevel?: 2 | 3 | 4;
   /**
    * `card` — окремий блок із рамкою. `row` — рядок спільної картки (кілька пунктів разом):
    * без власної рамки й тла, а без JavaScript і для друку вміст видно завжди.
@@ -25,8 +28,22 @@ export interface AccordionProps {
  * Згорнутий блок: кнопка з `aria-expanded` і панель під нею. Працює з клавіатури (Tab, Enter, пробіл).
  * Стрілка — декор: стан скрінрідеру каже `aria-expanded`. Кути підкладки й перший рядок вмісту — Accordion.css.
  */
-export function Accordion({ title, defaultOpen = false, headingLevel, variant = "card", children, className = "" }: AccordionProps) {
-  const [open, setOpen] = useState(defaultOpen);
+export function Accordion({
+  title,
+  defaultOpen = false,
+  open: openProp,
+  onOpenChange,
+  headingLevel,
+  variant = "card",
+  children,
+  className = "",
+}: AccordionProps) {
+  const [ownOpen, setOwnOpen] = useState(defaultOpen);
+  const open = openProp ?? ownOpen;
+  const setOpen = (next: boolean) => {
+    setOwnOpen(next);
+    onOpenChange?.(next);
+  };
   const panelId = useId();
   const row = variant === "row";
   const Heading = headingLevel ? (`h${headingLevel}` as const) : "div";

@@ -1,0 +1,114 @@
+/*
+  Гра «Лисичка-бігунка» (/play). Місце гри на сторінці тримає .game-frame, тож коли екран гри стає fixed, сторінка
+  під ним не стрибає.
+*/
+.game-frame {
+  aspect-ratio: 12 / 5;
+}
+
+/* Телефон тримають вертикально: 12/5 було б замалим для вікна «Готові бігти?». */
+@media (orientation: portrait) and (width < 48rem) {
+  .game-frame {
+    aspect-ratio: 1;
+  }
+}
+
+.game-screen {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.game-canvas {
+  image-rendering: pixelated;
+  touch-action: manipulation;
+}
+
+/* На весь екран. Діє й без Fullscreen API (iPhone): безпечні зони лишають місце для вирізу камери й смуги внизу. */
+.game-screen[data-full] {
+  position: fixed;
+  z-index: 50;
+  height: 100dvh;
+  border-radius: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+.game-screen[data-full] > div {
+  border-radius: 0;
+}
+
+.game-screen[data-full] .game-canvas {
+  touch-action: none;
+}
+
+/* Сторінка під грою не прокручується. Смуги прокрутки немає, тож і місця для неї не лишаємо: інакше за вікном гри
+   (`dialog:modal` у globals.css) полотно звужувалося б. */
+html:has(.game-screen[data-full]) {
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+
+/* Поля обабіч вирізу камери Safari фарбує тлом сторінки. */
+html:has(.game-screen[data-full]) body {
+  background-color: var(--color-scrim);
+}
+
+/* Тверда тінь, як у старому автоматі: колір – обвідка лисички (palette.ts). */
+.game-pane {
+  box-shadow: 6px 6px 0 #7a3d1a;
+}
+
+/* «Поверніть телефон»: лише коли головний вказівник – палець, а екран вертикальний. */
+.game-turn,
+.game-turn-text-tablet {
+  display: none;
+}
+
+@media (pointer: coarse) and (orientation: portrait) {
+  .game-turn {
+    display: flex;
+  }
+}
+
+@media (width >= 600px) and (height >= 600px) {
+  .game-turn-text {
+    display: none;
+  }
+
+  .game-turn-text-tablet {
+    display: inline;
+  }
+}
+
+.game-turn-phone {
+  width: 16px;
+  height: 26px;
+  border: 3px solid var(--color-accent);
+  border-radius: 5px;
+  rotate: 90deg;
+}
+
+/* Телефон повертається двічі й зупиняється: рух, довший за 5 секунд, довелося б уміти вимкнути. */
+@media (prefers-reduced-motion: no-preference) {
+  .game-turn-phone {
+    animation: game-turn 2400ms ease-in-out 2;
+  }
+}
+
+@keyframes game-turn {
+  0%,
+  30% {
+    rotate: 0deg;
+  }
+  60%,
+  100% {
+    rotate: 90deg;
+  }
+}
+
+/* Правила: на телефоні й планшеті клавіш немає. */
+@media (pointer: coarse) {
+  .game-keyboard {
+    display: none;
+  }
+}

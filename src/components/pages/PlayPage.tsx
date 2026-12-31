@@ -1,24 +1,35 @@
-import { getText } from "@/i18n/server";
-import type { Lang } from "@/lib/i18n";
-import { Button } from "@/components/Button/Button";
-import stickerMuhehehe from "@/src/assets/fox-sticker-muhehehe.png";
-import { StatusPage } from "@/src/components/sections/StatusPage";
+import { pageContainer, pageGutters, sectionSpacing } from "@/src/components/sections/layout";
+import { PlayArea } from "@/src/components/sections/PlayArea";
+import { StarLayer } from "@/src/components/sections/StarLayer";
 
-/** Заглушка гри, поки її немає. Бульбашку гри на /play ховає сам футер: вона вела б на цю ж сторінку. */
-export function PlayPage({ lang }: { lang: Lang }) {
-  const text = getText(lang, "play");
+/** Зірочки на полях і в порожніх місцях (docs/layout.md, «Зірочки»). Відлік від країв контейнера. */
+const stars = [
+  // 375: над заголовком і під правилами
+  "md:hidden right-1 -top-7 size-1.5 text-decor-star-2",
+  "md:hidden left-1 -bottom-7 size-1.5 text-decor-star-3",
+  // 768: рядок заголовка й під правилами
+  "hidden md:block lg:hidden right-40 -top-6 size-1.5 text-decor-star-4",
+  "hidden md:block lg:hidden right-12 top-5 size-3 text-decor-star-2",
+  "hidden md:block lg:hidden right-6 -bottom-10 size-3 text-decor-star-3",
+  // З 1024: рядок заголовка й поля
+  "hidden lg:block left-3 -top-12 size-1.5 text-decor-star-2",
+  "hidden lg:block right-64 top-4 size-3.75 text-decor-star-3",
+  "hidden lg:block -right-12 top-40 size-1.5 text-decor-star-4",
+  "hidden lg:block -left-11 top-80 size-3 text-decor-star-1",
+  "hidden lg:block right-40 -bottom-10 size-3 text-decor-star-2",
+];
+
+/**
+ * Сторінка гри «Лисичка-бігунка», /play. Без появи (`MotionMain`): гра має бути на місці одразу.
+ * Бульбашку гри на цій сторінці ховає сам футер.
+ */
+export function PlayPage() {
   return (
-    <StatusPage
-      sticker={stickerMuhehehe}
-      stickerAlt={text.stickerAlt}
-      bubble={text.bubble}
-      title={text.title}
-      text={text.text}
-      actions={
-        <Button size="lg" href="/">
-          {text.home}
-        </Button>
-      }
-    />
+    <main className={`flex-1 bg-grid-end under-header ${pageGutters} ${sectionSpacing}`}>
+      <div className={`${pageContainer} relative flex flex-col gap-6 md:gap-8`}>
+        <StarLayer items={stars} />
+        <PlayArea />
+      </div>
+    </main>
   );
 }

@@ -99,7 +99,8 @@ export function draw({ ctx, images, world, k, viewH: h, night, reduce, running, 
   ctx.fillRect(0, 0, W, h);
 
   ctx.save();
-  ctx.translate(world && world.shake > 0 && !reduce ? Math.round(Math.sin(t * 90) * 2) : 0, oy);
+  // Лише під час бігу: інакше за вікном «Кінець гри» сцена застигла б зсунутою.
+  ctx.translate(world && world.shake > 0 && running && !reduce ? Math.round(Math.sin(t * 90) * 2) : 0, oy);
 
   if (night) {
     ctx.fillStyle = details.star;
