@@ -64,7 +64,6 @@ function GameBubble() {
       <div className={`flex justify-end pt-8 md:pt-2 ${pageContainer}`}>
         <div className="relative z-10 mr-2 -mb-3.5 border-2 border-ink bg-canvas px-4 pt-2 md:mr-11 md:-mb-1.5 xl:mr-17">
           <p className="font-hand text-hand">{text.title}</p>
-          <p className="text-small">{text.text}</p>
           <PageLink
             href="/play"
             className="mb-1 inline-flex min-h-11 items-center gap-2 text-button decoration-2 underline-offset-4 underline-reveal hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"

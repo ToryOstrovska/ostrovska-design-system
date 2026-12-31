@@ -35,9 +35,8 @@ export const common = {
   footer: {
     game: {
       title: "Fox Run",
-      text: "The game is coming soon",
       play: "Play",
-      playHint: " Fox Run, the game is still in progress",
+      playHint: " Fox Run",
     },
     pagesLabel: "Site pages",
     impressum: { before: "Legal notice (", german: "Impressum", after: ")" },

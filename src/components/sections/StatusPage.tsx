@@ -39,7 +39,7 @@ export interface StatusPageProps {
   stickerAlt: string;
   /** Текст бульбашки біля стікера; `\n` — новий рядок. */
   bubble: string;
-  /** Великий заголовок, `h1`: «404», «Скоро». */
+  /** Великий заголовок, `h1`: «404». */
   title: string;
   /** Пояснення під заголовком. */
   text: string;
@@ -52,7 +52,7 @@ export interface StatusPageProps {
 /**
  * Вміст службової сторінки: стікер з бульбашкою, заголовок, текст, кнопки. Фон — клітинка (`bg-grid-end`), без стику з верхом футера.
  * Шапка й футер — в app/SiteShell.tsx.
- * Використовують 404 (`NotFoundPage`) і /play (`app/(site)/play/page.tsx`). Макет: секції «09» і «10».
+ * Використовує 404 (`NotFoundPage`). Макет: секція «09».
  * `flex-1`: на високому екрані `<main>` займає вільне місце, і футер притиснутий до низу.
  */
 export function StatusPage({ sticker, stickerAlt, bubble, title, text, actions, fade = false }: StatusPageProps) {
