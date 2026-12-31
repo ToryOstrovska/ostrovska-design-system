@@ -57,4 +57,4 @@ Title і description — [lib/legal.ts](../lib/legal.ts), список мов �
 - хостинг (Vercel), надсилання листів (Resend), поля форми заявки й форми відгуку, що саме з відгуку видно на сайті;
 - сервіси, на які ведуть посилання (LinkedIn, Behance, Telegram, Figma, Notion, DOU);
 - шрифти (зараз із цього ж сервера: на сайті через `next/font`, у /storybook — `.storybook/self-hosted-fonts.ts`);
-- гру з рейтингом на /play.
+- рейтинг у грі на /play (сама гра нічого не зберігає й не надсилає, тож у тексті її немає).

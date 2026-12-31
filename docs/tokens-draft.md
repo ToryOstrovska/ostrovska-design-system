@@ -71,10 +71,10 @@
 | **heading** | 28 / 36 | Dela Gothic One | Заголовки секцій |
 | **heading-sm** | 26 / 32 | Dela Gothic One | Заголовок першого екрана на 375 (макет 26 / 1,25): «e-commerce-команд» в один рядок. Погоджено 2026-12-03 |
 | **display** | 48 / 60 | Dela Gothic One | Заголовок першого екрана |
-| **status** | 96 / 120 | Dela Gothic One | «404» і «Скоро» з 768. Погоджено 2026-12-07 (у макеті Unbounded, нового шрифту не додаємо) |
+| **status** | 96 / 120 | Dela Gothic One | «404» з 768. Погоджено 2026-12-07 (у макеті Unbounded, нового шрифту не додаємо) |
 | **title** | 80 / 88 | Dela Gothic One | Назва кейсу з xl |
 | **title-sm** | 32–40 / 1,15 | Dela Gothic One | Назва кейсу до xl; до 400 px — 10 % ширини екрана |
-| **status-sm** | 64 / 80 | Dela Gothic One | «404» і «Скоро» на 375 (у макеті 67) |
+| **status-sm** | 64 / 80 | Dela Gothic One | «404» на 375 (у макеті 67) |
 | **button** | 16 / 20 | Onest 600 | Текст кнопок і пункти меню |
 | **small** | 14 / 20 | Onest 400 | Мови, мета; підпис над заголовком — small + `font-medium` + `uppercase` |
 
@@ -125,7 +125,7 @@
 |---|---|---|
 | `--container-page` | 1296px | Ширина контенту |
 | `--container-form` | 760px | Ширина форми заявки в contact (`max-w-form`), з 768 обмежена контейнером; колонка тексту на /impressum і /datenschutz |
-| `--container-status` | 520px | Ширина блоку 404 і /play (`max-w-status`) |
+| `--container-status` | 520px | Ширина блоку 404 (`max-w-status`) |
 | `--container-drawer` | 390px | Ширина шухляди мобільного меню, 768–1023 (`md:w-drawer`) |
 | `--spacing-section` | 80px | Відстань між секціями (змінна `section/desktop` у Figma) |
 
