@@ -82,7 +82,7 @@ export const common = {
     lead: "Describe the task and the timeline. Looking for a designer to join your team? Write here too, and I’ll reply with my CV.",
     labels: { name: "Name", email: "Your email", message: "Message" },
     placeholders: {
-      name: "What should I call you?",
+      name: "What’s your name?",
       email: "name@company.com",
       message: "What the product is, what needs to be done, deadlines…",
     },

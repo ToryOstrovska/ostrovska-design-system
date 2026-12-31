@@ -21,7 +21,7 @@ export const about = {
     label: "My path by year",
     steps: tuple(
       {
-        label: "Before 2022",
+        label: "Pre-2022",
         note: "support",
         title: "Before design: biology and 8 years in support",
         text: "I studied biology for 2.5 years and realized it wasn’t for me. Then came 8 years in customer support at Yves Rocher Ukraine and Kyivstar. I explained to people how things work: first in person, then by phone, in chats and on social media.",
