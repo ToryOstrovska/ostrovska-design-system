@@ -33,7 +33,11 @@ export function GameRules() {
       <h3 className={headingClass}>{text.controls}</h3>
       <ul className="flex flex-wrap gap-x-6 gap-y-2">
         <li className="game-keyboard">
-          <Key>{text.keySpace}</Key> <Key>↑</Key> {text.kJump}
+          <span className="whitespace-nowrap">
+            <Key>{text.keySpace}</Key> <span aria-hidden="true">/</span> <span className="sr-only">{text.keyOr} </span>
+            <Key>↑</Key>
+          </span>{" "}
+          {text.kJump}
         </li>
         <li className="game-keyboard">
           <Key>↓</Key> {text.kDown}

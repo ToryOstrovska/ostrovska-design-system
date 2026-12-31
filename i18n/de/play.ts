@@ -35,6 +35,7 @@ export const play = {
   rules: "Spielregeln",
   controls: "Steuerung",
   keySpace: "Leertaste",
+  keyOr: "oder",
   kJump: "springen, gedrückt halten für höher",
   kDown: "schnell nach unten",
   kPause: "Pause",
