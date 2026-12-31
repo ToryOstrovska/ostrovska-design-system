@@ -31,7 +31,7 @@ Title і description — [lib/legal.ts](../lib/legal.ts), список мов �
 Секція сторінки має `id` `impressum-<мова>` або `datenschutz-<мова>`. Розділи всередині теж мають `id`, на них можна дати посилання:
 
 - Impressum: `impressum-de-kontakt`, `impressum-de-bildnachweise`, `impressum-uk-contacts`, `impressum-uk-images`, `impressum-en-contact`, `impressum-en-images`;
-- Datenschutz, 12 розділів: `datenschutz-<мова>-…` з закінченнями `controller`, `summary`, `hosting`, `form`, `feedback`, `email`, `video`, `storage`, `fonts`, `rights`, `encryption`, `changes`. На розділ 7 (`video`) посилаються за номером розділи 2 і 8: змінюєш нумерацію — онови й їх, трьома мовами. На `datenschutz-uk-video` веде посилання з віконця «i» під відео (`VideoInfo`).
+- Datenschutz, 13 розділів: `datenschutz-<мова>-…` з закінченнями `controller`, `summary`, `hosting`, `form`, `feedback`, `email`, `video`, `game`, `storage`, `fonts`, `rights`, `encryption`, `changes`. На розділ 7 (`video`) посилаються за номером розділи 2 і 9, на розділ 8 (`game`) – розділ 2: змінюєш нумерацію — онови й їх, трьома мовами. На `datenschutz-uk-video` веде посилання з віконця «i» під відео (`VideoInfo`).
 
 ## Вигляд
 
@@ -57,4 +57,4 @@ Title і description — [lib/legal.ts](../lib/legal.ts), список мов �
 - хостинг (Vercel), надсилання листів (Resend), поля форми заявки й форми відгуку, що саме з відгуку видно на сайті;
 - сервіси, на які ведуть посилання (LinkedIn, Behance, Telegram, Figma, Notion, DOU);
 - шрифти (зараз із цього ж сервера: на сайті через `next/font`, у /storybook — `.storybook/self-hosted-fonts.ts`);
-- рейтинг у грі на /play (сама гра нічого не зберігає й не надсилає, тож у тексті її немає).
+- рейтинг у грі на /play, розділ 8: база (Upstash, Франкфурт), що зберігаємо (нік, монети, час, дата) і що з цього видно, 500 результатів, 12 місяців, хеш IP-адреси на годину ([layout.md, «Рейтинг»](layout.md#рейтинг)). Сама гра нічого не зберігає в браузері: зʼявиться хоч один запис у localStorage – розділи 8 і 9 стануть неправдою.

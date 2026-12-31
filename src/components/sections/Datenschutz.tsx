@@ -5,7 +5,7 @@ export function DatenschutzUk() {
   return (
     <LegalPage page="datenschutz" lang="uk" title="Політика конфіденційності">
       <p>
-        Редакція: грудень 2026
+        Редакція: січень 2027
         <br />
         Юридично чинна – <LegalGermanLink page="datenschutz">німецька версія</LegalGermanLink>.
       </p>
@@ -17,8 +17,8 @@ export function DatenschutzUk() {
       </LegalPart>
       <LegalPart id="datenschutz-uk-summary" title="2. Коротко">
         <p>
-          Це сайт-портфоліо. Я обробляю персональні дані лише тоді, коли без них сайт не працює або коли ви самі
-          пишете мені. Аналітики, трекерів і реклами на сайті немає. Сам сайт не використовує cookies для
+          Це сайт-портфоліо. Я обробляю персональні дані лише тоді, коли без них сайт не працює, коли ви самі
+          пишете мені або записуєте свій результат у рейтинг гри (розділ 8). Аналітики, трекерів і реклами на сайті немає. Сам сайт не використовує cookies для
           відвідувачів. Демо-відео завантажуються з Vimeo і Loom лише після вашого натискання (розділ 7).
         </p>
       </LegalPart>
@@ -84,7 +84,28 @@ export function DatenschutzUk() {
           майбутнє, а збережені cookies видалити в налаштуваннях браузера.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-uk-storage" title="8. Що зберігається у вашому браузері">
+      <LegalPart id="datenschutz-uk-game" title="8. Рейтинг гри: Upstash">
+        <p>
+          У грі «Лисичка-бігунка» можна записати свій результат у рейтинг. Це необов’язково: грати можна й без
+          цього. Якщо ви натискаєте «У рейтинг», я зберігаю ім’я, яке ви вписали, кількість монет, час забігу й
+          дату запису. Ім’я, монети й час бачать усі відвідувачі сторінки. Справжнє прізвище не потрібне, досить
+          прізвиська. Підстава: ваша згода (ст.&nbsp;6 (1) (a) DSGVO). Згоду можна відкликати будь-коли: напишіть
+          мені ім’я й результат, і я видалю запис. Обробка до відкликання лишається законною.
+        </p>
+        <p>
+          Записи зберігаються в базі даних Upstash (Upstash, Inc., Каліфорнія, США) на сервері у Франкфурті. За
+          даними Upstash, компанію сертифіковано за EU-U.S. Data Privacy Framework. Договір про обробку даних (Data
+          Processing Addendum) є частиною умов сервісу, додатково передбачено стандартні договірні положення ЄС. У
+          базі лишаються 500 найкращих результатів, кожен не довше 12 місяців, потім вони видаляються автоматично.
+          У резервних копіях Upstash видалений запис може лишатися трохи довше.
+        </p>
+        <p>
+          Щоб захистити рейтинг від спаму, сервер перетворює вашу IP-адресу на код (хеш) і зберігає його не довше
+          однієї години. Підстава: ст.&nbsp;6 (1) (f) DSGVO – законний інтерес у захисті від зловживань. У вашому
+          браузері гра нічого не зберігає.
+        </p>
+      </LegalPart>
+      <LegalPart id="datenschutz-uk-storage" title="9. Що зберігається у вашому браузері">
         <p>
           Сам сайт не використовує cookies для відвідувачів. Їх можуть зберегти Vimeo або Loom, якщо ви запустите
           відео (розділ 7). Cookies сайту потрібні лише для входу в адмінку, якою користуюся тільки я. Коли ви
@@ -97,12 +118,12 @@ export function DatenschutzUk() {
           (§&nbsp;25 (2) Nr. 2 TDDDG), мені ці дані не передаються.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-uk-fonts" title="9. Шрифти">
+      <LegalPart id="datenschutz-uk-fonts" title="10. Шрифти">
         <p>
           Шрифти завантажуються з цього ж сервера. До Google Fonts чи інших сервісів сайт не звертається.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-uk-rights" title="10. Ваші права">
+      <LegalPart id="datenschutz-uk-rights" title="11. Ваші права">
         <p>
           Ви можете попросити доступ до своїх даних (ст.&nbsp;15 DSGVO), виправлення (ст.&nbsp;16), видалення (ст.&nbsp;17),
           обмеження обробки (ст.&nbsp;18), перенесення (ст.&nbsp;20) і заперечити проти обробки на підставі законного інтересу
@@ -111,14 +132,14 @@ export function DatenschutzUk() {
           Datenschutz und die Informationsfreiheit (TLfDI), Häßlerstraße 8, 99096 Erfurt</span>.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-uk-encryption" title="11. Шифрування">
+      <LegalPart id="datenschutz-uk-encryption" title="12. Шифрування">
         <p>
           Сайт працює через HTTPS: дані між вашим браузером і сервером передаються зашифрованими.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-uk-changes" title="12. Зміни">
+      <LegalPart id="datenschutz-uk-changes" title="13. Зміни">
         <p>
-          Я оновлю цю сторінку, коли на сайті з’явиться щось нове, наприклад гра з рейтингом гравців.
+          Я оновлю цю сторінку, коли на сайті з’явиться щось нове.
         </p>
       </LegalPart>
     </LegalPage>
@@ -129,7 +150,7 @@ export function DatenschutzDe() {
   return (
     // &shy; — мʼякий перенос: на телефоні слово Caveat 48 ширше за колонку.
     <LegalPage page="datenschutz" lang="de" title="Datenschutz&shy;erklärung">
-      <p>Stand: Dezember 2026</p>
+      <p>Stand: Januar 2027</p>
       <LegalPart id="datenschutz-de-controller" title="1. Verantwortliche">
         <p>
           Viktoriia Ostrovska, Ostrower Straße 10, 99734 Nordhausen, Deutschland. <span className="whitespace-nowrap">E-Mail:</span> <LegalMail />
@@ -138,7 +159,7 @@ export function DatenschutzDe() {
       <LegalPart id="datenschutz-de-summary" title="2. Überblick">
         <p>
           Diese Website ist ein Portfolio. Ich verarbeite personenbezogene Daten nur, soweit es für den Betrieb der
-          Website nötig ist oder Sie mir schreiben. Es gibt keine Analyse- oder Tracking-Tools und keine Werbung. Die
+          Website nötig ist, Sie mir schreiben oder Ihr Ergebnis in die Rangliste des Spiels eintragen (Abschnitt 8). Es gibt keine Analyse- oder Tracking-Tools und keine Werbung. Die
           Website selbst verwendet für Besucherinnen und Besucher keine Cookies. Demovideos werden erst nach Ihrem
           Klick von Vimeo und Loom geladen (Abschnitt 7).
         </p>
@@ -216,7 +237,30 @@ export function DatenschutzDe() {
           Zukunft widerrufen; gespeicherte Cookies können Sie in den Browsereinstellungen löschen.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-de-storage" title="8. Speicherung im Browser">
+      <LegalPart id="datenschutz-de-game" title="8. Rangliste des Spiels: Upstash">
+        <p>
+          Im Spiel „Fuchslauf“ können Sie Ihr Ergebnis in eine Rangliste eintragen. Das ist freiwillig; Sie können
+          auch ohne Eintrag spielen. Wenn Sie Ihr Ergebnis eintragen, speichere ich den von Ihnen gewählten Namen,
+          die Anzahl der Münzen, die Laufzeit und das Datum des Eintrags. Name, Münzen und Laufzeit sind für alle
+          Besucherinnen und Besucher der Seite sichtbar. Ein echter Nachname ist nicht nötig, ein Spitzname genügt.
+          Rechtsgrundlage ist Ihre Einwilligung (Art.&nbsp;6 Abs. 1 lit. a DSGVO). Sie können sie jederzeit mit
+          Wirkung für die Zukunft widerrufen: Schreiben Sie mir Namen und Ergebnis, und ich lösche den Eintrag.
+        </p>
+        <p>
+          Die Einträge werden in einer Datenbank von Upstash (Upstash, Inc., Kalifornien, USA) auf einem Server in
+          Frankfurt am Main gespeichert. Upstash ist nach eigenen Angaben nach dem EU-U.S. Data Privacy Framework
+          zertifiziert. Der Vertrag zur Auftragsverarbeitung (Data Processing Addendum) ist Bestandteil der
+          Nutzungsbedingungen; ergänzend sind EU-Standardvertragsklauseln vorgesehen. Gespeichert bleiben die 500
+          besten Ergebnisse, jeweils höchstens 12 Monate; danach werden sie automatisch gelöscht. In
+          Sicherungskopien von Upstash kann ein gelöschter Eintrag noch kurze Zeit enthalten sein.
+        </p>
+        <p>
+          Zum Schutz der Rangliste vor Spam wandelt der Server Ihre IP-Adresse in einen Hashwert um und speichert
+          diesen höchstens eine Stunde. Rechtsgrundlage ist Art.&nbsp;6 Abs. 1 lit. f DSGVO (berechtigtes Interesse
+          am Schutz vor Missbrauch). In Ihrem Browser speichert das Spiel nichts.
+        </p>
+      </LegalPart>
+      <LegalPart id="datenschutz-de-storage" title="9. Speicherung im Browser">
         <p>
           Die Website selbst verwendet für Besucherinnen und Besucher keine Cookies. Vimeo oder Loom können Cookies
           speichern, wenn Sie ein Video starten (Abschnitt 7). Cookies der Website sind nur für die Anmeldung im
@@ -230,13 +274,13 @@ export function DatenschutzDe() {
           TDDDG); die Daten werden nicht an mich übertragen.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-de-fonts" title="9. Schriftarten">
+      <LegalPart id="datenschutz-de-fonts" title="10. Schriftarten">
         <p>
           Die Schriftarten werden von diesem Server geladen. Es besteht keine Verbindung zu Google Fonts oder anderen
           Anbietern.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-de-rights" title="10. Ihre Rechte">
+      <LegalPart id="datenschutz-de-rights" title="11. Ihre Rechte">
         <p>
           Sie haben das Recht auf Auskunft (Art.&nbsp;15 DSGVO), Berichtigung (Art.&nbsp;16), Löschung (Art.&nbsp;17), Einschränkung
           der Verarbeitung (Art.&nbsp;18), Datenübertragbarkeit (Art.&nbsp;20) sowie auf Widerspruch gegen Verarbeitungen
@@ -245,15 +289,14 @@ export function DatenschutzDe() {
           für den Datenschutz und die Informationsfreiheit (TLfDI), Häßlerstraße 8, 99096 Erfurt.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-de-encryption" title="11. Verschlüsselung">
+      <LegalPart id="datenschutz-de-encryption" title="12. Verschlüsselung">
         <p>
           Die Website nutzt HTTPS; Daten zwischen Ihrem Browser und dem Server werden verschlüsselt übertragen.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-de-changes" title="12. Änderungen">
+      <LegalPart id="datenschutz-de-changes" title="13. Änderungen">
         <p>
-          Ich passe diese Erklärung an, wenn sich die Website ändert, zum Beispiel wenn ein Spiel mit Rangliste
-          hinzukommt.
+          Ich passe diese Erklärung an, wenn sich die Website ändert.
         </p>
       </LegalPart>
     </LegalPage>
@@ -265,7 +308,7 @@ export function DatenschutzEn() {
   return (
     <LegalPage page="datenschutz" lang="en" title="Privacy Policy">
       <p>
-        Last updated: December 2026
+        Last updated: January 2027
         <br />
         The <LegalGermanLink page="datenschutz">German version</LegalGermanLink> is the legally binding one.
       </p>
@@ -277,8 +320,8 @@ export function DatenschutzEn() {
       </LegalPart>
       <LegalPart id="datenschutz-en-summary" title="2. Overview">
         <p>
-          This website is a portfolio. I process personal data only where this is necessary to run the website or when
-          you write to me. There are no analytics or tracking tools and no advertising. The website itself does not
+          This website is a portfolio. I process personal data only where this is necessary to run the website, when
+          you write to me or when you add your result to the game’s leaderboard (section 8). There are no analytics or tracking tools and no advertising. The website itself does not
           use cookies for visitors. Demo videos are loaded from Vimeo and Loom only after you click (section 7).
         </p>
       </LegalPart>
@@ -348,7 +391,29 @@ export function DatenschutzEn() {
           stored cookies in your browser settings.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-en-storage" title="8. Storage in your browser">
+      <LegalPart id="datenschutz-en-game" title="8. Game leaderboard: Upstash">
+        <p>
+          In the game “Fox Run” you can add your result to a leaderboard. This is optional; you can also play
+          without it. When you add your result, I store the name you entered, the number of coins, the running time
+          and the date of the entry. The name, coins and time are visible to everyone who visits the page. There is
+          no need for your real surname; a nickname is enough. The legal basis is your consent (Art.&nbsp;6(1)(a)
+          GDPR (DSGVO)). You can withdraw it at any time with effect for the future: send me the name and the
+          result, and I will delete the entry.
+        </p>
+        <p>
+          The entries are stored in a database provided by Upstash (Upstash, Inc., California, USA) on a server in
+          Frankfurt, Germany. Upstash states that it is certified under the EU-U.S. Data Privacy Framework. The
+          Data Processing Addendum is part of its terms of service; EU Standard Contractual Clauses are provided
+          for in addition. The 500 best results are kept, each for no longer than 12 months, and are then deleted
+          automatically. A deleted entry may remain in Upstash backups for a short time.
+        </p>
+        <p>
+          To protect the leaderboard from spam, the server turns your IP address into a hash and stores it for no
+          longer than one hour. The legal basis is Art.&nbsp;6(1)(f) GDPR (DSGVO) (legitimate interest in
+          preventing abuse). The game stores nothing in your browser.
+        </p>
+      </LegalPart>
+      <LegalPart id="datenschutz-en-storage" title="9. Storage in your browser">
         <p>
           The website itself does not use cookies for visitors. Vimeo or Loom may store cookies if you start a video
           (section 7). The website’s own cookies are needed only to sign in to the admin area, which only I use. When
@@ -361,12 +426,12 @@ export function DatenschutzEn() {
           transmitted to me.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-en-fonts" title="9. Fonts">
+      <LegalPart id="datenschutz-en-fonts" title="10. Fonts">
         <p>
           The fonts are loaded from this server. No connection is made to Google Fonts or other providers.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-en-rights" title="10. Your rights">
+      <LegalPart id="datenschutz-en-rights" title="11. Your rights">
         <p>
           You have the right of access (Art.&nbsp;15 GDPR (DSGVO)), rectification (Art.&nbsp;16), erasure (Art.&nbsp;17),
           restriction of processing (Art.&nbsp;18), data portability (Art.&nbsp;20) and the right to object to processing based
@@ -379,14 +444,14 @@ export function DatenschutzEn() {
           .
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-en-encryption" title="11. Encryption">
+      <LegalPart id="datenschutz-en-encryption" title="12. Encryption">
         <p>
           The website uses HTTPS; data between your browser and the server is transmitted in encrypted form.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-en-changes" title="12. Changes">
+      <LegalPart id="datenschutz-en-changes" title="13. Changes">
         <p>
-          I will update this policy when the website changes, for example when a game with a leaderboard is added.
+          I will update this policy when the website changes.
         </p>
       </LegalPart>
     </LegalPage>
