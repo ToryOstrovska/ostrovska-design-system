@@ -1,0 +1,211 @@
+---
+title: Family Flowers
+summary: >-
+  Redesign der Website eines Blumenladens in Lwiw. Damit man darauf vertraut, dass der Strauß wie auf dem Foto aussieht, und auf dem Smartphone mit weniger Schritten bestellt.
+role: >-
+  UX/UI-Designerin
+team: >-
+  Solo
+duration: >-
+  August–Oktober 2026
+coverDesktopAlt: >-
+  Die neue Startseite von Family Flowers am Computer: Überschrift „Individuelle Sträuße und Deko in Lwiw“, Button „Blumen bestellen“ und das Foto eines Straußes auf einem Holztisch am Fenster
+coverPhoneAlt: >-
+  Die Seite des Straußes „Zarter Marshmallow“ auf dem Smartphone: ein Foto von Pfingstrosen, unten der Preis von 6.630 UAH und der Button „In den Warenkorb“
+disclaimer: >-
+  Ein Übungsprojekt ohne Verbindung zu Family Flowers. Der Name gehört den Inhabern des Ladens. Die Fotos der Sträuße in den Entwürfen wurden mit KI erstellt. Die Screens sind auf Ukrainisch.
+draft: false
+---
+Soloprojekt zur Übung nach einem Kurs-Briefing: Redesign der Website eines Blumenladens in Lwiw.
+
+## Kurz gesagt
+
+{% rows
+   items=[{label: "Problem", text: "Wer bestellt, hat Angst, dass der Strauß nicht so aussieht wie auf dem Foto. Das Foto bei der Übergabe und die Lieferung zur genauen Uhrzeit waren aber im Text der Bedingungen versteckt."}, {label: "Was ich gemacht habe", text: "Ich habe anhand von Bewertungen recherchiert, den Katalog, die Seite des Straußes, den Bestellvorgang und die mobile Version gestaltet und ein Designsystem aufgebaut."}, {label: "Ergebnis", text: "Bis zur Bestellung ist es jetzt ein Screen weniger. Die Website ist nicht online, deshalb beschreibe ich die Wirkung auf das Geschäft als Hypothesen."}] /%}
+
+{% cards
+   items=[{title: "6 → 5", text: "Screens bis zur Bestellung"}, {title: "4 → 0", text: "Farbpaare, die WCAG AA nicht bestanden"}, {title: "7", text: "Usability-Probleme auf der alten Website gefunden"}]
+   bigNumbers=true /%}
+
+## Aufgabe
+
+### Der Laden macht schon das, was sich die Kundschaft wünscht. Die Website hat es verschwiegen.
+
+Family Flowers verkauft seit über 25 Jahren Blumen in Lwiw und züchtet die meisten selbst. Auf der Website war davon fast nichts zu sehen.
+
+{% rows
+   items=[{label: "Ziel", text: "Menschen helfen, dem Laden zu vertrauen und mit weniger Schritten zu bestellen."}, {label: "Rahmenbedingungen", text: "Das ist eine Übung nach einem Briefing, deshalb gab es keinen Kontakt zum Auftraggeber. Ich habe mich auf öffentliche Bewertungen, Websites der Konkurrenz, die echte Website des Ladens und Beiträge in sozialen Netzwerken gestützt."}, {label: "Warum soziale Netzwerke", text: "Zu großen Feiertagen wie dem 8. März oder dem 1. September zeigen Menschen dort, was sie bestellt und was sie bekommen haben. Ich habe viele Beiträge über Sträuße gesehen, die dem Foto nicht ähnlich sahen. Das sind meine Beobachtungen, gezählt habe ich nicht."}] /%}
+
+## Recherche
+
+### Die größte Angst: Der Strauß sieht nicht so aus wie auf dem Foto.
+
+Das ist die häufigste Beschwerde in den Bewertungen von Flowers.ua. Dieselbe steht auch in Bewertungen von Family Flowers, und das Gleiche habe ich nach Feiertagen in sozialen Netzwerken gesehen.
+
+{% cards
+   items=[{title: "Geschenk", text: "Man kauft Blumen für jemand anderen, oft direkt am Feiertag. Die Auswahl muss schnell gehen und die Lieferzeit klar sein."}, {title: "Aus dem Ausland", text: "Ukrainerinnen und Ukrainer weit weg von Lwiw. Ihnen sind ein Foto bei der Übergabe und eine Zahlung wichtig, die sicher funktioniert."}, {title: "Auf dem Smartphone", text: "60 % der Online-Käufe in der Ukraine werden auf dem Smartphone gemacht (Promodo, 2024)."}]
+   bigNumbers=false /%}
+
+## Vorher → nachher
+
+### Startseite und Katalog: was sich geändert hat.
+
+{% beforeAfter
+   before="/images/work-de/family-flowers/home-old-site-2-4f80424c.webp"
+   beforeAlt="Startseite der alten Website: rosa Kopfzeile mit Menü und Telefonnummer, direkt darunter ein Raster mit Sträußen, vier in einer Reihe"
+   after="/images/work-de/family-flowers/home-601f30bb.webp"
+   afterAlt="Neue Startseite: ruhiger heller Hintergrund, Überschrift „Individuelle Sträuße und Deko in Lwiw“, Button „Blumen bestellen“ und ein großes Foto eines Straußes"
+   beforeLabel="Vorher"
+   afterLabel="Nachher"
+   caption="Startseite: Auf der alten Website kam direkt nach der Kopfzeile ein Raster mit Sträußen. Jetzt sieht man zuerst, was für ein Laden das ist und wo man bestellt." /%}
+
+{% beforeAfter
+   before="/images/work-de/family-flowers/catalog-old-site-2-fad9e81d.webp"
+   beforeAlt="Katalog der alten Website: rosa Kopfzeile, links eine lange Liste von Kategorien, rechts Sträuße zu dritt in einer Reihe, darüber nur eine Sortierung"
+   after="/images/work-de/family-flowers/catalog-95ac2c61.webp"
+   afterAlt="Neuer Katalog mit Sträußen aus einer Blumenart: über den Karten eine Zeile mit Filtern – Anlass, für wen, Blumenart, Farbe, Preis, Sortierung"
+   beforeLabel="Vorher"
+   afterLabel="Nachher"
+   caption="Katalog: Anlass, für wen, Blumen, Farbe und Preis stehen jetzt in einer Zeile über den Sträußen." /%}
+
+## Der Weg
+
+### Zwei Wege zu bestellen: ein fertiger oder ein persönlicher Strauß.
+
+Einen fertigen Strauß kauft man selbst: Der ganze Bestellvorgang ist auf einer Seite. Einen persönlichen stellt eine Floristin nach Wunsch zusammen. Fertige Sträuße gibt es dabei immer im Katalog.
+
+{% steps
+   pathName="Fertiger Strauß"
+   items=[{step: "Katalog", text: "nach Blumen, Preis oder Anlass auswählen", main: false}, {step: "Seite des Straußes", text: "Verpackung, Extras, Foto bei der Übergabe", main: false}, {step: "Warenkorb", text: "Auswahl prüfen", main: false}, {step: "Bestellung", text: "Kontakt, Lieferung, Grußkarte und Zahlung auf einer Seite", main: true}, {step: "Bestätigung", text: "Bestellung angenommen", main: false}] /%}
+
+{% steps
+   pathName="Persönlicher Strauß"
+   items=[{step: "Wünsche", text: "Datum, Ideen, ein Foto als Beispiel", main: false}, {step: "Anfrage an die Floristin", text: "ohne Zahlung, nur eine Anfrage", main: false}, {step: "Antwort", text: "die Floristin schreibt und stimmt den Strauß ab", main: false}]
+   caption="Der Bestellweg für einen fertigen und einen persönlichen Strauß." /%}
+
+{% accordion title="Wo Automatisierung hier hilft" open=true %}
+Eine Anfrage an die Floristin kann von selbst im CRM landen: ohne Abtippen und ohne verlorene Nachrichten.
+
+Die gesparte Zeit kommt den Menschen zugute: der Kundschaft antworten, ein Foto des fertigen Straußes zeigen und vor dem Versand eine Bestätigung einholen.
+{% /accordion %}
+
+## Barrierefreiheit
+
+### Schönes Aussehen reicht nicht, wenn der Text schwer zu lesen ist.
+
+Viele bestellen auf dem Smartphone, unterwegs und in Eile. In der ersten Palette bestanden vier Farbpaare WCAG 2.1 AA nicht. Ich habe sie auf allen Screens korrigiert.
+
+{% contrast
+   sample="Text auf dem grünen Streifen"
+   background="#9DB59A"
+   before="#FFFFFF"
+   beforeLabel="Vorher · 2,21:1"
+   after="#6B1D2F"
+   afterLabel="Nachher · 5,16:1" /%}
+
+{% accordion
+   title="Drei weitere Paare: graue Beschriftungen, Feldrahmen, Status „Vorrätig“"
+   open=false %}
+{% rows
+   items=[{label: "Graue Beschriftungen und Buttons", text: "2,27 → 5,17:1"}, {label: "Feldrahmen", text: "2,27 → 3,5:1 (für Rahmen mindestens 3:1)"}, {label: "Status „Vorrätig“", text: "2,8 → 4,71:1"}] /%}
+{% /accordion %}
+
+## Entscheidungen
+
+### Vier Entscheidungen: von der Auswahl des Straußes bis zur Zahlung.
+
+{% decision
+   number=1
+   title="Foto bei der Übergabe neben dem Preis"
+   rows=[{label: "Warum", text: "„Der Strauß sieht nicht so aus wie auf dem Foto“ ist die häufigste Beschwerde in den Bewertungen von Flowers.ua. Es gibt sie auch in den Bewertungen von Family Flowers."}, {label: "Was ich gemacht habe", text: "Das Foto bei der Übergabe und die Lieferung zur genauen Uhrzeit stehen jetzt direkt neben dem Preis."}, {label: "Was ich verworfen habe", text: "Die erste Version der Seite. Dort standen Größe, Blumen und eine kostenlose Grußkarte, aber kein Wort über das Foto bei der Übergabe und die Lieferung zur genauen Uhrzeit."}, {label: "Hypothese", text: "Mehr Menschen legen einen Strauß in den Warenkorb."}, {label: "Eine Idee für später", text: "Den Strauß neben einem bekannten Gegenstand zeigen, zum Beispiel einer Streichholzschachtel. Zentimeter in der Beschreibung geben nicht immer ein Gefühl für die Größe."}] %}
+{% picture
+   src="/images/work-de/family-flowers/product-2cbee3aa.webp"
+   alt="Die Seite des Straußes „Zarter Marshmallow“ am Computer: rechts vom Foto der Preis von 6.630 UAH, unter dem Button „In den Warenkorb“ stehen „Lieferung zur genauen Uhrzeit“, „Foto bei der Übergabe“ und „Frisch bei Ankunft – oder wir ersetzen ihn“"
+   caption="Seite des Straußes: die Versprechen des Ladens neben dem Preis."
+   frame="monitor" /%}
+{% /decision %}
+
+{% decision
+   number=2
+   title="Zahlung für Menschen im Ausland"
+   rows=[{label: "Warum", text: "Aus dem Ausland ist unklar, ob die Karte funktioniert und ob die Telefonnummer akzeptiert wird."}, {label: "Was ich gemacht habe", text: "Jede Ländervorwahl, Karten aus jedem Land, die ungefähre Summe in EUR · USD · PLN."}, {label: "Was ich verworfen habe", text: "Einen Preis nur in Hrywnja wie in der ersten Version."}, {label: "Hypothese", text: "Man sieht den Preis sofort in der eigenen Währung, deshalb werden mehr Bestellungen aus dem Ausland abgeschlossen."}] %}
+{% picture
+   src="/images/work-de/family-flowers/checkout-0a9577ea.webp"
+   alt="Bestellvorgang: links Kontaktdaten mit der Vorwahl +49 und Lieferung, rechts die Summe von 7.200 UAH und ungefähr dasselbe in Euro, Dollar und Złoty"
+   caption="Der Bestellvorgang auf einer Seite."
+   frame="monitor" /%}
+{% /decision %}
+
+{% decision
+   number=3
+   title="Filter, die nicht stören"
+   rows=[{label: "Warum", text: "Aus Dutzenden Sträußen auszuwählen ist anstrengend. Es gibt viele Filter, aber auf dem Smartphone wenig Platz."}, {label: "Was ich gemacht habe", text: "Am Computer stehen die Filter in einer Zeile. Auf dem Smartphone öffnet sich die ganze Liste von unten."}, {label: "Was ich verworfen habe", text: "Nur drei Filter (Blumenart, Farbe, Preis) und das Blättern von Seite zu Seite. In der finalen Version stehen „Anlass“ und „für wen“ vorn, und weitere Sträuße lädt der Button „Mehr anzeigen“."}, {label: "Hypothese", text: "Man findet den passenden Strauß schneller."}] %}
+{% picture
+   src="/images/work-de/family-flowers/catalog-95ac2c61.webp"
+   alt="Katalog am Computer: Filter in einer Zeile über den Karten der Sträuße"
+   caption="Katalog am Computer und Filter auf dem Smartphone."
+   frame="monitor"
+   phone="/images/work-de/family-flowers/filters-phone-2a7e992b.webp"
+   phoneAlt="Filter auf dem Smartphone: Die Liste ist unten geöffnet, ausgewählt sind Pfingstrosen und die Farbe Rosa" /%}
+{% /decision %}
+
+{% decision
+   number=4
+   title="Der Button „In den Warenkorb“ ist immer in der Nähe"
+   rows=[{label: "Warum", text: "Die meisten Käufe werden auf dem Smartphone gemacht, und die Seite eines Straußes ist lang."}, {label: "Was ich gemacht habe", text: "Button und Preis sind am unteren Rand fixiert."}, {label: "Hypothese", text: "Weniger Scrollen bis zur Bestellung."}] %}
+{% picture
+   src="/images/work-de/family-flowers/product-phone-5f4de1bf.webp"
+   alt="Seite des Straußes auf dem Smartphone: Unten sind der Preis von 6.630 UAH und der Button „In den Warenkorb“ fixiert"
+   caption="Seite des Straußes: Preis und Button immer unten."
+   frame="phone" /%}
+{% /decision %}
+
+## Iterationen
+
+### Die erste Version habe ich nach der Recherche verworfen.
+
+{% accordion
+   title="Erste Version und Finale: was die Recherche geändert hat"
+   open=true %}
+Vorher: das Rosa der alten Marke und Zahlen ohne Quellen wie „100 %“ und „500+“.
+
+Nachher: eine ruhigere Palette, die WCAG besteht, und überprüfbare Fakten: 25+ Jahre Erfahrung und Lieferung zur genauen Uhrzeit, auf ±15 Minuten genau.
+
+{% beforeAfter
+   before="/images/work-de/family-flowers/iterations-before-5ad671e1.webp"
+   beforeAlt="Erste Version der Startseite: rosa Hintergrund, Überschrift „Individuelle Sträuße und Premium-Deko in Lwiw“ und der Block „Schnelle und sorgfältige Lieferung“"
+   after="/images/work-de/family-flowers/iterations-after-74889d82.webp"
+   afterAlt="Finale Version: beiger Hintergrund, kürzere Überschrift „Individuelle Sträuße und Deko in Lwiw“ und der Block „Mit Sorgfalt gemacht“ mit Fakten über den Laden"
+   beforeLabel="Erste Version"
+   afterLabel="Finale" /%}
+{% /accordion %}
+
+## Prüfung
+
+### Tests mit Menschen gab es nicht, deshalb habe ich das Design auf andere Weise geprüft.
+
+{% rows
+   items=[{label: "Heuristiken von Nielsen", text: "7 Probleme auf der alten Website (Oktober 2026): zum Beispiel unterschiedliche Lieferpreise und ein Telefonfeld mit der Vorwahl +380 als Standard."}, {label: "Weg bis zur Bestellung", text: "Ich habe die Screens von der Startseite bis zur Zahlung gezählt: Früher waren es 6, jetzt sind es 5."}] /%}
+
+{% accordion
+   title="Probleme aus Bewertungen und Audit: 2 gelöst, 2 teilweise"
+   open=true %}
+✓ Falscher Strauß → Foto bei der Übergabe neben dem Preis und beim Bestellen
+
+✓ Unklar aus dem Ausland → Ländervorwahl, Währungen, Karten aus jedem Land
+
+~ Nach einem Tag verwelkt → Versprechen, den Strauß zu ersetzen, wenn er bei der Übergabe nicht frisch ist
+
+~ Unbekannter Laden → Google-Bewertung neben der Zahlung, das löst die Vertrauensfrage aber nur teilweise
+{% /accordion %}
+
+## Ergebnis
+
+### Bewertungen zeigen, was stört, aber nicht, was am wichtigsten ist.
+
+{% rows
+   items=[{label: "Vor dem Start", text: "Mit Kundinnen und Kunden aus beiden Gruppen sprechen und den Prototyp in einem Usability-Test prüfen: Kann jemand im Ausland ohne Hilfe einen Strauß bestellen?"}, {label: "Nach dem Start", text: "Ein A/B-Test auf der Live-Website: zum Beispiel die Seite mit dem Hinweis auf das Foto neben dem Preis und ohne ihn. Beobachten, wie oft Sträuße in den Warenkorb kommen und wie viele Bestellungen abgeschlossen werden."}, {label: "Was noch fehlt", text: "Nach den Bedingungen des Ladens kann man Ersatz verlangen, wenn die Blumen bei der Übergabe nicht frisch waren. Ob ein Strauß ersetzt wird, der später verwelkt ist, muss der Laden bestätigen. Jeden Strauß an Feiertagen zu fotografieren kostet viel Zeit, hier würde eine Automatisierung der Anfragen helfen."}] /%}
+
+## Was ich gelernt habe
+
+Je mehr Erfahrung man hat und je mehr gute Arbeiten man gesehen hat, desto leichter fällt ein Redesign. Das sieht man zwischen meiner ersten und letzten Version: Die letzte ist klarer, kontrastreicher und barriereärmer.

@@ -1,0 +1,160 @@
+---
+title: AI Lead Funnel
+summary: >-
+  Jede Anfrage von der Website landet in ≈ 5 Sekunden von selbst in Tabelle, Telegram und CRM. KI bewertet, ob jemand bereit ist zu buchen: heiße, warme oder kalte Anfrage.
+role: AI Automator
+team: >-
+  Solo
+duration: >-
+  Dezember 2026
+coverDesktopAlt: >-
+  Zeichnung eines Fotolabors: An einer Leine trocknen drei Abzüge mit den ukrainischen Aufschriften „kalt“, „warm“ und „heiß“, darunter Kamera, Formular und Entwicklerschale
+disclaimer: >-
+  Der Kunde „Golden Hour“ ist ein fiktives Fotostudio, die Anfragen sind Testdaten.
+draft: false
+---
+Soloprojekt zur Übung im Kurs AI Automator (GoIT): Bearbeitung von Anfragen für ein fiktives Fotostudio.
+
+## Kurz gesagt
+
+{% rows
+   items=[{label: "Problem", text: "Anfragen von der Website gehen im Postfach unter, die Inhaberin sieht sie erst nach Stunden. Wer bereit ist zu buchen, geht inzwischen zu einem anderen Studio."}, {label: "Rahmenbedingungen", text: "Einen echten Kunden gibt es nicht. Deshalb sind die Anfragen Testdaten, und die Wirkung auf das Geschäft beschreibe ich als Hypothesen."}, {label: "Was ich gemacht habe", text: "Zwei Automatisierungen in n8n: Die eine bearbeitet Anfragen von der Website, die andere erstellt Bilder für soziale Netzwerke."}, {label: "Ergebnis", text: "Eine Anfrage landet von selbst in Tabelle, Telegram, CRM und der richtigen Klaviyo-Liste. Geprüft mit Testanfragen."}]
+   hypotheses=false /%}
+
+{% cards
+   items=[{title: "≈ 5 s", text: "meistens pro Anfrage, höchstens 13 s"}, {title: "3 von 3", text: "Testanfragen hat die KI richtig bewertet"}, {title: "4 Orte", text: "dort wird die Anfrage ohne Abtippen gespeichert"}]
+   bigNumbers=true /%}
+
+## Die Anfrage
+
+### Stellen Sie sich ein Fotolabor vor: Eine Anfrage geht denselben Weg wie eine Aufnahme auf Film.
+
+{% scheme
+   steps=[{title: "Aufnahme: Der Kunde schreibt", text: "Jemand füllt das Formular auf der Website des Studios aus: Name, Kontakt und Kommentar.", image: "/images/work-de/ai-lead-funnel/camera-and-form-ed12f096.svg", items: [], rope: false}, {title: "Entwicklung: KI liest", text: "n8n nimmt die Anfrage an, und die KI erkennt am Kommentar, ob jemand bereit ist zu buchen.", image: "/images/work-de/ai-lead-funnel/developer-tray-d04c1f2d.svg", items: [], rope: false}, {title: "Trocknen: Jede Anfrage bekommt eine Bewertung", items: [{image: "/images/work-de/ai-lead-funnel/photo-cold-44ad92cd.svg", handLabel: "kalt", note: "„Ich schaue nur“"}, {image: "/images/work-de/ai-lead-funnel/photo-warm-04bf7d27.svg", handLabel: "warm", note: "„Vielleicht möchten wir nächstes Jahr ein Familienshooting“"}, {image: "/images/work-de/ai-lead-funnel/photo-hot-c960ce30.svg", handLabel: "heiß", note: "„Ich möchte ein Hochzeitsshooting am 14. Februar, was kostet das?“"}], rope: true}, {title: "Album: Der Kunde kommt in seine Liste", items: [{image: "/images/work-de/ai-lead-funnel/folder-cold-35e8f652.svg", label: "Klaviyo · cold"}, {image: "/images/work-de/ai-lead-funnel/folder-warm-d40a802d.svg", label: "Klaviyo · warm"}, {image: "/images/work-de/ai-lead-funnel/folder-hot-6f0518ab.svg", label: "Klaviyo · hot"}], rope: false}]
+   panelTitle="Inzwischen wird die Anfrage an drei weiteren Orten gespeichert"
+   panelItems=[{title: "Google Sheets", text: "eine neue Zeile in der Tabelle"}, {title: "Telegram", text: "eine Benachrichtigung für das Team"}, {title: "Zoho CRM", text: "eine neue Kundenkarte"}]
+   caption="Tabelle, CRM und KI-Bewertung starten gleichzeitig, direkt nach dem Formular." /%}
+
+{% screens
+   title="Dieselben Schritte in Formular, Telegram und CRM"
+   items=[{image: "/images/work-de/ai-lead-funnel/form-8ffcdc2a.webp", alt: "Formular „Book your golden hour“ auf der Website des Studios: Felder für Name, E-Mail, Telefon und Wünsche, Button Submit", title: "Das Formular auf der Website", text: "Der Kunde hinterlässt Kontaktdaten und einen Kommentar.", wide: false}, {image: "/images/work-de/ai-lead-funnel/telegram-8eef87bb.webp", alt: "Chat in Telegram: zwei Benachrichtigungen „New lead from Golden Hour website“ mit Name, Telefon und Kommentar, die E-Mail ist verdeckt", title: "Telegram", text: "Das Team sieht die Anfrage nach wenigen Sekunden.", wide: false}, {image: "/images/work-de/ai-lead-funnel/google-sheets-e3ca1001.webp", alt: "Tabelle „Leads“ in Google Sheets: fünf Zeilen mit Datum, Name und Telefon, die E-Mails sind verdeckt", title: "Google Sheets", text: "Jede Anfrage ist eine neue Zeile in der Tabelle.", wide: false}, {image: "/images/work-de/ai-lead-funnel/zoho-crm-56ab5c2f.webp", alt: "Kundenkarte von Emma Fischer in Zoho CRM mit ausgefüllten Kontaktdaten, die E-Mail ist verdeckt", title: "Zoho CRM", text: "Die Kundenkarte füllt sich von selbst.", wide: false}, {image: "/images/work-de/ai-lead-funnel/klaviyo-f0aeca7a.webp", alt: "Seite „Lists & segments“ in Klaviyo mit drei Listen: cold, warm und hot", title: "Klaviyo", text: "Drei Listen: cold, warm und hot. In jeder sind andere Kunden.", wide: true, phoneCrop: "/images/work-de/ai-lead-funnel/klaviyo-phone-b98efbac.webp"}]
+   caption="Tippen Sie auf einen Screen, um ihn zu vergrößern. Namen und Kontaktdaten sind erfunden." /%}
+
+## Der Bot
+
+### Der zweite Teil ist ein Helfer fürs Team: ein Bild für einen Beitrag aus einem einzigen Satz.
+
+{% rows
+   items=[{label: "Wofür", text: "Das Studio veröffentlicht regelmäßig Beiträge, aber für Bilder fehlt die Zeit. Außerdem brauchen Instagram und Facebook verschiedene Formate."}, {label: "Was es bringt", text: "Das Team schreibt einen Satz in Telegram und bekommt ein Bild im richtigen Format. Einen Editor muss niemand öffnen."}, {label: "Für wen", text: "Nur für das Team des Studios: Der Bot spart Zeit. Ein Bild kostet etwa 1 Cent."}]
+   hypotheses=false /%}
+
+{% chat
+   messages=[{keyword: "insta", text: "Herbst-Fotoshooting im Park", right: false, image: "/images/work-de/ai-lead-funnel/bot-instagram-bc345f52.webp", alt: "Bild vom Bot: Eine junge Frau im Pullover sitzt auf einer Bank im herbstlichen Park", format: "Instagram", size: "Hochformat, 1024 × 1536"}, {keyword: "fb", text: "Porträt am Strand bei Sonnenuntergang", right: false, image: "/images/work-de/ai-lead-funnel/bot-facebook-9d0bdca3.webp", alt: "Bild vom Bot: Porträt einer jungen Frau am Strand, hinter ihr geht die Sonne im Meer unter", format: "Facebook", size: "Querformat, 1536 × 1024"}]
+   groups=[]
+   caption="Das Format bestimmt das erste Wort. Wenn man es vergisst, sagt der Bot, wie man es schreibt." /%}
+
+## Demo
+
+### Und jetzt live: Anfrage von der Website, KI-Bewertung und der Bot mit den Bildern.
+
+{% video
+   url="https://vimeo.com/1257797570/6ca24bcc2c"
+   poster="/images/work-de/ai-lead-funnel/demo-poster-7d944131.webp"
+   alt="Erster Screen der Website Golden Hour: eine junge Frau mit einer analogen Kamera in den Händen"
+   caption="Die Sprecherstimme wurde mit KI erzeugt, auf Englisch, mit Untertiteln." /%}
+
+{% accordion title="Was im Video passiert" open=false %}
+{% rows
+   items=[{label: "0:00", text: "Eine Kundin füllt das Formular auf der Landingpage von Golden Hour aus."}, {label: "0:29", text: "Das Team sieht die neue Anfrage in Telegram."}, {label: "0:35", text: "Die Anfrage steht in Google Sheets und ist als Lead in Zoho CRM angelegt."}, {label: "0:54", text: "Die KI hat den Kommentar bewertet und die Anfrage in den Zweig hot geschickt."}, {label: "1:09", text: "Das Profil der Kundin erscheint in der Liste hot in Klaviyo."}, {label: "1:25", text: "Der Workflow des Telegram-Bots, der Bilder nach einer Textbeschreibung erstellt."}, {label: "1:46", text: "Der Bot erzeugt live ein neues Bild, danach sieht man den erfolgreichen Durchlauf in n8n."}]
+   hypotheses=false /%}
+{% /accordion %}
+
+## n8n-Workflows
+
+### Beide Automatisierungen in n8n.
+
+{% picture
+   src="/images/work-de/ai-lead-funnel/lead-form-handler-c6a0c453.webp"
+   alt="Workflow in n8n: Ein Webhook startet den Eintrag in die Tabelle mit Telegram, das Anlegen eines Leads und einen Textklassifikator mit drei Zweigen zu Klaviyo"
+   caption="Workflow „lead-form-handler“: vom Formular der Landingpage bis zu den Listen hot, warm und cold."
+   frame="none"
+   full="/images/work-de/ai-lead-funnel/lead-form-handler-full-6f30f414.webp" /%}
+
+{% picture
+   src="/images/work-de/ai-lead-funnel/bot-image-generator-b07ac60b.webp"
+   alt="Workflow in n8n: Eine Nachricht aus Telegram geht in einen Switch, danach folgen die Zweige Insta image, FB image und ein Texthinweis"
+   caption="Workflow „bot-image-generator“: Das erste Wort der Nachricht bestimmt das Bildformat."
+   frame="none"
+   full="/images/work-de/ai-lead-funnel/bot-image-generator-full-c2b1f7e2.webp" /%}
+
+## Entscheidungen
+
+### Die drei wichtigsten, die übrigen stehen darunter.
+
+{% decision
+   number=1
+   title="KI nur dort, wo sie nötig ist"
+   rows=[{label: "Wofür ich mich entschieden habe", text: "Den Node Text Classifier."}, {label: "Warum", text: "Es ist eine einzige Auswahl aus drei Kategorien, Gedächtnis und Tools sind nicht nötig. So ist es günstiger, schneller und besser vorhersehbar."}, {label: "Was ich verworfen habe", text: "Einen vollwertigen KI-Agenten."}] /%}
+
+{% decision
+   number=2
+   title="Eine fertige Vorlage statt einer eigenen Landingpage"
+   rows=[{label: "Wofür ich mich entschieden habe", text: "Eine Vorlage in Webflow."}, {label: "Warum", text: "Hier ging es darum, die Logik zu zeigen und zu verstehen: was mit einer Anfrage Schritt für Schritt passiert. Viele kleine Unternehmen nutzen Website-Baukästen, für sie ist so ein Beispiel verständlicher."}, {label: "Was ich verworfen habe", text: "Eine Landingpage von Grund auf. Ich bin Designerin und hätte sie selbst gestalten können, aber im Mittelpunkt dieses Projekts steht die Automatisierung."}] /%}
+
+{% decision
+   number=3
+   title="Ein Fotostudio, keine Konditorei"
+   rows=[{label: "Wofür ich mich entschieden habe", text: "Ein Geschäft, in dem eine Anfrage wirklich nötig ist. Ein Shooting bespricht man: Datum, Format, Preis."}, {label: "Was ich verworfen habe", text: "Eine Konditorei. Eine normale Torte bestellt man einfacher über einen Katalog, eine KI-Bewertung ist dort überflüssig."}] /%}
+
+{% accordion title="5 weitere Entscheidungen" open=false %}
+{% rows
+   items=[{label: "Eine wiederholte Anfrage geht nicht verloren", text: "Die Anfrage profile-import an Klaviyo verdoppelt das Profil nicht, sondern aktualisiert es. Auch nach einem halben Jahr kommt eine Anfrage als neue an: eine Zeile in der Tabelle, eine Benachrichtigung in Telegram und ein neuer Lead im CRM. Wenn sich die Bewertung ändert, steht die Person in zwei Klaviyo-Listen gleichzeitig. Der nächste Schritt ist, sie aus der alten zu entfernen."}, {label: "Klare Beschreibungen der Kategorien", text: "Statt eines langen Prompts. Hot: bereit, bald zu buchen (Datum, Leistung, Preis). Warm: interessiert, aber noch nicht so weit. Cold: kaum oder gar keine Kaufabsicht."}, {label: "Ein günstiges Modell", text: "gpt-4o-mini: etwa 530 Tokens pro Lead."}, {label: "Ein Zweig, dreimal kopiert", text: "Zuerst habe ich den Zweig hot gebaut und getestet, dann für warm und cold kopiert. Geändert haben sich nur die ID der Liste und das Label."}, {label: "Tests", text: "Ich habe Testanfragen über das Formular auf der Live-Landingpage geschickt. Die Kommentare waren verschieden, damit alle drei Kategorien vorkommen."}]
+   hypotheses=false /%}
+{% /accordion %}
+
+## Was nicht funktioniert hat
+
+{% rows
+   items=[{label: "Eine Anfrage blieb auf halbem Weg stehen", text: "Telegram antwortete einen Moment lang nicht, und der ganze Ablauf stoppte. Ich habe Retry On Fail eingeschaltet: Jetzt macht der Node 3 Versuche."}, {label: "Der Kunde kam nicht in die Liste", text: "Der zweite Schritt bekam die Profil-ID von Klaviyo nicht. Ich habe das Antwortformat auf JSON geändert, und alles lief."}, {label: "Eine Person in allen drei Listen", text: "In den Tests stand immer dieselbe E-Mail, deshalb aktualisierte Klaviyo nur ein Profil. Ich habe den Test mit drei verschiedenen Adressen wiederholt."}, {label: "Falsche Region", text: "Zoho lief in der Region USA. Ich habe sie auf EU geändert und die Verbindung neu eingerichtet."}]
+   hypotheses=false /%}
+
+## Tools
+
+### n8n verbindet sechs Dienste.
+
+{% tools
+   main={icon: "/images/work-de/ai-lead-funnel/n8n-c2926253.svg", name: "n8n", text: "Nimmt die Anfrage an und gibt sie weiter. Hier laufen beide Automatisierungen."}
+   items=[{icon: "/images/work-de/ai-lead-funnel/webflow-8b95d44c.svg", name: "Webflow", text: "Website des Studios mit dem Kontaktformular"}, {icon: "/images/work-de/ai-lead-funnel/openai-991f3924.svg", name: "OpenAI", text: "Bewertet Anfragen und erstellt Bilder"}, {icon: "/images/work-de/ai-lead-funnel/google-sheets-2f389d35.svg", name: "Google Sheets", text: "Ein Protokoll mit jeder Anfrage"}, {icon: "/images/work-de/ai-lead-funnel/telegram-adbfc809.svg", name: "Telegram", text: "Benachrichtigungen für das Team und Chat mit dem Bot"}, {icon: "/images/work-de/ai-lead-funnel/zoho-crm-b14645f2.svg", name: "Zoho CRM", text: "Kundenkarten für den Verkauf"}, {icon: "/images/work-de/ai-lead-funnel/klaviyo-ae58c239.svg", name: "Klaviyo", text: "Drei Listen für E-Mails an Kunden"}] /%}
+
+{% accordion title="Was Webflow ersetzen könnte" open=false %}
+{% rows
+   items=[{label: "Framer", text: "Website-Baukasten ohne Code, die Formulare können Daten an einen Webhook senden."}, {label: "Lovable", text: "KI-Baukasten für Apps: Die Seite entsteht aus einer Beschreibung, das Formular ruft den Webhook auf."}, {label: "Vercel + eigener Code", text: "Volle Kontrolle über Seite und Formular, die Anfrage geht an denselben Webhook."}]
+   hypotheses=false /%}
+{% /accordion %}
+
+## Ergebnisse
+
+### Zahlen aus Tests und Hypothesen für das Geschäft, getrennt voneinander.
+
+### In Tests gemessen
+
+{% rows
+   items=[{label: "≈ 5 Sekunden", text: "Vom Absenden des Formulars bis zum Eintrag an allen vier Orten. 6 von 8 erfolgreichen Durchläufen dauerten 3,6–5,7 s, zwei weitere 11 und 13 s."}, {label: "3 von 3", text: "Datum und Frage nach dem Preis: heiß. Vage Pläne fürs nächste Jahr: warm. „Ich schaue nur“: eine kalte Anfrage."}, {label: "0 manuelle Schritte", text: "Eine Anfrage wird von selbst an 4 Orten gespeichert, statt von Hand kopiert zu werden."}, {label: "Bruchteile eines Cents", text: "So viel kostet die KI-Bewertung einer Anfrage: etwa 530 Tokens. Ein Bild vom Bot kostet etwa 1 Cent."}]
+   hypotheses=false /%}
+
+{% rows
+   items=[{label: "Zeitersparnis", text: "≈ 3–5 Minuten pro Anfrage. Bei etwa 100 im Monat sind das ungefähr 5–8 Stunden."}, {label: "Schnellere Antwort", text: "Bei einer heißen Anfrage kann man noch in derselben Stunde zurückrufen, solange die Person noch ein Studio sucht."}, {label: "Für alle die passende E-Mail", text: "Heiße Anfragen bekommen ein persönliches Angebot, warme Portfolio und Preise, kalte einen dezenten Newsletter."}, {label: "Geringe Kosten", text: "Der KI-Teil kostet wenige Cent im Monat, die Hauptkosten sind die Abos für n8n und die Tools."}]
+   hypotheses=true
+   title="Hypothesen auf Grundlage dieser Case Study"
+   intro="Das sind Annahmen: Man muss sie noch mit echten Anfragen prüfen." /%}
+
+## Sicherheit
+
+### Was schon geschützt ist und was vor einem echten Start dazukommen muss.
+
+{% checklist
+   groups=[{title: "Schon erledigt", state: "done", items: [{title: "Zugangsschlüssel sind verborgen", text: "Nur im Speicher von n8n: Sie stehen weder im Code noch auf Screenshots."}, {title: "Eine eigene Adresse für die Website", text: "Die Testadresse funktioniert nur während der Entwicklung."}, {title: "Kostenlimit für KI", text: "Ein monatliches Limit und ausgeschaltetes automatisches Aufladen."}]}, {title: "Vor dem Start ergänzen", state: "todo", items: [{title: "Prüfung des Absenders", text: "Anfragen nur von der Website des Studios annehmen, anhand der Webflow-Signatur."}, {title: "Schutz vor Spam", text: "Ein verstecktes Fallenfeld oder ein Captcha im Formular."}, {title: "Einwilligung zur Datenverarbeitung", text: "Ein Häkchen im Formular, wie es die DSGVO verlangt."}]}] /%}
+
+## Was ich gelernt habe
+
+Automatisierung ist ein logischer Prozess. Sie nimmt Routine ab und lässt Zeit für die Arbeit mit Menschen. Beim nächsten Mal würde ich Menschen suchen, um alles mit echten Anfragen zu prüfen.

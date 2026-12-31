@@ -1,0 +1,153 @@
+---
+title: Customer Call Evaluation Agent
+summary: >-
+  A pastry shop’s calls turn into text by themselves, and AI detects their sentiment and topic. The manager asks in a chat and gets statistics in 6–10 seconds.
+role: AI Automator
+team: >-
+  Solo
+duration: >-
+  October 2026
+coverDesktopAlt: >-
+  Drawing of a pastry shop: a display case with three cupcakes – strawberry, vanilla and lemon – labeled “positive”, “neutral” and “negative” in Ukrainian, next to a ringing phone and a bowl of batter
+disclaimer: >-
+  The pastry shop “Solodkyi Dim” (Sweet Home) is fictional, and the test calls were generated.
+draft: false
+---
+Solo study project from the AI Automator course (GoIT): call analysis for a fictional pastry shop.
+
+## In short
+
+{% rows
+   items=[{label: "Problem", text: "Customers call with feedback about cakes and delivery, but nobody analyzes the calls. The manager doesn’t know how much of the feedback is negative or what people complain about."}, {label: "Constraints", text: "There’s no real client and no real recordings. So the calls are generated, and I describe the business impact as hypotheses."}, {label: "What I did", text: "An automation in n8n that processes every call by itself, and an AI agent that answers the manager in a chat."}, {label: "Result", text: "Every call gets a sentiment and a topic without anyone listening to it. Checked with 6 test calls."}]
+   hypotheses=false /%}
+
+{% cards
+   items=[{title: "≈ 20 s", text: "per call, from 10 to 30 s in tests"}, {title: "6 of 6", text: "test calls classified correctly"}, {title: "6–10 s", text: "for the agent to answer the manager"}]
+   bigNumbers=true /%}
+
+## The call
+
+### Imagine the kitchen of a pastry shop: every call is a cupcake, and AI sorts the cupcakes by flavor.
+
+{% scheme
+   steps=[{title: "Batter: a customer calls", text: "The recording joins a queue in Google Sheets.", image: "/images/work-en/customer-call-agent/phone-and-dough-6cc0ea85.svg", items: [], rope: false}, {title: "Oven: voice becomes text", text: "Every 2 minutes n8n takes one call, and AssemblyAI turns it into text.", image: "/images/work-en/customer-call-agent/oven-and-text-73028597.svg", items: [], rope: false}, {title: "Flavor: AI detects the sentiment of the call", items: [{image: "/images/work-en/customer-call-agent/cupcake-positive-cc9d5a31.svg", label: "Positive", note: "sweet, strawberry"}, {image: "/images/work-en/customer-call-agent/cupcake-neutral-97006178.svg", label: "Neutral", note: "plain, vanilla"}, {image: "/images/work-en/customer-call-agent/cupcake-negative-7751abce.svg", label: "Negative", note: "sour, lemon"}], rope: false}, {title: "Box: AI detects the topic of the call", items: [{image: "/images/work-en/customer-call-agent/box-cake-quality-e01d2343.svg", alt: "a strawberry and a lemon cupcake", label: "Cake quality", phoneNote: "2 calls"}, {image: "/images/work-en/customer-call-agent/box-delivery-quality-f18006b1.svg", alt: "two lemon cupcakes and a strawberry one", label: "Delivery quality", phoneNote: "3 calls"}, {image: "/images/work-en/customer-call-agent/box-other-32ddb80a.svg", alt: "one vanilla cupcake", label: "Other", phoneNote: "1 call"}], rope: false}]
+   panelTitle="Two rules of this kitchen"
+   panelItems=[{title: "Praise and a complaint together", text: "A customer praises the cake but complains about the delivery? AI chooses the topic of the complaint."}, {title: "Every call is counted once", text: "After processing, it gets the status Done, and n8n doesn’t take it again."}]
+   caption="The boxes hold all 6 test calls: 2 positive, 1 neutral and 3 negative." /%}
+
+{% screens
+   title="The same steps in Google Drive, Sheets and n8n"
+   items=[{image: "/images/work-en/customer-call-agent/google-drive-61b28e6a.webp", alt: "A Google Drive folder with audio recordings of the pastry shop’s calls", title: "Google Drive", text: "The call recordings are in one folder.", wide: false, phoneCrop: "/images/work-en/customer-call-agent/google-drive-phone-a4a3ac87.webp"}, {image: "/images/work-en/customer-call-agent/calls-queue-ca877810.webp", alt: "The “Calls queue” spreadsheet: six calls with the status Done, links to the recordings are hidden", title: "Google Sheets", text: "A processed call gets the status Done.", wide: false, phoneCrop: "/images/work-en/customer-call-agent/calls-queue-phone-2ba5ffc5.webp"}, {image: "/images/work-en/customer-call-agent/executions-f319479f.webp", alt: "A list of successful runs in n8n, about two minutes apart", title: "n8n", text: "Scheduled runs, every 2 minutes.", wide: false, phoneCrop: "/images/work-en/customer-call-agent/executions-phone-3d91a525.webp", full: "/images/work-en/customer-call-agent/executions-full-66e54f0a.webp"}, {image: "/images/work-en/customer-call-agent/call-results-a07b8a80.webp", alt: "The results spreadsheet: sentiment and category columns for six calls", title: "Data Table", text: "The sentiment and topic of every call.", wide: false, phoneCrop: "/images/work-en/customer-call-agent/call-results-phone-13c3ef29.webp", full: "/images/work-en/customer-call-agent/call-results-full-125fecbd.webp"}]
+   caption="Tap a screen to enlarge it. Links to the recordings are hidden."
+   phoneCaption="You can see part of each screen here. Links to the recordings are hidden." /%}
+
+## The agent
+
+### The cupcakes are sorted. Now the manager asks and the agent answers.
+
+{% rows
+   items=[{label: "What the manager asks", text: "In ordinary words: about “this month” or “last month”. The agent knows the current date and turns this into exact dates itself."}, {label: "What the manager gets", text: "A short answer in plain language: how many calls were processed, how many of them were negative and what percentage that is."}, {label: "Where the numbers come from", text: "Ordinary code counts them, not AI. The agent takes the finished result and remembers the context of the conversation."}]
+   hypotheses=false /%}
+
+{% chat
+   messages=[{from: "The manager asks", text: "Give me statistics on negative feedback for this month", right: true}, {from: "The agent answers", text: "From 2026-10-01 to 2026-10-31, 6 calls were processed, 3 of them negative (50%).", right: false}]
+   groups=[{images: ["/images/work-en/customer-call-agent/cupcake-negative-7751abce.svg", "/images/work-en/customer-call-agent/cupcake-negative-7751abce.svg", "/images/work-en/customer-call-agent/cupcake-negative-7751abce.svg"], title: "3 negative", text: "lemon cupcakes"}, {images: ["/images/work-en/customer-call-agent/cupcake-positive-cc9d5a31.svg", "/images/work-en/customer-call-agent/cupcake-positive-cc9d5a31.svg", "/images/work-en/customer-call-agent/cupcake-neutral-97006178.svg"], title: "3 others", text: "2 positive, 1 neutral"}]
+   caption="The question and answer are real, translated from a screenshot of the chat about the test calls."
+   phoneCaption="The question and answer are real, translated from a screenshot of the chat. Open full screen to see the whole screenshot." /%}
+
+{% picture
+   src="/images/work-en/customer-call-agent/agent-chat-6a8a1c31.webp"
+   alt="The chat “Call analytics”: 6 calls this month, 3 negative, 50%; 0 calls last month"
+   caption="The agent’s chat. The empty space in the middle was cut out so the text is easier to see."
+   frame="none" /%}
+
+## Demo
+
+### Video: n8n processes calls on a schedule, the agent answers in the chat.
+
+{% video
+   url="https://www.loom.com/share/ef610c0920e6496b964ce5d023d8c862"
+   poster="/images/work-en/customer-call-agent/demo-poster-8d6a6173.webp"
+   phonePoster="/images/work-en/customer-call-agent/demo-poster-phone-cea214c8.webp"
+   alt="The chat window “Call analytics”: the manager asks about negative feedback, the agent answers" /%}
+
+## n8n workflows
+
+### Three workflows: call processing, the agent and the counting.
+
+{% picture
+   src="/images/work-en/customer-call-agent/call-processing-fe38bb1e.webp"
+   alt="Workflow in n8n: a call from the spreadsheet goes to AssemblyAI, a loop waits for the text, AI classifies it, the result is saved"
+   caption="The workflow “Call processing”: from the queue in Google Sheets to the status Done."
+   phoneCaption="Part of “Call processing”: AI evaluates the call and saves the result."
+   frame="none"
+   phoneCrop="/images/work-en/customer-call-agent/call-processing-phone-d6d04cb4.webp" /%}
+
+{% screens
+   items=[{image: "/images/work-en/customer-call-agent/call-stats-agent-9f8809c4.webp", alt: "Workflow in n8n: a chat message goes to the AI Agent, which is connected to a model, memory and Get call stats", title: "Call stats agent", text: "The agent that answers the manager.", wide: false, phoneCrop: "/images/work-en/customer-call-agent/call-stats-agent-phone-079042d0.webp", full: "/images/work-en/customer-call-agent/call-stats-agent-full-ee1a4b21.webp"}, {image: "/images/work-en/customer-call-agent/get-call-stats-dcc56233.webp", alt: "Workflow in n8n with three nodes: a call from another workflow, Get results and Calculate stats", title: "Get call stats", text: "Counts the calls for the selected period.", wide: false, phoneCrop: "/images/work-en/customer-call-agent/get-call-stats-phone-63b09d7f.webp", full: "/images/work-en/customer-call-agent/get-call-stats-full-53b67ee2.webp"}] /%}
+
+## Decisions
+
+### The three most important ones, the rest are below.
+
+{% decision
+   number=1
+   title="Code does the counting, not AI"
+   rows=[{label: "What I chose", text: "A Code node with clear rules counts the statistics."}, {label: "Why", text: "AI only works where text has to be understood: it detects sentiment and topic. Code counts the numbers, so they’re exact."}, {label: "What I rejected", text: "Counting with AI. The agent only passes finished numbers to the manager."}] /%}
+
+{% decision
+   number=2
+   title="Generated calls instead of recorded ones"
+   rows=[{label: "What I chose", text: "Google AI Studio (Gemini TTS). I voiced 6 dialogues with two voices."}, {label: "Why", text: "Recording the calls myself would take time, acting and a calm state: you can hear nerves in a voice. With AI I could set the text of each conversation and check whether the system understood it correctly. It took less time, and I learned something new."}, {label: "What I rejected", text: "Acting out the calls in voice messages, asking friends or looking for recordings online: those might contain other people’s personal data. I tried NotebookLM, but it made a podcast, not a conversation."}] /%}
+
+{% decision
+   number=3
+   title="One node instead of an agent"
+   rows=[{label: "What I chose", text: "Information Extractor, which detects sentiment and topic."}, {label: "Why", text: "It’s enough for classification. This is cheaper and more reliable, since no memory is needed here."}, {label: "What I rejected", text: "An AI agent for classification. The agent is only in the manager’s chat, where the conversation has to be remembered."}] /%}
+
+{% accordion title="4 more decisions" open=false %}
+{% rows
+   items=[{label: "A complaint matters more than praise", text: "If a customer praises the cake but complains about the delivery, AI chooses the topic of the complaint. The manager needs to know what exactly people complain about. There was a mixed call like this among the test calls, and AI got it right."}, {label: "One call, one time", text: "In one run n8n takes only 1 call and sets its status to Done after processing. That way the same call isn’t processed twice."}, {label: "Asynchronous AssemblyAI", text: "The service first returns a job number. Then a loop: wait 5 seconds, check the status and, if it isn’t ready yet, wait again."}, {label: "The Universal 2 model", text: "With Ukrainian (language_code: uk), because Universal 3 Pro doesn’t support it."}]
+   hypotheses=false /%}
+{% /accordion %}
+
+## What didn’t work
+
+{% rows
+   items=[{label: "The voices sounded the same", text: "The manager and the customer blended together, so I set up the voices again."}, {label: "A category in English", text: "In one of the six calls AI detected the topic correctly but wrote it in English. I noticed it in the spreadsheet and made the instructions more precise."}]
+   hypotheses=false /%}
+
+## Tools
+
+### Seven tools, with n8n in the center.
+
+{% tools
+   main={icon: "/images/work-en/customer-call-agent/n8n-c2926253.svg", name: "n8n", text: "All workflows, the agent and the counting live here."}
+   items=[{icon: "/images/work-en/customer-call-agent/assemblyai-a08144fe.svg", name: "AssemblyAI", text: "Turns a call into text in Ukrainian"}, {icon: "/images/work-en/customer-call-agent/openrouter-fc311018.svg", name: "OpenRouter", text: "A free model for classification and the agent"}, {icon: "/images/work-en/customer-call-agent/google-sheets-2f389d35.svg", name: "Google Sheets", text: "A queue of calls with statuses"}, {icon: "/images/work-en/customer-call-agent/google-drive-518039dc.svg", name: "Google Drive", text: "Stores the audio recordings"}, {icon: "/images/work-en/customer-call-agent/n8n-data-tables-6c9bc2ac.svg", name: "n8n Data Tables", text: "The analysis results for every call"}, {icon: "/images/work-en/customer-call-agent/google-ai-studio-693e550b.svg", name: "Google AI Studio", text: "Voiced the test calls"}] /%}
+
+## Results
+
+### 6 test calls: what I measured and what I only assume.
+
+### Measured in tests
+
+{% rows
+   items=[{label: "≈ 20 seconds", text: "From the recording of a call to the result in the spreadsheet, from 10 to 30 s according to the logs. Listening by hand takes several minutes."}, {label: "6 of 6", text: "Sentiment and topic were detected correctly, even in the call where the customer praises the cake and complains about the delivery."}, {label: "6–10 seconds", text: "That’s how long the agent needs to answer the manager’s question."}, {label: "≈ 0.87", text: "Recognition confidence. The Ukrainian text of a test call came out almost word for word."}]
+   hypotheses=false /%}
+
+{% rows
+   items=[{label: "≈ 66–70 hours", text: "That much time a month would be freed up at 500 calls. Listening to them by hand takes ≈ 3 hours a day."}, {label: "≈ $35 a month", text: "That’s what running the automation would cost."}, {label: "Payback", text: "≈ 1 month: the hours saved are worth more than the costs in the very first month."}, {label: "Time for people", text: "The team responds to complaints faster and has time for regular customers and corporate orders."}]
+   hypotheses=true
+   title="Hypotheses based on this case study"
+   intro="This is a calculation, not a measured result." /%}
+
+## Launch
+
+### Not there yet: what to add before a real launch.
+
+{% checklist
+   groups=[{state: "todo", items: [{title: "Recognition errors", text: "If a recording can’t be recognized, set it aside for review. Right now, such a call is evaluated along with the others."}, {title: "Private recordings", text: "Give access to the recordings only to the system. Right now the test recordings are open via a link: they’re generated and contain no real customers."}, {title: "Consent to recording", text: "Tell customers that the call is being recorded and analyzed, and ask for their consent. Before launch, check the GDPR requirements and the country’s laws."}]}] /%}
+
+## What I learned
+
+Automation came easily to me: for me it’s a logical process. Thanks to AI, I got to know new services that made my work easier.

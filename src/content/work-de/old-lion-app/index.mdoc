@@ -1,0 +1,175 @@
+---
+title: >-
+  The Old Lion Publishing House
+summary: >-
+  Eine App, in der man ein Buch kaufen, lesen und hören kann. Abends mit dem E-Book anfangen und morgens an derselben Stelle als Hörbuch weitermachen.
+role: >-
+  UX/UI-Designerin
+team: >-
+  Solo
+duration: >-
+  4 Wochen, September–Oktober 2026
+coverDesktopAlt: >-
+  Cover der Case Study: die Überschrift „Kaufen, hören und lesen in einer App“ auf Ukrainisch und zwei Smartphones mit Startseite und Audioplayer
+coverPhoneAlt: >-
+  Startseite der App: Karte „Weiterlesen“, eine Buchauswahl und ein Guthaben von 245 Buksy, den Bonuspunkten
+disclaimer: >-
+  Ein Konzept, kein offizielles Produkt. Logo, Name und Buchcover gehören The Old Lion Publishing House. Die Screens sind auf Ukrainisch.
+draft: false
+---
+Soloprojekt: App-Konzept nach einem echten Briefing des Verlags. Kein offizielles Produkt.
+
+## Kurz gesagt
+
+{% rows
+   items=[{label: "Problem", text: "Gedruckte und elektronische Bücher gibt es auf der Website des Verlags, Hörbücher in einer anderen App. Bonuspunkte, die „Buksy“, gibt es schon, aber ihre Regeln sind auf drei Tabs der Website verteilt."}, {label: "Was ich gemacht habe", text: "Audit der Website, Wettbewerbsanalyse, User Flow, Wireframes, UI-Kit, Screens im hellen und dunklen Design und ein klickbarer Prototyp."}, {label: "Ergebnis", text: "Ein Prototyp mit 8 Szenarien in jedem Design. Interviews und Tests mit Menschen gab es noch nicht, deshalb beschreibe ich die Wirkung als Hypothesen."}] /%}
+
+{% cards
+   items=[{title: "67", text: "Screens und Zustände in jedem Design"}, {title: "116", text: "Variablen im Designsystem"}, {title: "4,9:1", text: "Kontrast von weißem Text auf dem roten Button"}]
+   bigNumbers=true /%}
+
+## Aufgabe
+
+### Ein Buch in einer App kaufen, lesen und hören.
+
+{% rows
+   items=[{label: "Das stand im Briefing", text: "Eine App für Android. Der wichtigste Weg: Buch auswählen, kaufen, hören. Ein Kauf ohne komplizierte Schritte, Bonuspunkte als Teil dieses Wegs, keine versteckten Bedingungen."}, {label: "Rahmenbedingungen", text: "Ein Monat für alles, kein Kontakt zum Auftraggeber. Farben aus dem Brandbook, aber der Text muss nach WCAG gut lesbar sein."}, {label: "Für wen", text: "Menschen zwischen 20 und 45, die regelmäßig Bücher lesen und hören. Diese Zielgruppe stammt aus dem Briefing. Eine Persona habe ich nicht erfunden."}] /%}
+
+## Recherche
+
+### Jeder Vierte hört, die meisten lesen.
+
+Laut der Umfrage „Kultur in der Ukraine“ (Kulturministerium und Research.ua, Dezember 2025, 2.000 Stadtbewohner) lesen 75 % gedruckte Bücher und 55 % E-Books, 24 % hören Hörbücher.
+
+Ich habe mir die Website des Verlags und die Regeln der Buksy genau angesehen, die Apps ABUK und Audioteka verglichen und ihre Bewertungen bei Google Play gelesen.
+
+{% rows
+   items=[{label: "ABUK", text: "In den Bewertungen mit einem Stern geht es am häufigsten um das Abo: Es ist unklar, was darin enthalten ist. Deshalb gibt es in meiner App kein Abo."}, {label: "Audioteka", text: "In der App kann man mit einem Abo hören. Wer ein einzelnes Buch kaufen will, muss auf eine E-Mail warten und auf der Website bezahlen. Deshalb kauft man ein digitales Buch bei mir direkt in der App."}, {label: "Bonuspunkte", text: "Beide Apps haben ein Abo mit eigenen Vorteilen, aber kein Bonuskonto für Käufe. Die Buksy können zum Vorteil des Verlags werden."}] /%}
+
+## Drei Formate
+
+### Hörbuch, E-Book und gedrucktes Buch auf einer Seite.
+
+Die Preise aller Formate sind sofort sichtbar. Nach der Auswahl ändern sich die Details: Dauer, Datei oder Lieferung. Wer Hörbuch und E-Book gekauft hat, kann abends mit dem Text anfangen und morgens an derselben Stelle weiterhören.
+
+{% picture
+   src="/images/work-de/old-lion-app/formats-97b8aa69.webp"
+   alt="Zwei Smartphones mit der Seite des Buches „Ich sehe, Sie interessieren sich für die Finsternis“. Links ist das Hörbuch für 350 ₴ ausgewählt, mit +35 Buksy für den Kauf. Rechts das gedruckte Buch für 600 ₴ mit Lieferung durch Nova Poshta"
+   caption="Buchseite: links ist das Hörbuch ausgewählt, rechts das gedruckte Buch."
+   frame="clean"
+   phoneCrop="/images/work-de/old-lion-app/formats-phone-3c7565ee.webp"
+   full="/images/work-de/old-lion-app/formats-phone-3c7565ee.webp" /%}
+
+## Entscheidungen
+
+### Weniger Schritte bis zum Buch, keine versteckten Bedingungen.
+
+{% decision
+   number=1
+   title="Buksy direkt beim Kauf"
+   rows=[{label: "Warum", text: "Bonuspunkte werden genutzt, wenn man sie beim Bezahlen sieht und nicht in einem eigenen Bereich. Das ist meine Hypothese."}, {label: "Was ich gemacht habe", text: "Ein Feld für den Betrag und fertige Buttons: 60, 120 oder „Maximum“. Daneben steht, wie viel noch zu zahlen ist und wie viele Buksy zurückkommen."}, {label: "Was ich verworfen habe", text: "Einen Schalter mit Schieberegler. Ein leeres Feld bedeutet ohnehin „nichts einlösen“. Auch Prozente habe ich gestrichen: Bei „25 %“ muss man erst überlegen, wovon."}, {label: "Hypothese", text: "Mehr Käufe mit Buksy."}] %}
+{% picture
+   src="/images/work-de/old-lion-app/purchase-1f4b16ea.webp"
+   alt="Ein Smartphone in der Hand mit dem Fenster „Kauf abschließen“: Feld „Buksy einlösen“, Buttons 60, 120 und „Maximum“, zu zahlen 350 ₴ und der Button „Bezahlen“"
+   caption="Kauffenster: Buksy, Summe und Bezahlung auf einem Screen."
+   frame="clean"
+   phoneCrop="/images/work-de/old-lion-app/purchase-phone-11655467.webp"
+   full="/images/work-de/old-lion-app/purchase-phone-11655467.webp" /%}
+{% /decision %}
+
+{% decision
+   number=2
+   title="Erst die Bücher, dann die Anmeldung"
+   rows=[{label: "Warum", text: "Die Menschen kommen wegen eines Buches. Zuerst stöbern sie im Katalog und schauen, ob die App zu ihnen passt. Erst dann entscheiden sie, ob sie sich registrieren. Auch die Nielsen Norman Group rät, keine Anmeldung zu verlangen, bevor der Nutzen klar ist."}, {label: "Was ich gemacht habe", text: "Gäste stöbern im Katalog und hören Hörproben. Um die Anmeldung bitten wir erst, wenn sie auf „Kaufen“ tippen oder ein Buch zu den Favoriten hinzufügen. So kommt die Registrierung in dem Moment, in dem das Buch schon ausgewählt ist. Nach der Anmeldung geht es zurück zu genau diesem Buch."}, {label: "Was ich verworfen habe", text: "Ich hatte an 1–2 Einführungsscreens gedacht, die die Buksy erklären. Ich habe sie gestrichen: Sie halten vom ersten Blick auf die Bücher ab, und die Buksy erklärt ein Banner auf der Startseite."}, {label: "Hypothese", text: "Mehr Menschen kommen bis zum ersten Kauf."}] %}
+{% picture
+   src="/images/work-de/old-lion-app/login-88f9210c.webp"
+   alt="Ein Smartphone mit dem Fenster „Zum Kaufen anmelden“ über der Buchseite: Buttons für Google, Apple, Facebook und „Telefon oder E-Mail“"
+   caption="Die Anmeldung erscheint erst nach „Kaufen“."
+   frame="clean"
+   phoneCrop="/images/work-de/old-lion-app/login-phone-1c6fe972.webp"
+   full="/images/work-de/old-lion-app/login-phone-1c6fe972.webp" /%}
+{% /decision %}
+
+{% decision
+   number=3
+   title="Erscheinungsjahr als Buttons"
+   rows=[{label: "Warum", text: "Es ist der Katalog eines einzigen Verlags, also gibt es nicht viele Jahre."}, {label: "Was ich gemacht habe", text: "Die letzten fünf Jahre sind Buttons, der Rest steht in der Liste „Alle Jahre“. Man kann mehrere auswählen. Ein Jahr ohne passende Bücher ist nicht aktiv."}, {label: "Was ich verworfen habe", text: "Felder „von“ und „bis“. Dafür braucht man die Tastatur, und schnell ist das „von“ größer als das „bis“."}, {label: "Hypothese", text: "Weniger Fehler in den Filtern."}] %}
+{% picture
+   src="/images/work-de/old-lion-app/years-38ee360e.webp"
+   alt="Eine Liste von Jahren mit Kontrollkästchen: 2023, 2019 und 2018 sind ausgewählt, 2022 ist nicht aktiv, unten der Button „Anwenden · 4 ausgewählt“"
+   caption="Liste „Alle Jahre“: 2022 ist nicht aktiv, weil es mit diesen Filtern keine Bücher gibt."
+   frame="clean"
+   phoneCrop="/images/work-de/old-lion-app/years-phone-cb47ae55.webp"
+   full="/images/work-de/old-lion-app/years-phone-cb47ae55.webp" /%}
+{% /decision %}
+
+## Meine Idee
+
+### Bewertungen getrennt von der Diskussion.
+
+Eine Bewertung besteht aus Sternen und ein paar Worten für alle, die noch überlegen, ob sie kaufen. Eine Diskussion ist ein Gespräch über das Buch: Leserinnen und Leser antworten einander, der Verlag antwortet mit Kennzeichnung, und Spoiler bleiben verborgen, bis man darauf tippt. Wichtiges heftet der Verlag oben an, zum Beispiel, dass der zweite Teil schon übersetzt wird und wann der dritte kommt.
+
+{% picture
+   src="/images/work-de/old-lion-app/reviews-e95fc546.webp"
+   alt="Zwei Screens. „Bewertungen“: Note 4,5 und der Button „Buch bewerten“. „Diskussion“: eine angeheftete Nachricht des Verlags zum zweiten Teil, die Frage einer Leserin, eine gekennzeichnete Antwort des Verlags und ein verborgener Spoiler"
+   caption="Links Bewertungen, rechts die Diskussion mit verborgenem Spoiler."
+   phoneCaption="Oben Bewertungen, darunter die Diskussion mit verborgenem Spoiler."
+   frame="clean"
+   phoneCrop="/images/work-de/old-lion-app/reviews-phone-fb6173b0.webp" /%}
+
+## Barrierefreiheit
+
+### Das Rot der Marke bestand die Kontrastprüfung nicht.
+
+Das Minimum nach WCAG AA ist 4,5:1. Ich habe das Rot nur für Buttons und Text dunkler gemacht, das Logo blieb in der Markenfarbe.
+
+{% picture
+   src="/images/work-de/old-lion-app/contrast-2ee8fd21.webp"
+   alt="Zwei rote Flächen mit dem weißen Wort „Kaufen“. Rot aus dem Brandbook #EE2824: 4,2:1, nicht bestanden. Rot in der App #D92B1F: 4,9:1, bestanden"
+   caption="Weißer Text auf Rot: Brandbook und App."
+   frame="clean"
+   phoneCrop="/images/work-de/old-lion-app/contrast-phone-d0a6668f.webp" /%}
+
+{% cards
+   items=[{title: "12 px", text: "kleinster Text in der App"}, {title: "48 px", text: "Tippfläche der Buttons"}, {title: "Symbol + Text", text: "einen Status zeige ich nie nur durch Farbe"}]
+   bigNumbers=false /%}
+
+## Zustände der Screens
+
+### Eine Fehlermeldung erklärt, was passiert ist und was zu tun ist.
+
+Wenn die Zahlung nicht klappt, sieht man, dass kein Geld abgebucht wurde. Ohne Internet sind gespeicherte Bücher verfügbar. Ein leeres Regal führt in den Katalog.
+
+{% picture
+   src="/images/work-de/old-lion-app/states-8cc45aee.webp"
+   alt="Drei Smartphones: „Zahlung nicht abgeschlossen“ mit den Buttons „Noch einmal versuchen“ und „Zahlungsart ändern“, die Startseite ohne Internet mit gespeicherten Büchern und leere „Meine Bücher“ mit dem Button „Zum Katalog“"
+   caption="Zahlungsfehler, offline und leere „Meine Bücher“."
+   frame="clean" /%}
+
+## Ergebnis
+
+### Der Prototyp ist fertig. Als Nächstes muss er mit Menschen getestet werden.
+
+Ich selbst habe ihn anhand der 10 Heuristiken von Nielsen geprüft: 7 Probleme gefunden, 6 behoben. Das siebte habe ich bewusst gelassen: Auf den Buchkarten zeigen nur Symbole das Format, die Beschriftung steht in den Listen.
+
+{% accordion title="Was nach dem Start zu messen ist" open=false %}
+{% rows
+   items=[{label: "Buksy", text: "Bei wie vielen Käufen sie eingelöst werden, wie viele angespart werden und wie oft man sie nutzt."}, {label: "Spätere Anmeldung", text: "Wie viele Gäste bis zum ersten Kauf kommen und wie lange es dauert."}, {label: "Katalog", text: "Ob Menschen ihr Buch finden: wie viele Suchen ohne Ergebnis enden. Wenn es als Hörbuch nur Titel dieses Verlags gibt, reicht die Auswahl vielleicht nicht."}, {label: "Lesen und Hören", text: "Wie viele zu einem angefangenen Buch zurückkehren und wie viele vom Hörbuch zum E-Book wechseln und umgekehrt."}] /%}
+{% /accordion %}
+
+## Was ich gelernt habe
+
+### Ohne Interviews bleibt jede Entscheidung eine Hypothese.
+
+- Interviews gehören vor den User Flow, nicht danach.
+- Raster und Komponenten sollte man früher festlegen, dann muss man weniger überarbeiten.
+- Brandbook und Barrierefreiheit passen zusammen, wenn man nur ändert, was beim Lesen stört.
+
+## Wie es weitergeht
+
+### Was zu tun ist, bevor die App in die Entwicklung geht.
+
+- 3–5 Interviews mit Leserinnen und Lesern führen.
+- Im Usability-Test zwei Varianten der Buksy prüfen: offener Block und Schalter.
+- Mit Entwicklern klären, wie man Buksy einlöst, wenn über Google Play bezahlt wird.
+- Den Reader und den Warenkorb für gedruckte Bücher gestalten.

@@ -1,0 +1,211 @@
+---
+title: Family Flowers
+summary: >-
+  Redesign of a website for a flower shop in Lviv. So people trust that the bouquet will look like the photo, and order from a phone in fewer steps.
+role: >-
+  UX/UI Designer
+team: >-
+  Solo
+duration: >-
+  August–October 2026
+coverDesktopAlt: >-
+  New Family Flowers homepage on a computer: the headline “Designer bouquets and decor in Lviv”, the button “Order flowers” and a photo of a bouquet on a wooden table by a window
+coverPhoneAlt: >-
+  The page of the “Tender Marshmallow” bouquet on a phone: a photo of peonies, with the price of 6,630 UAH and the button “Add to cart” at the bottom of the screen
+disclaimer: >-
+  A study project, not affiliated with Family Flowers. The name belongs to the owners of the shop. The bouquet photos in the designs were created with AI. The screens are in Ukrainian.
+draft: false
+---
+Solo study project based on a course brief: a website redesign for a flower shop in Lviv.
+
+## In short
+
+{% rows
+   items=[{label: "Problem", text: "Shoppers worry that the bouquet they get won’t look like the photo. Yet the photo report and delivery at an exact hour were hidden in the terms and conditions."}, {label: "What I did", text: "I did research based on reviews, designed the catalog, the bouquet page, the checkout and the mobile version, and put together a design system."}, {label: "Result", text: "It now takes one screen less to place an order. The site hasn’t been launched, so I describe the business impact as hypotheses."}] /%}
+
+{% cards
+   items=[{title: "6 → 5", text: "screens to an order"}, {title: "4 → 0", text: "color pairs that didn’t pass WCAG AA"}, {title: "7", text: "usability problems found on the old site"}]
+   bigNumbers=true /%}
+
+## The task
+
+### The shop already does what shoppers want. The website didn’t say so.
+
+Family Flowers has been selling flowers in Lviv for over 25 years and grows most of them itself. You could hardly tell from the website.
+
+{% rows
+   items=[{label: "Goal", text: "Help people trust the shop and order in fewer steps."}, {label: "Constraints", text: "This is a study case based on a brief, so there was no contact with the client. I relied on public reviews, competitors’ websites, the shop’s live website and what people write on social media."}, {label: "Why social media", text: "Around big holidays, such as March 8 or September 1, people post what they ordered and what they got. I saw many posts about bouquets that didn’t look like the photo. These are my observations, I didn’t count them."}] /%}
+
+## Research
+
+### Shoppers’ biggest fear: the bouquet won’t look like the photo.
+
+This is the most common complaint in reviews of Flowers.ua. The same complaint appears in reviews of Family Flowers, and I saw it on social media after holidays.
+
+{% cards
+   items=[{title: "A gift", text: "People buy flowers for someone else, often on the day of the holiday. Choosing should be quick and the delivery time clear."}, {title: "From abroad", text: "Ukrainians far from Lviv. A photo report and a payment that is sure to work matter to them."}, {title: "On a phone", text: "60% of online purchases in Ukraine are made on a phone (Promodo, 2024)."}]
+   bigNumbers=false /%}
+
+## Before → after
+
+### Homepage and catalog: what changed.
+
+{% beforeAfter
+   before="/images/work-en/family-flowers/home-old-site-2-4f80424c.webp"
+   beforeAlt="Old homepage: a pink header with a menu and a phone number, and right below it a grid of bouquets, four in a row"
+   after="/images/work-en/family-flowers/home-601f30bb.webp"
+   afterAlt="New homepage: a calm light background, the headline “Designer bouquets and decor in Lviv”, the button “Order flowers” and a large photo of a bouquet"
+   beforeLabel="Before"
+   afterLabel="After"
+   caption="Homepage: on the old site, a grid of bouquets came right after the header. Now you first see what kind of shop it is and where to order." /%}
+
+{% beforeAfter
+   before="/images/work-en/family-flowers/catalog-old-site-2-fad9e81d.webp"
+   beforeAlt="Old catalog: a pink header, a long list of categories on the left, bouquets three in a row on the right with only sorting above them"
+   after="/images/work-en/family-flowers/catalog-95ac2c61.webp"
+   afterAlt="New catalog of single-flower bouquets: one row of filters above the cards – occasion, recipient, type of flower, color, price, sorting"
+   beforeLabel="Before"
+   afterLabel="After"
+   caption="Catalog: occasion, recipient, flowers, color and price are now in one row above the bouquets." /%}
+
+## The path
+
+### Two ways to order: a ready-made bouquet or a custom one.
+
+People buy a ready-made bouquet on their own: the whole checkout is on one page. A florist puts together a custom one based on their wishes. Ready-made bouquets are always in the catalog too.
+
+{% steps
+   pathName="Ready-made bouquet"
+   items=[{step: "Catalog", text: "choose by flowers, price or occasion", main: false}, {step: "Bouquet page", text: "wrapping, extras, photo report", main: false}, {step: "Cart", text: "check your selection", main: false}, {step: "Checkout", text: "contacts, delivery, card and payment on one page", main: true}, {step: "Confirmation", text: "order received", main: false}] /%}
+
+{% steps
+   pathName="Custom bouquet"
+   items=[{step: "Wishes", text: "date, ideas, a photo as an example", main: false}, {step: "Request to the florist", text: "no payment, just a request", main: false}, {step: "Reply", text: "the florist writes and agrees on the bouquet", main: false}]
+   caption="The order path for a ready-made and a custom bouquet." /%}
+
+{% accordion title="Where automation can help" open=true %}
+A request to the florist can go into the CRM by itself: no manual entry and no lost messages.
+
+The time saved goes to people: replying to the customer, showing a photo of the finished bouquet and getting a confirmation before it’s sent.
+{% /accordion %}
+
+## Accessibility
+
+### Looking good isn’t enough if the text is hard to read.
+
+Many people order on a phone, outdoors and in a hurry. In the first palette, four color pairs didn’t pass WCAG 2.1 AA. I fixed them on every screen.
+
+{% contrast
+   sample="Text on the green bar"
+   background="#9DB59A"
+   before="#FFFFFF"
+   beforeLabel="Before · 2.21:1"
+   after="#6B1D2F"
+   afterLabel="After · 5.16:1" /%}
+
+{% accordion
+   title="Three more pairs: gray captions, field borders, the “In stock” status"
+   open=false %}
+{% rows
+   items=[{label: "Gray captions and buttons", text: "2.27 → 5.17:1"}, {label: "Field borders", text: "2.27 → 3.5:1 (the minimum for borders is 3:1)"}, {label: "“In stock” status", text: "2.8 → 4.71:1"}] /%}
+{% /accordion %}
+
+## Decisions
+
+### Four decisions: from choosing a bouquet to payment.
+
+{% decision
+   number=1
+   title="Photo report next to the price"
+   rows=[{label: "Why", text: "“The bouquet doesn’t look like the photo” is the most common complaint in reviews of Flowers.ua. It also appears in reviews of Family Flowers."}, {label: "What I did", text: "I put the photo report on delivery and the exact delivery hour right next to the price."}, {label: "What I rejected", text: "The first version of the bouquet page. It had the size, the flowers and a free card, but not a word about the photo report or delivery at an exact hour."}, {label: "Hypothesis", text: "More people add a bouquet to the cart."}, {label: "An idea for later", text: "Show the bouquet next to a familiar object, such as a matchbox. Centimeters in a description don’t always give a feel for the size."}] %}
+{% picture
+   src="/images/work-en/family-flowers/product-2cbee3aa.webp"
+   alt="The page of the “Tender Marshmallow” bouquet on a computer: to the right of the photo is the price of 6,630 UAH, and below the “Add to cart” button are “Delivery at the exact hour”, “Photo report on delivery” and “Fresh on arrival – or we’ll replace it”"
+   caption="Bouquet page: the shop’s promises next to the price."
+   frame="monitor" /%}
+{% /decision %}
+
+{% decision
+   number=2
+   title="Payment for people abroad"
+   rows=[{label: "Why", text: "From abroad, it’s unclear whether your card will work and whether your phone number will be accepted."}, {label: "What I did", text: "Any country code, a card from any country, an approximate total in EUR · USD · PLN."}, {label: "What I rejected", text: "A price in hryvnias only, as in the first version."}, {label: "Hypothesis", text: "People see the price in their own currency right away, so more orders from abroad are completed."}] %}
+{% picture
+   src="/images/work-en/family-flowers/checkout-0a9577ea.webp"
+   alt="Checkout: contacts with the +49 country code and delivery on the left, a total of 7,200 UAH and roughly the same amount in euros, dollars and zlotys on the right"
+   caption="Checkout on one page."
+   frame="monitor" /%}
+{% /decision %}
+
+{% decision
+   number=3
+   title="Filters that don’t get in the way"
+   rows=[{label: "Why", text: "Choosing from dozens of bouquets is tiring. There are many filters and little space on a phone."}, {label: "What I did", text: "On a computer the filters are in one row. On a phone the full list opens from the bottom."}, {label: "What I rejected", text: "Only three filters (type of flower, color, price) and page-by-page browsing. In the final version, “occasion” and “recipient” come first, and more bouquets are added with a “Show more” button."}, {label: "Hypothesis", text: "People find their bouquet faster."}] %}
+{% picture
+   src="/images/work-en/family-flowers/catalog-95ac2c61.webp"
+   alt="Catalog on a computer: filters in one row above the bouquet cards"
+   caption="Catalog on a computer and filters on a phone."
+   frame="monitor"
+   phone="/images/work-en/family-flowers/filters-phone-2a7e992b.webp"
+   phoneAlt="Filters on a phone: the list is open at the bottom of the screen, peonies and pink are selected" /%}
+{% /decision %}
+
+{% decision
+   number=4
+   title="The “Add to cart” button is always at hand"
+   rows=[{label: "Why", text: "Most purchases are made on a phone, and the bouquet page is long."}, {label: "What I did", text: "I fixed the button and the price at the bottom of the screen."}, {label: "Hypothesis", text: "Less scrolling before ordering."}] %}
+{% picture
+   src="/images/work-en/family-flowers/product-phone-5f4de1bf.webp"
+   alt="Bouquet page on a phone: the price of 6,630 UAH and the button “Add to cart” are fixed at the bottom of the screen"
+   caption="Bouquet page: the price and the button are always at the bottom."
+   frame="phone" /%}
+{% /decision %}
+
+## Iterations
+
+### I rejected the first version after the research.
+
+{% accordion
+   title="First version and final: what the research changed"
+   open=true %}
+Before: the pink of the old brand and numbers without sources, such as “100%” and “500+”.
+
+After: a calmer palette that passes WCAG, and facts that can be checked: 25+ years in business and delivery at an exact hour, within ±15 minutes.
+
+{% beforeAfter
+   before="/images/work-en/family-flowers/iterations-before-5ad671e1.webp"
+   beforeAlt="First version of the homepage: a pink background, the headline “Designer bouquets and premium decor in Lviv” and the block “Fast and careful delivery”"
+   after="/images/work-en/family-flowers/iterations-after-74889d82.webp"
+   afterAlt="Final version: a beige background, a shorter headline “Designer bouquets and decor in Lviv” and the block “Made with care” with facts about the shop"
+   beforeLabel="First version"
+   afterLabel="Final" /%}
+{% /accordion %}
+
+## Checks
+
+### There were no tests with people, so I checked the design in the other ways available to me.
+
+{% rows
+   items=[{label: "Nielsen’s heuristics", text: "7 problems on the old site (October 2026): for example, different delivery prices and a phone field with the +380 code by default."}, {label: "Path to an order", text: "I counted the screens from the homepage to payment: there were 6, now there are 5."}] /%}
+
+{% accordion
+   title="Problems from the reviews and the audit: 2 solved, 2 partly"
+   open=true %}
+✓ Wrong bouquet → photo report next to the price and at checkout
+
+✓ Unclear from abroad → country code, currencies, cards from any country
+
+~ Wilted within a day → a promise to replace the bouquet if it isn’t fresh on delivery
+
+~ Unfamiliar shop → Google rating next to the payment, but this only partly solves the trust issue
+{% /accordion %}
+
+## Result
+
+### Reviews show what hurts, but not what matters most.
+
+{% rows
+   items=[{label: "Before launch", text: "Talk to shoppers from both segments and run a usability test of the prototype: can someone abroad order a bouquet without help?"}, {label: "After launch", text: "An A/B test on the live site: for example, the page with the photo report next to the price and without it. Look at items added to the cart and completed orders."}, {label: "What’s still missing", text: "The shop’s terms allow customers to ask for a replacement if the flowers weren’t fresh on delivery. Whether a bouquet that wilted later will be replaced has to be confirmed by the business. Taking a photo of every bouquet on holidays takes a lot of time, and automating requests would help here."}] /%}
+
+## What I learned
+
+The more experience you have and the more good work you’ve seen, the easier a redesign gets. You can see it between my first and last versions: the last one is cleaner, has better contrast and is more accessible.

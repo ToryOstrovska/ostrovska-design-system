@@ -1,0 +1,200 @@
+---
+title: >-
+  Portfolio website
+summary: >-
+  My own website, with everything about me in one place: work, story, contacts. A grid-paper sketchbook with a touch of Japanese games from the 80s and 90s.
+role: >-
+  Idea, design, copy
+team: >-
+  Code – together with Claude Code. Stickers – Tosha
+duration: >-
+  October–December 2026
+coverDesktopAlt: >-
+  Homepage on a computer: the headline “I design websites and apps for e-commerce teams” in Ukrainian, a Polaroid photo next to it, a grid-paper background
+coverPhoneAlt: >-
+  Homepage on a phone: a pixel fox in the header, a headline, two buttons, a Polaroid photo
+draft: false
+---
+A personal project. I started it before the course and continued it during my studies. The idea, design, copy and decisions are mine. Claude Code wrote the code from my instructions.
+
+## In short
+
+{% rows
+   items=[{label: "Problem", text: "On Behance I mostly show the visual part, and in Notion I write in more detail. I wanted to bring this together in one place, so the site shows not only what kind of designer I am, but also what kind of person."}, {label: "What I did", text: "I came up with the concept, drew the site in Figma, put together a design system and took it all the way to a live website with a contact form and an admin panel."}, {label: "Result", text: "The site is live. The idea of Japan and anime is still there, but it has grown into a site where the way information is presented matters too."}]
+   hypotheses=false /%}
+
+{% cards
+   items=[{title: "99–100", text: "homepage speed on a phone, PageSpeed, December 26, 2026"}, {title: "3", text: "big decisions I changed after seeing them live: page spreads, animations, image backgrounds"}, {title: "9 people", text: "took a test of the site on a phone. I made changes after the first seven, and two more tested the updated version"}]
+   bigNumbers=true /%}
+
+## The task
+
+### I wanted to create something of my own and gather everything about me in one place.
+
+I started the site in mid-October 2026. It’s one of my biggest projects.
+
+{% rows
+   items=[{label: "Who it’s for", text: "For clients and recruiters. Not everyone will like the style, and that worried me. But it shows me as I am. If a person feels good here, we’ll most likely get along at work too."}, {label: "Who will be able to use it", text: "The style narrows my audience, the usability doesn’t. The colors are simple so they don’t tire the eyes, and the text should be clear to most people."}, {label: "Time", text: "I worked on the site alongside my main job, my studies and finishing other projects. The changes took the most time, not the first versions."}, {label: "Legal rules", text: "I live in Germany, so the site needs an Impressum (legal notice) and a privacy policy."}, {label: "Nothing extra", text: "A wow effect must not get in the way of the work. The game will be a separate project after launch."}]
+   hypotheses=false /%}
+
+{% picture
+   src="/images/work-en/portfolio-site/references-board-115b2080.webp"
+   alt="A reference board: manga and game websites with sticky notes under each one; the yellow note says “Choosing a project like choosing a character”"
+   caption="FigJam board, October 2026. The yellow note holds the first idea: a fox with a tablet."
+   frame="none" /%}
+
+## Decisions
+
+### The same question every time: does this help people see my work, or does it get in the way?
+
+{% decision
+   number=1
+   title="A sketchbook, not manga"
+   rows=[{label: "What I chose", text: "The site as an online version of a sketchbook I could have put together at home. I used to redraw pictures from Pinterest and kept small sketchbooks. I have no time to draw now, but I still love buying them, and I love scrapbooking."}, {label: "Rejected: choosing a character", text: "There were two ideas: an animated fox holds a tablet with my work, or each project becomes an anime character in its own colors. The fox would draw too much attention. And the characters would be drawn by someone who hadn’t worked on these projects. That effect suits a game website. Here, someone would come for a minimalist landing page and see huge anime characters."}, {label: "Rejected: manga", text: "I chose it first, but the background distracted from the projects."}, {label: "Why", text: "The projects are colorful themselves, so the base is beige and simple."}, {label: "What’s left of the idea", text: "Stickers, a pixel fox in the spirit of games from the 80s and 90s and, a bit later, a game."}] %}
+{% beforeAfter
+   before="/images/work-en/portfolio-site/concept-manga-e2c3aebe.webp"
+   beforeAlt="“Manga”: white panels with black frames, a dot pattern"
+   after="/images/work-en/portfolio-site/concept-sketchbook-f3076e16.webp"
+   afterAlt="“Sketchbook”: a beige background, handwritten headings, case study cards on shelves"
+   beforeLabel="Manga"
+   afterLabel="Sketchbook"
+   caption="Two homepage concepts, November 7, 2026." /%}
+{% /decision %}
+
+{% decision
+   number=2
+   title="Case studies on an arcade machine"
+   rows=[{label: "What I chose", text: "You choose a case study like a game on an arcade machine: title, screen, button."}, {label: "Rejected: sketchbook spreads", text: "They were already in the code, but I replaced them the next day. Too many details and too much text, and it wasn’t clear what the site wanted from me."}, {label: "Rejected: Game Boy cartridges", text: "The colorful ones turned out too bright and distracted from the case studies. I tried making them all sand-colored, but a second problem remained: not everyone knows the Game Boy."}, {label: "Why", text: "Most people understand how an arcade machine works. There’s one main action on the screen: “Read case study”."}, {label: "How it fits the sketchbook", text: "The grid on the paper echoes pixels, and pixels echo the arcade machine. I like combining things that don’t seem to go together at first."}] %}
+{% beforeAfter
+   before="/images/work-en/portfolio-site/work-spreads-9db5254c.webp"
+   beforeAlt="A sketchbook spread: a mockup on the left; a number, tags, a description and a handwritten line on the right"
+   after="/images/work-en/portfolio-site/work-arcade-331c56b8.webp"
+   afterAlt="Arcade machine: a list of case studies and the button “Read case study” on the left, a large picture on the right"
+   beforeLabel="Before"
+   afterLabel="After"
+   caption="Page spreads and the arcade machine, December 26, 2026." /%}
+
+{% picture
+   src="/images/work-en/portfolio-site/cartridges-159d260f.webp"
+   alt="Three sand-colored Game Boy cartridges with screens of the New Dawn, Old Lion and Family Flowers case studies"
+   caption="A rejected option: cartridges instead of the arcade machine, December 2026."
+   frame="none" /%}
+{% /decision %}
+
+{% decision
+   number=3
+   title="Motion that doesn’t get in the way of reading"
+   rows=[{label: "What I chose", text: "Blocks fade in quietly, once. I kept alive what the site would be boring without: videos in the case studies, a Polaroid that flips over, and a fox that runs along the header when the theme changes."}, {label: "Rejected: animated headings", text: "Their words appeared one by one. I opened the site, watched the first page load and removed it the same day. People who want to read quickly won’t wait for an animation, and it distracts from what matters."}, {label: "Who it would bother most", text: "According to the W3C’s explanations of the accessibility standard, moving content gets in the way of people who read slowly or find it hard to stay focused. It’s better to think about these visitors before the client asks about them."}, {label: "Rejected: a loading animation", text: "What I had in mind would have taken 10–15 seconds. Even a short version of 2.4 seconds would make people wait although the site had already loaded."}, {label: "Why", text: "People come to see the work. An intro would only hold them up."}] %}
+{% video
+   file="/images/work-en/portfolio-site/fox-theme-switch-f4bc7853.mp4"
+   poster="/images/work-en/portfolio-site/fox-theme-switch-poster-c3a4a6de.webp"
+   alt="A pixel fox runs along the site header, and the theme changes from light to dark and back again" /%}
+{% /decision %}
+
+## Tools
+
+{% rows
+   items=[{label: "FigJam", text: "a board with references"}, {label: "Figma", text: "designs and a UI kit"}, {label: "Claude", text: "compare options, word a prompt, check the result"}, {label: "Claude Code", text: "write the code"}, {label: "Storybook", text: "see components and their states separately"}, {label: "Keystatic", text: "add case studies myself, without code"}, {label: "GSAP", text: "blocks appearing on scroll"}, {label: "Resend", text: "emails from the form"}, {label: "Useberry", text: "a usability test on a phone"}, {label: "Blender", text: "3D scene for the mockups. The idea with a Japanese hot spring is mine, and Claude did the work in Blender"}, {label: "GitHub and Vercel", text: "change history and publishing"}]
+   hypotheses=false /%}
+
+## Working with AI
+
+### AI gives advice based on the data it’s given. I make decisions based on my experience and what exactly I want to get.
+
+I mostly spoke my ideas out loud: it’s easier for me to explain what I want that way. When I had doubts, I asked for all the pros and cons. When I couldn’t find the words, I looked for references on Pinterest and Behance or at other designers’ portfolio sites.
+
+Claude helped me word precise prompts from my ideas: it’s clearer, with fewer mistakes and fewer tokens spent in Claude Code. The ideas, decisions and responsibility for the result are mine. Below are three of these prompts, translated from Ukrainian. Long parts are shortened and marked with […].
+
+{% accordion
+   title="Prompt 1. Compare three versions of the header with the fox"
+   open=false %}
+> I’m worried that the fox might distract from the case studies. I want to compare 2–3 versions of the theme switch:\
+1)&nbsp;the current one: pixels eat up the header;\
+2)&nbsp;“like Pac-Man”: the fox runs along the header and “eats” the light theme in pixel dots, leaving the dark theme behind;\
+3)&nbsp;my idea from the “Day → night” banner: the fox walks off the right edge, appears on the left and pulls in the dark theme.
+> 
+> For each one: a storyboard of 4–6 frames (desktop 1440 + mobile 390), up to 0.6 s long, what the fox does at rest (it should be still or barely noticeable), what happens with prefers-reduced-motion. Colors: only tokens from the UI kit, WCAG 2.2 AA contrast. At the end, an honest comparison: which one distracts a recruiter least and is most memorable. Don’t delete anything without my “yes”.
+
+{% rows
+   items=[{label: "What came out", text: "three storyboards and a comparison. The AI advised against “Pac-Man”."}, {label: "What I changed", text: "I chose “Pac-Man” after all, the mobile version, and slowed it down from 0.6 to 1.5 seconds."}]
+   hypotheses=false /%}
+{% /accordion %}
+
+{% accordion
+   title="Prompt 2. Build a design system from my template"
+   open=false %}
+> Task: on the page “🧩 Design system · UI-Kit” […] fill in the design system following my template […]. First look at the structure of the template and repeat it.
+> 
+> 1.&nbsp;Variables: a Primitives collection and a Tokens collection with Light and Dark modes. […] Check contrast: text ≥ 4.5:1, field border and focus ≥ 3:1. […]\
+2.&nbsp;Components with states, each with Light / Dark variants. Button (primary, ghost; default, hover, focus, pressed, disabled; height 54). Field (default, focus, filled, error, disabled; also textarea). […]\
+3.&nbsp;Bind the components to the tokens. Then replace the matching elements on the homepage with component instances.
+
+{% rows
+   items=[{label: "What came out", text: "tokens and components with states for the light and dark themes."}, {label: "What I changed", text: "the error color. Raspberry didn’t read as an error, so it became red."}]
+   hypotheses=false /%}
+{% /accordion %}
+
+{% accordion title="Prompt 3. Calm down the animations" open=false %}
+> There’s too much animation, make a calm version. Remove: text appearing word by word […], photos unfolding from top to bottom, buttons, list rows and every card appearing separately. New rule:\
+– First screen: three steps one after another: heading with label → text together with buttons → photo. Only a fade-in and a shift of up to 12 px, each step 500–600 ms, up to 1 s in total.\
+– On scroll: the section heading, then its content as one block, photos separately. Only a fade-in of 500–600 ms, once, without a shift.\
+[…]\
+– Case study: the title, first text, still image and video are visible right away, without animation.
+
+{% rows
+   items=[{label: "What came out", text: "blocks appear calmly, once."}, {label: "What I changed", text: "the first, livelier version was made by AI too. I saw it on the site and asked for less motion."}]
+   hypotheses=false /%}
+{% /accordion %}
+
+### Where AI didn’t help
+
+On December 5, I tested the form on the live site. Chrome filled in the name and email. The site showed “Thank you”, but the email never arrived. The form had a hidden trap field for bots, and autofill had filled that in too. Local tests didn’t show this because the data was typed in by hand there. The trap wasn’t removed, since it protects against spam. It was changed so that autofill leaves it alone while the browser still fills in the name and email as before. That same evening I sent two messages, one by hand and one with autofill. Both arrived. Now both the contact form and the testimonial form have this trap.
+
+{% picture
+   src="/images/work-en/portfolio-site/form-thanks-563f5324.webp"
+   alt="Form message: “Thank you, I got your message”"
+   caption="The form would look like this even if the email hadn’t been sent."
+   frame="none" /%}
+
+AI is a tool. Noticing the mistake is the designer’s responsibility.
+
+## Plan and reality
+
+### I kept adding to and changing the plan from November 7.
+
+{% rows
+   items=[{label: "Old Lion first", text: "It couldn’t be published before December. So the case studies that were already finished came out first: New Dawn and Family Flowers."}, {label: "One line about automations", text: "At first I removed it: I thought it couldn’t be combined with design. Then I realized that automations can make life easier for the very websites I design, and that it’s worth thinking about them at the design stage. Now the homepage links to them."}, {label: "Fox illustration in the footer", text: "I replaced it with a pixel fox. The large illustration was distracting, and not everyone scrolls to the footer."}, {label: "Testimonials", text: "The site has a form: a person fills it in and the testimonial arrives in my inbox. I check that it’s really about my work and only then publish it. I add LinkedIn recommendations by hand in the admin panel."}, {label: "Three languages", text: "The site is available in Ukrainian, English and German."}, {label: "What wasn’t in the plan", text: "The dark theme, the contact form, the admin panel, the legal pages. They came up along the way."}]
+   hypotheses=false /%}
+
+## Quality
+
+### After the animations, the site got slower, and that had to be fixed.
+
+When the largest element of the homepage becomes visible on a phone, PageSpeed, December 26, 2026:
+
+{% cards
+   items=[{title: "1.8 s", text: "before the animations"}, {title: "2.7 s", text: "with animations: the text waited for the motion code to load"}, {title: "1.7–2.1 s", text: "after the fix: the first screen no longer waits for the code"}]
+   bigNumbers=true /%}
+
+{% beforeAfter
+   before="/images/work-en/portfolio-site/pagespeed-with-animations-9634baa2.webp"
+   beforeAlt="PageSpeed: 2.7 s"
+   after="/images/work-en/portfolio-site/pagespeed-after-fix-22fba5bb.webp"
+   afterAlt="PageSpeed: 1.7 s"
+   beforeLabel="With animations"
+   afterLabel="After the fix"
+   caption="PageSpeed, phone, December 26, 2026." /%}
+
+{% rows
+   items=[{label: "Accessibility", text: "The automatic PageSpeed check gave 100 on five pages out of six. The sixth, the Family Flowers case study, got 97: I show an example of poor contrast there on purpose. An automatic check doesn’t replace a full one."}, {label: "Form", text: "Test messages from the live site arrived on December 5 and 7, 2026."}, {label: "Usability test", text: "9 people, mobile version, 4 tasks. One participant is someone close to me. First seven people went through the site, then I made changes, and two more tested the updated version."}, {label: "What I changed after the test", text: "One person out of seven tapped the resume button, and four looked for it but didn’t tap. The label used the English abbreviation “CV”. Now it uses the Ukrainian word for resume, and both new participants tapped it. Another participant couldn’t get back from a project to the homepage, so the fox in the header now leads there."}, {label: "What’s still not perfect", text: "One of the two new participants noticed the resume button only after about 50 seconds. The other spent a long time looking for the automations: she checked the menu, but the item wasn’t there yet. It appeared together with the first automation case study."}, {label: "What the test doesn’t prove", text: "Two people are too few to talk about percentages. I can see where people stop, but I’m not measuring how much better it got."}]
+   hypotheses=false /%}
+
+## What I learned
+
+{% rows
+   items=[{label: "I turned out to be my own most demanding client.", text: "Play with the fonts, suggest 3–4 options, let’s redo it. This time I was on both sides of the feedback."}, {label: "The first version was quick, the changes were not.", text: "You can write a website quickly. Making sure it doesn’t look like typical AI work takes time and changes."}, {label: "You have to train your eye.", text: "The more projects I had seen, studied and made, the more often an idea worked the first time and not the third or fourth. And it got easier to explain right away what I want."}, {label: "An admin panel gives you independence.", text: "I now add work and testimonials myself, without code and without spending tokens."}, {label: "I want to learn the basics of code.", text: "To be better at checking what AI writes and to make changes myself."}]
+   hypotheses=false /%}
+
+## What’s next
+
+The game “Fox Runner” is a separate project and a separate case study.

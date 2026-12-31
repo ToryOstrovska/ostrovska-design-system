@@ -1,0 +1,178 @@
+---
+title: New Dawn
+summary: >-
+  A website for the New Dawn charity. People see the way to help from the first screen, and donors see what has been done and where the money went.
+role: >-
+  UX/UI Designer
+team: >-
+  Solo
+duration: >-
+  One week, October 2026
+coverDesktopAlt: >-
+  New Dawn homepage on a computer: a blue first screen with the headline “Bringing normal life back to southern Ukraine”, a yellow button “Get help” and a photo of a boy with cotton candy
+coverPhoneAlt: >-
+  The same homepage on a phone: the buttons “Call” and “Get help” are fixed at the bottom of the screen
+disclaimer: >-
+  A website concept. The name and logo belong to the New Dawn charity. The screens are in Ukrainian.
+draft: false
+---
+Solo project: a website concept for a contest that the charity ran together with GoIT’s Career Center.
+
+## In short
+
+{% rows
+   items=[{label: "Problem", text: "The current website speaks to donors: a dark photo, “Donate now”, English by default. But the main audience is people who need help."}, {label: "What I did", text: "I did desk research and designed the homepage for desktop and phone, the “Get help” page, a donation form with processing, error and thank-you screens, an annual report and a UI kit."}, {label: "Result", text: "First place among 17 contest participants. There are no metrics, so I describe the impact as hypotheses."}] /%}
+
+{% cards
+   items=[{title: "14 → 10", text: "blocks on the homepage: I shortened my own first structure"}, {title: "2", text: "audiences on one website"}, {title: "12:1", text: "contrast of the yellow “Get help” button"}]
+   bigNumbers=true /%}
+
+## The task
+
+### One website for two groups of people.
+
+{% cards
+   items=[{title: "Needs help", text: "Wants to find help nearby and call."}, {title: "Wants to help", text: "Wants to see where the money goes and support the charity."}]
+   bigNumbers=false /%}
+
+{% rows
+   items=[{label: "What the charity asked for", text: "A website concept: a homepage and one or two mobile screens within a week."}, {label: "What I added", text: "A “Get help” page, processing, error and thank-you screens for donations, and a presentation of the annual report."}] /%}
+
+## Research
+
+### The website asks for donations, although for the charity people who need help come first.
+
+I went through the charity’s current website and social media, looked at other charities’ websites, studied the brand guide and checked my findings against the brief and a meeting with the charity’s team.
+
+{% rows
+   items=[{label: "Who comes to the site", text: "Displaced people, elderly people aged 75+, families with children."}, {label: "What matters to the charity", text: "People who need help come first. Reporting is one of the charity’s strengths and should be visible."}] /%}
+
+## Before → after
+
+### The main button now leads to help.
+
+{% beforeAfter
+   before="/images/work-en/new-dawn/home-old-site-cf084b93.webp"
+   beforeAlt="The charity’s current website: a dark photo of people in a line, the headline “Help us to reduce suffering” and a blue “Donate now” button, all in English"
+   after="/images/work-en/new-dawn/home-after-ded9f858.webp"
+   afterAlt="My concept: a blue first screen in Ukrainian with the headline “Bringing normal life back to southern Ukraine” and a yellow button “Get help”"
+   beforeLabel="Before"
+   afterLabel="After"
+   caption="Drag the slider: the current newdawn.org.ua and my concept." /%}
+
+## Structure
+
+### Every block on the homepage answers one question.
+
+{% cards
+   items=[{title: "“Is this about me?”", text: "What kind of help you need"}, {title: "“Why should I trust you?”", text: "Results in numbers"}, {title: "“How can I help?”", text: "One donation form"}]
+   bigNumbers=false /%}
+
+{% accordion title="All 10 blocks and questions" open=false %}
+{% rows
+   items=[{label: "First screen", text: "“Where am I?”"}, {label: "What kind of help you need", text: "“Is this about me?”"}, {label: "About the charity in short", text: "“Who are you?”"}, {label: "Results in numbers", text: "“Why should I trust you?”"}, {label: "Programs", text: "“What exactly do you do?”"}, {label: "Story", text: "“What does it look like in real life?”"}, {label: "Partners", text: "“Who trusts you?”"}, {label: "News", text: "“Are you still active?”"}, {label: "Support", text: "“How can I help?”"}, {label: "Footer", text: "“Where can I find you?”"}] /%}
+{% /accordion %}
+
+## Wireframe
+
+### First the order of the blocks, then color and photos.
+
+{% beforeAfter
+   before="/images/work-en/new-dawn/wireframe-1453b6f1.webp"
+   beforeAlt="Gray wireframe of the first screen: a menu bar, three lines of headline, two lines of text and a button"
+   after="/images/work-en/new-dawn/home-after-ded9f858.webp"
+   afterAlt="The finished first screen on the same frame: blue background, white headline, yellow button and a photo of a boy"
+   beforeLabel="Wireframe"
+   afterLabel="Design"
+   caption="Drag the slider: the gray wireframe and the finished screen." /%}
+
+## Accessibility
+
+### The website must be clear to people aged 75+ and to anyone under stress.
+
+Visitors include elderly and displaced people. I assume that many of them look for help on a phone. They need a fast, clear website. So I checked colors, text size and buttons against WCAG 2.1, level AA. The minimum for text is 4.5:1.
+
+{% cards
+   items=[{title: "12:1", text: "dark text on the yellow “Get help” button"}, {title: "5.3:1", text: "white text on blue"}, {title: "48 px", text: "button height on a phone, text is 16 px"}]
+   bigNumbers=true /%}
+
+## Decisions
+
+### Help first, then donations and reporting.
+
+{% decision
+   number=1
+   title="Help comes first"
+   rows=[{label: "Why", text: "The main audience is people who need help. But the first screen asks for donations."}, {label: "What I did", text: "The main button became “Get help”. Right below the first screen you choose a program and see who can apply and the steps to register."}, {label: "What I changed", text: "At first I relied on assumptions and thought of starting with partners and sponsors. After meeting the charity’s team it became clear: there are two audiences, and people who need help come first."}, {label: "Hypothesis", text: "From the first screen, a person can see what to tap and where to call."}] %}
+{% picture
+   src="/images/work-en/new-dawn/help-block-cef6bcaa.webp"
+   alt="The block “What kind of help do you need”: program tabs, a photo of the Odesa help center, three registration steps and the button “Join the queue”"
+   caption="The block “What kind of help do you need” right below the first screen."
+   frame="none" /%}
+{% /decision %}
+
+{% decision
+   number=2
+   title="A blue first screen"
+   rows=[{label: "What I based it on", text: "The brief, the charity’s brand guide and WCAG: an elderly person or someone under stress must be able to read the site easily."}, {label: "What I chose", text: "Blue: it’s a brand guide color, and white text on it has a contrast of 5.3:1. The main button is yellow, so it’s the first thing you see."}, {label: "What I rejected", text: "A light first screen. I compared both within the whole page. I didn’t test the versions with people."}] /%}
+
+{% decision
+   number=3
+   title="One donation form instead of three calls to action"
+   rows=[{label: "Why", text: "The current website has three calls to donate and bank details in capital letters. Someone who wants to help should see right away where to click."}, {label: "What I did", text: "One form: one-time or monthly, preset amounts, other methods below. I worked out the processing, payment error and thank-you screens separately."}, {label: "What I rejected", text: "Bank transfer as the main method. Not everyone wants to deal with an IBAN, and with a payment service a donation takes just a few taps."}, {label: "Why monthly", text: "We’re already used to subscriptions. If giving works the same way, it can become a habit: a little bit of good every month. A quick one-time donation is there too."}, {label: "Hypothesis", text: "With fewer steps, more people will complete their donation. Then the charity can help more people."}] %}
+{% picture
+   src="/images/work-en/new-dawn/donate-form-c40489ad.webp"
+   alt="Donation form: a “One-time / Monthly” switch, amounts of 200, 500 and 1,000 hryvnias or another amount, 500 is selected, the button “Donate 500 ₴”, other methods below"
+   caption="Donation form on the homepage: a preset amount is already selected."
+   frame="none" /%}
+{% /decision %}
+
+{% decision
+   number=4
+   title="Reporting on the homepage"
+   rows=[{label: "Why", text: "Reporting is one of the charity’s strengths, but on the website it’s spread across two menu items."}, {label: "What I did", text: "I gathered the reports in one section and put the key numbers on the homepage. The annual report can be browsed right on the site, and the PDF can be downloaded."}, {label: "Hypothesis", text: "Donors see what has been done and don’t have to look for a file."}] %}
+{% beforeAfter
+   before="/images/work-en/new-dawn/report-old-site-ba0f255b.webp"
+   beforeAlt="The current website, “Annual reports” page: covers of PDF reports for 2025 in English"
+   after="/images/work-en/new-dawn/report-after-4c9b2605.webp"
+   afterAlt="Annual report cover in my concept: a blue background, the headline “The strength to rebuild southern Ukraine” and a photo of a boy"
+   beforeLabel="Before"
+   afterLabel="After"
+   caption="Drag the slider: annual reports on the current website and the report in my concept." /%}
+{% /decision %}
+
+{% decision
+   number=5
+   title="A call next to the form"
+   rows=[{label: "Why", text: "I assume that many elderly and displaced people look for help on a phone."}, {label: "What I did", text: "On a phone there are always two buttons at the bottom: “Call” and “Get help”."}, {label: "Hypothesis", text: "It’s easier to call right away than to fill in a form."}, {label: "What to keep in mind", text: "The charity didn’t mention being overloaded with calls. If there are too many calls after launch, this decision should be reconsidered."}] %}
+{% picture
+   src="/images/work-en/new-dawn/phone-buttons-bd11d1dd.webp"
+   alt="Close-up of the homepage on a phone: the buttons “Call” and “Get help” side by side at the bottom of the screen"
+   caption="Phone: two buttons always at the bottom of the screen."
+   frame="none" /%}
+
+{% accordion
+   title="How to take load off the phone line: two automation ideas"
+   open=true %}
+An AI assistant on the line. The person dictates their details, the assistant repeats them, and once the person agrees, the request is registered. If something is wrong, the assistant connects them with a member of the charity’s staff.
+
+Recording and transcribing the call. The staff member talks as usual, and the system fills in the form from what it hears. The staff member only checks it.
+
+Both ideas require the person’s consent to recording and data processing.
+{% /accordion %}
+{% /decision %}
+
+## Result
+
+### The charity chose my concept out of 17.
+
+The concept won the contest that the New Dawn charity ran together with GoIT’s Career Center.
+
+The main takeaway: when a website has two audiences, one of them comes first. I built the first screen and the order of the blocks for people who need help.
+
+{% rows
+   items=[{label: "How to test the hypotheses", text: "After launch, compare how many people get to “Get help”, how many call from a phone and how many donations go through the new form. After the contest, the charity said that it sends most people to the website itself so they can register for help. So those visits should be counted separately."}, {label: "What’s still missing", text: "Data from a live website, and a check of the coded pages with a keyboard and a screen reader."}] /%}
+
+## What I learned
+
+A redesign concept can be done in a week if you clearly understand what the client wants and there aren’t many pages. And a live meeting gives clearer answers than the text of a brief.

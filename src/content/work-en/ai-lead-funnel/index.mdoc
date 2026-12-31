@@ -1,0 +1,160 @@
+---
+title: AI Lead Funnel
+summary: >-
+  Every lead from the website lands in a spreadsheet, Telegram and a CRM by itself in ≈ 5 seconds. AI scores how ready the client is to book: a hot, warm or cold lead.
+role: AI Automator
+team: >-
+  Solo
+duration: >-
+  December 2026
+coverDesktopAlt: >-
+  Drawing of a photo lab: three prints labeled “cold”, “warm” and “hot” in Ukrainian dry on a line, with a camera, a form and a developing tray below
+disclaimer: >-
+  The client, “Golden Hour”, is a fictional photo studio, and the leads are test data.
+draft: false
+---
+Solo study project from the AI Automator course (GoIT): lead handling for a fictional photo studio.
+
+## In short
+
+{% rows
+   items=[{label: "Problem", text: "Leads from the website get lost in the inbox, and the owner sees them hours later. Meanwhile, a client who is ready to book goes to another studio."}, {label: "Constraints", text: "There’s no real client. So the leads are test data, and I describe the business impact as hypotheses."}, {label: "What I did", text: "Two automations in n8n: one handles leads from the website, the other creates pictures for social media."}, {label: "Result", text: "A lead lands in the spreadsheet, Telegram, the CRM and the right Klaviyo list by itself. Checked with test leads."}]
+   hypotheses=false /%}
+
+{% cards
+   items=[{title: "≈ 5 s", text: "usually per lead, 13 s at most"}, {title: "3 of 3", text: "test leads scored correctly by AI"}, {title: "4 places", text: "the lead is saved there without manual copying"}]
+   bigNumbers=true /%}
+
+## The lead
+
+### Imagine a photo lab: a lead goes through the same steps as a shot on film.
+
+{% scheme
+   steps=[{title: "The shoot: the client writes", text: "A person fills in the form on the studio’s website: name, contacts and a comment.", image: "/images/work-en/ai-lead-funnel/camera-and-form-ed12f096.svg", items: [], rope: false}, {title: "Developing: AI reads", text: "n8n receives the lead, and AI works out from the comment whether the client is ready to book.", image: "/images/work-en/ai-lead-funnel/developer-tray-d04c1f2d.svg", items: [], rope: false}, {title: "Drying: every lead gets a score", items: [{image: "/images/work-en/ai-lead-funnel/photo-cold-44ad92cd.svg", handLabel: "cold", note: "“Just looking”"}, {image: "/images/work-en/ai-lead-funnel/photo-warm-04bf7d27.svg", handLabel: "warm", note: "“Maybe we’ll want a family shoot next year”"}, {image: "/images/work-en/ai-lead-funnel/photo-hot-c960ce30.svg", handLabel: "hot", note: "“I want a wedding shoot on February 14, what’s the price?”"}], rope: true}, {title: "The album: the client goes into their list", items: [{image: "/images/work-en/ai-lead-funnel/folder-cold-35e8f652.svg", label: "Klaviyo · cold"}, {image: "/images/work-en/ai-lead-funnel/folder-warm-d40a802d.svg", label: "Klaviyo · warm"}, {image: "/images/work-en/ai-lead-funnel/folder-hot-6f0518ab.svg", label: "Klaviyo · hot"}], rope: false}]
+   panelTitle="Meanwhile, the lead is saved in three more places"
+   panelItems=[{title: "Google Sheets", text: "a new row in the spreadsheet"}, {title: "Telegram", text: "a notification for the team"}, {title: "Zoho CRM", text: "a new customer record"}]
+   caption="The spreadsheet, the CRM and the AI scoring all start at the same time, right after the form." /%}
+
+{% screens
+   title="The same steps in the form, Telegram and the CRM"
+   items=[{image: "/images/work-en/ai-lead-funnel/form-8ffcdc2a.webp", alt: "The form “Book your golden hour” on the studio’s website: fields for name, email, phone and wishes, a Submit button", title: "The form on the website", text: "The client leaves contacts and a comment.", wide: false}, {image: "/images/work-en/ai-lead-funnel/telegram-8eef87bb.webp", alt: "A Telegram chat: two notifications “New lead from Golden Hour website” with the client’s name, phone and comment, the email is hidden", title: "Telegram", text: "The team sees the lead within seconds.", wide: false}, {image: "/images/work-en/ai-lead-funnel/google-sheets-e3ca1001.webp", alt: "The Google Sheets spreadsheet “Leads”: five rows with date, name and phone, emails are hidden", title: "Google Sheets", text: "Every lead is a new row in the spreadsheet.", wide: false}, {image: "/images/work-en/ai-lead-funnel/zoho-crm-56ab5c2f.webp", alt: "The record of client Emma Fischer in Zoho CRM with contacts filled in, the email is hidden", title: "Zoho CRM", text: "The customer record fills itself in.", wide: false}, {image: "/images/work-en/ai-lead-funnel/klaviyo-f0aeca7a.webp", alt: "The “Lists & segments” page in Klaviyo with three lists: cold, warm and hot", title: "Klaviyo", text: "Three lists: cold, warm and hot. Each has its own clients.", wide: true, phoneCrop: "/images/work-en/ai-lead-funnel/klaviyo-phone-b98efbac.webp"}]
+   caption="Tap a screen to enlarge it. The clients’ names and contacts are fictional." /%}
+
+## The bot
+
+### The second part is a helper for the team: a picture for a post from a single phrase.
+
+{% rows
+   items=[{label: "What it’s for", text: "The studio posts regularly, but there’s never enough time for pictures. On top of that, Instagram and Facebook need different formats."}, {label: "What it gives", text: "The team writes a phrase in Telegram and gets a picture in the right format. No need to open an editor."}, {label: "Who it’s for", text: "Only for the studio’s team: the bot saves their time. One picture costs about 1 cent."}]
+   hypotheses=false /%}
+
+{% chat
+   messages=[{keyword: "insta", text: "autumn photo shoot in a park", right: false, image: "/images/work-en/ai-lead-funnel/bot-instagram-bc345f52.webp", alt: "A picture from the bot: a young woman in a sweater sits on a bench in an autumn park", format: "Instagram", size: "vertical, 1024 × 1536"}, {keyword: "fb", text: "portrait on a beach at sunset", right: false, image: "/images/work-en/ai-lead-funnel/bot-facebook-9d0bdca3.webp", alt: "A picture from the bot: a portrait of a young woman on a beach, the sun setting into the sea behind her", format: "Facebook", size: "horizontal, 1536 × 1024"}]
+   groups=[]
+   caption="The first word sets the format. If you forget it, the bot tells you how to write it." /%}
+
+## Demo
+
+### And now live: a lead from the website, the AI score and the picture bot.
+
+{% video
+   url="https://vimeo.com/1257797570/6ca24bcc2c"
+   poster="/images/work-en/ai-lead-funnel/demo-poster-7d944131.webp"
+   alt="First screen of the Golden Hour website: a young woman holding a film camera"
+   caption="The voice-over was generated with AI, in English, with subtitles." /%}
+
+{% accordion title="What happens in the video" open=false %}
+{% rows
+   items=[{label: "0:00", text: "A client fills in the form on the Golden Hour landing page."}, {label: "0:29", text: "The team sees the new lead in Telegram."}, {label: "0:35", text: "The lead is saved in Google Sheets and created as a Lead in Zoho CRM."}, {label: "0:54", text: "AI scored the comment and sent the lead to the hot branch."}, {label: "1:09", text: "The client’s profile appeared in the hot list in Klaviyo."}, {label: "1:25", text: "The workflow of the Telegram bot that creates pictures from a text description."}, {label: "1:46", text: "The bot generates a new picture live, followed by the successful run in n8n."}]
+   hypotheses=false /%}
+{% /accordion %}
+
+## n8n workflows
+
+### Both automations inside n8n.
+
+{% picture
+   src="/images/work-en/ai-lead-funnel/lead-form-handler-c6a0c453.webp"
+   alt="Workflow in n8n: a webhook starts the entry in the spreadsheet with Telegram, the creation of a lead and a text classifier with three branches leading to Klaviyo"
+   caption="The workflow “lead-form-handler”: from the landing page form to the hot, warm and cold lists."
+   frame="none"
+   full="/images/work-en/ai-lead-funnel/lead-form-handler-full-6f30f414.webp" /%}
+
+{% picture
+   src="/images/work-en/ai-lead-funnel/bot-image-generator-b07ac60b.webp"
+   alt="Workflow in n8n: a message from Telegram goes to a Switch, followed by the branches Insta image, FB image and a text hint"
+   caption="The workflow “bot-image-generator”: the first word of the message chooses the picture format."
+   frame="none"
+   full="/images/work-en/ai-lead-funnel/bot-image-generator-full-c2b1f7e2.webp" /%}
+
+## Decisions
+
+### The three most important ones, the rest are below.
+
+{% decision
+   number=1
+   title="AI only where it’s needed"
+   rows=[{label: "What I chose", text: "The Text Classifier node."}, {label: "Why", text: "It’s a single choice out of three categories, no memory or tools needed. That makes it cheaper, faster and more predictable."}, {label: "What I rejected", text: "A full AI agent."}] /%}
+
+{% decision
+   number=2
+   title="A ready-made template instead of my own landing page"
+   rows=[{label: "What I chose", text: "A Webflow template."}, {label: "Why", text: "The point here was to show and understand the logic: what happens to a lead step by step. Many small businesses use website builders, so an example like this will be clearer to them."}, {label: "What I rejected", text: "A landing page from scratch. I’m a designer and could have designed it myself, but the main thing in this project is the automation."}] /%}
+
+{% decision
+   number=3
+   title="A photo studio, not a pastry shop"
+   rows=[{label: "What I chose", text: "A business where an inquiry is really needed. A photo shoot is discussed: the date, the format, the price."}, {label: "What I rejected", text: "A pastry shop. A regular cake is easier to order from a catalog, and AI scoring isn’t needed there."}] /%}
+
+{% accordion title="5 more decisions" open=false %}
+{% rows
+   items=[{label: "A repeat lead doesn’t get lost", text: "The profile-import request to Klaviyo doesn’t duplicate the profile, it updates it. Even six months later a lead comes in as new: a row in the spreadsheet, a Telegram notification and a new Lead in the CRM. If the score changes, the person will be in two Klaviyo lists at once. The next step is to remove them from the old one."}, {label: "Clear category descriptions", text: "Instead of a long prompt. Hot: ready to book soon (date, service, price). Warm: interested but not ready yet. Cold: little or no intention to buy."}, {label: "A cheap model", text: "gpt-4o-mini: about 530 tokens per lead."}, {label: "One branch, copied three times", text: "First I built and tested the hot branch, then copied it for warm and cold. Only the list ID and the label changed."}, {label: "Testing", text: "I sent test leads through the form on the live landing page. The comments varied so that I’d get all three categories."}]
+   hypotheses=false /%}
+{% /accordion %}
+
+## What didn’t work
+
+{% rows
+   items=[{label: "A lead stopped halfway", text: "Telegram didn’t respond for a moment, and the whole process stopped. I turned on Retry On Fail: now the node makes 3 attempts."}, {label: "The client didn’t get into the list", text: "The second step didn’t receive the profile ID from Klaviyo. I changed the response format to JSON, and everything worked."}, {label: "One person in all three lists", text: "The tests used the same email, so Klaviyo kept updating one profile. I repeated the test with three different addresses."}, {label: "Wrong region", text: "Zoho was set to the US region. I changed it to the EU and connected it again."}]
+   hypotheses=false /%}
+
+## Tools
+
+### n8n connects six services.
+
+{% tools
+   main={icon: "/images/work-en/ai-lead-funnel/n8n-c2926253.svg", name: "n8n", text: "Receives the lead and passes it on. Both automations live here."}
+   items=[{icon: "/images/work-en/ai-lead-funnel/webflow-8b95d44c.svg", name: "Webflow", text: "The studio’s website with the contact form"}, {icon: "/images/work-en/ai-lead-funnel/openai-991f3924.svg", name: "OpenAI", text: "Scores leads and creates pictures"}, {icon: "/images/work-en/ai-lead-funnel/google-sheets-2f389d35.svg", name: "Google Sheets", text: "A log with every lead"}, {icon: "/images/work-en/ai-lead-funnel/telegram-adbfc809.svg", name: "Telegram", text: "Notifications for the team and the chat with the bot"}, {icon: "/images/work-en/ai-lead-funnel/zoho-crm-b14645f2.svg", name: "Zoho CRM", text: "Customer records for sales"}, {icon: "/images/work-en/ai-lead-funnel/klaviyo-ae58c239.svg", name: "Klaviyo", text: "Three lists for emails to clients"}] /%}
+
+{% accordion title="What could replace Webflow" open=false %}
+{% rows
+   items=[{label: "Framer", text: "A no-code website builder whose forms can send data to a webhook."}, {label: "Lovable", text: "An AI app builder: the page is generated from a description, the form calls the webhook."}, {label: "Vercel + custom code", text: "Full control over the page and the form, the request goes to the same webhook."}]
+   hypotheses=false /%}
+{% /accordion %}
+
+## Results
+
+### Numbers from tests and business hypotheses, kept apart.
+
+### Measured in tests
+
+{% rows
+   items=[{label: "≈ 5 seconds", text: "From sending the form to the entry in all four places. 6 of 8 successful runs took 3.6–5.7 s, the other two 11 and 13 s."}, {label: "3 of 3", text: "A date and a question about the price: hot. Vague plans for next year: warm. “Just looking”: a cold lead."}, {label: "0 manual steps", text: "One lead is saved in 4 places by itself instead of being copied by hand."}, {label: "Fractions of a cent", text: "That’s the cost of scoring one lead with AI: about 530 tokens. A picture from the bot costs about 1 cent."}]
+   hypotheses=false /%}
+
+{% rows
+   items=[{label: "Time saved", text: "≈ 3–5 minutes per lead. With about 100 leads a month, that’s roughly 5–8 hours."}, {label: "A faster reply", text: "You can call a hot lead back within the hour, while they’re still choosing a studio."}, {label: "The right email for everyone", text: "Hot leads get a personal offer, warm ones a portfolio and prices, cold ones a gentle newsletter."}, {label: "Low cost", text: "The AI part costs cents a month, the main expenses are the subscriptions to n8n and the tools."}]
+   hypotheses=true
+   title="Hypotheses based on this case study"
+   intro="These are assumptions: they still need to be tested with real leads." /%}
+
+## Security
+
+### What’s already protected and what to add before a real launch.
+
+{% checklist
+   groups=[{title: "Already done", state: "done", items: [{title: "Access keys are hidden", text: "Only in the n8n credential store: they’re not in the code or in the screenshots."}, {title: "A separate address for the website", text: "The test address only works during development."}, {title: "A spending limit for AI", text: "A monthly limit, with auto-recharge turned off."}]}, {title: "To add before launch", state: "todo", items: [{title: "Sender check", text: "Accept leads only from the studio’s website, verified by the Webflow signature."}, {title: "Spam protection", text: "A hidden trap field or a captcha in the form."}, {title: "Consent to data processing", text: "A checkbox in the form, as the GDPR requires."}]}] /%}
+
+## What I learned
+
+Automation is a logical process. It takes over the routine and leaves time for working with people. Next time I’d find people to test everything with real leads.

@@ -1,0 +1,175 @@
+---
+title: >-
+  The Old Lion Publishing House
+summary: >-
+  An app where you can buy, read and listen to a book. Start with the e-book in the evening and continue with the audio in the morning, from the same place.
+role: >-
+  UX/UI Designer
+team: >-
+  Solo
+duration: >-
+  4 weeks, September–October 2026
+coverDesktopAlt: >-
+  Case study cover: the headline “Buy, listen and read in one app” in Ukrainian and two phones showing the home screen and the audio player
+coverPhoneAlt: >-
+  App home screen: a “Continue reading” card, a selection of books and a balance of 245 buksy, the bonus points
+disclaimer: >-
+  A concept, not an official product. The logo, name and book covers belong to The Old Lion Publishing House. The screens are in Ukrainian.
+draft: false
+---
+Solo project: an app concept based on a real brief from the publishing house. Not an official product.
+
+## In short
+
+{% rows
+   items=[{label: "Problem", text: "Print books and e-books are sold on the publisher’s website, audiobooks in a separate app. There are already bonus points called “buksy”, but their rules are scattered across three tabs of the website."}, {label: "What I did", text: "A website audit, competitor analysis, user flow, wireframes, a UI kit, screens in light and dark themes and a clickable prototype."}, {label: "Result", text: "A prototype with 8 scenarios in each theme. There have been no interviews or tests with people yet, so I describe the impact as hypotheses."}] /%}
+
+{% cards
+   items=[{title: "67", text: "screens and states in each theme"}, {title: "116", text: "variables in the design system"}, {title: "4.9:1", text: "contrast of white text on the red button"}]
+   bigNumbers=true /%}
+
+## The task
+
+### Buy, read and listen to a book in one app.
+
+{% rows
+   items=[{label: "What the brief asked for", text: "An Android app. The main path: choose a book, buy it, listen. Buying without complicated steps, bonus points as part of that path, no hidden terms."}, {label: "Constraints", text: "One month for everything, no contact with the client. Colors from the brand book, but the text must be readable according to WCAG."}, {label: "Who it’s for", text: "People aged 20–45 who regularly read and listen to books. This is the audience from the brief. I didn’t invent a persona."}] /%}
+
+## Research
+
+### One in four listens, while most people read.
+
+According to the survey “Culture in Ukraine” (Ministry of Culture and Research.ua, December 2025, 2,000 city residents), 75% read print books, 55% read e-books and 24% listen to audiobooks.
+
+I went through the publisher’s website and the buksy rules, compared the ABUK and Audioteka apps, and read their reviews on Google Play.
+
+{% rows
+   items=[{label: "ABUK", text: "One-star reviews complain most often about the subscription: it’s unclear what it includes. That’s why my app has no subscription."}, {label: "Audioteka", text: "In the app you can listen with a subscription. To buy a single book, you have to wait for an email and pay on the website. That’s why in my app a digital book is bought right there."}, {label: "Bonus points", text: "Both apps offer a subscription with its own benefits, but no bonus balance for purchases. Buksy could become the publisher’s advantage."}] /%}
+
+## Three formats
+
+### Audio, e-book and print on one page.
+
+The prices of all formats are visible right away. After you choose one, the details change: duration, file or delivery. If you’ve bought both the audiobook and the e-book, you can start with the text in the evening and listen from the same place in the morning.
+
+{% picture
+   src="/images/work-en/old-lion-app/formats-97b8aa69.webp"
+   alt="Two phones with the page of the book “I See You Are Interested in Darkness”. On the left, audio is selected for 350 ₴ with +35 buksy for the purchase. On the right, print is selected for 600 ₴ with delivery by Nova Poshta"
+   caption="Book page: audio selected on the left, print on the right."
+   frame="clean"
+   phoneCrop="/images/work-en/old-lion-app/formats-phone-3c7565ee.webp"
+   full="/images/work-en/old-lion-app/formats-phone-3c7565ee.webp" /%}
+
+## Decisions
+
+### Fewer steps to the book, no hidden terms.
+
+{% decision
+   number=1
+   title="Buksy right in the checkout"
+   rows=[{label: "Why", text: "People use bonus points when they see them at the moment of payment, not in a separate section. This is my hypothesis."}, {label: "What I did", text: "A field for the amount and ready-made buttons: 60, 120 or “Maximum”. Next to them you see how much is left to pay and how many buksy you’ll get back."}, {label: "What I rejected", text: "A toggle with a slider. An empty field already means “don’t use any”. I also removed percentages: with “25%” you have to work out what it’s 25% of."}, {label: "Hypothesis", text: "More purchases that use buksy."}] %}
+{% picture
+   src="/images/work-en/old-lion-app/purchase-1f4b16ea.webp"
+   alt="A hand holding a phone with the “Checkout” sheet: the field “Use buksy”, buttons 60, 120 and “Maximum”, 350 ₴ to pay and the button “Pay”"
+   caption="Checkout sheet: buksy, total and payment on one screen."
+   frame="clean"
+   phoneCrop="/images/work-en/old-lion-app/purchase-phone-11655467.webp"
+   full="/images/work-en/old-lion-app/purchase-phone-11655467.webp" /%}
+{% /decision %}
+
+{% decision
+   number=2
+   title="Books first, sign-in later"
+   rows=[{label: "Why", text: "People come for a book. First they browse the catalog and see if the app suits them, and only then decide whether to sign up. Nielsen Norman Group also advises against requiring sign-in before people have seen the benefit."}, {label: "What I did", text: "Guests browse the catalog and listen to samples. We ask them to sign in when they tap “Buy” or add a book to favorites. That way, signing up comes at the moment when the person has already chosen a book. After sign-in, we bring them back to that same book."}, {label: "What I rejected", text: "I considered 1–2 onboarding screens explaining buksy. I dropped them: they delay the first look at the books, and a banner on the home screen explains buksy."}, {label: "Hypothesis", text: "More people will get to their first purchase."}] %}
+{% picture
+   src="/images/work-en/old-lion-app/login-88f9210c.webp"
+   alt="A phone with the “Sign in to buy” sheet over the book page: buttons for Google, Apple, Facebook and “Phone or email”"
+   caption="Sign-in only appears after tapping “Buy”."
+   frame="clean"
+   phoneCrop="/images/work-en/old-lion-app/login-phone-1c6fe972.webp"
+   full="/images/work-en/old-lion-app/login-phone-1c6fe972.webp" /%}
+{% /decision %}
+
+{% decision
+   number=3
+   title="Year of publication as buttons"
+   rows=[{label: "Why", text: "This is the catalog of one publisher, so there aren’t many years."}, {label: "What I did", text: "The last five years are buttons, the rest are in the “All years” list. You can choose several. A year with no matching books is inactive."}, {label: "What I rejected", text: "“From” and “to” fields. They need a keyboard, and it’s easy to enter a “from” that is later than the “to”."}, {label: "Hypothesis", text: "Fewer mistakes in the filters."}] %}
+{% picture
+   src="/images/work-en/old-lion-app/years-38ee360e.webp"
+   alt="A list of years with checkboxes: 2023, 2019 and 2018 are selected, 2022 is inactive, with the button “Apply · 4 selected” at the bottom"
+   caption="The “All years” list: 2022 is inactive because no books match these filters."
+   frame="clean"
+   phoneCrop="/images/work-en/old-lion-app/years-phone-cb47ae55.webp"
+   full="/images/work-en/old-lion-app/years-phone-cb47ae55.webp" /%}
+{% /decision %}
+
+## My idea
+
+### Reviews separate from discussion.
+
+A review is a rating and a few words for someone deciding whether to buy. A discussion is a conversation about the book: readers reply to each other, the publisher replies with a badge, and spoilers stay hidden until you tap them. The publisher pins what matters at the top, for example that part two is already being translated and when to expect part three.
+
+{% picture
+   src="/images/work-en/old-lion-app/reviews-e95fc546.webp"
+   alt="Two screens. “Reviews”: a rating of 4.5 and the button “Rate this book”. “Discussion”: a pinned message from the publisher about part two, a reader’s question, a reply from the publisher with a badge and a hidden spoiler"
+   caption="Reviews on the left, discussion with a hidden spoiler on the right."
+   phoneCaption="Reviews at the top, discussion with a hidden spoiler below."
+   frame="clean"
+   phoneCrop="/images/work-en/old-lion-app/reviews-phone-fb6173b0.webp" /%}
+
+## Accessibility
+
+### The brand red didn’t pass the contrast check.
+
+The WCAG AA minimum is 4.5:1. I darkened the red only for buttons and text, and kept the logo in the brand color.
+
+{% picture
+   src="/images/work-en/old-lion-app/contrast-2ee8fd21.webp"
+   alt="Two red buttons with the white word “Buy”. Brand book red #EE2824: 4.2:1, fails. App red #D92B1F: 4.9:1, passes"
+   caption="White text on red: the brand book and the app."
+   frame="clean"
+   phoneCrop="/images/work-en/old-lion-app/contrast-phone-d0a6668f.webp" /%}
+
+{% cards
+   items=[{title: "12 px", text: "the smallest text in the app"}, {title: "48 px", text: "touch target for buttons"}, {title: "Icon + words", text: "I never show a status with color alone"}]
+   bigNumbers=false /%}
+
+## Screen states
+
+### An error explains what happened and what to do.
+
+If a payment fails, you can see that no money was taken. Without internet, saved books are still available. An empty shelf leads to the catalog.
+
+{% picture
+   src="/images/work-en/old-lion-app/states-8cc45aee.webp"
+   alt="Three phones: “Payment not completed” with the buttons “Try again” and “Change payment method”, the home screen offline with saved books, and an empty “My books” with the button “Go to catalog”"
+   caption="Payment error, offline and an empty “My books”."
+   frame="clean" /%}
+
+## Result
+
+### The prototype is ready. Next, it needs to be tested with people.
+
+I checked it myself against Nielsen’s 10 heuristics: I found 7 problems and fixed 6. I left the seventh on purpose: on book cards the format is shown only by icons, while the labels are in the lists.
+
+{% accordion title="What to measure after launch" open=false %}
+{% rows
+   items=[{label: "Buksy", text: "How many purchases use them, how many people save up and how often they spend them."}, {label: "Later sign-in", text: "How many guests get to their first purchase and how long it takes."}, {label: "Catalog", text: "Whether people find their book: how many searches end with nothing. If the audio section only has this publisher’s books, there may not be enough choice."}, {label: "Reading and audio", text: "How many people come back to a book they started, and how many switch from audio to the e-book and back."}] /%}
+{% /accordion %}
+
+## What I learned
+
+### Without interviews, every decision remains a hypothesis.
+
+- Interviews should come before the user flow, not after.
+- It’s worth fixing the grid and components earlier, then there’s less to redo.
+- A brand book and accessibility can work together if you change only what gets in the way of reading.
+
+## What’s next
+
+### What to do before handing the app over to development.
+
+- Run 3–5 interviews with readers.
+- Test two versions of buksy with users: an open block and a toggle.
+- Ask developers how to apply buksy when payment goes through Google Play.
+- Design the reader and the cart for print books.

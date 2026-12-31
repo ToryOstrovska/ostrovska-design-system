@@ -1,0 +1,153 @@
+---
+title: Customer Call Evaluation Agent
+summary: >-
+  Anrufe einer Konditorei werden von selbst zu Text, und KI erkennt Stimmung und Thema. Die Leitung fragt im Chat und bekommt in 6–10 Sekunden eine Statistik.
+role: AI Automator
+team: >-
+  Solo
+duration: >-
+  Oktober 2026
+coverDesktopAlt: >-
+  Zeichnung einer Konditorei: eine Vitrine mit drei Cupcakes – Erdbeere, Vanille und Zitrone – mit den ukrainischen Aufschriften „positiv“, „neutral“ und „negativ“, daneben ein klingelndes Telefon und eine Schüssel Teig
+disclaimer: >-
+  Die Konditorei „Solodkyi Dim“ (Süßes Zuhause) ist erfunden, die Testanrufe sind generiert.
+draft: false
+---
+Soloprojekt zur Übung im Kurs AI Automator (GoIT): Anrufanalyse für eine fiktive Konditorei.
+
+## Kurz gesagt
+
+{% rows
+   items=[{label: "Problem", text: "Kundinnen und Kunden rufen mit Feedback zu Torten und Lieferung an, aber niemand wertet die Anrufe aus. Die Leitung weiß nicht, wie viele negativ sind und worüber sich die Menschen beschweren."}, {label: "Rahmenbedingungen", text: "Einen echten Auftraggeber und echte Aufnahmen gibt es nicht. Deshalb sind die Anrufe generiert, und die Wirkung auf das Geschäft beschreibe ich als Hypothesen."}, {label: "Was ich gemacht habe", text: "Eine Automatisierung in n8n, die jeden Anruf selbst auswertet, und einen KI-Agenten, der der Leitung im Chat antwortet."}, {label: "Ergebnis", text: "Jeder Anruf bekommt Stimmung und Thema, ohne dass ihn jemand anhören muss. Geprüft mit 6 Testanrufen."}]
+   hypotheses=false /%}
+
+{% cards
+   items=[{title: "≈ 20 s", text: "pro Anruf, in Tests 10 bis 30 s"}, {title: "6 von 6", text: "Testanrufe richtig zugeordnet"}, {title: "6–10 s", text: "bis der Agent der Leitung antwortet"}]
+   bigNumbers=true /%}
+
+## Der Anruf
+
+### Stellen Sie sich die Küche einer Konditorei vor: Jeder Anruf ist ein Cupcake, und KI sortiert die Cupcakes nach Geschmack.
+
+{% scheme
+   steps=[{title: "Teig: Ein Kunde ruft an", text: "Die Aufnahme kommt in eine Warteschlange in Google Sheets.", image: "/images/work-de/customer-call-agent/phone-and-dough-6cc0ea85.svg", items: [], rope: false}, {title: "Ofen: Stimme wird zu Text", text: "Alle 2 Minuten nimmt n8n einen Anruf, und AssemblyAI verwandelt ihn in Text.", image: "/images/work-de/customer-call-agent/oven-and-text-73028597.svg", items: [], rope: false}, {title: "Geschmack: KI erkennt die Stimmung des Anrufs", items: [{image: "/images/work-de/customer-call-agent/cupcake-positive-cc9d5a31.svg", label: "Positiv", note: "süß, Erdbeere"}, {image: "/images/work-de/customer-call-agent/cupcake-neutral-97006178.svg", label: "Neutral", note: "schlicht, Vanille"}, {image: "/images/work-de/customer-call-agent/cupcake-negative-7751abce.svg", label: "Negativ", note: "sauer, Zitrone"}], rope: false}, {title: "Schachtel: KI erkennt das Thema des Anrufs", items: [{image: "/images/work-de/customer-call-agent/box-cake-quality-e01d2343.svg", alt: "ein Erdbeer- und ein Zitronen-Cupcake", label: "Qualität der Torte", phoneNote: "2 Anrufe"}, {image: "/images/work-de/customer-call-agent/box-delivery-quality-f18006b1.svg", alt: "zwei Zitronen-Cupcakes und ein Erdbeer-Cupcake", label: "Qualität der Lieferung", phoneNote: "3 Anrufe"}, {image: "/images/work-de/customer-call-agent/box-other-32ddb80a.svg", alt: "ein Vanille-Cupcake", label: "Anderes", phoneNote: "1 Anruf"}], rope: false}]
+   panelTitle="Zwei Regeln dieser Küche"
+   panelItems=[{title: "Lob und Beschwerde zusammen", text: "Ein Kunde lobt die Torte, beschwert sich aber über die Lieferung? Die KI wählt das Thema der Beschwerde."}, {title: "Jeder Anruf zählt einmal", text: "Nach der Bearbeitung bekommt er den Status Done, und n8n nimmt ihn kein zweites Mal."}]
+   caption="In den Schachteln sind alle 6 Testanrufe: 2 positive, 1 neutraler und 3 negative." /%}
+
+{% screens
+   title="Dieselben Schritte in Google Drive, Sheets und n8n"
+   items=[{image: "/images/work-de/customer-call-agent/google-drive-61b28e6a.webp", alt: "Ordner in Google Drive mit Audioaufnahmen der Anrufe bei der Konditorei", title: "Google Drive", text: "Die Aufnahmen der Anrufe liegen in einem Ordner.", wide: false, phoneCrop: "/images/work-de/customer-call-agent/google-drive-phone-a4a3ac87.webp"}, {image: "/images/work-de/customer-call-agent/calls-queue-ca877810.webp", alt: "Tabelle „Calls queue“: sechs Anrufe mit dem Status Done, die Links zu den Aufnahmen sind verdeckt", title: "Google Sheets", text: "Ein bearbeiteter Anruf bekommt den Status Done.", wide: false, phoneCrop: "/images/work-de/customer-call-agent/calls-queue-phone-2ba5ffc5.webp"}, {image: "/images/work-de/customer-call-agent/executions-f319479f.webp", alt: "Liste erfolgreicher Durchläufe in n8n im Abstand von etwa zwei Minuten", title: "n8n", text: "Durchläufe nach Zeitplan, alle 2 Minuten.", wide: false, phoneCrop: "/images/work-de/customer-call-agent/executions-phone-3d91a525.webp", full: "/images/work-de/customer-call-agent/executions-full-66e54f0a.webp"}, {image: "/images/work-de/customer-call-agent/call-results-a07b8a80.webp", alt: "Ergebnistabelle: Spalten sentiment und category für sechs Anrufe", title: "Data Table", text: "Stimmung und Thema jedes Anrufs.", wide: false, phoneCrop: "/images/work-de/customer-call-agent/call-results-phone-13c3ef29.webp", full: "/images/work-de/customer-call-agent/call-results-full-125fecbd.webp"}]
+   caption="Tippen Sie auf einen Screen, um ihn zu vergrößern. Die Links zu den Aufnahmen sind verdeckt."
+   phoneCaption="Hier sieht man einen Teil jedes Screens. Die Links zu den Aufnahmen sind verdeckt." /%}
+
+## Der Agent
+
+### Die Cupcakes sind sortiert. Jetzt fragt die Leitung, und der Agent antwortet.
+
+{% rows
+   items=[{label: "Was die Leitung fragt", text: "In normalen Worten: nach „diesem Monat“ oder „letztem Monat“. Der Agent kennt das aktuelle Datum und macht daraus selbst genaue Daten."}, {label: "Was die Leitung bekommt", text: "Eine kurze Antwort in verständlicher Sprache: wie viele Anrufe bearbeitet wurden, wie viele davon negativ sind und wie viel Prozent das sind."}, {label: "Woher die Zahlen kommen", text: "Gewöhnlicher Code zählt sie, nicht die KI. Der Agent nimmt das fertige Ergebnis und merkt sich den Zusammenhang des Gesprächs."}]
+   hypotheses=false /%}
+
+{% chat
+   messages=[{from: "Die Leitung fragt", text: "Gib mir eine Statistik zum negativen Feedback für diesen Monat", right: true}, {from: "Der Agent antwortet", text: "Vom 2026-10-01 bis 2026-10-31 wurden 6 Anrufe bearbeitet, davon 3 negative (50 %).", right: false}]
+   groups=[{images: ["/images/work-de/customer-call-agent/cupcake-negative-7751abce.svg", "/images/work-de/customer-call-agent/cupcake-negative-7751abce.svg", "/images/work-de/customer-call-agent/cupcake-negative-7751abce.svg"], title: "3 negative", text: "Zitronen-Cupcakes"}, {images: ["/images/work-de/customer-call-agent/cupcake-positive-cc9d5a31.svg", "/images/work-de/customer-call-agent/cupcake-positive-cc9d5a31.svg", "/images/work-de/customer-call-agent/cupcake-neutral-97006178.svg"], title: "3 andere", text: "2 positive, 1 neutraler"}]
+   caption="Frage und Antwort sind echt, übersetzt aus einem Screenshot des Chats zu den Testanrufen."
+   phoneCaption="Frage und Antwort sind echt, übersetzt aus einem Screenshot des Chats. Der ganze Screenshot ist im Vollbild zu sehen." /%}
+
+{% picture
+   src="/images/work-de/customer-call-agent/agent-chat-6a8a1c31.webp"
+   alt="Chat „Anrufanalyse“: in diesem Monat 6 Anrufe, 3 negative, 50 %; im letzten Monat 0 Anrufe"
+   caption="Der Chat des Agenten. Der leere Platz in der Mitte wurde ausgeschnitten, damit man den Text gut sieht."
+   frame="none" /%}
+
+## Demo
+
+### Video: n8n bearbeitet Anrufe nach Zeitplan, der Agent antwortet im Chat.
+
+{% video
+   url="https://www.loom.com/share/ef610c0920e6496b964ce5d023d8c862"
+   poster="/images/work-de/customer-call-agent/demo-poster-8d6a6173.webp"
+   phonePoster="/images/work-de/customer-call-agent/demo-poster-phone-cea214c8.webp"
+   alt="Chatfenster „Anrufanalyse“: Die Leitung fragt nach negativem Feedback, der Agent antwortet" /%}
+
+## n8n-Workflows
+
+### Drei Workflows: Bearbeitung der Anrufe, Agent und Zählung.
+
+{% picture
+   src="/images/work-de/customer-call-agent/call-processing-fe38bb1e.webp"
+   alt="Workflow in n8n: Ein Anruf aus der Tabelle geht an AssemblyAI, eine Schleife wartet auf den Text, die KI ordnet zu, das Ergebnis wird gespeichert"
+   caption="Workflow „Call processing“: von der Warteschlange in Google Sheets bis zum Status Done."
+   phoneCaption="Ausschnitt aus „Call processing“: Die KI bewertet den Anruf und speichert das Ergebnis."
+   frame="none"
+   phoneCrop="/images/work-de/customer-call-agent/call-processing-phone-d6d04cb4.webp" /%}
+
+{% screens
+   items=[{image: "/images/work-de/customer-call-agent/call-stats-agent-9f8809c4.webp", alt: "Workflow in n8n: Eine Chatnachricht geht an den AI Agent, mit ihm verbunden sind Modell, Gedächtnis und Get call stats", title: "Call stats agent", text: "Der Agent, der der Leitung antwortet.", wide: false, phoneCrop: "/images/work-de/customer-call-agent/call-stats-agent-phone-079042d0.webp", full: "/images/work-de/customer-call-agent/call-stats-agent-full-ee1a4b21.webp"}, {image: "/images/work-de/customer-call-agent/get-call-stats-dcc56233.webp", alt: "Workflow in n8n mit drei Nodes: Aufruf aus einem anderen Workflow, Get results und Calculate stats", title: "Get call stats", text: "Zählt die Anrufe für den gewählten Zeitraum.", wide: false, phoneCrop: "/images/work-de/customer-call-agent/get-call-stats-phone-63b09d7f.webp", full: "/images/work-de/customer-call-agent/get-call-stats-full-53b67ee2.webp"}] /%}
+
+## Entscheidungen
+
+### Die drei wichtigsten, die übrigen stehen darunter.
+
+{% decision
+   number=1
+   title="Code zählt, nicht die KI"
+   rows=[{label: "Wofür ich mich entschieden habe", text: "Ein Code node mit klaren Regeln berechnet die Statistik."}, {label: "Warum", text: "Die KI arbeitet nur dort, wo Text verstanden werden muss: Sie erkennt Stimmung und Thema. Die Zahlen berechnet Code, deshalb sind sie genau."}, {label: "Was ich verworfen habe", text: "Das Zählen durch KI. Der Agent gibt der Leitung nur fertige Zahlen weiter."}] /%}
+
+{% decision
+   number=2
+   title="Generierte Anrufe statt aufgenommener"
+   rows=[{label: "Wofür ich mich entschieden habe", text: "Google AI Studio (Gemini TTS). Damit habe ich 6 Dialoge mit zwei Stimmen vertont."}, {label: "Warum", text: "Um die Anrufe selbst aufzunehmen, braucht man Zeit, Schauspiel und Ruhe: Nervosität hört man der Stimme an. Mit KI konnte ich den Text jedes Gesprächs vorgeben und prüfen, ob das System ihn richtig verstanden hat. Es ging schneller, und ich habe etwas Neues gelernt."}, {label: "Was ich verworfen habe", text: "Die Anrufe in Sprachnachrichten nachspielen, Bekannte bitten oder Aufnahmen im Internet suchen: Dort können fremde personenbezogene Daten enthalten sein. NotebookLM habe ich ausprobiert, aber es machte daraus einen Podcast und kein Gespräch."}] /%}
+
+{% decision
+   number=3
+   title="Ein Node statt eines Agenten"
+   rows=[{label: "Wofür ich mich entschieden habe", text: "Information Extractor, der Stimmung und Thema erkennt."}, {label: "Warum", text: "Für die Zuordnung reicht er aus. So ist es günstiger und zuverlässiger, denn ein Gedächtnis ist hier nicht nötig."}, {label: "Was ich verworfen habe", text: "Einen KI-Agenten für die Zuordnung. Den Agenten gibt es nur im Chat der Leitung, wo man sich das Gespräch merken muss."}] /%}
+
+{% accordion title="4 weitere Entscheidungen" open=false %}
+{% rows
+   items=[{label: "Eine Beschwerde ist wichtiger als Lob", text: "Wenn ein Kunde die Torte lobt, sich aber über die Lieferung beschwert, wählt die KI das Thema der Beschwerde. Die Leitung muss wissen, worüber genau sich die Menschen beschweren. So ein gemischter Anruf war unter den Testanrufen, und die KI hat ihn richtig erkannt."}, {label: "Ein Anruf, ein Mal", text: "Pro Durchlauf nimmt n8n nur 1 Anruf und setzt ihn nach der Bearbeitung auf Done. So wird derselbe Anruf nicht zweimal bearbeitet."}, {label: "Asynchrones AssemblyAI", text: "Der Dienst liefert zuerst eine Auftragsnummer. Danach folgt eine Schleife: 5 Sekunden warten, Status prüfen und, wenn es noch nicht fertig ist, weiter warten."}, {label: "Das Modell Universal 2", text: "Mit ukrainischer Sprache (language_code: uk), weil Universal 3 Pro sie nicht unterstützt."}]
+   hypotheses=false /%}
+{% /accordion %}
+
+## Was nicht funktioniert hat
+
+{% rows
+   items=[{label: "Die Stimmen klangen gleich", text: "Managerin und Kunde waren kaum zu unterscheiden, deshalb habe ich die Stimmen neu eingestellt."}, {label: "Eine Kategorie auf Englisch", text: "In einem der sechs Anrufe erkannte die KI das Thema richtig, schrieb es aber auf Englisch. Ich habe es in der Tabelle bemerkt und die Anweisung genauer formuliert."}]
+   hypotheses=false /%}
+
+## Tools
+
+### Sieben Tools, und in der Mitte n8n.
+
+{% tools
+   main={icon: "/images/work-de/customer-call-agent/n8n-c2926253.svg", name: "n8n", text: "Hier laufen alle Workflows, der Agent und die Statistik."}
+   items=[{icon: "/images/work-de/customer-call-agent/assemblyai-a08144fe.svg", name: "AssemblyAI", text: "Verwandelt den Anruf in ukrainischen Text"}, {icon: "/images/work-de/customer-call-agent/openrouter-fc311018.svg", name: "OpenRouter", text: "Kostenloses Modell für Zuordnung und Agent"}, {icon: "/images/work-de/customer-call-agent/google-sheets-2f389d35.svg", name: "Google Sheets", text: "Warteschlange der Anrufe mit Status"}, {icon: "/images/work-de/customer-call-agent/google-drive-518039dc.svg", name: "Google Drive", text: "Speichert die Audioaufnahmen"}, {icon: "/images/work-de/customer-call-agent/n8n-data-tables-6c9bc2ac.svg", name: "n8n Data Tables", text: "Ergebnisse der Analyse jedes Anrufs"}, {icon: "/images/work-de/customer-call-agent/google-ai-studio-693e550b.svg", name: "Google AI Studio", text: "Vertonte die Testanrufe"}] /%}
+
+## Ergebnisse
+
+### 6 Testanrufe: was ich gemessen habe und was ich nur annehme.
+
+### In Tests gemessen
+
+{% rows
+   items=[{label: "≈ 20 Sekunden", text: "Von der Aufnahme bis zum Ergebnis in der Tabelle, laut Protokoll 10 bis 30 s. Das Anhören von Hand dauert mehrere Minuten."}, {label: "6 von 6", text: "Stimmung und Thema wurden richtig erkannt, auch bei dem Anruf, in dem ein Kunde die Torte lobt und sich über die Lieferung beschwert."}, {label: "6–10 Sekunden", text: "So lange braucht der Agent, um eine Frage der Leitung zu beantworten."}, {label: "≈ 0,87", text: "Sicherheit der Erkennung (confidence). Der ukrainische Text eines Testanrufs wurde fast wörtlich."}]
+   hypotheses=false /%}
+
+{% rows
+   items=[{label: "≈ 66–70 Stunden", text: "So viel Zeit würde bei 500 Anrufen im Monat frei. Sie von Hand anzuhören dauert ≈ 3 Stunden am Tag."}, {label: "≈ 35 $ im Monat", text: "So viel würde der Betrieb der Automatisierung kosten."}, {label: "Amortisation", text: "≈ 1 Monat: Die gewonnenen Stunden sind schon im ersten Monat mehr wert als die Kosten."}, {label: "Zeit für Menschen", text: "Das Team reagiert schneller auf Beschwerden und hat Zeit für Stammkunden und Firmenaufträge."}]
+   hypotheses=true
+   title="Hypothesen auf Grundlage dieser Case Study"
+   intro="Das ist eine Berechnung, kein gemessenes Ergebnis." /%}
+
+## Start
+
+### Das gibt es noch nicht: was vor einem echten Start dazukommen muss.
+
+{% checklist
+   groups=[{state: "todo", items: [{title: "Fehler bei der Erkennung", text: "Wenn eine Aufnahme nicht erkannt wird, sie zur Prüfung zurücklegen. Zurzeit wird so ein Anruf zusammen mit den anderen bewertet."}, {title: "Geschützte Aufnahmen", text: "Nur dem System Zugriff auf die Aufnahmen geben. Zurzeit sind die Testaufnahmen über einen Link offen: Sie sind generiert und enthalten keine echten Kunden."}, {title: "Einwilligung zur Aufnahme", text: "Den Kunden sagen, dass das Gespräch aufgenommen und ausgewertet wird, und um Einwilligung bitten. Vor dem Start die Vorgaben der DSGVO und die Gesetze des Landes prüfen."}]}] /%}
+
+## Was ich gelernt habe
+
+Die Automatisierung fiel mir leicht: Für mich ist sie ein logischer Prozess. Dank KI habe ich neue Dienste kennengelernt, die mir die Arbeit erleichtert haben.
