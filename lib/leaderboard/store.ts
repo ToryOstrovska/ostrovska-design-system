@@ -6,9 +6,9 @@ import { KEPT, MARK_HOURS, type Score } from "./types";
   локально й у preview без ключів – памʼять процесу. Лише для сервера.
 
   Ключі в базі:
-    play:board         – відсортований набір, один запис – ["нік", монети, час у мс, "2027-01-04"]
+    play:board         – відсортований набір, один запис – ["нік", монети, час у мс, "2027-01-04T17:05:09Z"]
     play:runs          – лічильник забігів
-    play:mark:<код>    – використана мітка старту, 3 години
+    play:mark:<код>    – використана мітка старту: відбиток результату й коли його записано, 3 години
     play:ip:<хеш>      – скільки записів з однієї адреси, 1 година
 */
 const BOARD = "play:board";
@@ -23,14 +23,19 @@ const SAVES_PER_HOUR = 20;
 
 /** Запис рейтингу: рівно те, що назване в /datenschutz, розділ 8. */
 export interface Entry extends Score {
-  /** День запису, `2027-01-04`. */
-  date: string;
+  /**
+   * Коли записано, за UTC: `2027-01-04T17:05:09Z`. За цим часом Торі впізнає запис, який просять видалити.
+   * Лише в базі: ні сторінка, ні відповіді сервера його не показують.
+   */
+  at: string;
 }
 
-const encode = ({ nick, coins, time, date }: Entry) => JSON.stringify([nick, coins, time, date]);
+const encode = ({ nick, coins, time, at }: Entry) => JSON.stringify([nick, coins, time, at]);
+/** Початок запису до часу: повторний запит із тим самим результатом може прийти вже наступної секунди. */
+const encodeResult = ({ nick, coins, time }: Entry) => `${JSON.stringify([nick, coins, time]).slice(0, -1)},`;
 function decode(member: string): Entry {
-  const [nick, coins, time, date] = JSON.parse(member);
-  return { nick, coins, time, date };
+  const [nick, coins, time, at] = JSON.parse(member);
+  return { nick, coins, time, at };
 }
 
 /** Порядок: більше монет, за рівних – менше часу. Час завжди менший за 2 × 10⁷ мс (`isPossible`), тож монет не переважить. */
@@ -52,12 +57,13 @@ export interface Store {
 */
 const SAVE_SCRIPT = `
 local board, mark, ip = KEYS[1], KEYS[2], KEYS[3]
-local score, member = ARGV[1], ARGV[2]
-local kept, limit = tonumber(ARGV[3]), tonumber(ARGV[4])
-local print = redis.sha1hex(member)
+local score, result, at = ARGV[1], ARGV[2], ARGV[3]
+local kept, limit = tonumber(ARGV[4]), tonumber(ARGV[5])
+local print = redis.sha1hex(result)
+local function member(when) return result .. '"' .. when .. '"]' end
 local used = redis.call('GET', mark)
 if used then
-  local rank = used == print and redis.call('ZREVRANK', board, member)
+  local rank = string.sub(used, 1, 40) == print and redis.call('ZREVRANK', board, member(string.sub(used, 41)))
   return rank and rank + 1 or -1
 end
 if tonumber(redis.call('GET', ip) or '0') >= limit then return -2 end
@@ -65,11 +71,11 @@ if redis.call('ZCARD', board) >= kept then
   local last = redis.call('ZRANGE', board, 0, 0, 'WITHSCORES')
   if tonumber(score) <= tonumber(last[2]) then return 0 end
 end
-redis.call('ZADD', board, score, member)
+redis.call('ZADD', board, score, member(at))
 redis.call('ZREMRANGEBYRANK', board, 0, -kept - 1)
-redis.call('SET', mark, print, 'EX', ARGV[5])
-if redis.call('INCR', ip) == 1 then redis.call('EXPIRE', ip, ARGV[6]) end
-return redis.call('ZREVRANK', board, member) + 1
+redis.call('SET', mark, print .. at, 'EX', ARGV[6])
+if redis.call('INCR', ip) == 1 then redis.call('EXPIRE', ip, ARGV[7]) end
+return redis.call('ZREVRANK', board, member(at)) + 1
 `;
 
 function redisStore(): Store {
@@ -93,7 +99,7 @@ function redisStore(): Store {
         await redis.eval(
           SAVE_SCRIPT,
           [BOARD, markKey(nonce), ipKey(ipHash)],
-          [weight(entry), encode(entry), KEPT, SAVES_PER_HOUR, MARK_SECONDS, IP_SECONDS].map(String),
+          [weight(entry), encodeResult(entry), entry.at, KEPT, SAVES_PER_HOUR, MARK_SECONDS, IP_SECONDS].map(String),
         ),
       );
       if (place > 0) return { status: "saved", place };
@@ -109,7 +115,7 @@ function redisStore(): Store {
 export function memoryStore(): Store {
   let entries: Entry[] = [];
   let runs = 0;
-  const marks = new Map<string, string>();
+  const marks = new Map<string, Entry>();
   const visitors = new Map<string, { count: number; until: number }>();
   const placeOf = (member: string) => entries.findIndex((entry) => encode(entry) === member) + 1;
   return {
@@ -120,9 +126,9 @@ export function memoryStore(): Store {
       runs++;
     },
     async save(entry, nonce, ipHash) {
-      const member = encode(entry);
-      if (marks.has(nonce)) {
-        const place = marks.get(nonce) === member ? placeOf(member) : 0;
+      const used = marks.get(nonce);
+      if (used) {
+        const place = encodeResult(used) === encodeResult(entry) ? placeOf(encode(used)) : 0;
         return place ? { status: "saved", place } : { status: "invalid" };
       }
       const now = Date.now();
@@ -131,9 +137,9 @@ export function memoryStore(): Store {
       if (count >= SAVES_PER_HOUR) return { status: "tooMany" };
       if (entries.length >= KEPT && weight(entry) <= weight(entries[entries.length - 1])) return { status: "low" };
       entries = [...entries, entry].sort((a, b) => weight(b) - weight(a)).slice(0, KEPT);
-      marks.set(nonce, member);
+      marks.set(nonce, entry);
       visitors.set(ipHash, { count: count + 1, until: count && visitor ? visitor.until : now + IP_SECONDS * 1000 });
-      return { status: "saved", place: placeOf(member) };
+      return { status: "saved", place: placeOf(encode(entry)) };
     },
     async remove(old) {
       const gone = new Set(old.map(encode));

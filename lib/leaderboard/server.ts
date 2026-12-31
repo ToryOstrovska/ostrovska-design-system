@@ -33,7 +33,8 @@ export const startRun = () =>
     return { mark: createMark() };
   });
 
-const today = () => new Date().toISOString().slice(0, 10);
+/** `2027-01-04T17:05:09Z` */
+const now = () => `${new Date().toISOString().slice(0, 19)}Z`;
 
 export async function saveScore(request: Request): Promise<SaveResult> {
   // Інший сайт не може надіслати JSON без дозволу, якого ми не даємо.
@@ -64,7 +65,7 @@ export async function saveScore(request: Request): Promise<SaveResult> {
       const fits = entries.length < KEPT || weight(score) > weight(entries[entries.length - 1]);
       if (fits && entries.some((entry) => nickKey(entry.nick) === nickKey(nick))) return { status: "taken" };
     }
-    return store.save({ nick, ...score, date: today() }, nonce, visitorHash(request));
+    return store.save({ nick, ...score, at: now() }, nonce, visitorHash(request));
   });
   return result ?? { status: "off" };
 }
@@ -76,7 +77,7 @@ export const removeOld = () =>
     limit.setUTCFullYear(limit.getUTCFullYear() - 1);
     const last = limit.toISOString().slice(0, 10);
     const { entries } = await store.read();
-    const old = entries.filter(({ date }) => date <= last);
+    const old = entries.filter(({ at }) => at.slice(0, 10) <= last);
     await store.remove(old);
     return { removed: old.length };
   });

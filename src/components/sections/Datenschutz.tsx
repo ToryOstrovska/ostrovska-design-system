@@ -88,9 +88,10 @@ export function DatenschutzUk() {
         <p>
           У грі «Лисичка-бігунка» можна записати свій результат у рейтинг. Це необов’язково: грати можна й без
           цього. Якщо ви натискаєте «У рейтинг», я зберігаю ім’я, яке ви вписали, кількість монет, час забігу й
-          дату запису. Ім’я, монети й час бачать усі відвідувачі сторінки. Справжнє прізвище не потрібне, досить
+          дату й час запису. Ім’я, монети й час бачать усі відвідувачі сторінки. Справжнє прізвище не потрібне, досить
           прізвиська. Підстава: ваша згода (ст.&nbsp;6 (1) (a) DSGVO). Згоду можна відкликати будь-коли: напишіть
-          мені ім’я й результат, і я видалю запис. Обробка до відкликання лишається законною.
+          мені ім’я, результат і приблизно коли ви його записали, щоб я впевнилася, що запис ваш, і я його видалю.
+          Обробка до відкликання лишається законною.
         </p>
         <p>
           Записи зберігаються в базі даних Upstash (Upstash, Inc., Каліфорнія, США) на сервері у Франкфурті. За
@@ -241,10 +242,12 @@ export function DatenschutzDe() {
         <p>
           Im Spiel „Fuchslauf“ können Sie Ihr Ergebnis in eine Rangliste eintragen. Das ist freiwillig; Sie können
           auch ohne Eintrag spielen. Wenn Sie Ihr Ergebnis eintragen, speichere ich den von Ihnen gewählten Namen,
-          die Anzahl der Münzen, die Laufzeit und das Datum des Eintrags. Name, Münzen und Laufzeit sind für alle
+          die Anzahl der Münzen, die Laufzeit sowie Datum und Uhrzeit des Eintrags. Name, Münzen und Laufzeit sind für alle
           Besucherinnen und Besucher der Seite sichtbar. Ein echter Nachname ist nicht nötig, ein Spitzname genügt.
           Rechtsgrundlage ist Ihre Einwilligung (Art.&nbsp;6 Abs. 1 lit. a DSGVO). Sie können sie jederzeit mit
-          Wirkung für die Zukunft widerrufen: Schreiben Sie mir Namen und Ergebnis, und ich lösche den Eintrag.
+          Wirkung für die Zukunft widerrufen: Schreiben Sie mir den Namen, das Ergebnis und
+          ungefähr, wann Sie es eingetragen haben, damit ich sicher sein kann, dass es Ihr Eintrag ist. Dann lösche
+          ich ihn.
         </p>
         <p>
           Die Einträge werden in einer Datenbank von Upstash (Upstash, Inc., Kalifornien, USA) auf einem Server in
@@ -395,10 +398,10 @@ export function DatenschutzEn() {
         <p>
           In the game “Fox Run” you can add your result to a leaderboard. This is optional; you can also play
           without it. When you add your result, I store the name you entered, the number of coins, the running time
-          and the date of the entry. The name, coins and time are visible to everyone who visits the page. There is
+          and the date and time of the entry. The name, coins and time are visible to everyone who visits the page. There is
           no need for your real surname; a nickname is enough. The legal basis is your consent (Art.&nbsp;6(1)(a)
-          GDPR (DSGVO)). You can withdraw it at any time with effect for the future: send me the name and the
-          result, and I will delete the entry.
+          GDPR (DSGVO)). You can withdraw it at any time with effect for the future: send me the name, the
+          result and roughly when you added it, so I can be sure the entry is yours, and I will delete it.
         </p>
         <p>
           The entries are stored in a database provided by Upstash (Upstash, Inc., California, USA) on a server in
