@@ -24,6 +24,7 @@ export const play = {
   resume: "Continue",
   quit: "End game",
   over: "You’re out of hearts",
+  ended: "Game ended",
   overGreat: "Wow, what a run!",
   coins: (n: number) => `${n} ${n === 1 ? "coin" : "coins"}`,
   runTime: (time: string, rabbits: number) => `Time ${time}${rabbits ? ` · rabbits: ${rabbits}` : ""}`,

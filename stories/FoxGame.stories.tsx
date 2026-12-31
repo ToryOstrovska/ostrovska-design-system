@@ -32,7 +32,7 @@ type Story = StoryObj<typeof meta>;
 
 const nothing = () => {};
 const pause = () => <PauseWindow open onResume={nothing} onQuit={nothing} />;
-const end = (coins: number, rabbits: number) => <EndWindow result={{ coins, time: 83, rabbits }} onAgain={nothing} onClose={nothing} />;
+const end = (coins: number, rabbits: number, lives = 0) => <EndWindow result={{ coins, time: 83, rabbits, lives }} onAgain={nothing} onClose={nothing} />;
 
 export const Page375Light: Story = { name: "Сторінка · 375 · світла", globals: at("w375", "light") };
 export const Page375Dark: Story = { name: "Сторінка · 375 · темна", globals: at("w375", "dark") };
@@ -44,5 +44,6 @@ export const Pause375: Story = { name: "Пауза · 375", render: pause, globa
 export const Pause1440: Story = { name: "Пауза · 1440", render: pause, globals: at("w1440", "light") };
 export const End375: Story = { name: "Кінець гри · 375", render: () => end(42, 2), globals: at("w375", "light") };
 export const End1440: Story = { name: "Кінець гри · 1440", render: () => end(42, 2), globals: at("w1440", "light") };
+export const EndByPlayer: Story = { name: "Кінець гри · завершили самі", render: () => end(42, 2, 2), globals: at("w375", "light") };
 export const EndNoCoins: Story = { name: "Кінець гри · без монет", render: () => end(0, 0), globals: at("w375", "light") };
 export const EndGreat: Story = { name: "Кінець гри · понад 200 монет", render: () => end(215, 9), globals: at("w1440", "light") };

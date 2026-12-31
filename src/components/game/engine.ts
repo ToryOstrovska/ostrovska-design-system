@@ -9,6 +9,8 @@ export interface GameResult {
   /** Секунди. */
   time: number;
   rabbits: number;
+  /** Скільки сердечок лишилося: більше нуля – людина завершила гру сама. */
+  lives: number;
 }
 
 export interface GameOptions {
@@ -108,7 +110,7 @@ export function createGame(canvas: HTMLCanvasElement, { texts, touch, onPhase }:
   /** Кінець гри: сердечка скінчились або людина завершила сама. */
   function finish() {
     if (!world || (phase !== "run" && phase !== "pause")) return;
-    setPhase("end", { coins: world.coins, time: world.t, rabbits: world.rabbits });
+    setPhase("end", { coins: world.coins, time: world.t, rabbits: world.rabbits, lives: world.lives });
   }
 
   /** Назад до «Готові бігти?». */

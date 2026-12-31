@@ -36,6 +36,7 @@ export const play = {
   resume: "Далі",
   quit: "Завершити гру",
   over: "Сердечка скінчились",
+  ended: "Гру завершено",
   overGreat: "Ого, який забіг!",
   coins: (n: number) => `${n} ${plural(n)}`,
   runTime: (time: string, rabbits: number) => `Час ${time}${rabbits ? ` · кроликів: ${rabbits}` : ""}`,

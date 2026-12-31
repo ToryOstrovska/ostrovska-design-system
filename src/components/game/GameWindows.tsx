@@ -50,11 +50,11 @@ export interface EndWindowProps {
 export function EndWindow({ result, onAgain, onClose }: EndWindowProps) {
   const text = useText("play");
   const { close } = useText("common");
-  const { coins, time, rabbits } = result ?? { coins: 0, time: 0, rabbits: 0 };
+  const { coins, time, rabbits, lives } = result ?? { coins: 0, time: 0, rabbits: 0, lives: 0 };
   return (
     <GameWindow
       open={result !== null}
-      title={coins >= HARD ? text.overGreat : text.over}
+      title={coins >= HARD ? text.overGreat : lives > 0 ? text.ended : text.over}
       closeLabel={close}
       onClose={onClose}
       onEscape={onClose}
