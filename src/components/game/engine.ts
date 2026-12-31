@@ -21,6 +21,9 @@ export interface GameOptions {
   onPhase: (phase: GamePhase, result?: GameResult) => void;
 }
 
+/** Скільки лисичка падає на місце після інтро, мс. */
+const LANDING_MS = 600;
+
 export type Game = ReturnType<typeof createGame>;
 
 /**
@@ -45,6 +48,7 @@ export function createGame(canvas: HTMLCanvasElement, { texts, touch, onPhase }:
   let frame = 0;
   let last = 0;
   let held = false;
+  let air = 0;
 
   const render = () =>
     draw({
@@ -56,6 +60,7 @@ export function createGame(canvas: HTMLCanvasElement, { texts, touch, onPhase }:
       night: root.dataset.theme === "dark",
       reduce: reduce.matches,
       running: phase === "run",
+      air,
       touch,
       fontFamily,
       texts,
@@ -86,6 +91,7 @@ export function createGame(canvas: HTMLCanvasElement, { texts, touch, onPhase }:
   function setPhase(next: GamePhase, result?: GameResult) {
     phase = next;
     held = false;
+    air = 0;
     cancelAnimationFrame(frame);
     if (next === "run") {
       last = performance.now();
@@ -117,6 +123,27 @@ export function createGame(canvas: HTMLCanvasElement, { texts, touch, onPhase }:
   function reset() {
     world = null;
     setPhase("start");
+  }
+
+  /** Триває інтро: лисичка вже в повітрі, над своїм місцем. */
+  function lift() {
+    if (phase !== "start") return;
+    cancelAnimationFrame(frame);
+    air = 1;
+    render();
+  }
+
+  /** Інтро скінчилося: лисичка приземляється. */
+  function land() {
+    if (!air) return;
+    const from = performance.now();
+    const fall = (now: number) => {
+      const part = Math.min(1, Math.max(0, (now - from) / LANDING_MS));
+      air = 1 - part * part;
+      render();
+      if (part < 1) frame = requestAnimationFrame(fall);
+    };
+    frame = requestAnimationFrame(fall);
   }
 
   /** Стрибок натиснуто: поки тримають, лисичка летить вище. */
@@ -164,6 +191,8 @@ export function createGame(canvas: HTMLCanvasElement, { texts, touch, onPhase }:
     resume,
     finish,
     reset,
+    lift,
+    land,
     press,
     release,
     /** ↓: швидко вниз. */

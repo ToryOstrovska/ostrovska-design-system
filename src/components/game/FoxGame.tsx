@@ -7,6 +7,7 @@ import { Button } from "@/components/Button/Button";
 import { useText } from "@/i18n/client";
 import { createGame, type Game, type GamePhase, type GameResult } from "./engine";
 import "./FoxGame.css";
+import { GameIntro } from "./GameIntro";
 import { paneClass, paneTitleClass } from "./GameWindow";
 import { EndWindow, PauseWindow } from "./GameWindows";
 import { FULLSCREEN_EVENTS, fullscreenElement, useFullscreen } from "./useFullscreen";
@@ -23,9 +24,10 @@ function isMostlyVisible(element: Element) {
 /**
  * Гра «Лисичка-бігунка»: корпус, полотно й вікна. Саму гру веде рушій (engine.ts), тут – клавіатура, повний екран,
  * поворот телефона й фокус. Гра завжди йде на весь екран; вихід з нього – пауза.
+ * `intro` – 6 секунд перед грою (GameIntro.tsx) при кожному відкритті сторінки; `false` – лише для Storybook.
  * Людина пішла зі сторінки – рушій знищено, а після повернення знову «Готові бігти?».
  */
-export function FoxGame() {
+export function FoxGame({ intro = true }: { intro?: boolean }) {
   const text = useText("play");
   const titleId = useId();
   const screenRef = useRef<HTMLDivElement>(null);
@@ -33,8 +35,27 @@ export function FoxGame() {
   const startRef = useRef<HTMLDivElement>(null);
   const gameRef = useRef<Game | null>(null);
   const previousPhase = useRef<GamePhase>("start");
+  const introOn = useRef(false);
   const [view, setView] = useState<{ phase: GamePhase; result: GameResult | null }>({ phase: "start", result: null });
   const { full, enter, leave } = useFullscreen(screenRef);
+
+  // Інтро починається раніше, ніж зʼявляється рушій: тоді лисичку підніме ефект нижче.
+  const onIntroStart = useCallback(() => {
+    const game = gameRef.current;
+    if (game && game.phase !== "start") return false;
+    introOn.current = true;
+    game?.lift();
+    return true;
+  }, []);
+
+  const onIntroEnd = useCallback(() => {
+    introOn.current = false;
+    gameRef.current?.land();
+    const button = startRef.current?.querySelector("button");
+    button?.focus({ preventScroll: true });
+    // На низькому екрані (телефон горизонтально) кнопка нижче краю: показуємо все вікно, разом із контуром фокусу.
+    button?.closest(".game-pane")?.scrollIntoView({ block: "nearest" });
+  }, []);
 
   const run = useCallback(() => {
     gameRef.current?.start();
@@ -68,6 +89,7 @@ export function FoxGame() {
       onPhase: (phase, result = undefined) => setView({ phase, result: result ?? null }),
     });
     gameRef.current = game;
+    if (introOn.current) game.lift();
     const listeners = new AbortController();
     const { signal } = listeners;
     /** Клавішу тримали, коли зʼявилося вікно «Кінець гри»: її відпускання не має натиснути кнопку. */
@@ -122,7 +144,8 @@ export function FoxGame() {
 
     /** Повернули телефон чи планшет: горизонтально – бігти, вертикально – пауза. Вікно ноутбука це не стосується. */
     function onTurn() {
-      if (!coarse.matches) return;
+      // Під час інтро поворот гру не запускає: після нього людина натисне «Бігти!».
+      if (!coarse.matches || introOn.current) return;
       if (!landscape.matches) {
         exit();
         return;
@@ -143,6 +166,7 @@ export function FoxGame() {
       listeners.abort();
       game.destroy();
       gameRef.current = null;
+      introOn.current = false;
       previousPhase.current = "start";
       setView({ phase: "start", result: null });
     };
@@ -158,6 +182,7 @@ export function FoxGame() {
 
   return (
     <div className="rounded-card border border-line bg-scrim p-2 md:p-4">
+      {intro && <GameIntro onStart={onIntroStart} onEnd={onIntroEnd} />}
       <div className="game-frame relative">
         <div ref={screenRef} data-full={full || undefined} className="game-screen absolute inset-0 rounded-field bg-scrim">
           <div className="relative size-full overflow-hidden rounded-field">

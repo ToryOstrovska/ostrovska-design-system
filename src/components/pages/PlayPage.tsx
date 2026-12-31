@@ -20,15 +20,16 @@ const stars = [
 ];
 
 /**
- * Сторінка гри «Лисичка-бігунка», /play. Без появи (`MotionMain`): гра має бути на місці одразу.
+ * Сторінка гри «Лисичка-бігунка», /play. Перед грою – інтро (`GameIntro`), появи (`MotionMain`) немає.
+ * `intro={false}` – лише для Storybook.
  * Бульбашку гри на цій сторінці ховає сам футер.
  */
-export function PlayPage() {
+export function PlayPage({ intro }: { intro?: boolean }) {
   return (
     <main className={`flex-1 bg-grid-end under-header ${pageGutters} ${sectionSpacing}`}>
       <div className={`${pageContainer} relative flex flex-col gap-6 md:gap-8`}>
         <StarLayer items={stars} />
-        <PlayArea />
+        <PlayArea intro={intro} />
       </div>
     </main>
   );

@@ -9,7 +9,7 @@ import { GameRules } from "@/src/components/game/GameRules";
 import { SectionHeading } from "./Section";
 
 /** Уміст /play: назва з кнопкою «?», гра, згорнуті правила. «?» розгортає правила й прокручує до них, ще раз – згортає. */
-export function PlayArea() {
+export function PlayArea({ intro }: { intro?: boolean }) {
   const text = useText("play");
   const rulesId = useId();
   const rulesRef = useRef<HTMLDivElement>(null);
@@ -40,7 +40,7 @@ export function PlayArea() {
           ?
         </button>
       </div>
-      <FoxGame />
+      <FoxGame intro={intro} />
       <div ref={rulesRef} id={rulesId}>
         <Accordion title={text.rules} headingLevel={2} open={rulesOpen} onOpenChange={setRulesOpen}>
           <GameRules />

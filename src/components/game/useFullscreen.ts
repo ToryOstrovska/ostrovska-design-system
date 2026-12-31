@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type RefObject } from "react";
+import { inertOutside } from "./inert-outside";
 
 /** Старий Safari на iPad знає лише назви з `webkit`. */
 type WebkitDocument = Document & { webkitFullscreenElement?: Element | null; webkitExitFullscreen?: () => void };
@@ -44,14 +45,7 @@ export function useFullscreen(ref: RefObject<HTMLElement | null>) {
 
   useEffect(() => {
     if (!full) return;
-    const outside: Element[] = [];
-    for (let node: Element | null = ref.current; node && node !== document.body; node = node.parentElement) {
-      for (const sibling of node.parentElement?.children ?? []) {
-        if (sibling !== node && !sibling.matches("[inert], script, next-route-announcer")) outside.push(sibling);
-      }
-    }
-    for (const element of outside) element.setAttribute("inert", "");
-    return () => outside.forEach((element) => element.removeAttribute("inert"));
+    return inertOutside(ref.current);
   }, [full, ref]);
 
   // Людина пішла зі сторінки («На головну», «назад»).

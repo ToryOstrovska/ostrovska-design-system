@@ -24,6 +24,8 @@ export interface Frame {
   /** «Зменшити рух»: без тремтіння екрана й крапель дощу. */
   reduce: boolean;
   running: boolean;
+  /** До забігу: як високо лисичка, 1…0. Після інтро вона падає згори на своє місце. */
+  air: number;
   touch: boolean;
   fontFamily: string;
   texts: GameTexts;
@@ -64,7 +66,7 @@ export function isPauseButton(x: number, y: number, scale: number) {
   return Math.abs(x - (W / 2 + 29)) < half && y < Math.max(30, 44 / scale);
 }
 
-export function draw({ ctx, images, world, k, viewH: h, night, reduce, running, touch, fontFamily, texts }: Frame) {
+export function draw({ ctx, images, world, k, viewH: h, night, reduce, running, air: foxAir, touch, fontFamily, texts }: Frame) {
   /** Плавний рух: крок в один справжній піксель, а не в піксель сцени. */
   const snap = (x: number) => Math.round(x * k) / k;
   const font = (weight: number, size: number) => `${weight} ${size}px ${fontFamily}`;
@@ -174,7 +176,7 @@ export function draw({ ctx, images, world, k, viewH: h, night, reduce, running, 
   for (let i = Math.floor(d / 8), x = snap(i * 8 - d); x < W; i++, x += 8) ctx.fillRect(x + (i & 1 ? 3 : 0), GY - 2, 2, 2);
 
   if (world) drawRun(world);
-  else ctx.drawImage(images.foxA, 40, GY - 30, 44, 30);
+  else ctx.drawImage(foxAir > 0 ? images.foxJ : images.foxA, 40, Math.round(GY - 30 - foxAir * 70), 44, 30);
   ctx.restore();
   if (world) drawPanel(world);
 

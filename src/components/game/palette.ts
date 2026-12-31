@@ -102,3 +102,26 @@ export const details = {
 
 /** Написи, що злітають над лисичкою: сердечко, монетки, кролик утік. */
 export const popColors = { heart: "#C4372C", coin: "#B9800F", missed: "#8a8172" };
+
+/** Інтро: кольори малюнків за номером, intro-figures.ts. */
+export const introFigureColors = {
+  stop: ["#1e1b16", "#e8742a", "#fbf6ec", "#ede5d6", "#d9c7a3"],
+  torii: ["#e8742a", "#e8742a"],
+  truckFox: ["#fbf6ec", "#ede5d6", "#e8742a", "#1e1b16", "#d9c7a3", "#7a3d1a", "#b5531a", "#e8792b", "#1a1a2e", "#ffffff"],
+  truckEmpty: ["#fbf6ec", "#ede5d6", "#e8742a", "#1e1b16", "#d9c7a3"],
+  umb: ["#fbf6ec", "#e8742a"],
+  fox: ["#7a3d1a", "#b5531a", "#e8792b", "#1a1a2e", "#ffffff"],
+  umbClosed: { W: "#fbf6ec", O: "#e8742a" },
+};
+
+/** Інтро: небо, дорога, світло фар, дощ. Сцена нічна в обох темах. */
+export const introScene = {
+  sky: "#1e1b16",
+  stars: ["#fbf6ec", "#f0894a", "#d9c7a3"],
+  road: "#2a2620",
+  roadLine: "#4a4338",
+  wheelMark: "#1e1b16",
+  beam: [255, 244, 201] as Rgb,
+  speedLine: "#ede5d6",
+  rain: "rgba(201, 191, 174, 0.42)",
+};

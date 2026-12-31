@@ -1,0 +1,78 @@
+/*
+  Інтро гри (/play). Видно його, лише коли є JavaScript і рух дозволено, тож без них одразу гра.
+  Стани – data-state на .game-intro, їх веде GameIntro.tsx: немає (чекає на код), run, done.
+*/
+.game-intro {
+  display: none;
+  position: fixed;
+  inset: 0;
+  /* Над закріпленою шапкою. */
+  z-index: 60;
+  cursor: pointer;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.game-intro[data-state="run"] {
+  display: block;
+  /* Блоки, що зникли з полотна, відкривають сторінку. */
+  background: none;
+}
+
+/* Поки код вантажиться, екран уже темний: інакше сторінка блимнула б перед інтро. Код не прийшов за 3 с – показуємо сторінку без інтро. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .game-intro:not([data-state]) {
+    display: block;
+    animation: game-intro-give-up 0s 3s forwards;
+  }
+
+  .game-intro:not([data-state]) > * {
+    display: none;
+  }
+}
+
+@keyframes game-intro-give-up {
+  to {
+    visibility: hidden;
+  }
+}
+
+@media print {
+  .game-intro {
+    display: none !important;
+  }
+}
+
+/* Сторінка під інтро не прокручується. Замість смуги прокрутки – таке саме поле (ширину ставить GameIntro.tsx):
+   інакше сторінка під блоками, що зникають, була б ширша й наприкінці стрибнула б убік. */
+html:has(.game-intro[data-state="run"]) {
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+
+html:has(.game-intro[data-state="run"]) body {
+  padding-right: var(--game-intro-scrollbar, 0);
+}
+
+.game-intro-text {
+  position: absolute;
+  top: calc(7% + env(safe-area-inset-top));
+  left: 50%;
+  translate: -50%;
+  width: max-content;
+  max-width: calc(100% - 32px);
+}
+
+@media (orientation: portrait) {
+  .game-intro-text {
+    top: 18%;
+  }
+}
+
+.game-intro-skip {
+  position: absolute;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+}
