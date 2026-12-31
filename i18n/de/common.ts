@@ -34,10 +34,10 @@ export const common = {
 
   footer: {
     game: {
-      title: "Fuchs-Runner",
+      title: "Fuchslauf",
       text: "Das Spiel kommt bald",
       play: "Spielen",
-      playHint: ": Fuchs-Runner, das Spiel ist noch in Arbeit",
+      playHint: ": Fuchslauf, das Spiel ist noch in Arbeit",
     },
     pagesLabel: "Seiten der Website",
     impressum: { before: "", german: "Impressum", after: "" },

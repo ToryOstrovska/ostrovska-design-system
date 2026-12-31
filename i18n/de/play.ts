@@ -1,6 +1,6 @@
 export const play = {
   meta: {
-    title: "Fuchs-Runner – bald verfügbar",
+    title: "Fuchslauf – bald verfügbar",
     description: "Ein kleines Spiel mit einem Pixel-Fuchs auf der Website von Viktoriia Ostrovska. Bald hier.",
   },
   stickerAlt: "Ein Fuchs lächelt verschmitzt, gezeichnet von Tosha",

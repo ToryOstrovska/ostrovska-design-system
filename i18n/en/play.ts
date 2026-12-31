@@ -1,6 +1,6 @@
 export const play = {
   meta: {
-    title: "Fox Runner – coming soon",
+    title: "Fox Run – coming soon",
     description: "A small game with a pixel fox on Viktoriia Ostrovska’s website. Coming soon.",
   },
   stickerAlt: "A fox with a sly smile, drawn by Tosha",
