@@ -18,6 +18,35 @@ rest: >-
   у дизайні!
 language:
   discriminant: en
+en:
+  headline: >-
+    I really like her approach to design, especially her attention to detail and
+    the way she combines aesthetics with functionality
+  rest: >-
+    I met Viktoriia during our UX/UI Design studies at GoIT. Her experience in
+    customer support gives her a good understanding of people’s needs, which I
+    believe is a great advantage in UX design. I also admire her motivation to
+    keep learning, improving her skills and exploring new technologies. I’m
+    happy to see her progress as a designer and would gladly recommend her to
+    anyone looking for a dedicated, creative and motivated colleague. Looking
+    forward to seeing where her design journey takes her!
+  name: Pavlo Kazmin
+  relation: we studied together
+de:
+  headline: >-
+    Mir gefällt ihre Herangehensweise an Design sehr, besonders ihre Liebe zum
+    Detail und wie sie Ästhetik mit Funktionalität verbindet
+  rest: >-
+    Ich habe Viktoriia während unserer UX/UI-Design-Ausbildung bei GoIT
+    kennengelernt. Durch ihre Erfahrung im Kundenservice versteht sie die
+    Bedürfnisse von Menschen gut, und das halte ich im UX-Design für einen
+    großen Vorteil. Ich bewundere auch ihre Motivation, ständig weiterzulernen,
+    ihre Fähigkeiten zu verbessern und neue Technologien auszuprobieren. Ich
+    freue mich, ihre Fortschritte als Designerin zu sehen, und empfehle sie gern
+    allen, die eine engagierte, kreative und motivierte Kollegin suchen. Ich bin
+    gespannt, wohin ihr Weg im Design sie führt!
+  name: Pavlo Kazmin
+  relation: zusammen gelernt
 source: linkedin
 originalUrl: >-
   https://www.linkedin.com/in/viktoriia-ostrovska-designer/details/recommendations/
