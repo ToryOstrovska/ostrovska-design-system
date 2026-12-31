@@ -12,7 +12,6 @@ import { FullscreenView } from "@/components/FullscreenView/FullscreenView";
 import { typeset } from "@/lib/typography";
 import { getText } from "@/i18n/server";
 import { defaultLang, type Lang } from "@/lib/i18n";
-import { parseVideoUrl } from "@/lib/video-embed";
 
 /*
   Вигляд вставних блоків кейсу (поля — keystatic.components.ts, правила — docs/work.md).
@@ -448,17 +447,16 @@ export function CaseBeforeAfter({ caption, ...props }: CaseBeforeAfterProps) {
   );
 }
 
-export interface CaseVideoProps extends Omit<VideoPlayerProps, "sizes" | "note"> {
+export interface CaseVideoProps extends Omit<VideoPlayerProps, "sizes"> {
   caption?: string;
   tint: string;
 }
 
-/** Відео на підкладці. Підпис mp4 — під ним, Vimeo і Loom — у віконці кнопки «i». */
+/** Відео на підкладці, підпис — під ним (mp4, Vimeo і Loom однаково). */
 export function CaseVideo({ caption, tint, ...props }: CaseVideoProps) {
-  const embedded = !props.file && parseVideoUrl(props.url) !== null;
   return (
-    <CaseFigure tint={tint} caption={embedded ? undefined : caption}>
-      <VideoPlayer {...props} note={embedded && caption ? typeset(caption, { wide: true }) : undefined} sizes={mediaSizes} />
+    <CaseFigure tint={tint} caption={caption}>
+      <VideoPlayer {...props} sizes={mediaSizes} />
     </CaseFigure>
   );
 }

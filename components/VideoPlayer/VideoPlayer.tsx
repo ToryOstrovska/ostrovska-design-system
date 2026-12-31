@@ -19,8 +19,6 @@ export interface VideoPlayerProps {
   phonePoster?: string | null;
   /** Кнопка Vimeo / Loom каже «Дивитися демо», а не «Дивитися відео»: кейси автоматизації. */
   demo?: boolean;
-  /** Підпис до Vimeo / Loom: видно у віконці кнопки «i» (`VideoInfo`). */
-  note?: string;
   /** Що видно у відео: для скрінрідерів. */
   alt: string;
   /** Розмір заставки: задає пропорцію блока. */
@@ -150,7 +148,7 @@ function EmbedVideo({ embed, demo, alt, ...poster }: PlayerProps & { embed: Vide
 }
 
 /** Відео в кейсі: свій mp4 або Vimeo / Loom після натискання. Без файлу й посилання — лише заставка. */
-export function VideoPlayer({ file, url, demo, note, width, height, ...player }: VideoPlayerProps) {
+export function VideoPlayer({ file, url, demo, width, height, ...player }: VideoPlayerProps) {
   const embed = file ? null : parseVideoUrl(url);
 
   return (
@@ -169,7 +167,7 @@ export function VideoPlayer({ file, url, demo, note, width, height, ...player }:
           <Poster {...player} />
         )}
       </div>
-      {embed && <VideoInfo service={embed.service} note={note} />}
+      {embed && <VideoInfo service={embed.service} />}
     </>
   );
 }

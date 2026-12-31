@@ -446,7 +446,7 @@ export const workComponents = (images: CaseImages, labels: { before: string; aft
         poster: image("Заставка", "Кадр із відео того самого розміру: видно, поки відео не грає."),
         phonePoster: image("Заставка для телефона", "Необовʼязково: ближчий кадр тих самих пропорцій для екранів до 768 px.", false),
         alt: alt("Опис відео"),
-        caption: fields.text({ label: "Підпис", description: "Необовʼязково. mp4 — під відео, Vimeo і Loom — у віконці кнопки «i»." }),
+        caption: fields.text({ label: "Підпис", description: "Необовʼязково. Стоїть під відео." }),
       },
     }),
   };

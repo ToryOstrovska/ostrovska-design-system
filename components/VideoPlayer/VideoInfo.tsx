@@ -8,15 +8,13 @@ import { useLang, useText } from "@/i18n/client";
 export interface VideoInfoProps {
   /** Сервіс, плеєр якого завантажиться після натискання: «Vimeo» або «Loom». */
   service: string;
-  /** Підпис відео: видно лише у віконці. */
-  note?: string;
 }
 
 /**
- * Рядок під відео з Vimeo чи Loom і кнопка «i» з подробицями. Віконце відкриває лише натискання;
+ * Рядок під відео з Vimeo чи Loom і кнопка «i»: про IP-адресу, cookies і політику. Віконце відкриває лише натискання;
  * закривають повторне натискання, Escape, клік поза ним або перехід фокуса далі.
  */
-export function VideoInfo({ service, note }: VideoInfoProps) {
+export function VideoInfo({ service }: VideoInfoProps) {
   const text = useText("work").video;
   const lang = useLang();
   const [open, setOpen] = useState(false);
@@ -88,7 +86,6 @@ export function VideoInfo({ service, note }: VideoInfoProps) {
         >
           {text.policy}
         </PageLink>
-        {note && <p className="mt-2 text-ink-muted">{note}</p>}
       </div>
     </div>
   );
