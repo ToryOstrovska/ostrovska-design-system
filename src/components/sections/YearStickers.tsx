@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useId, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import "./YearStickers.css";
 
 export interface YearStep {
@@ -9,7 +9,7 @@ export interface YearStep {
   /** Підпис від руки на стікері: «підтримка». */
   note: string;
   title: string;
-  text: string;
+  text: ReactNode;
 }
 
 export interface YearStickersProps {
@@ -144,8 +144,8 @@ export function YearStickers({ steps, label, defaultIndex = steps.length - 1 }: 
             className="year-panel flex flex-col gap-3 rounded-card border border-line bg-surface p-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:p-8"
           >
             <p className="text-small font-semibold text-ink">{step.label}</p>
-            <h3 className="text-lead font-semibold text-ink">{step.title}</h3>
-            <p className="text-body text-ink-muted">{step.text}</p>
+            <h3 className="text-lead font-semibold text-balance text-ink">{step.title}</h3>
+            <p className="text-body text-pretty text-ink-muted">{step.text}</p>
           </div>
         ))}
       </div>

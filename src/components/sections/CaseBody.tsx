@@ -10,12 +10,18 @@ import {
   CaseCards,
   CaseContrast,
   CaseDecision,
+  CaseHypotheses,
   CasePicture,
   CaseRows,
+  CaseScreens,
   CaseSteps,
   CaseVideo,
+  type CaseHypothesesProps,
+  type CaseScreensProps,
   type CaseVideoProps,
 } from "./CaseBlocks";
+import { CaseChat, CaseChecklist, CaseTools, type CaseChatProps, type CaseChecklistProps, type CaseToolsProps } from "./CaseAutomation";
+import { CaseScheme, type CaseSchemeProps, type SchemeItem } from "./CaseScheme";
 
 /** Колонка тексту: з `md` підпис зліва 220 px і проміжок 24, текст — справа. */
 const textColumn = "md:ml-61";
@@ -35,6 +41,8 @@ export interface CaseLook {
   tint: string;
   /** Рамки монітора й телефона навколо скрінів (`CasePicture`). */
   frames: boolean;
+  /** Кнопка відео — «Дивитися демо» (`CaseVideo`): кейс автоматизації. */
+  demo: boolean;
   lang: Lang;
 }
 
@@ -43,14 +51,24 @@ const block = (name: string, variables?: Record<string, unknown>) => ({
   transform: (node: Node, config: Config) =>
     new Markdoc.Tag(
       name,
-      { ...node.attributes, tint: config.variables?.tint, frames: config.variables?.frames, lang: config.variables?.lang },
+      {
+        ...node.attributes,
+        tint: config.variables?.tint,
+        frames: config.variables?.frames,
+        demo: config.variables?.demo,
+        lang: config.variables?.lang,
+      },
       node.transformChildren({ ...config, variables: { ...config.variables, ...variables } }),
     ),
 });
 
+/** Файл картинки разом із розміром; порожнє поле — `undefined`. */
+const sized = async (src?: string | null) => (src ? { src, ...(await getImageSize(src)) } : undefined);
+
 /** Компоненти вставних блоків. Картинкам і відео розмір читаємо з файлу: місце під них є ще до завантаження. */
 const components = {
-  Rows: ({ items = [] }: Partial<Parameters<typeof CaseRows>[0]>) => <CaseRows items={items} />,
+  Rows: ({ items = [], hypotheses, title, intro }: Partial<CaseHypothesesProps> & { hypotheses?: boolean }) =>
+    hypotheses ? <CaseHypotheses items={items} title={title} intro={intro} /> : <CaseRows items={items} />,
   Cards: CaseCards,
   Decision: ({ rows = [], ...props }: Parameters<typeof CaseDecision>[0]) => <CaseDecision rows={rows} {...props} />,
   Steps: CaseSteps,
@@ -60,12 +78,59 @@ const components = {
       <div className="flex flex-col gap-4">{children}</div>
     </Accordion>
   ),
-  Picture: async (props: Omit<Parameters<typeof CasePicture>[0], "width" | "height" | "phoneSize">) => (
+  Picture: async ({ phoneCrop, full, ...props }: PictureAttributes) => (
     <CasePicture
       {...props}
+      phoneCrop={await sized(phoneCrop)}
+      full={await sized(full)}
       {...await getImageSize(props.src)}
       phoneSize={props.phone ? await getImageSize(props.phone) : undefined}
     />
+  ),
+  Screens: async ({ items = [], ...props }: ScreensAttributes) => (
+    <CaseScreens
+      {...props}
+      items={await Promise.all(
+        items.map(async ({ image, phoneCrop, full, ...item }) => ({
+          ...item,
+          image: { src: image, ...(await getImageSize(image)) },
+          phoneCrop: await sized(phoneCrop),
+          full: await sized(full),
+        })),
+      )}
+    />
+  ),
+  Scheme: async ({ steps = [], ...props }: SchemeAttributes) => (
+    <CaseScheme
+      {...props}
+      steps={await Promise.all(
+        steps.map(async ({ image, items = [], ...step }) => ({
+          ...step,
+          image: await sized(image),
+          items: await Promise.all(items.map(async ({ image, ...item }) => ({ ...item, image: await sized(image) }))),
+        })),
+      )}
+    />
+  ),
+  Chat: async ({ messages = [], groups = [], full, ...props }: ChatAttributes) => (
+    <CaseChat
+      {...props}
+      messages={await Promise.all(messages.map(async ({ image, ...message }) => ({ ...message, image: await sized(image) })))}
+      groups={await Promise.all(
+        groups.map(async ({ images = [], ...group }) => ({
+          ...group,
+          images: (await Promise.all(images.map(sized))).filter((image) => image !== undefined),
+        })),
+      )}
+      full={await sized(full)}
+    />
+  ),
+  Tools: async ({ main, items = [], tint }: ToolsAttributes) => {
+    const withIcon = async ({ icon, ...tool }: ToolAttributes) => ({ ...tool, icon: await sized(icon) });
+    return <CaseTools tint={tint} main={main && (await withIcon(main))} items={await Promise.all(items.map(withIcon))} />;
+  },
+  Checklist: ({ groups = [], ...props }: Partial<CaseChecklistProps> & { tint: string }) => (
+    <CaseChecklist {...props} groups={groups.map(({ items = [], ...group }) => ({ ...group, items }))} />
   ),
   BeforeAfter: async ({ before, beforeAlt, after, afterAlt, beforeLabel, afterLabel, caption }: BeforeAfterAttributes) => (
     <CaseBeforeAfter
@@ -81,6 +146,29 @@ const components = {
     <CaseVideo {...props} {...await getImageSize(props.poster)} />
   ),
 };
+
+/** Поля з .mdoc: замість картинок із розміром — лише адреси. */
+type Files = { phoneCrop?: string | null; full?: string | null };
+type PictureAttributes = Omit<Parameters<typeof CasePicture>[0], "width" | "height" | "phoneSize" | keyof Files> & Files;
+type ScreensAttributes = Omit<CaseScreensProps, "items"> & {
+  items?: (Omit<CaseScreensProps["items"][number], "image" | keyof Files> & Files & { image: string })[];
+};
+
+type SchemeAttributes = Omit<CaseSchemeProps, "steps" | "action"> & {
+  steps?: (Omit<CaseSchemeProps["steps"][number], "image" | "items"> & {
+    image?: string | null;
+    items?: (Omit<SchemeItem, "image"> & { image?: string | null })[];
+  })[];
+};
+
+type ChatAttributes = Omit<CaseChatProps, "messages" | "groups" | "full"> & {
+  messages?: (Omit<CaseChatProps["messages"][number], "image"> & { image?: string | null })[];
+  groups?: { images?: (string | null)[]; title: string; text?: string }[];
+  full?: string | null;
+};
+
+type ToolAttributes = Omit<CaseToolsProps["items"][number], "icon"> & { icon?: string | null };
+type ToolsAttributes = { main?: ToolAttributes; items?: ToolAttributes[]; tint: string };
 
 interface BeforeAfterAttributes {
   before: string;
@@ -122,6 +210,18 @@ const config: Config = {
           config,
         ),
     },
+    // Цитата (промпти в акордеонах): лінія зліва, текст — як в абзацах довкола. Довгі слова переносяться на 375.
+    blockquote: {
+      transform: (node, config) =>
+        tag(
+          "blockquote",
+          {
+            className: `flex flex-col gap-4 border-l-2 border-ink-muted pl-4 wrap-break-word ${config.variables?.nested ? "" : textColumn}`,
+          },
+          node,
+          { ...config, variables: { ...config.variables, nested: true } },
+        ),
+    },
     strong: { transform: (node, config) => tag("strong", { className: "font-semibold text-ink" }, node, config) },
     link: {
       attributes: { href: {}, title: {} },
@@ -133,6 +233,11 @@ const config: Config = {
     cards: block("Cards"),
     decision: block("Decision"),
     picture: block("Picture"),
+    screens: block("Screens"),
+    scheme: block("Scheme"),
+    chat: block("Chat"),
+    tools: block("Tools"),
+    checklist: block("Checklist"),
     beforeAfter: block("BeforeAfter"),
     accordion: block("Accordion", { nested: true }),
     steps: block("Steps"),

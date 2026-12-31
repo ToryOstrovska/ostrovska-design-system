@@ -3,9 +3,9 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { LanguageSwitch } from "@/components/LanguageSwitch/LanguageSwitch";
-import { useHref, useText } from "@/i18n/client";
+import { useHref, useLang, useSitePages, useText } from "@/i18n/client";
 import { showLanguageSwitch } from "@/lib/language-switch";
-import { FoxLogoButton } from "./FoxLogo";
+import { FoxLogoLink } from "./FoxLogo";
 import { LandingLayer } from "./Landing";
 import { finishLanding } from "./landing-run";
 import { MobileMenu } from "./MobileMenu";
@@ -19,6 +19,8 @@ export { navigationItems } from "./shared";
 export type { NavigationItem, NavigationItemId } from "./shared";
 
 export interface NavigationProps {
+  /** Чи є в мобільному меню «Автоматизації». За замовчуванням — чи є сторінка /automation мовою сайту (`readSitePages`); проп — для Storybook. */
+  automation?: boolean;
   /** Додаткові класи на `<header>`. */
   className?: string;
   /** Перемикач мов. За замовчуванням — як вирішено для всього сайту (lib/language-switch.ts); проп — для Storybook. */
@@ -26,14 +28,16 @@ export interface NavigationProps {
 }
 
 /**
- * Шапка сайту з головним меню, одна на всі сторінки — в app/SiteShell.tsx: лисичка (клік перемикає тему), імʼя (посилання на головну),
+ * Шапка сайту з головним меню, одна на всі сторінки — в app/SiteShell.tsx: лисичка й імʼя (посилання на головну),
  * пункти меню і кнопка теми. Поточну сторінку визначає сама за адресою (`usePathname`). `<header id="nav">` — одна шапка на сторінку, закріплена вгорі (`sticky top-0`).
  * Вгорі сторінки фон прозорий: крізь шапку видно клітинку першої зони (`under-header`) або однотонний `canvas`.
  * Коли сторінку прокручено (`data-scrolled`), фон — суцільний `canvas`, знизу зʼявляються лінія `line` і тінь `shadow-header`.
  * До `lg` замість пунктів — бургер, який відкриває `MobileMenu` (`<dialog>`).
  * Будується лише з токенів `@theme`.
  */
-export function Navigation({ className, languages = showLanguageSwitch }: NavigationProps) {
+export function Navigation({ automation, className, languages = showLanguageSwitch }: NavigationProps) {
+  const lang = useLang();
+  const pages = useSitePages();
   // Для ботів (PageSpeed, прев’ю посилань) Vercel рендерить головну за внутрішньою адресою /index, а в браузері це «/»:
   // без заміни підписи шапки й меню різнилися б, і React давав би помилку #418.
   const path = usePathname();
@@ -110,7 +114,7 @@ export function Navigation({ className, languages = showLanguageSwitch }: Naviga
           .join(" ")}
       >
         <div className="flex min-w-0 items-center gap-6">
-          <FoxLogoButton />
+          <FoxLogoLink pathname={pathname} />
           {/* До md імені немає (макет 375), там на головну веде імʼя в мобільному меню. На самій головній — на початок сторінки. */}
           <NavigationLink
             href="/"
@@ -172,7 +176,14 @@ export function Navigation({ className, languages = showLanguageSwitch }: Naviga
         <LandingLayer />
         <PekmenLayer pathname={pathname} languages={languages} />
       </header>
-      <MobileMenu id={menuId} dialogRef={dialogRef} pathname={pathname} languages={languages} onClose={onMenuClose} />
+      <MobileMenu
+        id={menuId}
+        dialogRef={dialogRef}
+        pathname={pathname}
+        automation={automation ?? Boolean(pages["/automation"]?.includes(lang))}
+        languages={languages}
+        onClose={onMenuClose}
+      />
     </>
   );
 }

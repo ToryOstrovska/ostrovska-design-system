@@ -6,6 +6,7 @@ import { PageLink } from "@/components/PageLink/PageLink";
 import { NewTabHint } from "@/components/SocialLinks/NewTabHint";
 import { getText } from "@/i18n/server";
 import type { Lang } from "@/lib/i18n";
+import { NoWrap } from "./NoWrap";
 import { Section, SectionHeading } from "./Section";
 
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
@@ -59,7 +60,7 @@ export function About({ lang }: { lang: Lang }) {
         <div data-reveal="text" className="flex flex-col gap-4">
           {text.text.map((paragraph, index) => (
             <p key={index} className="text-body text-ink-muted">
-              {paragraph}
+              <NoWrap>{paragraph}</NoWrap>
             </p>
           ))}
           <p className="text-small text-ink-muted">

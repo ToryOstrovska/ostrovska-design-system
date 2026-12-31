@@ -5,6 +5,7 @@ import { useText } from "@/i18n/client";
 import { PolaroidCard } from "@/components/PolaroidCard/PolaroidCard";
 import foxSticker from "@/src/assets/fox-sticker-hi.png";
 import heroPhoto from "@/src/assets/hero.jpg";
+import { NoWrap } from "./NoWrap";
 import { Section } from "./Section";
 import { SpeechBubble } from "./SpeechBubble";
 import { StarLayer } from "./StarLayer";
@@ -69,6 +70,7 @@ function Stars() {
  * 1024 — текст від краю контейнера на всю вільну ширину, проміжок 48 (section-mobile),
  * колонка поляроїда 320 (у макеті 333); 1440 — відступ тексту 64 (у макеті 65), текст 620,
  * проміжок 96, колонка поляроїда 448 (у макеті 450), тож картка стоїть на x≈780.
+ * З lg низ кнопок і найнижчий кутик нахиленого поляроїда — на одній лінії (docs/homepage.md, `hero`).
  */
 export function Hero() {
   const text = useText("home").hero;
@@ -79,7 +81,7 @@ export function Hero() {
       labelledBy="hero-title"
       tone="none"
       decor={<Stars />}
-      className="flex flex-col items-center gap-8 lg:flex-row lg:gap-section-mobile xl:gap-24 xl:pl-16"
+      className="flex flex-col items-center gap-8 lg:flex-row lg:items-end lg:gap-section-mobile xl:gap-24 xl:pl-16"
     >
       <StarLayer items={phoneStars} className="md:hidden" />
       <StarLayer items={gutterStars} className="hidden lg:block xl:hidden" />
@@ -87,7 +89,9 @@ export function Hero() {
 
       {/* Текст */}
       <div className="flex w-full min-w-0 flex-col items-center gap-6 text-center lg:w-auto lg:flex-1 lg:items-start lg:text-left xl:w-155 xl:flex-initial">
-        <p data-enter="title" className="text-small font-medium uppercase text-accent">{text.kicker}</p>
+        <p data-enter="title" className="text-small font-medium uppercase text-accent">
+          <NoWrap>{text.kicker}</NoWrap>
+        </p>
         {/* До md — text-heading-sm (26, як у макеті 375): так «e-commerce-команд» уміщається в рядок.
             «e-commerce-» не рветься: звичайні дефіси у whitespace-nowrap (U+2011 у шрифтах сайту немає);
             місце переносу перед «команд» дає wbr, сам браузер після nowrap його не ставить.
@@ -103,7 +107,7 @@ export function Hero() {
           </span>
         </h1>
         <div data-enter="text" className="flex w-full flex-col items-center gap-6 lg:items-start">
-          <p className="text-lead text-ink-muted">{text.lead}</p>
+          <p className="text-lead text-balance text-ink-muted">{text.lead}</p>
 
           {/* 375 — кнопки одна під одною на всю ширину; з md — у рядок. */}
           <div className="flex w-full flex-col gap-3 pt-4 md:w-auto md:flex-row md:flex-wrap md:justify-center lg:justify-start">
@@ -138,9 +142,10 @@ export function Hero() {
 
         {/* Картка-поляроїд (фото ↔ стікер), компонент системи. Без тіні: тінь у макеті має колір
             поза токенами. Ширина: 256 (375) → 268 (768) → 200 (1024) → 268 (1440), відступ зліва
-            в колонці 20 (1024) і 48 (1440).
+            в колонці 20 (1024) і 48 (1440). Відступ знизу 7 (1024) і 9 (1440) — на стільки нахилений кутик
+            виходить нижче за рамку: з ним найнижча точка картки стоїть рівно на лінії низу кнопок.
             Без data-enter: найбільший елемент першого екрана видно одразу (docs/motion.md, «Перший екран»). */}
-        <div className="-mt-8 w-64 md:w-67 lg:ml-5 lg:w-50 xl:ml-12 xl:w-67">
+        <div className="-mt-8 w-64 md:w-67 lg:mb-1.75 lg:ml-5 lg:w-50 xl:mb-2.25 xl:ml-12 xl:w-67">
           <PolaroidCard
             photo={heroPhoto}
             photoAlt={text.photoAlt}

@@ -1,0 +1,190 @@
+---
+title: AI Lead Funnel
+summary: >-
+  Кожна заявка з сайту за ≈ 5 секунд сама потрапляє в таблицю, Telegram і CRM.
+  AI оцінює, чи готовий клієнт бронювати: гаряча заявка, тепла чи холодна.
+cardNote: Заявки фотостудії, які сортує AI
+direction: automation
+type: study
+role: AI Automator
+team: Соло
+platform: []
+duration: Грудень 2026
+status: done
+year: 2026
+tags:
+  - automation
+  - leads
+  - chatbot
+tools:
+  - n8n
+  - webflow
+  - openai
+  - google-sheets
+  - telegram
+  - zoho-crm
+  - klaviyo
+tint: cream
+coverDesktopAlt: >-
+  Малюнок фотолабораторії: на мотузці сушаться три знімки з підписами «холодна»,
+  «тепла» і «гаряча», нижче камера, анкета й ванночка для проявки
+coverScene:
+  day: /images/work/ai-lead-funnel/coverScene/day.webp
+  night: /images/work/ai-lead-funnel/coverScene/night.webp
+  phoneDay: /images/work/ai-lead-funnel/coverScene/phoneDay.webp
+  phoneNight: /images/work/ai-lead-funnel/coverScene/phoneNight.webp
+introVideo:
+  laptopDay: {}
+  laptopNight: {}
+  phoneDay: {}
+  phoneNight: {}
+ogImage: /images/work/ai-lead-funnel/ogImage.jpg
+disclaimer: Клієнт «Golden Hour» – вигадана фотостудія, заявки тестові.
+order: 1
+draft: false
+---
+Навчальний соло-проєкт на курсі AI Automator (GoIT): обробка заявок для вигаданої фотостудії.
+
+## Коротко
+
+{% rows
+   items=[{label: "Проблема", text: "Заявки з сайту губляться в пошті, власниця бачить їх через кілька годин. Клієнт, який готовий бронювати, тим часом іде в іншу студію."}, {label: "Обмеження", text: "Реального клієнта немає. Тому заявки тестові, а вплив на бізнес описую як гіпотези."}, {label: "Що я зробила", text: "Дві автоматизації в n8n: одна обробляє заявки з сайту, друга робить картинки для соцмереж."}, {label: "Результат", text: "Заявка сама потрапляє в таблицю, Telegram, CRM і потрібний список Klaviyo. Перевірено на тестових заявках."}]
+   hypotheses=false /%}
+
+{% cards
+   items=[{title: "≈ 5 с", text: "зазвичай на одну заявку, максимум 13 с"}, {title: "3 з 3", text: "тестові заявки AI оцінив правильно"}, {title: "4 місця", text: "заявка записується туди без ручного копіювання"}]
+   bigNumbers=true /%}
+
+## Заявка
+
+### Уявіть фотолабораторію: заявка проходить той самий шлях, що й знімок на плівку.
+
+{% scheme
+   steps=[{title: "Зйомка: клієнт пише", text: "Людина заповнює форму на сайті студії: ім’я, контакти й коментар.", image: "/images/work/ai-lead-funnel/camera-and-form-ed12f096.svg", items: [], rope: false}, {title: "Проявка: AI читає", text: "n8n приймає заявку, а AI з коментаря розуміє, чи готовий клієнт бронювати.", image: "/images/work/ai-lead-funnel/developer-tray-d04c1f2d.svg", items: [], rope: false}, {title: "Сушка: кожна заявка отримує оцінку", items: [{image: "/images/work/ai-lead-funnel/photo-cold-44ad92cd.svg", handLabel: "холодна", note: "«Просто дивлюсь»"}, {image: "/images/work/ai-lead-funnel/photo-warm-04bf7d27.svg", handLabel: "тепла", note: "«Може, наступного року захочемо сімейну зйомку»"}, {image: "/images/work/ai-lead-funnel/photo-hot-c960ce30.svg", handLabel: "гаряча", note: "«Хочу весільну зйомку 14 лютого, яка ціна?»"}], rope: true}, {title: "Альбом: клієнт потрапляє у свій список", items: [{image: "/images/work/ai-lead-funnel/folder-cold-35e8f652.svg", label: "Klaviyo · cold"}, {image: "/images/work/ai-lead-funnel/folder-warm-d40a802d.svg", label: "Klaviyo · warm"}, {image: "/images/work/ai-lead-funnel/folder-hot-6f0518ab.svg", label: "Klaviyo · hot"}], rope: false}]
+   panelTitle="Тим часом заявка записується ще в три місця"
+   panelItems=[{title: "Google Sheets", text: "новий рядок у таблиці"}, {title: "Telegram", text: "сповіщення для команди"}, {title: "Zoho CRM", text: "нова картка клієнта"}]
+   caption="Таблиця, CRM і AI-оцінка запускаються одночасно, одразу після форми." /%}
+
+{% screens
+   title="Ті самі кроки у формі, Telegram і CRM"
+   items=[{image: "/images/work/ai-lead-funnel/form-8ffcdc2a.webp", alt: "Форма «Book your golden hour» на сайті студії: поля для імені, пошти, телефону й побажань, кнопка Submit", title: "Форма на сайті", text: "Клієнт залишає контакти й коментар.", wide: false}, {image: "/images/work/ai-lead-funnel/telegram-8eef87bb.webp", alt: "Чат у Telegram: два сповіщення «New lead from Golden Hour website» з іменем, телефоном і коментарем клієнта, пошту приховано", title: "Telegram", text: "Команда бачить заявку за кілька секунд.", wide: false}, {image: "/images/work/ai-lead-funnel/google-sheets-e3ca1001.webp", alt: "Таблиця Google Sheets «Leads»: п’ять рядків із датою, іменем і телефоном, пошти приховано", title: "Google Sheets", text: "Кожна заявка – новий рядок у таблиці.", wide: false}, {image: "/images/work/ai-lead-funnel/zoho-crm-56ab5c2f.webp", alt: "Картка клієнтки Emma Fischer у Zoho CRM із заповненими контактами, пошту приховано", title: "Zoho CRM", text: "Картка клієнта заповнюється сама.", wide: false}, {image: "/images/work/ai-lead-funnel/klaviyo-f0aeca7a.webp", alt: "Сторінка «Lists & segments» у Klaviyo з трьома списками: cold, warm і hot", title: "Klaviyo", text: "Три списки: cold, warm і hot. У кожному – свої клієнти.", wide: true, phoneCrop: "/images/work/ai-lead-funnel/klaviyo-phone-b98efbac.webp"}]
+   caption="Натисніть на екран, щоб збільшити. Імена й контакти клієнтів вигадані." /%}
+
+## Бот
+
+### Друга частина – помічник для команди: картинка для поста за одну фразу.
+
+{% rows
+   items=[{label: "Навіщо", text: "Студія регулярно публікує пости, а на картинки бракує часу. До того ж Instagram і Facebook потрібні різні формати."}, {label: "Що це дає", text: "Команда пише фразу в Telegram і отримує картинку в потрібному форматі. Редактор відкривати не треба."}, {label: "Для кого", text: "Лише для команди студії: бот береже її час. Одна картинка коштує близько 1 цента."}]
+   hypotheses=false /%}
+
+{% chat
+   messages=[{keyword: "insta", text: "осіння фотосесія в парку", right: false, image: "/images/work/ai-lead-funnel/bot-instagram-bc345f52.webp", alt: "Картинка від бота: дівчина у светрі сидить на лавці в осінньому парку", format: "Instagram", size: "вертикальна, 1024 × 1536"}, {keyword: "fb", text: "портрет на пляжі на заході сонця", right: false, image: "/images/work/ai-lead-funnel/bot-facebook-9d0bdca3.webp", alt: "Картинка від бота: портрет дівчини на пляжі, позаду сонце сідає в море", format: "Facebook", size: "горизонтальна, 1536 × 1024"}]
+   groups=[]
+   caption="Формат задає перше слово. Якщо його забути, бот сам підкаже, як написати." /%}
+
+## Демо
+
+### А тепер наживо: заявка з сайту, оцінка AI і бот із картинками.
+
+{% video
+   url="https://vimeo.com/1257797570/6ca24bcc2c"
+   poster="/images/work/ai-lead-funnel/demo-poster-7d944131.webp"
+   alt="Перший екран сайту Golden Hour: дівчина з плівковою камерою в руках"
+   caption="Озвучка згенерована AI, англійською, з субтитрами." /%}
+
+{% accordion title="Що відбувається у відео" open=false %}
+{% rows
+   items=[{label: "0:00", text: "Клієнтка заповнює форму на лендингу Golden Hour."}, {label: "0:29", text: "Команда бачить нову заявку в Telegram."}, {label: "0:35", text: "Заявка записана в Google Sheets і створена як Lead у Zoho CRM."}, {label: "0:54", text: "AI оцінив коментар і відправив заявку в гілку hot."}, {label: "1:09", text: "Профіль клієнтки з’явився у списку hot у Klaviyo."}, {label: "1:25", text: "Workflow Telegram-бота, який створює картинки за текстовим описом."}, {label: "1:46", text: "Бот генерує нову картинку наживо, далі видно успішний запуск у n8n."}]
+   hypotheses=false /%}
+{% /accordion %}
+
+## Схема n8n
+
+### Обидві автоматизації всередині n8n.
+
+{% picture
+   src="/images/work/ai-lead-funnel/lead-form-handler-c6a0c453.webp"
+   alt="Схема в n8n: вебхук запускає запис у таблицю з Telegram, створення ліда й класифікатор тексту, від якого йдуть три гілки до Klaviyo"
+   caption="Workflow «lead-form-handler»: від форми на лендингу до списків hot, warm і cold."
+   frame="none"
+   full="/images/work/ai-lead-funnel/lead-form-handler-full-6f30f414.webp" /%}
+
+{% picture
+   src="/images/work/ai-lead-funnel/bot-image-generator-b07ac60b.webp"
+   alt="Схема в n8n: повідомлення з Telegram іде у Switch, далі гілки Insta image, FB image і текстова підказка"
+   caption="Workflow «bot-image-generator»: перше слово повідомлення вибирає формат картинки."
+   frame="none"
+   full="/images/work/ai-lead-funnel/bot-image-generator-full-c2b1f7e2.webp" /%}
+
+## Рішення
+
+### Три найважливіші, решта – нижче.
+
+{% decision
+   number=1
+   title="AI лише там, де потрібен"
+   rows=[{label: "Що обрала", text: "Ноду Text Classifier."}, {label: "Чому", text: "Це один вибір із трьох категорій, пам’ять та інструменти не потрібні. Так дешевше, швидше і передбачуваніше."}, {label: "Що відкинула", text: "Повноцінного AI-агента."}] /%}
+
+{% decision
+   number=2
+   title="Готовий шаблон замість власного лендингу"
+   rows=[{label: "Що обрала", text: "Шаблон у Webflow."}, {label: "Чому", text: "Тут важливо було показати й зрозуміти логіку: що відбувається із заявкою крок за кроком. Багато малих бізнесів працюють на конструкторах, тож їм такий приклад буде зрозуміліший."}, {label: "Що відкинула", text: "Лендинг із нуля. Я дизайнерка й могла б намалювати його сама, але головне в цьому проєкті – автоматизація."}] /%}
+
+{% decision
+   number=3
+   title="Фотостудія, а не кондитерська"
+   rows=[{label: "Що обрала", text: "Бізнес, де заявка справді потрібна. Зйомку обговорюють: дату, формат, ціну."}, {label: "Що відкинула", text: "Кондитерську. Звичайний торт простіше замовити через каталог, і AI-оцінка там зайва."}] /%}
+
+{% accordion title="Ще 5 рішень" open=false %}
+{% rows
+   items=[{label: "Повторна заявка не губиться", text: "Запит profile-import до Klaviyo не дублює профіль, а оновлює його. Навіть через пів року заявка приходить як нова: рядок у таблиці, сповіщення в Telegram і новий Lead у CRM. Якщо оцінка зміниться, людина буде одразу у двох списках Klaviyo. Наступний крок – прибирати її зі старого."}, {label: "Чіткі описи категорій", text: "Замість довгого промпту. Hot – готовий бронювати найближчим часом (дата, послуга, ціна), warm – цікавиться, але ще не готовий, cold – мало або зовсім немає наміру купувати."}, {label: "Дешева модель", text: "gpt-4o-mini: близько 530 токенів на один лід."}, {label: "Одна гілка, скопійована тричі", text: "Спочатку зібрала й протестувала гілку hot, потім скопіювала для warm і cold. Змінювався лише ID списку й мітка."}, {label: "Тестування", text: "Надсилала тестові заявки через форму на живому лендингу. Коментарі були різні, щоб отримати всі три категорії."}]
+   hypotheses=false /%}
+{% /accordion %}
+
+## Що не спрацювало
+
+{% rows
+   items=[{label: "Заявка зупинилася на півдорозі", text: "Telegram на мить не відповів, і весь процес зупинився. Я ввімкнула Retry On Fail: тепер нода робить 3 спроби."}, {label: "Клієнт не потрапляв у список", text: "Другий крок не отримував ID профілю з Klaviyo. Я змінила формат відповіді на JSON, і все запрацювало."}, {label: "Одна людина в усіх трьох списках", text: "У тестах була та сама пошта, тому Klaviyo оновлював один профіль. Я повторила тест із трьома різними адресами."}, {label: "Не той регіон", text: "Zoho стояв у регіоні США. Я змінила його на ЄС і підключила заново."}]
+   hypotheses=false /%}
+
+## Інструменти
+
+### n8n з’єднує шість сервісів.
+
+{% tools
+   main={icon: "/images/work/ai-lead-funnel/n8n-c2926253.svg", name: "n8n", text: "Приймає заявку і передає її далі. Тут живуть обидві автоматизації."}
+   items=[{icon: "/images/work/ai-lead-funnel/webflow-8b95d44c.svg", name: "Webflow", text: "Сайт студії з формою заявки"}, {icon: "/images/work/ai-lead-funnel/openai-991f3924.svg", name: "OpenAI", text: "Оцінює заявки й малює картинки"}, {icon: "/images/work/ai-lead-funnel/google-sheets-2f389d35.svg", name: "Google Sheets", text: "Журнал, де є кожна заявка"}, {icon: "/images/work/ai-lead-funnel/telegram-adbfc809.svg", name: "Telegram", text: "Сповіщення команді й чат із ботом"}, {icon: "/images/work/ai-lead-funnel/zoho-crm-b14645f2.svg", name: "Zoho CRM", text: "Картки клієнтів для продажів"}, {icon: "/images/work/ai-lead-funnel/klaviyo-ae58c239.svg", name: "Klaviyo", text: "Три списки для листів клієнтам"}] /%}
+
+{% accordion title="Чим можна замінити Webflow" open=false %}
+{% rows
+   items=[{label: "Framer", text: "Конструктор сайтів без коду, форми вміють надсилати дані на вебхук."}, {label: "Lovable", text: "AI-конструктор застосунків: сторінка генерується з опису, форма звертається до вебхука."}, {label: "Vercel + власний код", text: "Повний контроль над сторінкою та формою, запит іде на той самий вебхук."}]
+   hypotheses=false /%}
+{% /accordion %}
+
+## Результати
+
+### Цифри з тестів і гіпотези для бізнесу – окремо.
+
+### Виміряно на тестах
+
+{% rows
+   items=[{label: "≈ 5 секунд", text: "Від відправки форми до запису в усіх чотирьох місцях. 6 із 8 успішних запусків тривали 3,6–5,7 с, ще два – 11 і 13 с."}, {label: "3 з 3", text: "Дата й питання про ціну – гаряча. Розмиті плани на наступний рік – тепла. «Просто дивлюсь» – холодна заявка."}, {label: "0 ручних кроків", text: "Одна заявка сама записується в 4 місця замість ручного копіювання."}, {label: "Частки цента", text: "Стільки коштує AI-оцінка однієї заявки: близько 530 токенів. Картинка від бота – близько 1 цента."}]
+   hypotheses=false /%}
+
+{% rows
+   items=[{label: "Економія часу", text: "≈ 3–5 хвилин на кожній заявці. Якщо їх близько 100 на місяць, це приблизно 5–8 годин."}, {label: "Швидша відповідь", text: "Гарячому клієнту можна передзвонити в ту ж годину, поки він ще обирає студію."}, {label: "Свій лист кожному", text: "Гарячим – персональна пропозиція, теплим – портфоліо й ціни, холодним – м’яка розсилка."}, {label: "Низька вартість", text: "AI-частина коштує центи на місяць, основні витрати – підписки на n8n та інструменти."}]
+   hypotheses=true
+   title="Гіпотези на основі цього кейсу"
+   intro="Це припущення: їх ще треба перевірити на реальних заявках." /%}
+
+## Безпека
+
+### Що вже захищено і що додати перед реальним запуском.
+
+{% checklist
+   groups=[{title: "Вже зроблено", state: "done", items: [{title: "Ключі доступу сховані", text: "Лише в сховищі n8n: їх немає ні в коді, ні на скріншотах."}, {title: "Окрема адреса для сайту", text: "Тестова адреса працює лише під час розробки."}, {title: "Ліміт витрат на AI", text: "Місячний ліміт і вимкнене автопоповнення."}]}, {title: "Додати перед запуском", state: "todo", items: [{title: "Перевірка відправника", text: "Приймати заявки лише з сайту студії, за підписом Webflow."}, {title: "Захист від спаму", text: "Приховане поле-пастка або капча у формі."}, {title: "Згода на обробку даних", text: "Галочка у формі, як вимагає GDPR."}]}] /%}
+
+## Мої висновки
+
+Автоматизація – це логічний процес. Вона забирає рутину й лишає час на роботу з людьми. Наступного разу я знайшла б людей, щоб перевірити все на реальних заявках.

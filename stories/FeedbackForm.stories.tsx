@@ -62,8 +62,19 @@ const filled = {
   email: "name@example.com",
   relation: "client",
   message:
-    "Зразок тексту для перевірки форми. Він нічого не означає, лише набирає потрібну довжину: не менше ста п’ятдесяти символів і не більше чотирьохсот, разом із пробілами.",
+    "Зразок тексту для перевірки форми. Він нічого не означає, лише набирає потрібну довжину: не менше сорока символів і не більше трьох тисяч п’ятисот, разом із пробілами.",
   consent: true,
+};
+
+/** Посада на 221 символ: текст не обрізано, помилка біля поля й у зведенні. */
+export const PositionTooLong: Story = {
+  args: { defaultValues: { ...filled, position: "а".repeat(221) } },
+  play: async ({ canvasElement }) => {
+    const canvas = await submit(canvasElement);
+    const summary = await canvas.findByRole("group", { name: "Перевірте форму" });
+    await expect(within(summary).getAllByRole("link")).toHaveLength(1);
+    await expect(canvas.getByLabelText("Посада і компанія")).toHaveValue("а".repeat(221));
+  },
 };
 
 /** Успіх: картка «Дякую» замість форми, фокус на заголовку. */

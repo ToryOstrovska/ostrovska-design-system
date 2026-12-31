@@ -1,12 +1,13 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import pauseIcon from "@/assets/icon-pause.svg";
 import playIcon from "@/assets/icon-play.svg";
 import { Button } from "@/components/Button/Button";
+import { PhonePicture } from "@/components/PhonePicture/PhonePicture";
 import { useText } from "@/i18n/client";
 import { parseVideoUrl, type VideoEmbed } from "@/lib/video-embed";
+import { VideoInfo } from "./VideoInfo";
 
 export interface VideoPlayerProps {
   /** Файл mp4 на цьому ж сайті. Якщо є і файл, і посилання, показуємо файл. */
@@ -14,6 +15,12 @@ export interface VideoPlayerProps {
   /** Посилання Vimeo або Loom. */
   url?: string | null;
   poster: string;
+  /** Заставка до 768 px: ближчий кадр тих самих пропорцій. */
+  phonePoster?: string | null;
+  /** Кнопка Vimeo / Loom каже «Дивитися демо», а не «Дивитися відео»: кейси автоматизації. */
+  demo?: boolean;
+  /** Підпис до Vimeo / Loom: видно у віконці кнопки «i» (`VideoInfo`). */
+  note?: string;
   /** Що видно у відео: для скрінрідерів. */
   alt: string;
   /** Розмір заставки: задає пропорцію блока. */
@@ -31,10 +38,15 @@ const Icon = ({ href }: { href: string }) => (
 
 const reducedMotion = "(prefers-reduced-motion: reduce)";
 
-type PlayerProps = Pick<VideoPlayerProps, "poster" | "alt" | "sizes">;
+type PlayerProps = Pick<VideoPlayerProps, "poster" | "phonePoster" | "alt" | "sizes">;
+
+/** Заставка: next/image, а не атрибут poster, — стискається і вантажиться, лише коли до неї догортали. */
+const Poster = ({ poster, phonePoster, alt, sizes }: PlayerProps) => (
+  <PhonePicture src={poster} phone={phonePoster ? { src: phonePoster, sizes } : undefined} alt={alt} fill sizes={sizes} className="object-cover" />
+);
 
 /** Свій файл: без звуку, по колу. Грає, поки видно на екрані; із prefers-reduced-motion — лише після кнопки. */
-function FileVideo({ file, poster, alt, sizes }: PlayerProps & { file: string }) {
+function FileVideo({ file, alt, ...poster }: PlayerProps & { file: string }) {
   const text = useText("work").video;
   const videoRef = useRef<HTMLVideoElement>(null);
   const pausedByUser = useRef(false);
@@ -89,8 +101,7 @@ function FileVideo({ file, poster, alt, sizes }: PlayerProps & { file: string })
         onPause={() => setPlaying(false)}
         className="absolute inset-0 size-full object-cover"
       />
-      {/* Заставка — next/image, а не poster: стискається і вантажиться, лише коли до неї догортали. */}
-      {!started && <Image src={poster} alt="" fill sizes={sizes} className="object-cover" />}
+      {!started && <Poster {...poster} alt="" />}
       <div data-keep-clear="" className="absolute right-3 bottom-3">
         <Button variant="secondary" onClick={toggle}>
           <Icon href={playing ? pauseIcon.src : playIcon.src} />
@@ -102,7 +113,7 @@ function FileVideo({ file, poster, alt, sizes }: PlayerProps & { file: string })
 }
 
 /** Vimeo або Loom: до натискання — лише заставка з нашого сервера, жодного запиту до сервісу (GDPR). */
-function EmbedVideo({ embed, poster, alt, sizes }: PlayerProps & { embed: VideoEmbed }) {
+function EmbedVideo({ embed, demo, alt, ...poster }: PlayerProps & { embed: VideoEmbed; demo?: boolean }) {
   const text = useText("work").video;
   const [open, setOpen] = useState(false);
   const frameRef = useRef<HTMLIFrameElement>(null);
@@ -127,11 +138,11 @@ function EmbedVideo({ embed, poster, alt, sizes }: PlayerProps & { embed: VideoE
 
   return (
     <>
-      <Image src={poster} alt={alt} fill sizes={sizes} className="object-cover" />
+      <Poster {...poster} alt={alt} />
       <div className="absolute inset-0 flex items-center justify-center">
         <Button variant="secondary" onClick={() => setOpen(true)}>
           <Icon href={playIcon.src} />
-          {text.watch}
+          {demo ? text.watchDemo : text.watch}
         </Button>
       </div>
     </>
@@ -139,8 +150,7 @@ function EmbedVideo({ embed, poster, alt, sizes }: PlayerProps & { embed: VideoE
 }
 
 /** Відео в кейсі: свій mp4 або Vimeo / Loom після натискання. Без файлу й посилання — лише заставка. */
-export function VideoPlayer({ file, url, width, height, ...player }: VideoPlayerProps) {
-  const text = useText("work").video;
+export function VideoPlayer({ file, url, demo, note, width, height, ...player }: VideoPlayerProps) {
   const embed = file ? null : parseVideoUrl(url);
 
   return (
@@ -154,16 +164,12 @@ export function VideoPlayer({ file, url, width, height, ...player }: VideoPlayer
         {file ? (
           <FileVideo file={file} {...player} />
         ) : embed ? (
-          <EmbedVideo embed={embed} {...player} />
+          <EmbedVideo embed={embed} demo={demo} {...player} />
         ) : (
-          <Image src={player.poster} alt={player.alt} fill sizes={player.sizes} className="object-cover" />
+          <Poster {...player} />
         )}
       </div>
-      {embed && (
-        <p className="mt-3 text-small text-ink">
-          {text.privacy(embed.service)}
-        </p>
-      )}
+      {embed && <VideoInfo service={embed.service} note={note} />}
     </>
   );
 }

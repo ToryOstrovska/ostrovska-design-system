@@ -56,11 +56,14 @@ export function CaseView({
   const tint = tintClass[work.tint];
   const scene = workScene(work);
   // Є обкладинка-сцена — мокап уже на початку, тож у тексті скріни чисті.
-  const look = { tint, frames: !scene, lang };
+  const look = { tint, frames: !scene, demo: work.direction === "automation", lang };
+  const disclaimer = work.disclaimer ? typeset(work.disclaimer, { wide: true }) : undefined;
+  // В автоматизації клієнт вигаданий, і це має бути видно одразу: рядок стоїть під обкладинкою, а не в кінці.
+  const noteOnTop = work.direction === "automation";
   const ending = (
     <>
       <CaseLinks prototypeUrl={work.prototypeUrl} behanceUrl={work.behanceUrl} lang={lang} />
-      {work.disclaimer && <p className="text-small text-ink-muted">{typeset(work.disclaimer, { wide: true })}</p>}
+      {!noteOnTop && disclaimer && <p className="text-small text-ink-muted">{disclaimer}</p>}
     </>
   );
   const tocItems = sections.map(({ id, title }) => ({ id, title }));
@@ -86,13 +89,15 @@ export function CaseView({
           <SketchbookSheet className="flex flex-col gap-12 px-4 pt-10 pb-8 text-pretty md:px-8 md:pt-12 md:pb-section-tablet xl:gap-gutter xl:px-gutter xl:pb-gutter">
             <CaseHeader
               section={{ label: text.case.breadcrumbs[work.direction], href: sectionPath[work.direction] }}
-              title={typeset(work.title)}
-              kicker={[text.case.kicker, labels.type[work.type], work.year].filter(Boolean).join(" · ")}
+              title={typeset(work.title, { title: true })}
+              kicker={[labels.type[work.type], work.year].filter(Boolean).join(", ")}
               summary={typeset(work.summary)}
               facts={facts}
               intro={workIntro(work)}
               scene={scene}
               cover={workCover(work)}
+              alt={work.coverDesktopAlt}
+              note={noteOnTop ? disclaimer : undefined}
               tint={tint}
               lang={lang}
             />

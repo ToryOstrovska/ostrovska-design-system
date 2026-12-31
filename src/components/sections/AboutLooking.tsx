@@ -19,7 +19,7 @@ export function AboutLooking({ lang }: { lang: Lang }) {
       className="flex flex-col gap-6 md:gap-8"
     >
       <SectionHeading id="about-looking-title">{text.title}</SectionHeading>
-      <p data-reveal="text" className="max-w-240 rounded-card bg-decor-stone-soft p-6 text-lead text-ink md:p-8">
+      <p data-reveal="text" className="max-w-240 rounded-card bg-decor-stone-soft p-6 text-lead text-pretty text-ink md:p-8">
         {text.text}
       </p>
     </Section>

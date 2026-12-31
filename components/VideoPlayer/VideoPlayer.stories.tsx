@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import poster from "@/src/assets/about-page.jpg";
+import { screenshot } from "@/stories/placeholder";
 import { VideoPlayer } from "./VideoPlayer";
 
 const meta = {
@@ -9,6 +9,9 @@ const meta = {
     file: { control: "text", description: "Файл mp4" },
     url: { control: "text", description: "Посилання Vimeo або Loom" },
     poster: { control: "text", description: "Заставка" },
+    phonePoster: { control: "text", description: "Заставка до 768 px" },
+    demo: { control: "boolean", description: "Кнопка «Дивитися демо» (Vimeo, Loom)" },
+    note: { control: "text", description: "Підпис у віконці кнопки «i» (Vimeo, Loom)" },
     alt: { control: "text", description: "Що видно у відео" },
     width: { control: "number" },
     height: { control: "number" },
@@ -16,7 +19,7 @@ const meta = {
   },
   args: {
     file: new URL("./sample.mp4", import.meta.url).href,
-    poster: poster.src,
+    poster: screenshot(1680, 1050).src,
     alt: "Жовте коло рухається синім тлом",
     width: 1680,
     height: 1050,
@@ -39,5 +42,7 @@ type Story = StoryObj<typeof meta>;
 /** Свій mp4: грає без звуку, поки його видно. */
 export const Playground: Story = {};
 
-/** Vimeo: до натискання — лише заставка, запитів до Vimeo немає. */
-export const Vimeo: Story = { args: { file: undefined, url: "https://vimeo.com/76979871" } };
+/** Vimeo: до натискання — лише заставка, запитів до Vimeo немає. Подробиці — за кнопкою «i». */
+export const Vimeo: Story = {
+  args: { file: undefined, url: "https://vimeo.com/76979871", note: "Озвучка згенерована AI, англійською, з субтитрами." },
+};

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import cover from "@/src/assets/about-page.jpg";
 import { CaseIntro } from "@/src/components/sections/CaseIntro";
+import * as placeholder from "./placeholder";
 import { at, viewports } from "./viewports";
 
 const folder = "/images/work/new-dawn/introVideo";
@@ -43,11 +43,10 @@ export const W1440Light: Story = { name: "1440 · світла", globals: at("w1
 export const W1440Dark: Story = { name: "1440 · темна", globals: at("w1440", "dark") };
 
 const missing = { wide: "/no-video.mp4", phone: "/no-video.mp4" };
-const picture = { day: { wide: cover.src }, night: { wide: cover.src } };
 
 /** Відео не завантажилось: лишається кадр з увімкненим екраном і кнопка. */
 export const Failed: Story = {
   name: "Відео не завантажилось",
-  args: { files: { day: missing, night: missing }, still: picture },
+  args: { files: { day: missing, night: missing }, still: placeholder.scene },
   globals: at("w1440", "light"),
 };

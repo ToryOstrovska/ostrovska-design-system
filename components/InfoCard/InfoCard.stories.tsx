@@ -5,7 +5,7 @@ const meta = {
   title: "Components/InfoCard",
   component: InfoCard,
   argTypes: {
-    number: { control: "text", description: "Номер пункту, наприклад 01" },
+    number: { control: "text", description: "Номер пункту, наприклад 01. Порожньо — без номера" },
     title: { control: "text", description: "Заголовок картки" },
     text: { control: "text", description: "Текст картки, не обрізається" },
     headingLevel: { control: "select", options: [2, 3], description: "Рівень заголовка" },
@@ -13,10 +13,10 @@ const meta = {
   },
   args: {
     number: "01",
-    title: "Сайт або застосунок для магазину",
+    title: "Спершу розбираюся, навіщо",
     text:
-      "Від дослідження покупців до клікабельного прототипу: каталог, картка товару, кошик " +
-      "і оформлення замовлення з телефона.",
+      "Не малюю екран, поки не зрозумію, для кого він і яку задачу вирішує. " +
+      "Немає бюджету на тести? Читаю відгуки покупців і сайти конкурентів.",
     headingLevel: 3,
   },
   // Картка стоїть на секції з фоном surface у колонці сітки з трьох колонок, як на головній.
@@ -33,3 +33,15 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+
+/** Без номера: рівноправні пункти. */
+export const WithoutNumber: Story = {
+  name: "Без номера",
+  args: {
+    number: undefined,
+    title: "Сайт або застосунок для магазину",
+    text:
+      "Від дослідження покупців до клікабельного прототипу: каталог, картка товару, кошик " +
+      "і оформлення замовлення з телефона.",
+  },
+};

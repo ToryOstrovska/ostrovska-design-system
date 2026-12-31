@@ -21,7 +21,7 @@ import {
 } from "@/lib/feedback-form";
 import { sendFeedback } from "@/lib/send-feedback";
 import sticker from "@/src/assets/fox-sticker-love.png";
-import { FormFailure, formCard, formLink, NoScriptNote, TrapField } from "./FormParts";
+import { FormFailure, formCard, formLink, NoScriptNote, PrivacyLink, TrapField } from "./FormParts";
 import { SectionHeading } from "./Section";
 import { useFormSubmit } from "./useFormSubmit";
 
@@ -161,9 +161,7 @@ export function FeedbackForm({ simulateFailure = false, defaultValues = {} }: Fe
         <div className="flex flex-col items-start gap-2">
           <Checkbox {...field("consent")} label={text.consent} value="yes" required defaultChecked={defaultValues.consent} />
           {/* Під текстом згоди, а не під галочкою: 24 px квадрат + 12 px проміжок. */}
-          <PageLink href="/datenschutz" className={`ml-9 inline-flex min-h-6 items-center text-small ${formLink}`}>
-            {text.privacy}
-          </PageLink>
+          <PrivacyLink className="ml-9" />
         </div>
 
         <TrapField />

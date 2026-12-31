@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import cover from "@/src/assets/about-page.jpg";
 import { WorkArcade, type ArcadeCase } from "@/src/components/sections/WorkArcade";
 import { AutomationNote } from "@/src/components/sections/WorkLink";
+import * as placeholder from "./placeholder";
 import { at, viewports } from "./viewports";
 
 const item = (title: string, slug: string, tint: string, withScene = true): ArcadeCase => ({
@@ -10,11 +10,9 @@ const item = (title: string, slug: string, tint: string, withScene = true): Arca
   summary: "Одне-два речення про те, що це за проєкт, для кого він і що змінилося для людей.",
   role: "UX/UI-дизайнерка",
   details: ["2026", "Лендинг", "UX-дослідження"],
-  scene: withScene ? { day: { wide: cover.src }, night: { wide: cover.src } } : undefined,
-  cover: {
-    desktop: { src: cover.src, alt: "Приклад екрана компʼютера" },
-    phone: { src: cover.src, alt: "Приклад екрана телефона" },
-  },
+  scene: withScene ? placeholder.scene : undefined,
+  cover: placeholder.screens,
+  alt: "Приклад обкладинки",
   tint,
   coverColor: tint.replace("tint", "cover"),
 });

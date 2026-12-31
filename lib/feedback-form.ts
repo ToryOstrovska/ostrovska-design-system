@@ -6,8 +6,11 @@
 import { cleanText, countCharacters, emailError, type EmailErrors, type FormErrors, type FormSubmitResult } from "./form";
 
 /** Межі відгуку в символах, без пробілів по краях. */
-export const FEEDBACK_MIN_LENGTH = 150;
-export const FEEDBACK_MAX_LENGTH = 400;
+export const FEEDBACK_MIN_LENGTH = 40;
+export const FEEDBACK_MAX_LENGTH = 3500;
+
+/** Межа посади й компанії в символах. Та сама в адмінці (keystatic.config.ts). */
+export const POSITION_MAX_LENGTH = 220;
 
 /** «Ми працювали разом як»: ті самі значення, що в полі «Звʼязок» колекції `reviews` (keystatic.config.ts). Назви — `feedback.relations` у словнику. */
 export const RELATIONS = ["client", "colleague", "mentor", "lecturer", "other"] as const;
@@ -26,6 +29,7 @@ export type FeedbackSubmitResult = FormSubmitResult<FeedbackErrors>;
 export type FeedbackErrorTexts = Record<
   | "nameEmpty"
   | "positionEmpty"
+  | "positionTooLong"
   | "relationEmpty"
   | "relationOtherEmpty"
   | "messageEmpty"
@@ -56,6 +60,7 @@ export function validateFeedback(values: FeedbackValues, text: FeedbackErrorText
 
   if (!values.name) errors.name = text.nameEmpty;
   if (!values.position) errors.position = text.positionEmpty;
+  else if (countCharacters(values.position) > POSITION_MAX_LENGTH) errors.position = text.positionTooLong;
 
   const badEmail = emailError(values.email, text.email);
   if (badEmail) errors.email = badEmail;

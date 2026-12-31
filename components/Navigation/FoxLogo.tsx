@@ -1,6 +1,7 @@
 import foxPixel from "@/assets/fox-pixel.svg";
+import { useText } from "@/i18n/client";
 import { pixelPath } from "@/lib/pixel-path";
-import { toggleTheme } from "./useTheme";
+import { NavigationLink } from "./shared";
 
 /**
  * Піксельний край плити (Figma 180:38228): сітка 6×6 px, перший ряд на y = 2, рамка 36×76.
@@ -33,11 +34,13 @@ const edgePath = `M-1 2h4v72h-4z${pixelPath(
  * малює плиту, з якої лисичка зістрибнула, і копію шапки в новій темі.
  * Клас `fox-logo` — за ним лисичку ховає «приземлення» (Landing.css).
  * `data-pekmen-plate` — за ним «Пекмен» міряє, де закінчується плита.
+ * Контур фокусу (`FoxLogoLink`) — усередині плити й кольору `canvas`: плита стоїть у куті екрана, зовнішній контур обрізався б,
+ * а `accent` на `ink` у темній темі не дає контрасту 3:1.
  */
 export function FoxLogo({ empty = false }: { empty?: boolean }) {
   return (
     <span aria-hidden="true" className="flex h-19 items-center text-ink md:h-20">
-      <span data-pekmen-plate className="flex h-full w-19 items-center justify-center bg-ink md:w-23">
+      <span data-pekmen-plate className="flex h-full w-19 items-center justify-center bg-ink outline-canvas group-focus-visible/fox:outline-2 group-focus-visible/fox:-outline-offset-6 md:w-23">
         {!empty && (
           <svg viewBox="0 0 18 18" shapeRendering="crispEdges" className="fox-logo size-11">
             <use href={`${foxPixel.src}#fox`} />
@@ -51,22 +54,22 @@ export function FoxLogo({ empty = false }: { empty?: boolean }) {
   );
 }
 
+interface FoxLogoLinkProps {
+  /** Адреса поточної сторінки (`usePathname`). */
+  pathname: string | null;
+  /** Мобільне меню закривається після вибору. */
+  onClick?: () => void;
+}
+
 /**
- * Лисичка-пасхалка: клік по логотипу перемикає тему, як `ThemeButton`.
- * Лише для миші й дотику: `aria-hidden` і `tabIndex={-1}`, бо для клавіатури й скрінрідера є основна кнопка.
- * `preventDefault` на mousedown не дає кліку поставити фокус на схований від скрінрідера елемент.
+ * Лисичка-логотип — посилання на головну, у шапці й у мобільному меню. На самій головній веде на початок сторінки,
+ * як імʼя (`NavigationLink`). Тему перемикає лише `ThemeButton`. Зона натискання — уся плита з краєм, 112×76 / 128×80.
  */
-export function FoxLogoButton() {
+export function FoxLogoLink({ pathname, onClick }: FoxLogoLinkProps) {
+  const text = useText("common").navigation;
   return (
-    <button
-      type="button"
-      tabIndex={-1}
-      aria-hidden="true"
-      onMouseDown={(event) => event.preventDefault()}
-      onClick={toggleTheme}
-      className="shrink-0 cursor-pointer"
-    >
+    <NavigationLink href="/" pathname={pathname} aria-label={text.logo} onClick={onClick} className="group/fox shrink-0 outline-none">
       <FoxLogo />
-    </button>
+    </NavigationLink>
   );
 }

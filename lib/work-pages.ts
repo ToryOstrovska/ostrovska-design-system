@@ -13,9 +13,10 @@ type Direction = Work["direction"];
 /** Next вимагає хоча б одну адресу. Поки кейсів цього напряму немає, це адреса, яка дає 404. */
 const PLACEHOLDER = "nemaie-keisiv";
 
-/** Кейси змінюються лише зі збіркою. У dev кеш короткий: після збереження в Keystatic досить оновити сторінку. */
+/** Кейси змінюються лише зі збіркою. У dev кеш короткий: після збереження в Keystatic досить оновити сторінку.
+ * `stale` — від 5 хв: з меншим Next не бере дані в оболонку сторінки й попереджає про це на кожній сторінці з шапкою. */
 export function workCacheLife() {
-  if (process.env.NODE_ENV === "development") cacheLife({ stale: 30, revalidate: 1, expire: 3600 });
+  if (process.env.NODE_ENV === "development") cacheLife({ stale: 300, revalidate: 1, expire: 3600 });
   else cacheLife("max");
 }
 

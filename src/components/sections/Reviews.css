@@ -1,20 +1,7 @@
-/*
-  «Відгуки»: картки в один ряд.
-  Два рядки сітки: згорнуті картки стоять у першому й однакові заввишки, розгорнута займає обидва. Її зайва висота
-  йде в другий рядок (1fr), тож сусідні картки не розтягуються.
-*/
+/* «Відгуки»: картки в один ряд, однаково високі. Пʼять спільних рядків (subgrid у картках): думка з кнопкою, імʼя, звʼязок, посада, джерело. */
 .reviews-strip {
   grid-auto-flow: column;
-  grid-template-rows: auto 1fr;
-}
-
-.reviews-strip > li {
-  grid-row: 1;
-}
-
-.reviews-strip > li[data-expanded] {
-  grid-row: 1 / span 2;
-  align-self: start;
+  grid-template-rows: repeat(5, auto);
 }
 
 /* Ширина картки. До 1024 – стрічка, видно край наступної; з 1024 – завжди третина контейнера, скільки б відгуків не було. */
@@ -49,14 +36,10 @@
   }
 }
 
-/* Вирівнювати одну картку ні з чим, тож і запасу на чотири рядки немає. */
-.reviews-strip[data-count="1"] .review-headline {
-  min-height: 0;
-}
-
 /* Обрізаємо й ховаємо лише на екрані. */
 @media screen {
-  .review-headline[data-clamped] {
+  .review-headline,
+  .review-position {
     display: -webkit-box;
     overflow: hidden;
     -webkit-box-orient: vertical;
@@ -64,12 +47,18 @@
     line-clamp: 4;
   }
 
-  .review-rest[data-closed] {
+  /* Довга посада займає не більше трьох рядків. Повна – у вікні відгуку. */
+  .review-position {
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+
+  .review-rest {
     display: none;
   }
 }
 
-/* Без JavaScript і на папері розгорнути нічим: картки одна під одною, весь текст видно, кнопок немає. */
+/* Без JavaScript і на папері вікна немає: картки одна під одною, весь текст видно, кнопок немає. */
 @media (scripting: none) {
   .reviews-strip {
     display: flex;
@@ -78,18 +67,15 @@
     overflow: visible;
   }
 
-  .review-headline {
-    min-height: 0;
-  }
-
-  .review-headline[data-clamped] {
+  .review-headline,
+  .review-position {
     display: block;
     overflow: visible;
     -webkit-line-clamp: none;
     line-clamp: none;
   }
 
-  .review-rest[data-closed] {
+  .review-rest {
     display: flex;
   }
 
@@ -109,10 +95,6 @@
 
   .reviews-strip > li {
     break-inside: avoid;
-  }
-
-  .review-headline {
-    min-height: 0;
   }
 
   .review-toggle,

@@ -2,7 +2,7 @@ import { createGitHubReader } from "@keystatic/core/reader/github";
 import { cookies } from "next/headers";
 import keystaticConfig from "../keystatic.config";
 import { splitLocale, type Lang } from "./i18n";
-import { getOtherWork, readWork, type Work } from "./work";
+import { assertCover, getOtherWork, readWork, type Work } from "./work";
 
 /**
  * Превʼю чернеток (docs/work.md, «Превʼю»). Лише на сервері.
@@ -80,6 +80,7 @@ export async function getPreviewWork(slug: string, lang: Lang) {
   try {
     const work = await readWork(slug, lang, source);
     if (!work) return { problem: "notFound" as const };
+    assertCover(slug, work);
     // Інший кейс із помилкою не має ламати превʼю цього.
     const others = await getOtherWork(slug, lang, source, slug).catch(() => []);
     return {
@@ -88,7 +89,7 @@ export async function getPreviewWork(slug: string, lang: Lang) {
       others: others.map((other) => ({ ...other, entry: withPreviewFiles(other.entry, sha) })),
     };
   } catch (error) {
-    // Напр. порожнє обовʼязкове поле: Keystatic такого запису не читає.
+    // Напр. порожнє обовʼязкове поле (Keystatic такого запису не читає) або кейс без обкладинки.
     console.error("[preview] кейс не прочитано:", error instanceof Error ? error.message : "невідома помилка");
     return { problem: "broken" as const };
   }
@@ -136,6 +137,7 @@ const fileTypes: Record<string, string> = {
   jpg: "image/jpeg",
   mp4: "video/mp4",
   png: "image/png",
+  svg: "image/svg+xml",
   webp: "image/webp",
 };
 

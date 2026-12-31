@@ -67,7 +67,7 @@ const nextConfig: NextConfig = {
     "/*": ["./src/content/**/*"],
     ...Object.fromEntries(
       langs.flatMap((lang) =>
-        Object.values(sectionPath).map((path) => [localePath(lang, `${path}/*`), ["./public/images/work*/**/*.{png,jpg,jpeg,webp}"]]),
+        Object.values(sectionPath).map((path) => [localePath(lang, `${path}/*`), ["./public/images/work*/**/*.{png,jpg,jpeg,webp,svg}"]]),
       ),
     ),
   },

@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import closeIcon from "@/assets/icon-close.svg";
 import { Button } from "@/components/Button/Button";
 import { useText } from "@/i18n/client";
 import "./FullscreenView.css";
+import { useDialog } from "./useDialog";
 
 export interface FullscreenViewProps {
   /** Звичайний вигляд на сторінці. */
@@ -17,69 +18,40 @@ export interface FullscreenViewProps {
   label: string;
   /** Клік по самій картинці теж відкриває. Для повзунка — ні: там клік рухає ручку. */
   openOnClick?: boolean;
+  /**
+   * `button` — під вмістом видима кнопка «На весь екран». `picture` — кнопкою стає сама картинка, а видима кнопка
+   * є лише до 768 px, під `caption`: для ряду карток, де кнопка під кожною заважала б.
+   */
+  trigger?: "button" | "picture";
+  /** Підпис між картинкою і кнопкою (лише `trigger="picture"`). */
+  caption?: ReactNode;
 }
 
 /**
  * Перегляд на весь екран: під картинкою кнопка «На весь екран», вміст відкривається у `<dialog>`.
  * Закривають хрестик, Escape, «назад» на Android і клік поза вмістом; фокус повертається на кнопку.
  */
-export function FullscreenView({ children, content, ratio, label, openOnClick }: FullscreenViewProps) {
+export function FullscreenView({ children, content, ratio, label, openOnClick, trigger = "button", caption }: FullscreenViewProps) {
   const text = useText("work").fullscreen;
-  const { close } = useText("common");
-  const [open, setOpen] = useState(false);
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const openerRef = useRef<HTMLDivElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
-  /** Натискання почалося поза вмістом: повзунок, який потягли й відпустили за краєм, вікно не закриває. */
-  const pressedOutside = useRef(false);
+  const common = useText("common");
+  const { open, show, close, dialogRef, contentRef, openerRef, dialogProps } = useDialog();
 
-  const isOutside = (target: EventTarget) => !contentRef.current?.contains(target as Node);
-
-  useEffect(() => {
-    if (open) dialogRef.current?.showModal();
-  }, [open]);
-
-  return (
-    <div>
-      {openOnClick ? (
-        // З клавіатури те саме робить кнопка під картинкою, тож ще одна зупинка Tab не потрібна.
-        <div onClick={() => setOpen(true)} className="cursor-zoom-in">
-          {children}
-        </div>
-      ) : (
-        children
-      )}
-
-      <div ref={openerRef} data-keep-clear="" className="mx-auto mt-3 w-fit">
-        <Button variant="secondary" aria-haspopup="dialog" onClick={() => setOpen(true)}>
-          <span className="whitespace-nowrap">
-            {text.open}
-            <span className="sr-only">: {label}</span>
-          </span>
-        </Button>
-      </div>
-
+  const dialog = (
+    <>
       {/* Вікно займає весь екран, тож затемнення (`::backdrop`) під ним не видно і `closedby="any"` не спрацював би. */}
       <dialog
         ref={dialogRef}
         aria-label={`${text.open}: ${label}`}
-        onPointerDown={(event) => (pressedOutside.current = isOutside(event.target))}
-        onClick={(event) => {
-          if (pressedOutside.current && isOutside(event.target)) dialogRef.current?.close();
-        }}
-        onClose={() => {
-          setOpen(false);
-          openerRef.current?.querySelector("button")?.focus({ preventScroll: true });
-        }}
+        {...dialogProps}
         className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none cursor-zoom-out overflow-hidden bg-scrim p-0"
       >
         {open && (
           <>
             <button
               type="button"
-              aria-label={close}
+              aria-label={common.close}
               data-theme="light"
-              onClick={() => dialogRef.current?.close()}
+              onClick={close}
               className="absolute top-4 right-4 z-10 flex size-11 cursor-pointer items-center justify-center rounded-control bg-canvas text-ink transition-press hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-canvas"
             >
               <svg viewBox="0 0 20 20" aria-hidden="true" className="size-5">
@@ -97,6 +69,54 @@ export function FullscreenView({ children, content, ratio, label, openOnClick }:
           </>
         )}
       </dialog>
+    </>
+  );
+
+  if (trigger === "picture") {
+    return (
+      <div ref={openerRef}>
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          aria-label={`${text.open}: ${label}`}
+          onClick={show}
+          className="group block w-full cursor-zoom-in rounded-field focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          {children}
+        </button>
+        {caption}
+        {/* Підказка для пальця. Клавіатура й скрінрідер мають ту саму дію на картинці, тож друга зупинка не потрібна. */}
+        <div data-keep-clear="" className="mt-3 w-fit md:hidden">
+          <Button variant="secondary" aria-hidden="true" tabIndex={-1} onClick={show}>
+            {text.open}
+          </Button>
+        </div>
+        {dialog}
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      {openOnClick ? (
+        // З клавіатури те саме робить кнопка під картинкою, тож ще одна зупинка Tab не потрібна.
+        <div onClick={show} className="cursor-zoom-in">
+          {children}
+        </div>
+      ) : (
+        children
+      )}
+
+      <div ref={openerRef} data-keep-clear="" className="mx-auto mt-3 w-fit">
+        <Button variant="secondary" aria-haspopup="dialog" onClick={show}>
+          <span className="whitespace-nowrap">
+            {text.open}
+            <span className="sr-only">: {label}</span>
+          </span>
+        </Button>
+      </div>
+
+      {dialog}
     </div>
   );
 }

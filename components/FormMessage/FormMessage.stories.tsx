@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import Link from "next/link";
 import { FormMessage } from "./FormMessage";
 
 const meta = {
@@ -32,21 +33,19 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-/** Успіх: стоїть замість форми, з посиланням на кейси. */
+/** Успіх: стоїть замість форми, з посиланням на /work. */
 export const Success: Story = {
   args: {
     children: (
       <>
         <p>Відповім на вашу пошту протягом двох робочих днів.</p>
         <p>
-          <a
-            href="https://www.behance.net/viktoriiaostrovska"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/work"
             className="text-small font-semibold text-accent decoration-2 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            Поки чекаєте — мої кейси на Behance ↗<span className="sr-only"> (відкривається в новій вкладці)</span>
-          </a>
+            Поки чекаєте – подивіться мої роботи <span aria-hidden="true">→</span>
+          </Link>
         </p>
       </>
     ),

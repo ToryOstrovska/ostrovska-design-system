@@ -59,6 +59,22 @@ const sendFilled: Story["play"] = async ({ canvasElement }) => {
 /** Збій: над формою повідомлення з запасною поштою, введене лишається, фокус на повідомленні. */
 export const Failure: Story = { args: { simulateFailure: true, defaultValues: filled }, play: sendFilled };
 
+/** Успіх: повідомлення замість форми, фокус на ньому, посилання на /work у тій самій вкладці. */
+export const Success: Story = {
+  args: { defaultValues: filled },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Надіслати заявку" }));
+    const success = await canvas.findByRole("group", { name: "Дякую, заявку отримала" }, { timeout: 3000 });
+    await waitFor(() => expect(success).toHaveFocus());
+    const link = canvas.getByRole("link", { name: "Поки чекаєте – подивіться мої роботи" });
+    await expect(link).toHaveAttribute("href", "/work");
+    await expect(link).not.toHaveAttribute("target");
+  },
+};
+
+export const SuccessDark: Story = { ...Success, globals: { theme: "dark" } };
+
 export const FailureDark: Story = { ...Failure, globals: { theme: "dark" } };
 
 export const ErrorsDark: Story = { ...Errors, globals: { theme: "dark" } };

@@ -6,7 +6,7 @@ import { Button } from "@/components/Button/Button";
 import { ErrorSummary } from "@/components/ErrorSummary/ErrorSummary";
 import { FormField } from "@/components/FormField/FormField";
 import { FormMessage } from "@/components/FormMessage/FormMessage";
-import iconArrow from "@/assets/icon-arrow-up-right.svg";
+import { PageLink } from "@/components/PageLink/PageLink";
 import "@/components/Button/Arrow.css";
 import {
   CONTACT_FIELDS,
@@ -17,10 +17,8 @@ import {
 } from "@/lib/contact-form";
 import { LANG_FIELD } from "@/lib/form";
 import { sendContact } from "@/lib/send-contact";
-import { FormFailure, formCard, MailLink, NoScriptNote, TrapField } from "./FormParts";
+import { FormFailure, formCard, MailLink, NoScriptNote, PrivacyLink, TrapField } from "./FormParts";
 import { useFormSubmit } from "./useFormSubmit";
-
-const BEHANCE = "https://www.behance.net/viktoriiaostrovska";
 
 /** id полів: на них ведуть label for, aria-describedby і посилання зі зведення помилок. */
 const FIELD_IDS = { name: "contact-name", email: "contact-email", message: "contact-message" } as const;
@@ -46,7 +44,7 @@ export interface ContactFormProps {
  * над формою (фокус на нього) і текст біля кожного поля. Введене не стирається ніколи.
  */
 export function ContactForm({ simulateFailure = false, defaultValues, fill = false }: ContactFormProps) {
-  const { contactForm: text, form, newTab } = useText("common");
+  const { contactForm: text, form } = useText("common");
   const lang = useLang();
   const [values, setValues] = useState<ContactValues>({ name: "", email: "", message: "", ...defaultValues });
   const { errors, status, handleSubmit, summaryRef, failureRef, successRef } = useFormSubmit<ContactField>({
@@ -75,18 +73,15 @@ export function ContactForm({ simulateFailure = false, defaultValues, fill = fal
         <FormMessage ref={successRef} tone="success" title={text.successTitle}>
           <p>{text.successText}</p>
           <p>
-            <a
-              href={BEHANCE}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-small font-semibold text-accent decoration-2 underline-offset-4 underline-reveal hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            <PageLink
+              href="/work"
+              className="text-small font-semibold text-accent decoration-2 underline-offset-4 underline-reveal hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
-              {text.successLink}
-              <svg viewBox="0 0 16 16" className="arrow-nudge size-4 shrink-0" aria-hidden="true">
-                <use href={`${iconArrow.src}#icon`} />
-              </svg>
-              <span className="sr-only">{newTab}</span>
-            </a>
+              {text.successLink[0]}{" "}
+              <span className="whitespace-nowrap">
+                {text.successLink[1]} <span aria-hidden="true" className="arrow-nudge">→</span>
+              </span>
+            </PageLink>
           </p>
         </FormMessage>
       </div>
@@ -163,9 +158,12 @@ export function ContactForm({ simulateFailure = false, defaultValues, fill = fal
           <p className="text-small text-ink-muted">{text.replyTime}</p>
         </div>
 
-        <p className="text-caption text-ink-muted">
-          {text.privacy} <MailLink />
-        </p>
+        <div className="flex flex-col items-start gap-2">
+          <p className="text-caption text-ink-muted">
+            {text.privacy} <MailLink />
+          </p>
+          <PrivacyLink />
+        </div>
       </form>
     </div>
   );

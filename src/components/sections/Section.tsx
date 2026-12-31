@@ -7,10 +7,12 @@ const tones = {
   none: "",
   canvas: "bg-canvas",
   surface: "bg-surface",
-  /** Пісочна смуга «Відгуки» на головній: між білою process і клітинкою contact. */
+  /** Пісочна смуга «Відгуки» на головній: між клітинкою tools і білою about. */
   cabinet: "bg-cabinet",
   /** `canvas` у клітинку для першого екрана (hero): `bg-grid`, що починається ще під шапкою (`under-header`), app/globals.css. */
   grid: "bg-grid under-header",
+  /** Клітинка посеред сторінки («Чим я працюю» на головній): не під шапкою й не біля футера. */
+  "grid-middle": "bg-grid",
   /** Те саме для останньої секції (contact, about-cta): клітинка переходить у верх футера без стику. */
   "grid-end": "bg-grid-end",
 } as const;
@@ -19,7 +21,7 @@ export interface SectionProps {
   id: string;
   /** id заголовка секції для `aria-labelledby`. */
   labelledBy: string;
-  /** Фон смуги на всю ширину екрана: `none` (фон дає обгортка), `canvas` (як сторінка, під довгим текстом), `surface`, `cabinet` («Відгуки» на головній), `grid` (перший екран) або `grid-end` (остання секція перед футером). */
+  /** Фон смуги на всю ширину екрана: `none` (фон дає обгортка), `canvas` (як сторінка, під довгим текстом), `surface`, `cabinet` («Відгуки» на головній), `grid` (перший екран), `grid-middle` (посеред сторінки) або `grid-end` (остання секція перед футером). */
   tone?: keyof typeof tones;
   /** Класи на внутрішній контейнер 1296 px (розкладка вмісту секції). */
   className?: string;
@@ -55,7 +57,7 @@ export function Section({ id, labelledBy, tone = "canvas", className, decor, sta
 }
 
 /**
- * Заголовок змістової секції (services, about, process, contact, секції /about): рукописний Caveat 48.
+ * Заголовок змістової секції (services, process, tools, about, contact, секції /about): рукописний Caveat 48.
  * `headingLevel={1}` — для заголовка сторінки (/about), вигляд той самий; він виходить разом із першим екраном,
  * решта — при гортанні (`MotionMain`).
  */
@@ -74,7 +76,7 @@ export function SectionHeading({
     <Heading
       id={id}
       {...(headingLevel === 1 ? { "data-enter": "title" } : { "data-reveal": "title" })}
-      className="font-hand text-display font-bold text-ink"
+      className="font-hand text-display font-bold text-balance text-ink"
     >
       {children}
     </Heading>

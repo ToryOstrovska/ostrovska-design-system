@@ -9,7 +9,6 @@ const meta = {
     defaultOpen: { control: "boolean", description: "Розгорнутий одразу" },
     headingLevel: { control: "select", options: [undefined, 3, 4], description: "Рівень заголовка довкола кнопки" },
     variant: { control: "inline-radio", options: ["card", "row"], description: "Окремий блок чи рядок спільної картки" },
-    number: { control: "text", description: "Номер перед заголовком" },
     children: { control: "text", description: "Згорнутий вміст" },
     className: { control: false },
   },
@@ -36,7 +35,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-/** Три пункти в спільній картці, як «З чим допомагаю» до 1024. */
+/** Три пункти в спільній картці. */
 export const Rows: Story = {
   name: "Рядки спільної картки",
   decorators: [
@@ -49,7 +48,7 @@ export const Rows: Story = {
   render: () => (
     <div className="divide-y divide-line overflow-hidden rounded-card bg-canvas">
       {["Перший пункт", "Другий пункт", "Третій пункт"].map((title, index) => (
-        <Accordion key={title} variant="row" number={`0${index + 1}`} title={title} headingLevel={3} defaultOpen={index === 0}>
+        <Accordion key={title} variant="row" title={title} headingLevel={3} defaultOpen={index === 0}>
           <p className="text-body text-ink-muted">Одне-два речення про цей пункт.</p>
         </Accordion>
       ))}

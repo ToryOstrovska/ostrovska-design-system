@@ -5,7 +5,7 @@ import { PixelFooterStrip } from "@/components/PixelFooterStrip/PixelFooterStrip
 import { LanguageSwitch } from "@/components/LanguageSwitch/LanguageSwitch";
 import { useHref, useText } from "@/i18n/client";
 import { SocialLinks } from "@/components/SocialLinks/SocialLinks";
-import { FoxLogoButton } from "./FoxLogo";
+import { FoxLogoLink } from "./FoxLogo";
 import "./MobileMenu.css";
 import { focusRing, iconButtonClass, itemClass, MenuIcon, navigationItems, NavigationLink } from "./shared";
 import { ThemeButton } from "./ThemeButton";
@@ -15,6 +15,8 @@ interface MobileMenuProps {
   dialogRef: RefObject<HTMLDialogElement | null>;
   /** Адреса поточної сторінки: її пункт активний. */
   pathname: string | null;
+  /** Чи показувати пункт «Автоматизації». */
+  automation: boolean;
   /** Чи показувати перемикач мов під пунктами. */
   languages: boolean;
   /** Меню закрилося будь-яким способом (подія `close` діалогу). */
@@ -26,10 +28,10 @@ function markAutofocus(node: HTMLElement | null) {
   node?.setAttribute("autofocus", "");
 }
 
-/** Tab по колу: без цього після останнього елемента фокус іде в панель браузера. Лисичка (tabindex -1) не рахується. */
+/** Tab по колу: без цього після останнього елемента фокус іде в панель браузера. */
 function loopTab(event: KeyboardEvent<HTMLDialogElement>) {
   if (event.key !== "Tab") return;
-  const focusable = event.currentTarget.querySelectorAll<HTMLElement>("a[href], button:not([tabindex='-1'])");
+  const focusable = event.currentTarget.querySelectorAll<HTMLElement>("a[href], button");
   const first = focusable[0];
   const last = focusable[focusable.length - 1];
   const from = event.shiftKey ? first : last;
@@ -57,9 +59,10 @@ const CLOSE_TIMEOUT_MARGIN = 50;
  * Решту сторінки браузер робить недоступною (inert), прокрутку блокує `html:has(dialog:modal)` у globals.css.
  * Рух — у `MobileMenu.css`; закриття: `data-closing` → кінець переходу → `dialog.close()`.
  */
-export function MobileMenu({ id, dialogRef, pathname, languages, onClose }: MobileMenuProps) {
+export function MobileMenu({ id, dialogRef, pathname, automation, languages, onClose }: MobileMenuProps) {
   const { name, navigation: text, footer } = useText("common");
   const localize = useHref();
+  const items = navigationItems.filter((item) => automation || !item.automationOnly);
   const closeTimer = useRef<number | undefined>(undefined);
 
   /** Анімоване закриття. Переходу немає (prefers-reduced-motion) — закриває одразу. */
@@ -135,7 +138,7 @@ export function MobileMenu({ id, dialogRef, pathname, languages, onClose }: Mobi
       {/* Рядок шапки: ті самі розміри й відступи, що в Navigation, тож хрестик стоїть на місці бургера.
           Закріплений: на низькому екрані хрестик видно й після прокрутки меню. */}
       <div className="sticky top-0 z-10 flex shrink-0 items-center justify-between gap-4 bg-canvas pr-4">
-        <FoxLogoButton />
+        <FoxLogoLink pathname={pathname} onClick={close} />
         <div className="flex items-center gap-3">
           <ThemeButton />
           <button type="button" aria-label={text.closeMenu} onClick={close} className={iconButtonClass}>
@@ -153,7 +156,7 @@ export function MobileMenu({ id, dialogRef, pathname, languages, onClose }: Mobi
         </NavigationLink>
         <nav aria-label={text.mobileLabel} className="mt-3">
           <ul className="flex flex-col">
-            {navigationItems.map((item, index) => (
+            {items.map((item, index) => (
               <li key={item.id}>
                 <NavigationLink
                   ref={index === 0 ? markAutofocus : undefined}

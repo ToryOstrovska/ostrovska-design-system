@@ -1,58 +1,41 @@
-"use client";
-
-import { useCallback, useId } from "react";
-import { useText } from "@/i18n/client";
-import { InfoCard } from "@/components/InfoCard/InfoCard";
-import { CarouselControls } from "./CarouselPaws";
+import { getText } from "@/i18n/server";
+import type { Lang } from "@/lib/i18n";
+import { typeset } from "@/lib/typography";
 import { Section, SectionHeading } from "./Section";
-import { useCarousel } from "./useCarousel";
 
 /**
- * Секція «Як я працюю»: заголовок і 4 картки кроків (InfoCard).
+ * Секція «Як я працюю»: простий текст у двох частинах, без карток і номерів. Кроки — `ol`, решта — `ul`.
  *
- * 1440 — 4 картки в ряд; 1024 — сітка 2 × 2 (як у макеті 1024).
- * 768 і 375 — карусель: стрічка карток гортається горизонтально й іде до країв екрана, як в «Інструментах»
- * (нативна прокрутка зі scroll-snap: палець, тачпад, стрілки клавіатури на сфокусованій стрічці).
- * Під нею керування з макета: лапки (1 лапка = 1 положення прокрутки) і на 768 — стрілки «назад» / «далі».
- * Положення прокрутки, стрілки й лапки — в окремих файлах (useCarousel, CarouselControls); це частини секцій, не компоненти системи.
+ * До md частини одна під одною, з md — дві рівні колонки. Рядки в колонок спільні (subgrid: заголовок і три пункти),
+ * тож лінії ліворуч і праворуч стоять на одній висоті за будь-якої довжини текстів.
  */
-export function Process() {
-  const text = useText("home").process;
-  const count = text.items.length;
-  const stepLabel = useCallback((first: number, last: number) => text.position(first, last, count), [text, count]);
-  const listId = useId();
-  const { listRef, stops, active, scrollable, goTo } = useCarousel<HTMLOListElement>(count, stepLabel);
-
+export function Process({ lang }: { lang: Lang }) {
+  const text = getText(lang, "home").process;
+  const parts = [
+    { ...text.steps, List: "ol" },
+    { ...text.always, List: "ul" },
+  ] as const;
   return (
     <Section id="process" labelledBy="process-title" tone="surface" className="flex flex-col gap-6 md:gap-8">
       <SectionHeading id="process-title">{text.title}</SectionHeading>
 
-      <div data-reveal="text" className="flex flex-col gap-6 md:gap-8">
-        {/* Контур фокусу — всередину: стрічка торкається країв екрана. -my-2 py-2 — щоб він не лягав на картки. */}
-        <ol
-          id={listId}
-          ref={listRef}
-          aria-label={text.listLabel}
-          tabIndex={scrollable ? 0 : undefined}
-          className="relative -mx-gutter-mobile -my-2 flex snap-x snap-mandatory scroll-px-gutter-mobile gap-4 overflow-x-auto overscroll-x-contain px-gutter-mobile py-2 scrollbar-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent md:-mx-gutter-tablet md:scroll-px-gutter-tablet md:gap-6 md:px-gutter-tablet lg:m-0 lg:grid lg:grid-cols-2 lg:overflow-visible lg:p-0 xl:grid-cols-4"
-        >
-          {text.items.map((step, index) => (
-            <li key={index} className="flex w-70 shrink-0 snap-start md:w-80 lg:w-auto">
-              <InfoCard {...step} number={String(index + 1).padStart(2, "0")} className="w-full" />
-            </li>
-          ))}
-        </ol>
-
-        <CarouselControls
-          listId={listId}
-          stops={stops}
-          active={active}
-          goTo={goTo}
-          prevLabel={text.previous}
-          nextLabel={text.next}
-          groupLabel={text.controls}
-          className="lg:hidden"
-        />
+      <div data-reveal="text" className="grid gap-8 md:grid-cols-2 md:gap-y-0 lg:gap-x-gutter">
+        {parts.map(({ title, List, items }) => (
+          <div key={title} className="md:row-span-4 md:grid md:grid-rows-subgrid">
+            <h3 className="pb-4 font-display text-lead text-ink md:pb-6 lg:text-heading-sm">{typeset(title)}</h3>
+            <List
+              role="list"
+              className="divide-y-2 divide-line md:row-span-3 md:grid md:grid-rows-subgrid"
+            >
+              {items.map((item) => (
+                <li key={item.title} className="flex flex-col gap-1 py-4 first:pt-0 last:pb-0 md:py-6">
+                  <h4 className="text-lead font-semibold text-ink">{typeset(item.title)}</h4>
+                  <p className="text-body text-balance text-ink-muted">{typeset(item.text)}</p>
+                </li>
+              ))}
+            </List>
+          </div>
+        ))}
       </div>
     </Section>
   );

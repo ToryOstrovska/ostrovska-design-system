@@ -12,12 +12,10 @@ export interface AccordionProps {
   /** Рівень заголовка довкола кнопки. Без значення кнопка стоїть без заголовка (зміст кейсу). */
   headingLevel?: 3 | 4;
   /**
-   * `card` — окремий блок із рамкою. `row` — рядок спільної картки (кілька пунктів разом, «З чим допомагаю»):
+   * `card` — окремий блок із рамкою. `row` — рядок спільної картки (кілька пунктів разом):
    * без власної рамки й тла, а без JavaScript і для друку вміст видно завжди.
    */
   variant?: "card" | "row";
-  /** Номер перед заголовком, наприклад `01`, акцентним кольором, як в `InfoCard`. */
-  number?: string;
   /** Згорнутий вміст. Функція отримує `close`: зміст згортається після вибору розділу. */
   children: ReactNode | ((close: () => void) => ReactNode);
   className?: string;
@@ -27,7 +25,7 @@ export interface AccordionProps {
  * Згорнутий блок: кнопка з `aria-expanded` і панель під нею. Працює з клавіатури (Tab, Enter, пробіл).
  * Стрілка — декор: стан скрінрідеру каже `aria-expanded`. Кути підкладки й перший рядок вмісту — Accordion.css.
  */
-export function Accordion({ title, defaultOpen = false, headingLevel, variant = "card", number, children, className = "" }: AccordionProps) {
+export function Accordion({ title, defaultOpen = false, headingLevel, variant = "card", children, className = "" }: AccordionProps) {
   const [open, setOpen] = useState(defaultOpen);
   const panelId = useId();
   const row = variant === "row";
@@ -46,7 +44,6 @@ export function Accordion({ title, defaultOpen = false, headingLevel, variant = 
             row ? "px-6 py-4 focus-visible:rounded-card focus-visible:-outline-offset-2" : "accordion-button px-4 py-3 focus-visible:outline-offset-2 md:px-6 md:py-4"
           }`}
         >
-          {number && <span className="w-5 shrink-0 text-small font-semibold text-accent">{number}</span>}
           <span className="min-w-0 flex-1 text-balance">{title}</span>
           <svg viewBox="0 0 18 18" aria-hidden="true" className={`size-5 shrink-0 ${open ? "rotate-180" : ""}`}>
             <use href={`${chevronDown.src}#icon`} />

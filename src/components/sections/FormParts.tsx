@@ -2,6 +2,7 @@
 
 import type { Ref } from "react";
 import { useText } from "@/i18n/client";
+import { PageLink } from "@/components/PageLink/PageLink";
 import { FormMessage } from "@/components/FormMessage/FormMessage";
 import { OWNER_EMAIL, TRAP_AUTOCOMPLETE, TRAP_FIELD } from "@/lib/form";
 
@@ -13,6 +14,15 @@ export const formCard = "flex flex-col gap-6 rounded-card border border-line bg-
 /** Підкреслене посилання в тексті форми. */
 export const formLink =
   "underline underline-fade decoration-1 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+
+/** Посилання на /datenschutz, зона натискання від 24 px. */
+export function PrivacyLink({ className = "" }: { className?: string }) {
+  return (
+    <PageLink href="/datenschutz" className={`inline-flex min-h-6 items-center text-small ${formLink} ${className}`}>
+      {useText("common").form.privacyPolicy}
+    </PageLink>
+  );
+}
 
 export function MailLink() {
   return (

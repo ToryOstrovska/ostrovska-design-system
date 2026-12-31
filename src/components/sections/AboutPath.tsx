@@ -1,6 +1,7 @@
 import { Section, SectionHeading } from "./Section";
 import { getText } from "@/i18n/server";
 import type { Lang } from "@/lib/i18n";
+import { NoWrap } from "./NoWrap";
 import { YearStickers } from "./YearStickers";
 
 /** Зірочки на полях (docs/layout.md, «Зірочки»). 768 і 1024 — праве поле; 1440 — праворуч від колонки 960. */
@@ -23,7 +24,7 @@ export function AboutPath({ lang }: { lang: Lang }) {
     >
       <SectionHeading id="about-path-title">{text.title}</SectionHeading>
       <div data-reveal="text">
-        <YearStickers steps={text.steps} label={text.label} />
+        <YearStickers steps={text.steps.map((step) => ({ ...step, text: <NoWrap>{step.text}</NoWrap> }))} label={text.label} />
       </div>
     </Section>
   );

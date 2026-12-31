@@ -40,6 +40,8 @@
   --color-cover-blue: #141f52;
   --color-cover-green: #23402f;
   --color-cover-cream: #3a2f24;
+  /* Тло самої картинки з галочкою «Готова обкладинка»: видно, коли місце вище за 16:9 */
+  --color-cover-ready: #13222a;
 
   /* «Контакти»: піксель статусу й тло панелі; «Про мене» (soft): тло панелі й невибрані стікери з роками */
   --color-decor-stone: #4a3b32;
@@ -96,8 +98,8 @@
   --text-hand--line-height: 1.75rem; /* 28 */
   --text-hand--font-weight: 700;
 
-  --text-title-sm: 2.5rem; /* 40, разом із font-display: назва кейсу до xl */
-  --text-title-sm--line-height: 2.875rem; /* 46 */
+  --text-title-sm: clamp(2rem, 10vw, 2.5rem); /* 32–40, разом із font-display: назва кейсу до xl; вужча за 400 px, щоб «Старого Лева» не рвалося */
+  --text-title-sm--line-height: 1.15; /* 46 при 40 */
 
   --text-title: 5rem; /* 80, разом із font-display: назва кейсу з xl */
   --text-title--line-height: 5.5rem; /* 88 */
@@ -389,7 +391,7 @@ html:has(dialog:modal) {
   scrollbar-gutter: stable;
 }
 
-/* Ховає смугу прокрутки, прокрутка лишається (стрічка карток у process: її гортають пальцем, тачпадом і кнопками). */
+/* Ховає смугу прокрутки, прокрутка лишається (стрічки карток, як-от «Інструменти» на /about: її гортають пальцем, тачпадом і кнопками). */
 @utility scrollbar-none {
   scrollbar-width: none;
 }

@@ -1,4 +1,4 @@
-import { LegalGermanLink, LegalMail, LegalPage, LegalPart } from "./Legal";
+import { LegalExternalLink, LegalGermanLink, LegalMail, LegalPage, LegalPart } from "./Legal";
 
 /** Змінюєш текст однією мовою — зміни й іншими: розділи збігаються за номерами й закінченнями id. */
 export function DatenschutzUk() {
@@ -18,7 +18,8 @@ export function DatenschutzUk() {
       <LegalPart id="datenschutz-uk-summary" title="2. Коротко">
         <p>
           Це сайт-портфоліо. Я обробляю персональні дані лише тоді, коли без них сайт не працює або коли ви самі
-          пишете мені. Аналітики, трекерів і реклами на сайті немає. Cookies для відвідувачів сайт не використовує.
+          пишете мені. Аналітики, трекерів і реклами на сайті немає. Сам сайт не використовує cookies для
+          відвідувачів. Демо-відео завантажуються з Vimeo і Loom лише після вашого натискання (розділ 7).
         </p>
       </LegalPart>
       <LegalPart id="datenschutz-uk-hosting" title="3. Хостинг: Vercel">
@@ -57,24 +58,51 @@ export function DatenschutzUk() {
           вбудовано. Правила цих сервісів діють лише після того, як ви на них перейдете.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-uk-storage" title="7. Що зберігається у вашому браузері">
+      <LegalPart id="datenschutz-uk-video" title="7. Відео: Vimeo і Loom">
         <p>
-          Для відвідувачів сайт cookies не використовує. Вони потрібні лише для входу в адмінку, якою користуюся тільки
-          я. Коли ви перемикаєте тему (світла / темна), ваш вибір зберігається в
-          localStorage браузера під ключем <code className="font-sans text-ink">theme</code>, щоб наступного разу
-          сайт відкрився у вибраній темі. Запис відбувається лише після вашого натискання і потрібен саме для цієї
-          функції (§&nbsp;25 (2) Nr. 2 TDDDG). Мені ці дані не передаються, видалити їх можна в налаштуваннях
-          браузера. Бібліотека компонентів за адресою /storybook, щойно ви її відкриєте, зберігає в localStorage і
-          sessionStorage браузера свої технічні налаштування (наприклад, яку історію ви переглядали останньою). Це
-          потрібно для роботи самої бібліотеки (§&nbsp;25 (2) Nr. 2 TDDDG), мені ці дані не передаються.
+          У деяких кейсах є демо-відео з Vimeo або Loom. Доки ви не натиснули «Дивитися демо», видно лише картинку з
+          цього сервера, і жодні дані до цих сервісів не йдуть. Натиснувши кнопку, ви погоджуєтеся завантажити плеєр.
+          Тоді сервіс отримує вашу IP-адресу, дані про браузер і пристрій, адресу мого сайту й інформацію про
+          перегляд. Він також може зберегти у вашому браузері cookies чи подібні дані.
+        </p>
+        <p>
+          Vimeo: Vimeo.com, Inc., 330 West 34th Street, 10th Floor, New York, NY 10001, США. Плеєр вбудовано з
+          налаштуванням «Do Not Track». За даними Vimeo, тоді він ставить лише нові cookies, потрібні для безпечної
+          роботи. Політика:{" "}
+          <LegalExternalLink href="https://vimeo.com/legal/privacy">vimeo.com/legal/privacy</LegalExternalLink>.
+        </p>
+        <p>
+          Loom: сервіс Atlassian (Atlassian Pty Ltd і Atlassian, Inc., c/o Atlassian US, Inc., 350 Bush Street, Floor
+          13, San Francisco, CA 94104, США). Loom рахує перегляди й може використовувати cookies для аналітики. Якщо
+          ви ввійшли в Loom, я можу побачити, що ви дивилися відео. Політика:{" "}
+          <LegalExternalLink href="https://www.atlassian.com/legal/privacy-policy">atlassian.com/legal/privacy-policy</LegalExternalLink>.
+        </p>
+        <p>
+          Підстава – ваша згода (ст.&nbsp;6 (1) (a) DSGVO, §&nbsp;25 (1) TDDDG). Дані можуть оброблятися у США. Vimeo
+          й Atlassian, разом із Loom, сертифіковано за EU-U.S. Data Privacy Framework (ст.&nbsp;45 DSGVO). Вашу згоду
+          сайт не запамʼятовує: після оновлення сторінки плеєр знову вимкнено. Так ви можете відкликати її на
+          майбутнє, а збережені cookies видалити в налаштуваннях браузера.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-uk-fonts" title="8. Шрифти">
+      <LegalPart id="datenschutz-uk-storage" title="8. Що зберігається у вашому браузері">
+        <p>
+          Сам сайт не використовує cookies для відвідувачів. Їх можуть зберегти Vimeo або Loom, якщо ви запустите
+          відео (розділ 7). Cookies сайту потрібні лише для входу в адмінку, якою користуюся тільки я. Коли ви
+          перемикаєте тему (світла / темна), ваш вибір зберігається в localStorage браузера під ключем{" "}
+          <code className="font-sans text-ink">theme</code>, щоб наступного разу сайт відкрився у вибраній темі. Запис
+          відбувається лише після вашого натискання і потрібен саме для цієї функції (§&nbsp;25 (2) Nr. 2 TDDDG). Мені
+          ці дані не передаються, видалити їх можна в налаштуваннях браузера. Бібліотека компонентів за адресою
+          /storybook, щойно ви її відкриєте, зберігає в localStorage і sessionStorage браузера свої технічні
+          налаштування (наприклад, яку історію ви переглядали останньою). Це потрібно для роботи самої бібліотеки
+          (§&nbsp;25 (2) Nr. 2 TDDDG), мені ці дані не передаються.
+        </p>
+      </LegalPart>
+      <LegalPart id="datenschutz-uk-fonts" title="9. Шрифти">
         <p>
           Шрифти завантажуються з цього ж сервера. До Google Fonts чи інших сервісів сайт не звертається.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-uk-rights" title="9. Ваші права">
+      <LegalPart id="datenschutz-uk-rights" title="10. Ваші права">
         <p>
           Ви можете попросити доступ до своїх даних (ст.&nbsp;15 DSGVO), виправлення (ст.&nbsp;16), видалення (ст.&nbsp;17),
           обмеження обробки (ст.&nbsp;18), перенесення (ст.&nbsp;20) і заперечити проти обробки на підставі законного інтересу
@@ -83,12 +111,12 @@ export function DatenschutzUk() {
           Datenschutz und die Informationsfreiheit (TLfDI), Häßlerstraße 8, 99096 Erfurt</span>.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-uk-encryption" title="10. Шифрування">
+      <LegalPart id="datenschutz-uk-encryption" title="11. Шифрування">
         <p>
           Сайт працює через HTTPS: дані між вашим браузером і сервером передаються зашифрованими.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-uk-changes" title="11. Зміни">
+      <LegalPart id="datenschutz-uk-changes" title="12. Зміни">
         <p>
           Я оновлю цю сторінку, коли на сайті з’явиться щось нове, наприклад гра з рейтингом гравців.
         </p>
@@ -110,8 +138,9 @@ export function DatenschutzDe() {
       <LegalPart id="datenschutz-de-summary" title="2. Überblick">
         <p>
           Diese Website ist ein Portfolio. Ich verarbeite personenbezogene Daten nur, soweit es für den Betrieb der
-          Website nötig ist oder Sie mir schreiben. Es gibt keine Analyse- oder Tracking-Tools und keine Werbung.
-          Für Besucherinnen und Besucher verwendet die Website keine Cookies.
+          Website nötig ist oder Sie mir schreiben. Es gibt keine Analyse- oder Tracking-Tools und keine Werbung. Die
+          Website selbst verwendet für Besucherinnen und Besucher keine Cookies. Demovideos werden erst nach Ihrem
+          Klick von Vimeo und Loom geladen (Abschnitt 7).
         </p>
       </LegalPart>
       <LegalPart id="datenschutz-de-hosting" title="3. Hosting: Vercel">
@@ -157,26 +186,57 @@ export function DatenschutzDe() {
           anklicken.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-de-storage" title="7. Speicherung im Browser">
+      <LegalPart id="datenschutz-de-video" title="7. Videos: Vimeo und Loom">
         <p>
-          Für Besucherinnen und Besucher verwendet die Website keine Cookies. Sie sind nur für die Anmeldung im
-          Verwaltungsbereich nötig, den ausschließlich ich nutze. Wenn Sie das Farbschema (hell / dunkel) wechseln, wird Ihre Wahl im
-          localStorage Ihres Browsers unter dem Schlüssel „theme&quot; gespeichert, damit die Website beim nächsten
-          Besuch im gewählten Schema erscheint. Die Speicherung erfolgt nur nach Ihrem Klick und ist für diese
-          Funktion unbedingt erforderlich (§&nbsp;25 Abs. 2 Nr. 2 TDDDG). Die Daten werden nicht an mich übertragen;
-          Sie können sie in den Browsereinstellungen löschen. Die Komponentenbibliothek unter /storybook speichert
-          beim Öffnen technische Einstellungen (z.&nbsp;B. die zuletzt angesehene Story) im localStorage und
+          Einige Fallstudien enthalten Demovideos von Vimeo oder Loom. Bis Sie auf
+          „<span lang="uk">Дивитися демо</span>“ (Demo ansehen) klicken, sehen Sie nur ein Vorschaubild von diesem
+          Server; es werden keine Daten an diese Dienste übertragen. Mit dem Klick willigen Sie ein, dass der Player
+          geladen wird. Der Dienst erhält dann Ihre IP-Adresse, Angaben zu Browser und Gerät, die Adresse meiner
+          Website und Informationen zur Wiedergabe. Er kann außerdem Cookies oder ähnliche Daten in Ihrem Browser
+          speichern.
+        </p>
+        <p>
+          Vimeo: Vimeo.com, Inc., 330 West 34th Street, 10th Floor, New York, NY 10001, USA. Der Player ist mit der
+          Einstellung „Do Not Track“ eingebunden. Nach Angaben von Vimeo werden dann nur neue Cookies gesetzt, die für
+          den sicheren Betrieb nötig sind. Datenschutzerklärung:{" "}
+          <LegalExternalLink href="https://vimeo.com/legal/privacy">vimeo.com/legal/privacy</LegalExternalLink>.
+        </p>
+        <p>
+          Loom: ein Dienst von Atlassian (Atlassian Pty Ltd und Atlassian, Inc., c/o Atlassian US, Inc., 350 Bush
+          Street, Floor 13, San Francisco, CA 94104, USA). Loom zählt Aufrufe und kann Cookies zu Analysezwecken
+          verwenden. Wenn Sie bei Loom angemeldet sind, kann ich sehen, dass Sie das Video angesehen haben.
+          Datenschutzerklärung:{" "}
+          <LegalExternalLink href="https://www.atlassian.com/legal/privacy-policy">atlassian.com/legal/privacy-policy</LegalExternalLink>.
+        </p>
+        <p>
+          Rechtsgrundlage ist Ihre Einwilligung (Art.&nbsp;6 Abs. 1 lit. a DSGVO, §&nbsp;25 Abs. 1 TDDDG). Die Daten
+          können in den USA verarbeitet werden. Vimeo und Atlassian einschließlich Loom sind nach dem EU-U.S. Data
+          Privacy Framework zertifiziert (Art.&nbsp;45 DSGVO). Die Website speichert Ihre Einwilligung nicht: Nach dem
+          Neuladen der Seite ist der Player wieder deaktiviert. So können Sie die Einwilligung mit Wirkung für die
+          Zukunft widerrufen; gespeicherte Cookies können Sie in den Browsereinstellungen löschen.
+        </p>
+      </LegalPart>
+      <LegalPart id="datenschutz-de-storage" title="8. Speicherung im Browser">
+        <p>
+          Die Website selbst verwendet für Besucherinnen und Besucher keine Cookies. Vimeo oder Loom können Cookies
+          speichern, wenn Sie ein Video starten (Abschnitt 7). Cookies der Website sind nur für die Anmeldung im
+          Verwaltungsbereich nötig, den ausschließlich ich nutze. Wenn Sie das Farbschema (hell / dunkel) wechseln,
+          wird Ihre Wahl im localStorage Ihres Browsers unter dem Schlüssel „theme&quot; gespeichert, damit die
+          Website beim nächsten Besuch im gewählten Schema erscheint. Die Speicherung erfolgt nur nach Ihrem Klick und
+          ist für diese Funktion unbedingt erforderlich (§&nbsp;25 Abs. 2 Nr. 2 TDDDG). Die Daten werden nicht an mich
+          übertragen; Sie können sie in den Browsereinstellungen löschen. Die Komponentenbibliothek unter /storybook
+          speichert beim Öffnen technische Einstellungen (z.&nbsp;B. die zuletzt angesehene Story) im localStorage und
           sessionStorage Ihres Browsers. Das ist für die Funktion der Bibliothek erforderlich (§&nbsp;25 Abs. 2 Nr. 2
           TDDDG); die Daten werden nicht an mich übertragen.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-de-fonts" title="8. Schriftarten">
+      <LegalPart id="datenschutz-de-fonts" title="9. Schriftarten">
         <p>
           Die Schriftarten werden von diesem Server geladen. Es besteht keine Verbindung zu Google Fonts oder anderen
           Anbietern.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-de-rights" title="9. Ihre Rechte">
+      <LegalPart id="datenschutz-de-rights" title="10. Ihre Rechte">
         <p>
           Sie haben das Recht auf Auskunft (Art.&nbsp;15 DSGVO), Berichtigung (Art.&nbsp;16), Löschung (Art.&nbsp;17), Einschränkung
           der Verarbeitung (Art.&nbsp;18), Datenübertragbarkeit (Art.&nbsp;20) sowie auf Widerspruch gegen Verarbeitungen
@@ -185,12 +245,12 @@ export function DatenschutzDe() {
           für den Datenschutz und die Informationsfreiheit (TLfDI), Häßlerstraße 8, 99096 Erfurt.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-de-encryption" title="10. Verschlüsselung">
+      <LegalPart id="datenschutz-de-encryption" title="11. Verschlüsselung">
         <p>
           Die Website nutzt HTTPS; Daten zwischen Ihrem Browser und dem Server werden verschlüsselt übertragen.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-de-changes" title="11. Änderungen">
+      <LegalPart id="datenschutz-de-changes" title="12. Änderungen">
         <p>
           Ich passe diese Erklärung an, wenn sich die Website ändert, zum Beispiel wenn ein Spiel mit Rangliste
           hinzukommt.
@@ -217,9 +277,9 @@ export function DatenschutzEn() {
       </LegalPart>
       <LegalPart id="datenschutz-en-summary" title="2. Overview">
         <p>
-          This website is a portfolio. I process personal data only where this is necessary to run the website or when you
-          write to me. There are no analytics or tracking tools and no advertising. The website does not use cookies for
-          visitors.
+          This website is a portfolio. I process personal data only where this is necessary to run the website or when
+          you write to me. There are no analytics or tracking tools and no advertising. The website itself does not
+          use cookies for visitors. Demo videos are loaded from Vimeo and Loom only after you click (section 7).
         </p>
       </LegalPart>
       <LegalPart id="datenschutz-en-hosting" title="3. Hosting: Vercel">
@@ -260,23 +320,53 @@ export function DatenschutzEn() {
           from these services is not embedded. Their privacy policies apply only once you click a link.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-en-storage" title="7. Storage in your browser">
+      <LegalPart id="datenschutz-en-video" title="7. Videos: Vimeo and Loom">
         <p>
-          The website does not use cookies for visitors. They are needed only to sign in to the admin area, which only I use.
-          When you switch the colour scheme (light / dark), your choice is saved in your browser’s localStorage under the key
-          “theme” so that the website appears in the chosen scheme on your next visit. It is saved only after you click and
-          is strictly necessary for this function (§&nbsp;25(2) no.&nbsp;2 TDDDG). The data is not transmitted to me; you can
-          delete it in your browser settings. When opened, the component library at /storybook saves technical settings (e.g.
-          the last story viewed) in your browser’s localStorage and sessionStorage. This is necessary for the library to work
-          (§&nbsp;25(2) no.&nbsp;2 TDDDG); the data is not transmitted to me.
+          Some case studies contain demo videos from Vimeo or Loom. Until you click
+          “<span lang="uk">Дивитися демо</span>” (Watch demo), you see only a preview image from this server, and no
+          data is sent to these services. By clicking, you consent to the player being loaded. The service then
+          receives your IP address, details of your browser and device, the address of my website and information
+          about playback. It may also store cookies or similar data in your browser.
+        </p>
+        <p>
+          Vimeo: Vimeo.com, Inc., 330 West 34th Street, 10th Floor, New York, NY 10001, USA. The player is embedded
+          with the “Do Not Track” setting. According to Vimeo, it then sets only those new cookies that are needed for
+          secure operation. Privacy policy:{" "}
+          <LegalExternalLink href="https://vimeo.com/legal/privacy">vimeo.com/legal/privacy</LegalExternalLink>.
+        </p>
+        <p>
+          Loom: a service of Atlassian (Atlassian Pty Ltd and Atlassian, Inc., c/o Atlassian US, Inc., 350 Bush
+          Street, Floor 13, San Francisco, CA 94104, USA). Loom counts views and may use cookies for analytics. If you
+          are signed in to Loom, I can see that you watched the video. Privacy policy:{" "}
+          <LegalExternalLink href="https://www.atlassian.com/legal/privacy-policy">atlassian.com/legal/privacy-policy</LegalExternalLink>.
+        </p>
+        <p>
+          The legal basis is your consent (Art.&nbsp;6(1)(a) GDPR (DSGVO), §&nbsp;25(1) TDDDG). The data may be
+          processed in the USA. Vimeo and Atlassian, including Loom, are certified under the EU-U.S. Data Privacy
+          Framework (Art.&nbsp;45 GDPR (DSGVO)). The website does not store your consent: after you reload the page,
+          the player is off again. This lets you withdraw your consent with effect for the future; you can delete
+          stored cookies in your browser settings.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-en-fonts" title="8. Fonts">
+      <LegalPart id="datenschutz-en-storage" title="8. Storage in your browser">
+        <p>
+          The website itself does not use cookies for visitors. Vimeo or Loom may store cookies if you start a video
+          (section 7). The website’s own cookies are needed only to sign in to the admin area, which only I use. When
+          you switch the colour scheme (light / dark), your choice is saved in your browser’s localStorage under the
+          key “theme” so that the website appears in the chosen scheme on your next visit. It is saved only after you
+          click and is strictly necessary for this function (§&nbsp;25(2) no.&nbsp;2 TDDDG). The data is not
+          transmitted to me; you can delete it in your browser settings. When opened, the component library at
+          /storybook saves technical settings (e.g. the last story viewed) in your browser’s localStorage and
+          sessionStorage. This is necessary for the library to work (§&nbsp;25(2) no.&nbsp;2 TDDDG); the data is not
+          transmitted to me.
+        </p>
+      </LegalPart>
+      <LegalPart id="datenschutz-en-fonts" title="9. Fonts">
         <p>
           The fonts are loaded from this server. No connection is made to Google Fonts or other providers.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-en-rights" title="9. Your rights">
+      <LegalPart id="datenschutz-en-rights" title="10. Your rights">
         <p>
           You have the right of access (Art.&nbsp;15 GDPR (DSGVO)), rectification (Art.&nbsp;16), erasure (Art.&nbsp;17),
           restriction of processing (Art.&nbsp;18), data portability (Art.&nbsp;20) and the right to object to processing based
@@ -289,12 +379,12 @@ export function DatenschutzEn() {
           .
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-en-encryption" title="10. Encryption">
+      <LegalPart id="datenschutz-en-encryption" title="11. Encryption">
         <p>
           The website uses HTTPS; data between your browser and the server is transmitted in encrypted form.
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-en-changes" title="11. Changes">
+      <LegalPart id="datenschutz-en-changes" title="12. Changes">
         <p>
           I will update this policy when the website changes, for example when a game with a leaderboard is added.
         </p>

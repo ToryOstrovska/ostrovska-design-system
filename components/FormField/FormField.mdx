@@ -19,9 +19,9 @@ import * as FormFieldStories from "./FormField.stories";
   140 px лишається мінімумом. Так робить форма на /contact з 1024.
 - `autoComplete` — підказка браузеру для автозаповнення: `name` для імені, `email` для пошти,
   `off` для повідомлення.
-- `hint` — рядок-підказка під полем (`text-small`, `ink-muted`), наприклад «до 1000 символів».
+- `hint` — рядок-підказка під полем (`text-small`, `ink-muted`), наприклад «до 2000 символів».
   Поки в полі помилка, підказки немає — замість неї текст помилки.
-- `counter` — `{ value, max }`: лічильник символів праворуч під полем, «120 / 400». Видно й разом із помилкою;
+- `counter` — `{ value, max }`: лічильник символів праворуч під полем, «120 / 3500». Видно й разом із помилкою;
   більше за `max` — колір `danger`. Рахує сторінка (`countCharacters` у `lib/form.ts`), поле лише показує.
 - `type` — тип однорядкового поля (`text`, `email`, `tel` тощо). За замовчуванням `text`.
 - `value` / `defaultValue` — значення поля. Порожнє — стан default, з текстом — заповнене.
@@ -80,7 +80,7 @@ import * as FormFieldStories from "./FormField.stories";
   label="Повідомлення"
   name="message"
   autoComplete="off"
-  hint="до 1000 символів"
+  hint="до 2000 символів"
 />
 <FormField label="Email" type="email" name="email" placeholder="name@example.com" />
 <FormField

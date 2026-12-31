@@ -2,6 +2,7 @@ import { collection, config, fields } from "@keystatic/core";
 import { workComponents, workImages } from "./keystatic.components";
 import { dictionaries } from "./i18n";
 import { uk } from "./i18n/uk";
+import { POSITION_MAX_LENGTH } from "./lib/feedback-form";
 import { localePath, type Lang } from "./lib/i18n";
 import { isGitHubMode } from "./lib/keystatic-mode";
 
@@ -97,7 +98,7 @@ const translatedWork = (lang: Exclude<Lang, "uk">, label: string) =>
       team: fields.text({ label: "Команда", description: "Порожньо — рядка немає." }),
       duration: fields.text({ label: "Тривалість", description: "Порожньо — рядка немає." }),
       coverDesktopAlt: fields.text({
-        label: "Опис екрана компʼютера (alt)",
+        label: "Опис обкладинки (alt)",
         description: "Сама картинка — з українського кейсу.",
         validation: { isRequired: true },
       }),
@@ -111,8 +112,8 @@ const translatedWork = (lang: Exclude<Lang, "uk">, label: string) =>
         ...workImages[lang],
       }),
       disclaimer: fields.text({
-        label: "Дрібний рядок у кінці",
-        description: "Необовʼязково. Переклад застереження після кнопок.",
+        label: "Дрібний рядок (застереження)",
+        description: "Необовʼязково. Переклад застереження з українського кейсу.",
         multiline: true,
       }),
       draft: fields.checkbox({
@@ -144,7 +145,11 @@ const translatedReview = (label: string) =>
         multiline: true,
       }),
       name: fields.text({ label: "Імʼя", description: "Латинкою. Порожньо — як в українській версії." }),
-      position: fields.text({ label: "Посада і компанія", description: "Порожньо — як в українській версії." }),
+      position: fields.text({
+        label: "Посада і компанія",
+        description: `До ${POSITION_MAX_LENGTH} символів. Порожньо — як в українській версії.`,
+        validation: { length: { max: POSITION_MAX_LENGTH } },
+      }),
       relation: fields.text({
         label: "Зв’язок",
         description: "Лише якщо вище вибрано «Інше»: той самий текст цією мовою. Порожньо — на картці звʼязку немає.",
@@ -259,13 +264,18 @@ export default config({
         // Обкладинка: рамки монітора й телефона малює components/DeviceFrame.
         coverDesktop: fields.image({
           label: "Екран компʼютера",
-          description: "Для обкладинки: звичайний скрін без рамки, близько 5:3, напр. 1504×904.",
-          validation: { isRequired: true },
+          description:
+            "Для обкладинки: звичайний скрін без рамки, близько 5:3, напр. 1504×904. Можна не додавати, якщо є «Обкладинка-сцена», напр. в автоматизації. Без екрана й без сцени кейс не опублікується.",
           ...workImages.uk,
         }),
+        coverReady: fields.checkbox({
+          label: "Готова обкладинка",
+          description: "Картинка вже має мокапи. На картках стоятиме сама, на всю рамку, без телефона поверх.",
+          defaultValue: false,
+        }),
         coverDesktopAlt: fields.text({
-          label: "Опис екрана компʼютера (alt)",
-          description: "Що зображено: для скрінрідерів і пошуковиків.",
+          label: "Опис обкладинки (alt)",
+          description: "Що зображено на екрані компʼютера, а без нього – на обкладинці-сцені: для скрінрідерів і пошуковиків.",
           validation: { isRequired: true },
         }),
         coverPhone: fields.image({
@@ -290,10 +300,21 @@ export default config({
               description: "Мокап 1920×1080. Якщо порожньо, в обох темах буде світла.",
               ...workImages.uk,
             }),
+            phoneDay: fields.image({
+              label: "Обкладинка для телефона, світла тема",
+              description:
+                "Необовʼязково, 1280×720. Видно на екранах, вужчих за 640 px; краї зліва і справа обрізаються, тож головне тримайте посередині. Якщо порожньо, там кадр телефона з «Відео на початку» або звичайна обкладинка.",
+              ...workImages.uk,
+            }),
+            phoneNight: fields.image({
+              label: "Обкладинка для телефона, темна тема",
+              description: "Необовʼязково, 1280×720. Якщо порожньо, в обох темах буде світла.",
+              ...workImages.uk,
+            }),
           },
           {
             label: "Обкладинка-сцена",
-            description: "Необовʼязково. Готовий мокап для сторінки «Мої роботи». Без нього там екран компʼютера в рамці.",
+            description: "Необовʼязково. Готовий мокап або малюнок для «Моїх робіт», «Моїх автоматизацій» і початку кейсу. Без нього там екран компʼютера в рамці.",
           },
         ),
         introVideo: fields.object(
@@ -323,8 +344,9 @@ export default config({
           description: "Необовʼязково.",
         }),
         disclaimer: fields.text({
-          label: "Дрібний рядок у кінці",
-          description: "Необовʼязково. Застереження після кнопок, напр. «Навчальний проєкт, не повʼязаний із…».",
+          label: "Дрібний рядок (застереження)",
+          description:
+            "Необовʼязково, напр. «Навчальний проєкт, не повʼязаний із…». У дизайн-кейсі стоїть у кінці, після кнопок, в автоматизації – одразу під обкладинкою.",
           multiline: true,
         }),
         order: fields.integer({
@@ -365,13 +387,13 @@ export default config({
         }),
         position: fields.text({
           label: "Посада і компанія",
-          description: "Напр. Product Manager, Shop.ua.",
-          validation: { isRequired: true },
+          description: `До ${POSITION_MAX_LENGTH} символів. На картці видно три рядки, повністю – у вікні відгуку.`,
+          validation: { isRequired: true, length: { max: POSITION_MAX_LENGTH } },
         }),
         relation: fields.conditional(
           fields.select({
             label: "Зв’язок",
-            description: "Ким ця людина була у спільній роботі. На картці стоїть після посади.",
+            description: "Ким ця людина була у спільній роботі. На картці стоїть під імʼям.",
             options: [
               { label: "Клієнт", value: "client" },
               { label: "Колега", value: "colleague" },

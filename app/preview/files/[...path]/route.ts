@@ -16,6 +16,8 @@ export async function GET(request: NextRequest) {
     // Адреса містить коміт, тож файл за нею не змінюється. `private`: лише в браузері, не на CDN.
     "Cache-Control": "private, max-age=3600",
     "Accept-Ranges": "bytes",
+    // SVG, відкритий окремою вкладкою, — це документ: скрипти в ньому не виконуються.
+    ...(file.type === "image/svg+xml" ? { "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; sandbox" } : {}),
   });
   const contentRange = file.response.headers.get("content-range");
   if (contentRange) headers.set("Content-Range", contentRange);

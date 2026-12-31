@@ -37,7 +37,7 @@ const keepHyphens = (text: string) =>
 /**
  * Секція «Інструменти»: три групи по пʼять карток. Картки не натискаються, тож без hover.
  *
- * З 1024 — три групи в ряд, однакової висоти. 768 і 375 — карусель, як у «Як я працюю» (useCarousel, CarouselControls).
+ * З 1024 — три групи в ряд, однакової висоти. 768 і 375 — карусель (useCarousel, CarouselControls).
  * Стрічка йде до країв екрана (відʼємні поля = бічні поля сторінки), тож видно край наступної групи.
  * Без JavaScript і для друку групи стоять одна під одною (AboutTools.css).
  */
@@ -76,7 +76,7 @@ export function AboutTools() {
                     </span>
                     <div className="min-w-0">
                       <p className="text-body font-semibold text-ink">{tool.name}</p>
-                      <p className="text-small text-ink-muted">{keepHyphens(tool.note)}</p>
+                      <p className="text-small text-balance text-ink-muted">{keepHyphens(tool.note)}</p>
                     </div>
                   </li>
                 ))}
@@ -96,7 +96,7 @@ export function AboutTools() {
           className="tools-controls lg:hidden"
         />
 
-        <p className="text-body text-ink-muted">
+        <p className="text-body text-pretty text-ink-muted">
           {text.also}
         </p>
       </div>

@@ -19,7 +19,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Шапка: логотип-лисичка (76 px на 375, 80 px з md; клік перемикає тему), імʼя з md, меню з lg, кнопка теми, бургер до lg. " +
+          "Шапка: логотип-лисичка (76 px на 375, 80 px з md) і імʼя з md — посилання на головну, меню з lg, кнопка теми, бургер до lg. " +
           "Коли сторінку прокручено — лінія й тінь знизу. Бургер відкриває меню-діалог: до md на весь екран, з md шухляда. " +
           "Активний пункт — за адресою сторінки: у Storybook її задає parameters.nextjs.navigation.pathname, дивись історії «Сторінка …». " +
           "Ширину перевіряй кнопкою Viewport у тулбарі.",
@@ -98,6 +98,14 @@ export const MenuOpenContact: Story = {
 
 export const MenuOpenLight: Story = { name: "Меню відкрито · 375 · світла", globals: at("w375", "light"), play: openMenu };
 export const MenuOpenDark: Story = { name: "Меню відкрито · 375 · темна", globals: at("w375", "dark"), play: openMenu };
+
+/** Опубліковано кейс автоматизації: після «Роботи» є «Автоматизації». */
+export const MenuOpenAutomation: Story = {
+  name: "Меню відкрито · 375 · з «Автоматизаціями»",
+  globals: at("w375", "light"),
+  args: { automation: true },
+  play: openMenu,
+};
 
 export const DrawerOpenLight: Story = { name: "Шухляда відкрита · 768 · світла", globals: at("w768", "light"), play: openMenu };
 export const DrawerOpenDark: Story = { name: "Шухляда відкрита · 768 · темна", globals: at("w768", "dark"), play: openMenu };

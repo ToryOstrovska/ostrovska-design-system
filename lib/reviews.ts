@@ -32,8 +32,11 @@ function reviewTexts(entry: ReviewEntry, lang: Lang) {
 
 type ReviewTranslation = NonNullable<ReturnType<typeof reviewTexts>>;
 
-const relationLabel = ({ relation }: ReviewEntry, own: ReviewTranslation, text: ReviewTexts) =>
-  relation.discriminant === "other" ? own.relation.trim() : text.relations[relation.discriminant];
+/** Окремий рядок під імʼям, тож із великої літери, зокрема й свій текст («Інше»). */
+const relationLabel = ({ relation }: ReviewEntry, own: ReviewTranslation, text: ReviewTexts) => {
+  const label = relation.discriminant === "other" ? own.relation.trim() : text.relations[relation.discriminant];
+  return label.charAt(0).toUpperCase() + label.slice(1);
+};
 
 /** «переклад з англійської»; відгук мовою сторінки — без підпису. Слово «переклад», вписане в адмінці, не повторюємо. */
 function translationLabel({ language }: ReviewEntry, own: ReviewTranslation, { translation }: ReviewTexts, lang: Lang) {
