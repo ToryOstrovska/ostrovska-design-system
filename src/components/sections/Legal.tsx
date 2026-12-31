@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import iconCheck from "@/assets/icon-check.svg";
+import { PageLink } from "@/components/PageLink/PageLink";
 import { chipShape } from "@/components/RadioChips/chip";
 import { langNames, langs, localePath, type Lang } from "@/lib/i18n";
 import type { LegalPageId } from "@/lib/legal";
@@ -105,12 +106,12 @@ export function LegalMail({ row = false }: { row?: boolean }) {
   );
 }
 
-/** Посилання на сторінку з формою, окремим рядком. */
+/** Посилання на сторінку з формою мовою сторінки, окремим рядком. */
 export function LegalContactLink({ children }: { children: ReactNode }) {
   return (
-    <Link href="/contact" className={rowLinkStyle}>
+    <PageLink href="/contact" className={rowLinkStyle}>
       {children}
-    </Link>
+    </PageLink>
   );
 }
 
