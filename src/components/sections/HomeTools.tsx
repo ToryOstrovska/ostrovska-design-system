@@ -57,7 +57,7 @@ export function HomeTools() {
               <div className="flex min-w-0 flex-1 flex-col gap-2 md:gap-3">
                 <h3 className="text-body font-semibold text-ink">{narrow(title)}</h3>
                 <p className="text-body text-pretty text-ink-muted">{narrow(text)}</p>
-                <p className="self-start rounded-control bg-action px-4 py-1 text-small text-canvas md:mt-auto">{name}</p>
+                <p className="self-start rounded-control bg-ink px-4 py-1 text-small text-canvas md:mt-auto">{name}</p>
               </div>
             </li>
           ))}
