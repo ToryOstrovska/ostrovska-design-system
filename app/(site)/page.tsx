@@ -5,6 +5,7 @@ import { About } from "@/src/components/sections/About";
 import { Contact } from "@/src/components/sections/Contact";
 import { FeaturedWork } from "@/src/components/sections/FeaturedWork";
 import { Hero } from "@/src/components/sections/Hero";
+import { HomeTools } from "@/src/components/sections/HomeTools";
 import { Process } from "@/src/components/sections/Process";
 import { Reviews } from "@/src/components/sections/Reviews";
 import { Services } from "@/src/components/sections/Services";
@@ -13,9 +14,9 @@ import { Services } from "@/src/components/sections/Services";
 export const instant = false;
 
 /**
- * Головна: секції в порядку з docs/homepage.md — hero, work, services, about, process, reviews, contact. Шапка й футер — в app/layout.tsx.
- * Кожна секція сама дає фон на всю ширину й контейнер 1296 px. Клітинка — під hero й work (одна обгортка, тож без стику)
- * і в contact; з contact вона переходить у верх футера без стику (`grid-end`).
+ * Головна: секції в порядку з docs/homepage.md — hero, work, services, about, process, tools, reviews, contact. Шапка й футер — в app/layout.tsx.
+ * Кожна секція сама дає фон на всю ширину й контейнер 1296 px. Клітинка — під hero й work (одна обгортка, тож без стику),
+ * у tools і в contact; з contact вона переходить у верх футера без стику (`grid-end`).
  */
 export default async function Home() {
   const [{ cases, total }, automation, reviews] = await Promise.all([getFeaturedWork(), hasAutomation(), getReviews()]);
@@ -28,6 +29,7 @@ export default async function Home() {
       <Services />
       <About />
       <Process />
+      <HomeTools />
       <Reviews reviews={reviews} />
       <Contact />
     </MotionMain>
