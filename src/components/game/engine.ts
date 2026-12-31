@@ -1,0 +1,178 @@
+import { draw, isPauseButton, type GameTexts } from "./draw";
+import { paintSprites } from "./sprites";
+import { drop, H, jump, newWorld, step, W, type World } from "./world";
+
+export type GamePhase = "start" | "run" | "pause" | "end";
+
+export interface GameResult {
+  coins: number;
+  /** Секунди. */
+  time: number;
+  rabbits: number;
+}
+
+export interface GameOptions {
+  texts: GameTexts;
+  /** Головний вказівник – палець: інша підказка на початку. */
+  touch: boolean;
+  /** Стан змінився. `result` – лише для `end`. */
+  onPhase: (phase: GamePhase, result?: GameResult) => void;
+}
+
+export type Game = ReturnType<typeof createGame>;
+
+/**
+ * Рушій гри на canvas, без React: цикл кадрів, розмір полотна, тема, дотик по полотну, прихована вкладка.
+ * Вікна, клавіатуру й повний екран веде FoxGame.tsx. Кадри йдуть лише під час бігу; в інших станах полотно
+ * перемальовується, коли щось змінилося. `destroy` зупиняє цикл і знімає всі слухачі. У браузері нічого не зберігає.
+ */
+export function createGame(canvas: HTMLCanvasElement, { texts, touch, onPhase }: GameOptions) {
+  const ctx = canvas.getContext("2d")!;
+  const images = paintSprites();
+  const root = document.documentElement;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  // next/font дає шрифту власну назву, тож беремо її зі змінної.
+  const fontFamily = [getComputedStyle(root).getPropertyValue("--font-onest").trim(), "system-ui", "sans-serif"].filter(Boolean).join(", ");
+  const listeners = new AbortController();
+  const { signal } = listeners;
+
+  let world: World | null = null;
+  let phase: GamePhase = "start";
+  let k = 1;
+  let viewH = H;
+  let frame = 0;
+  let last = 0;
+  let held = false;
+
+  const render = () =>
+    draw({
+      ctx,
+      images,
+      world,
+      k,
+      viewH,
+      night: root.dataset.theme === "dark",
+      reduce: reduce.matches,
+      running: phase === "run",
+      touch,
+      fontFamily,
+      texts,
+    });
+
+  function fit() {
+    const { width, height } = canvas.getBoundingClientRect();
+    if (!width || !height) return;
+    // Полотно не ширше за 6 × 360 px: більше справжніх пікселів око не помітить, а кадр став би важчим.
+    k = Math.max(1, Math.min(6, Math.ceil((width * (window.devicePixelRatio || 1)) / W)));
+    viewH = Math.round((W * height) / width);
+    canvas.width = W * k;
+    canvas.height = viewH * k;
+    render();
+  }
+
+  function tick(now: number) {
+    const dt = Math.min(0.033, (now - last) / 1000 || 0);
+    last = now;
+    if (world && step(world, Math.max(0, dt), held)) {
+      finish();
+      return;
+    }
+    render();
+    frame = requestAnimationFrame(tick);
+  }
+
+  function setPhase(next: GamePhase, result?: GameResult) {
+    phase = next;
+    held = false;
+    cancelAnimationFrame(frame);
+    if (next === "run") {
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    } else render();
+    onPhase(next, result);
+  }
+
+  function start() {
+    world = newWorld();
+    setPhase("run");
+  }
+
+  function pause() {
+    if (phase === "run") setPhase("pause");
+  }
+
+  function resume() {
+    if (phase === "pause") setPhase("run");
+  }
+
+  /** Кінець гри: сердечка скінчились або людина завершила сама. */
+  function finish() {
+    if (!world || (phase !== "run" && phase !== "pause")) return;
+    setPhase("end", { coins: world.coins, time: world.t, rabbits: world.rabbits });
+  }
+
+  /** Назад до «Готові бігти?». */
+  function reset() {
+    world = null;
+    setPhase("start");
+  }
+
+  /** Стрибок натиснуто: поки тримають, лисичка летить вище. */
+  function press() {
+    if (phase !== "run" || !world) return;
+    held = true;
+    jump(world);
+  }
+
+  function release() {
+    held = false;
+  }
+
+  canvas.addEventListener(
+    "pointerdown",
+    (event) => {
+      if (phase !== "run") return;
+      event.preventDefault();
+      const rect = canvas.getBoundingClientRect();
+      const scale = rect.width / W;
+      if (isPauseButton((event.clientX - rect.left) / scale, (event.clientY - rect.top) / scale, scale)) pause();
+      else press();
+    },
+    { signal },
+  );
+  // Довгий дотик – це високий стрибок, а не меню браузера.
+  canvas.addEventListener("contextmenu", (event) => event.preventDefault(), { signal });
+  window.addEventListener("pointerup", release, { signal });
+  window.addEventListener("pointercancel", release, { signal });
+  document.addEventListener("visibilitychange", () => document.hidden && pause(), { signal });
+
+  const resized = new ResizeObserver(fit);
+  resized.observe(canvas);
+  // День чи ніч – за темою сайту; під час бігу її й так читає кожен кадр.
+  const themed = new MutationObserver(() => phase !== "run" && render());
+  themed.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  fit();
+
+  return {
+    get phase() {
+      return phase;
+    },
+    start,
+    pause,
+    resume,
+    finish,
+    reset,
+    press,
+    release,
+    /** ↓: швидко вниз. */
+    drop: () => {
+      if (phase === "run" && world) drop(world);
+    },
+    destroy: () => {
+      cancelAnimationFrame(frame);
+      listeners.abort();
+      resized.disconnect();
+      themed.disconnect();
+    },
+  };
+}
