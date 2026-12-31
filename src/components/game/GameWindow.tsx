@@ -22,7 +22,7 @@ export interface GameWindowProps {
   onEscape: () => void;
   /** Натискання поза панеллю. Без нього воно нічого не робить. */
   onOutside?: () => void;
-  /** Кнопки. Фокус стає на першу. */
+  /** Кнопки. Фокус стає на першу; є поле й головний вказівник – миша, то на поле (на дотиковому екрані воно відкрило б клавіатуру). */
   actions: ReactNode;
   children?: ReactNode;
 }
@@ -42,7 +42,8 @@ export function GameWindow({ open, title, closeLabel, onClose, onEscape, onOutsi
     if (!open || !dialog) return;
     openedAt.current = performance.now();
     dialog.showModal();
-    actionsRef.current?.querySelector<HTMLElement>("button, a")?.focus({ preventScroll: true });
+    const field = window.matchMedia("(pointer: fine)").matches ? dialog.querySelector("input") : null;
+    (field ?? actionsRef.current?.querySelector<HTMLElement>("button, a"))?.focus({ preventScroll: true });
     return () => dialog.close();
   }, [open]);
 

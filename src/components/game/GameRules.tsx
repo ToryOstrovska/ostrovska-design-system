@@ -25,7 +25,7 @@ function Creatures({ names }: { names: readonly ((typeof forest)[number] | (type
   );
 }
 
-/** Правила гри: керування й хто є в лісі. Рядок про рахунок (`score`) – разом із рейтингом. */
+/** Правила гри: керування, хто є в лісі, як рахується рейтинг. */
 export function GameRules() {
   const text = useText("play");
   return (
@@ -47,6 +47,8 @@ export function GameRules() {
       <Creatures names={forest} />
       <h3 className={`mt-3 ${headingClass}`}>{text.after}</h3>
       <Creatures names={later} />
+      <h3 className={`mt-3 ${headingClass}`}>{text.board}</h3>
+      <p>{text.score}</p>
     </div>
   );
 }

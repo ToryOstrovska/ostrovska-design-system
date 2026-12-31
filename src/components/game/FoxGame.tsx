@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import closeIcon from "@/assets/icon-close.svg";
 import fullscreenIcon from "@/assets/icon-fullscreen.svg";
 import { Button } from "@/components/Button/Button";
@@ -11,9 +12,18 @@ import { GameIntro } from "./GameIntro";
 import { paneClass, paneTitleClass } from "./GameWindow";
 import { EndWindow, PauseWindow } from "./GameWindows";
 import { FULLSCREEN_EVENTS, fullscreenElement, useFullscreen } from "./useFullscreen";
+import type { Leaderboard } from "./useLeaderboard";
 
 const JUMP_KEYS = ["Space", "ArrowUp", "KeyW"];
 const isPress = (code: string) => code === "Space" || code === "Enter";
+
+export interface FoxGameProps {
+  /** Старт забігу й запис результату. Гра на них не чекає. */
+  leaderboard: Leaderboard;
+  /** «Рейтинг» у вікні «Кінець гри»: гра вже вийшла з повного екрана. */
+  onBoard: () => void;
+  intro?: boolean;
+}
 
 /** Чи видно на екрані хоча б половину гри: лише тоді пробіл починає забіг, а не гортає сторінку. */
 function isMostlyVisible(element: Element) {
@@ -27,7 +37,7 @@ function isMostlyVisible(element: Element) {
  * `intro` – 6 секунд перед грою (GameIntro.tsx) при кожному відкритті сторінки; `false` – лише для Storybook.
  * Людина пішла зі сторінки – рушій знищено, а після повернення знову «Готові бігти?».
  */
-export function FoxGame({ intro = true }: { intro?: boolean }) {
+export function FoxGame({ leaderboard, onBoard, intro = true }: FoxGameProps) {
   const text = useText("play");
   const titleId = useId();
   const screenRef = useRef<HTMLDivElement>(null);
@@ -38,6 +48,7 @@ export function FoxGame({ intro = true }: { intro?: boolean }) {
   const introOn = useRef(false);
   const [view, setView] = useState<{ phase: GamePhase; result: GameResult | null }>({ phase: "start", result: null });
   const { full, enter, leave } = useFullscreen(screenRef);
+  const { startRun } = leaderboard;
 
   // Інтро починається раніше, ніж зʼявляється рушій: тоді лисичку підніме ефект нижче.
   const onIntroStart = useCallback(() => {
@@ -59,8 +70,9 @@ export function FoxGame({ intro = true }: { intro?: boolean }) {
 
   const run = useCallback(() => {
     gameRef.current?.start();
+    startRun();
     enter();
-  }, [enter]);
+  }, [enter, startRun]);
 
   const resume = useCallback(() => {
     if (gameRef.current?.phase !== "pause") return;
@@ -77,6 +89,17 @@ export function FoxGame({ intro = true }: { intro?: boolean }) {
 
   function backToStart() {
     if (gameRef.current?.phase === "end") gameRef.current.reset();
+  }
+
+  /** До списку під грою. Спершу звичайна сторінка: поки гра на весь екран, решта `inert` і не прокручується. */
+  async function toBoard() {
+    let left: Promise<void> | undefined;
+    flushSync(() => {
+      left = leave();
+      backToStart();
+    });
+    await left;
+    onBoard();
   }
 
   useEffect(() => {
@@ -100,7 +123,8 @@ export function FoxGame({ intro = true }: { intro?: boolean }) {
       const { code, repeat } = event;
       const target = event.target as Element;
       if (game.phase === "end") {
-        if (repeat && isPress(code)) {
+        // Те саме з літерою W: інакше вона лишилась би в полі ніка.
+        if (repeat && (isPress(code) || JUMP_KEYS.includes(code))) {
           event.preventDefault();
           swallowed = code;
         }
@@ -231,7 +255,7 @@ export function FoxGame({ intro = true }: { intro?: boolean }) {
           </div>
 
           <PauseWindow open={view.phase === "pause"} onResume={resume} onQuit={quit} />
-          <EndWindow result={view.result} onAgain={run} onClose={backToStart} />
+          <EndWindow result={view.result} leaderboard={leaderboard} onAgain={run} onBoard={toBoard} onClose={backToStart} />
         </div>
       </div>
     </div>

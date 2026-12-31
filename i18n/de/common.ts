@@ -35,6 +35,7 @@ export const common = {
   footer: {
     game: {
       title: "Fuchslauf",
+      lead: "Holen Sie sich Platz 1",
       play: "Spielen",
       playHint: ": Fuchslauf",
     },

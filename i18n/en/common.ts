@@ -35,6 +35,7 @@ export const common = {
   footer: {
     game: {
       title: "Fox Run",
+      lead: "Take the top spot",
       play: "Play",
       playHint: " Fox Run",
     },

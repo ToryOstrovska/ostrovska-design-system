@@ -58,6 +58,26 @@ html:has(.game-screen[data-full]) body {
   box-shadow: 6px 6px 0 #7a3d1a;
 }
 
+/* Телефон горизонтально: результат і кнопки ліворуч, нік праворуч, щоб усе вмістилося без гортання. */
+@media (orientation: landscape) and (width >= 40rem) and (height < 30rem) {
+  .game-pane:has(form) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 24px;
+    max-width: 44rem;
+  }
+
+  .game-pane form {
+    grid-area: 1 / 2 / span 4;
+    align-self: center;
+    padding-top: 24px;
+  }
+
+  .game-pane:has(form) > :is(h2, p) {
+    justify-self: center;
+  }
+}
+
 /* «Поверніть телефон»: лише коли головний вказівник – палець, а екран вертикальний. */
 .game-turn,
 .game-turn-text-tablet {

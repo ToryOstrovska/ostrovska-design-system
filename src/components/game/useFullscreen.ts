@@ -36,11 +36,16 @@ export function useFullscreen(ref: RefObject<HTMLElement | null>) {
     }
   }, [ref]);
 
-  const leave = useCallback(() => {
+  /** Обіцянка виконується, коли браузер уже повернув сторінку на місце: доти прокручувати її марно. */
+  const leave = useCallback(async () => {
     setFull(false);
     if (!fullscreenElement()) return;
-    if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
-    else (document as WebkitDocument).webkitExitFullscreen?.();
+    try {
+      if (document.exitFullscreen) await document.exitFullscreen();
+      else (document as WebkitDocument).webkitExitFullscreen?.();
+    } catch {
+      // Повного екрана вже немає.
+    }
   }, []);
 
   useEffect(() => {
@@ -49,7 +54,7 @@ export function useFullscreen(ref: RefObject<HTMLElement | null>) {
   }, [full, ref]);
 
   // Людина пішла зі сторінки («На головну», «назад»).
-  useEffect(() => leave, [leave]);
+  useEffect(() => () => void leave(), [leave]);
 
   return { full, enter, leave };
 }
