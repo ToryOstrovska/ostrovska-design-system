@@ -68,8 +68,8 @@ const previewUrl = (lang: Lang) =>
   isGitHubMode ? `/preview/start?branch={branch}&to=${localePath(lang, "/work/{slug}")}` : undefined;
 
 /**
- * Переклад кейсу: лише те, що залежить від мови. Решту (напрям, тип, рік, теги, обкладинку, відео, посилання, порядок)
- * сайт бере з українського кейсу з тією самою адресою (lib/work.ts). Чернетка чи немає перекладу — сторінки цією мовою немає.
+ * Переклад кейсу: лише те, що залежить від мови. Решту (напрям, тип, рік, теги, обкладинку-сцену, відео, посилання, порядок)
+ * сайт бере з українського кейсу з тією самою адресою (lib/work.ts). Звідти ж обкладинка й картинка для шерингу, якщо своїх немає. Чернетка чи немає перекладу — сторінки цією мовою немає.
  */
 const translatedWork = (lang: Exclude<Lang, "uk">, label: string) =>
   collection({
@@ -97,9 +97,14 @@ const translatedWork = (lang: Exclude<Lang, "uk">, label: string) =>
       role: fields.text({ label: "Роль", description: "Порожньо — рядка немає." }),
       team: fields.text({ label: "Команда", description: "Порожньо — рядка немає." }),
       duration: fields.text({ label: "Тривалість", description: "Порожньо — рядка немає." }),
+      coverDesktop: fields.image({
+        label: "Екран компʼютера",
+        description: "Необовʼязково: обкладинка цією мовою, того самого розміру, що й українська. Порожньо — та сама, що в українського кейсу.",
+        ...workImages[lang],
+      }),
       coverDesktopAlt: fields.text({
         label: "Опис обкладинки (alt)",
-        description: "Сама картинка — з українського кейсу.",
+        description: "Що видно на обкладинці цією мовою.",
         validation: { isRequired: true },
       }),
       coverPhoneAlt: fields.text({

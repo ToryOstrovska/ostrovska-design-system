@@ -1,7 +1,7 @@
 /*
   Заготовка перекладу кейсу: node scripts/translate-case.mjs <slug> <en|de>
   Створює чернетку src/content/work-<мова>/<slug>/index.mdoc з українським текстом і копіює картинки з тексту
-  в public/images/work-<мова>/<slug>/. Обкладинку, відео, теги й посилання сайт бере з українського кейсу (lib/work.ts).
+  в public/images/work-<мова>/<slug>/. Відео, теги й посилання сайт бере з українського кейсу (lib/work.ts), обкладинку теж, доки в перекладі немає своєї.
   Український кейс лише читає, готовий переклад не затирає.
 */
 import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";

@@ -13,14 +13,20 @@ type WorkSource = Pick<typeof reader, "collections">;
 /** Колекції перекладів у Keystatic. */
 const translations = { en: "workEn", de: "workDe" } as const;
 
+type OwnFields = { draft: boolean; coverDesktop: string | null; ogImage: string | null };
+
 /**
- * Кейс іншою мовою: переклад поверх українського з тією самою адресою. Обкладинка, відео, теги й посилання — з українського.
+ * Кейс іншою мовою: переклад поверх українського з тією самою адресою. Відео, теги й посилання — з українського;
+ * обкладинка (`coverDesktop`) і картинка для шерингу — теж, якщо переклад не має своїх.
  * Чернетка будь-якого з двох — чернетка й тут.
  */
-const translate = <Original extends { draft: boolean; ogImage: string | null }, Text extends { draft: boolean; ogImage: string | null }>(
-  original: Original,
-  text: Text,
-) => ({ ...original, ...text, draft: original.draft || text.draft, ogImage: text.ogImage ?? original.ogImage });
+const translate = <Original extends OwnFields, Text extends OwnFields>(original: Original, text: Text) => ({
+  ...original,
+  ...text,
+  draft: original.draft || text.draft,
+  coverDesktop: text.coverDesktop ?? original.coverDesktop,
+  ogImage: text.ogImage ?? original.ogImage,
+});
 
 type Originals = Awaited<ReturnType<typeof reader.collections.work.all>>;
 
