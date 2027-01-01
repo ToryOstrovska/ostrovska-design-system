@@ -1,13 +1,14 @@
 /*
-  Серверна частина форм (заявка, відгук): пастка → перевірки → лист через Resend. Викликають лише Server Actions
-  (lib/contact-action.ts, lib/feedback-action.ts); у браузер цей файл не потрапляє.
+  Серверна частина форм (заявка, відгук): пастка → перевірки → час заповнення → денна межа → лист через Resend.
+  Викликають лише Server Actions (lib/contact-action.ts, lib/feedback-action.ts); у браузер цей файл не потрапляє.
   Ключ — лише зі змінної середовища RESEND_API_KEY на сервері (.env.local локально, Vercel → Environment Variables).
 */
 
 import { Resend } from "resend";
 import { dictionaries } from "../i18n";
 import type { Texts, TextSection } from "../i18n/types";
-import { hasErrors, isTrapFilled, LANG_FIELD, OWNER_EMAIL, TRAP_FIELD, type FormErrors, type FormSubmitResult } from "./form";
+import { AGE_FIELD, hasErrors, isTooFast, isTrapFilled, LANG_FIELD, OWNER_EMAIL, TRAP_FIELD, type FormErrors, type FormSubmitResult } from "./form";
+import { takeDailyMail } from "./form-limit";
 import { defaultLang, isLang, type Lang } from "./i18n";
 
 const FROM = "Сайт-портфоліо <onboarding@resend.dev>";
@@ -71,8 +72,12 @@ export async function submitFormByMail<Values extends { email: string }, Field e
   const errors = validate(values, lang);
   if (hasErrors(errors)) return { ok: false, reason: "invalid", errors };
 
+  if (isTooFast(formData.get(AGE_FIELD))) return fail("форму надіслано зашвидко");
+
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return fail("немає змінної RESEND_API_KEY");
+
+  if (!(await takeDailyMail(tag))) return fail("денну межу листів вичерпано");
 
   const { subject, lines } = compose(values, lang);
 

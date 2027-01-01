@@ -24,6 +24,17 @@ export const TRAP_AUTOCOMPLETE = "fox-snack-ignore";
 /** Мова сторінки, з якої надіслано форму: за нею сервер повторює ті самі тексти помилок. */
 export const LANG_FIELD = "lang";
 
+/** Скільки мілісекунд форма вже була на сторінці, коли натиснули кнопку. Рахує браузер (useFormSubmit). */
+export const AGE_FIELD = "form_age";
+
+/** Людина не заповнить форму швидше. */
+const MIN_AGE_MS = 3000;
+
+/** Чи надіслано форму зашвидко. Часу немає або він некоректний – `false`: це лише додаткова перевірка. */
+export function isTooFast(age: unknown): boolean {
+  return typeof age === "string" && /^\d+$/.test(age) && Number(age) < MIN_AGE_MS;
+}
+
 /** Чи заповнена пастка (значення з FormData або JSON). */
 export function isTrapFilled(value: unknown): boolean {
   return typeof value === "string" && value.trim() !== "";
@@ -68,7 +79,7 @@ export function hasErrors(errors: FormErrors<string>): boolean {
 /**
  * Відповідь серверної функції форми:
  * `ok` — лист надіслано (або спрацювала пастка); `invalid` — помилки перевірки в тому ж форматі,
- * що на клієнті; `failed` — лист не пішов (немає ключа, помилка Resend).
+ * що на клієнті; `failed` — лист не пішов (немає ключа, помилка Resend, надіслано зашвидко, денна межа).
  */
 export type FormSubmitResult<Errors> =
   | { ok: true }

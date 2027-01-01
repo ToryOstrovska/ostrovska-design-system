@@ -1,4 +1,4 @@
-import { Redis } from "@upstash/redis";
+import { connectRedis, hasRedis } from "../redis";
 import { KEPT, MARK_HOURS, type Score } from "./types";
 
 /*
@@ -79,13 +79,7 @@ return redis.call('ZREVRANK', board, member(at)) + 1
 `;
 
 function redisStore(): Store {
-  const redis = Redis.fromEnv({
-    automaticDeserialization: false,
-    enableTelemetry: false,
-    retry: false,
-    // Функція, а не готовий сигнал: інакше бібліотека видала б обрив за порожню відповідь.
-    signal: () => AbortSignal.timeout(4000),
-  });
+  const redis = connectRedis();
   return {
     async read() {
       const [members, runs] = await redis.pipeline().zrange<string[]>(BOARD, 0, -1, { rev: true }).get<string>(RUNS).exec();
@@ -154,7 +148,7 @@ const shared = globalThis as typeof globalThis & { __playStore?: Store };
 /** `null` – живий сайт без ключів: рейтинг недоступний, гра працює. */
 export function getStore(): Store | null {
   if (shared.__playStore) return shared.__playStore;
-  if (process.env.KV_REST_API_URL && process.env.KV_REST_API_TOKEN) return (shared.__playStore = redisStore());
+  if (hasRedis()) return (shared.__playStore = redisStore());
   if (process.env.VERCEL_ENV === "production") return null;
   console.warn("[scores] ключів бази немає: рейтинг у тимчасовій памʼяті процесу, після зупинки сервера зникне");
   return (shared.__playStore = memoryStore());

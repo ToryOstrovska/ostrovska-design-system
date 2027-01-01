@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { hasErrors, type FormErrors, type FormSubmitResult } from "@/lib/form";
+import { AGE_FIELD, hasErrors, type FormErrors, type FormSubmitResult } from "@/lib/form";
 
 type FocusTarget = "summary" | "failure" | "success";
 
@@ -27,6 +27,12 @@ export function useFormSubmit<Field extends string, Success extends HTMLElement 
   const failureRef = useRef<HTMLDivElement>(null);
   const successRef = useRef<Success>(null);
 
+  // Коли форма зʼявилась на сторінці: надто швидке надсилання сервер вважає ботом (isTooFast у lib/form.ts).
+  const shownAtRef = useRef<number | null>(null);
+  useEffect(() => {
+    shownAtRef.current ??= performance.now();
+  }, []);
+
   // Фокус ставимо після рендеру, коли зведення чи повідомлення вже в DOM.
   useEffect(() => {
     if (!focusRequest) return;
@@ -52,6 +58,9 @@ export function useFormSubmit<Field extends string, Success extends HTMLElement 
     // Пастку перевіряє лише сервер (lib/form-mail.ts): там вона пише рядок у лог Vercel,
     // тож якщо колись спрацює на людині, це буде видно.
     const formData = new FormData(event.currentTarget);
+    if (shownAtRef.current !== null) {
+      formData.set(AGE_FIELD, String(Math.round(performance.now() - shownAtRef.current)));
+    }
 
     const nextErrors = validate(formData);
     if (hasErrors(nextErrors)) {
