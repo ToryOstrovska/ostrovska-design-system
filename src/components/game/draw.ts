@@ -60,10 +60,15 @@ export function formatTime(seconds: number) {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 }
 
-/** Місце кнопки паузи на полотні, у пікселях сцени. Зона натискання – не менше 44 px на екрані (`scale` – px екрана в одному пікселі сцени). */
-export function isPauseButton(x: number, y: number, scale: number) {
+/** Центр часу вгорі: разом зі значком паузи вони стоять по центру як пара. */
+const TIME_X = W / 2 - 12;
+/** Центр значка паузи, один для малюнка й зони натискання. У навчанні часу немає, тож значок сам по центру. */
+const pauseX = (inLesson: boolean) => (inLesson ? W / 2 : W / 2 + 17);
+
+/** Чи влучили в кнопку паузи, у пікселях сцени. Зона натискання – не менше 44 px на екрані (`scale` – px екрана в одному пікселі сцени). */
+export function isPauseButton(x: number, y: number, scale: number, inLesson: boolean) {
   const half = Math.max(15, 22 / scale);
-  return Math.abs(x - (W / 2 + 29)) < half && y < Math.max(30, 44 / scale);
+  return Math.abs(x - pauseX(inLesson)) < half && y < Math.max(30, 44 / scale);
 }
 
 export function draw({ ctx, images, world, k, viewH: h, night, reduce, running, air: foxAir, touch, fontFamily, texts }: Frame) {
@@ -238,9 +243,10 @@ export function draw({ ctx, images, world, k, viewH: h, night, reduce, running, 
     ctx.font = font(500, 11);
     ctx.fillStyle = colors.textMuted;
     // У навчанні часу немає: це не забіг.
-    if (!world.lesson) ctx.fillText(formatTime(t), W / 2, 19);
+    if (!world.lesson) ctx.fillText(formatTime(t), TIME_X, 19);
     if (!running) return;
-    ctx.fillRect(W / 2 + 24, 10, 3, 10);
-    ctx.fillRect(W / 2 + 30, 10, 3, 10);
+    const x = pauseX(world.lesson !== null);
+    ctx.fillRect(x - 4.5, 10, 3, 10);
+    ctx.fillRect(x + 1.5, 10, 3, 10);
   }
 }

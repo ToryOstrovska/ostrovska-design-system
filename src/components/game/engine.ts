@@ -198,7 +198,7 @@ export function createGame(canvas: HTMLCanvasElement, { texts, touch, onPhase, o
       event.preventDefault();
       const rect = canvas.getBoundingClientRect();
       const scale = rect.width / W;
-      if (isPauseButton((event.clientX - rect.left) / scale, (event.clientY - rect.top) / scale, scale)) pressPause();
+      if (isPauseButton((event.clientX - rect.left) / scale, (event.clientY - rect.top) / scale, scale, lesson !== null)) pressPause();
       else press();
     },
     { signal },
