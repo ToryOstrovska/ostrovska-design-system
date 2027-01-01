@@ -8,8 +8,8 @@ export const play = {
   ready: "Ready to run?",
   run: "Run!",
   runLabel: "Run! The game opens in full screen",
-  turnPhone: "Turn your phone – the game starts by itself",
-  turnTablet: "Turn your tablet – the game starts by itself",
+  turnPhone: "Turn your phone – it’s easier to play that way",
+  turnTablet: "Turn your tablet – it’s easier to play that way",
   canvas: "Game: a fox runs through the forest. Press space or tap to jump.",
   exitFull: "Exit full screen",
 

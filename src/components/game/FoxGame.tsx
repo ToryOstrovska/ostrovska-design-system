@@ -31,6 +31,12 @@ function isMostlyVisible(element: Element) {
   return Math.min(bottom, window.innerHeight) - Math.max(top, 0) >= height / 2;
 }
 
+/** Чи видно хоч край гри: людину, що читає рейтинг чи правила, поворот телефона до гри не повертає. */
+function isOnScreen(element: Element) {
+  const { top, bottom } = element.getBoundingClientRect();
+  return bottom > 0 && top < window.innerHeight;
+}
+
 /**
  * Гра «Лисичка-бігунка»: корпус, полотно й вікна. Саму гру веде рушій (engine.ts), тут – клавіатура, повний екран,
  * поворот телефона й фокус. Гра завжди йде на весь екран; вихід з нього – пауза.
@@ -50,6 +56,9 @@ export function FoxGame({ leaderboard, onBoard, intro = true }: FoxGameProps) {
   const { full, enter, leave } = useFullscreen(screenRef);
   const { startRun } = leaderboard;
 
+  /** На низькому екрані (телефон горизонтально) «Готові бігти?» нижче краю: показуємо все вікно, разом із контуром фокусу. */
+  const showPane = useCallback(() => startRef.current?.querySelector(".game-pane")?.scrollIntoView({ block: "nearest" }), []);
+
   // Інтро починається раніше, ніж зʼявляється рушій: тоді лисичку підніме ефект нижче.
   const onIntroStart = useCallback(() => {
     const game = gameRef.current;
@@ -62,11 +71,9 @@ export function FoxGame({ leaderboard, onBoard, intro = true }: FoxGameProps) {
   const onIntroEnd = useCallback(() => {
     introOn.current = false;
     gameRef.current?.land();
-    const button = startRef.current?.querySelector("button");
-    button?.focus({ preventScroll: true });
-    // На низькому екрані (телефон горизонтально) кнопка нижче краю: показуємо все вікно, разом із контуром фокусу.
-    button?.closest(".game-pane")?.scrollIntoView({ block: "nearest" });
-  }, []);
+    startRef.current?.querySelector("button")?.focus({ preventScroll: true });
+    showPane();
+  }, [showPane]);
 
   const run = useCallback(() => {
     gameRef.current?.start();
@@ -166,19 +173,15 @@ export function FoxGame({ leaderboard, onBoard, intro = true }: FoxGameProps) {
       if (JUMP_KEYS.includes(event.code)) game.release();
     }
 
-    /** Повернули телефон чи планшет: горизонтально – бігти, вертикально – пауза. Вікно ноутбука це не стосується. */
+    /**
+     * Повернули телефон чи планшет: вертикально – пауза, горизонтально – біг триває, якщо вже йшов. Сама гра не починається
+     * і пауза не знімається: це робить людина. Вікно ноутбука це не стосується.
+     */
     function onTurn() {
-      // Під час інтро поворот гру не запускає: після нього людина натисне «Бігти!».
       if (!coarse.matches || introOn.current) return;
-      if (!landscape.matches) {
-        exit();
-        return;
-      }
-      const dialog = document.querySelector("dialog[open]");
-      if (dialog && !screen.contains(dialog)) return;
-      if (game.phase === "start") run();
-      else if (game.phase === "pause") resume();
-      else enter();
+      if (!landscape.matches) exit();
+      else if (game.phase === "run") enter();
+      else if (game.phase === "start" && isOnScreen(screen)) showPane();
     }
 
     window.addEventListener("keydown", onKeyDown, { signal });
@@ -194,7 +197,7 @@ export function FoxGame({ leaderboard, onBoard, intro = true }: FoxGameProps) {
       previousPhase.current = "start";
       setView({ phase: "start", result: null });
     };
-  }, [text, run, resume, exit, enter, leave]);
+  }, [text, run, resume, exit, enter, leave, showPane]);
 
   // Фокус веде гра: під час бігу – на полотні, після «Кінця гри» – на «Бігти!». На щойно відкритій сторінці його не чіпаємо.
   useEffect(() => {

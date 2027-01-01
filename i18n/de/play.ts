@@ -8,8 +8,8 @@ export const play = {
   ready: "Bereit zum Laufen?",
   run: "Los!",
   runLabel: "Los! Das Spiel öffnet sich im Vollbild",
-  turnPhone: "Drehen Sie das Handy – das Spiel startet von selbst",
-  turnTablet: "Drehen Sie das Tablet – das Spiel startet von selbst",
+  turnPhone: "Drehen Sie das Handy – so spielt es sich leichter",
+  turnTablet: "Drehen Sie das Tablet – so spielt es sich leichter",
   canvas: "Spiel: Ein Fuchs läuft durch den Wald. Leertaste oder Tippen zum Springen.",
   exitFull: "Vollbild beenden",
 
