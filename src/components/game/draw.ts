@@ -182,7 +182,6 @@ export function draw({ ctx, images, world, k, viewH: h, night, reduce, running, 
 
   /** Перешкоди, звірі, лисичка й написи над ними. */
   function drawRun(world: World) {
-    const blink = Math.floor(t * 8) % 2;
     for (const o of world.obs) ctx.drawImage(images[o.k], snap(o.x), GY - o.h, o.w, o.h);
     for (const it of world.items) {
       const x = snap(it.x);
@@ -193,12 +192,7 @@ export function draw({ ctx, images, world, k, viewH: h, night, reduce, running, 
         ctx.globalAlpha = it.miss ? 0.55 : 1;
         ctx.drawImage(Math.floor(it.ph * 0.6) % 2 ? images.rabB : images.rabA, x, y, 32, 28);
         ctx.globalAlpha = 1;
-      } else if (it.warn > 0) {
-        if (!blink) continue;
-        ctx.fillStyle = details.warning;
-        ctx.fillRect(W - 20, GY - 40, 8, 22);
-        ctx.fillRect(W - 20, GY - 14, 8, 8);
-      } else ctx.drawImage(Math.floor(it.ph) % 2 ? images.wolfB : images.wolfA, x, y, 52, 30);
+      } else if (it.warn <= 0) ctx.drawImage(Math.floor(it.ph) % 2 ? images.wolfB : images.wolfA, x, y, 52, 30);
     }
 
     const { fox } = world;

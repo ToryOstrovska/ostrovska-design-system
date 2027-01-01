@@ -90,11 +90,10 @@ export const scene = {
   },
 };
 
-/** Тінь на місяці, зірки, знак «!» перед вовком, табличка «200 монет». */
+/** Тінь на місяці, зірки, табличка «200 монет». */
 export const details = {
   moonShade: "#2b2830",
   star: "#f6efe2",
-  warning: "#C4372C",
   banner: "#1e1b16",
   bannerTitle: "#f0894a",
   bannerText: "#f6efe2",

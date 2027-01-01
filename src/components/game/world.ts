@@ -33,7 +33,7 @@ interface Item {
   y: number;
   /** Фаза бігу. */
   ph: number;
-  /** Вовк: скільки ще блимає «!», перш ніж він вибіжить. */
+  /** Вовк: скільки ще чекає за краєм екрана, перш ніж вибіжить. Тримає відстань між ним і перешкодами. */
   warn: number;
   gone?: boolean;
   miss?: boolean;
@@ -221,7 +221,7 @@ export function step(world: World, dt: number, held: boolean): boolean {
     world.rabbitAt = Infinity;
     world.nextAt = Math.max(world.nextAt, world.dist + W * 1.1);
   }
-  // Після 200 монет – вовк, спершу «!».
+  // Після 200 монет – вовк, без попередження.
   if (world.hard && world.t >= world.wolfAt && !world.items.some((i) => i.k === "rab")) {
     if (clearAhead(world, W - 160, W + 80)) {
       world.items.push(item("wolf", W + 70, GY - 30, 0.75));
