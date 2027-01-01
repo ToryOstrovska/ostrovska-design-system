@@ -78,6 +78,44 @@ html:has(.game-screen[data-full]) body {
   }
 }
 
+/* Навчання: підказка по центру, нижче за сердечка й зону натискання паузи (isPauseButton у draw.ts). Не ширша за половину
+   сцени: лисичка стоїть лівіше за її чверть, тож навіть високий стрибок під підказку не потрапляє. */
+.game-stage {
+  container-type: inline-size;
+}
+
+.game-hint {
+  top: max(9cqw, 48px);
+  left: 50%;
+  width: max-content;
+  max-width: min(50cqw, 560px);
+  translate: -50% 0;
+}
+
+/* Вертикально над лисичкою багато неба, тож підказка на всю ширину. */
+@media (orientation: portrait) {
+  .game-hint {
+    max-width: calc(100cqw - 24px);
+  }
+}
+
+/* «Пропустити навчання» поруч із хрестиком, 44 px заввишки, як він. */
+.game-skip {
+  padding: 10px 16px;
+}
+
+/* Телефон горизонтально: нижче, на смузі землі, щоб не закривати перешкод. */
+@media (orientation: landscape) and (height < 30rem) {
+  .game-corner[data-lesson] {
+    bottom: 0;
+  }
+
+  /* Край екрана поруч: контур фокусу – усередині кнопок. */
+  .game-corner[data-lesson] button:focus-visible {
+    outline-offset: -4px;
+  }
+}
+
 /* «Поверніть телефон»: лише коли головний вказівник – палець, а екран вертикальний. */
 .game-turn,
 .game-turn-text-tablet {

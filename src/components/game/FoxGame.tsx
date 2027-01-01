@@ -10,7 +10,9 @@ import { createGame, type Game, type GamePhase, type GameResult } from "./engine
 import "./FoxGame.css";
 import { GameIntro } from "./GameIntro";
 import { paneClass, paneTitleClass } from "./GameWindow";
-import { EndWindow, PauseWindow } from "./GameWindows";
+import { EndWindow, LearnedWindow, PauseWindow } from "./GameWindows";
+import type { LessonView } from "./lesson";
+import { LessonHint } from "./LessonHint";
 import { FULLSCREEN_EVENTS, fullscreenElement, useFullscreen } from "./useFullscreen";
 import type { Leaderboard } from "./useLeaderboard";
 
@@ -41,6 +43,7 @@ function isOnScreen(element: Element) {
  * Гра «Лисичка-бігунка»: корпус, полотно й вікна. Саму гру веде рушій (engine.ts), тут – клавіатура, повний екран,
  * поворот телефона й фокус. Гра завжди йде на весь екран; вихід з нього – пауза.
  * `intro` – 6 секунд перед грою (GameIntro.tsx) при кожному відкритті сторінки; `false` – лише для Storybook.
+ * «Пройти навчання» – та сама гра крок за кроком (lesson.ts): без забігу, рейтингу й «Кінця гри».
  * Людина пішла зі сторінки – рушій знищено, а після повернення знову «Готові бігти?».
  */
 export function FoxGame({ leaderboard, onBoard, intro = true }: FoxGameProps) {
@@ -53,6 +56,7 @@ export function FoxGame({ leaderboard, onBoard, intro = true }: FoxGameProps) {
   const previousPhase = useRef<GamePhase>("start");
   const introOn = useRef(false);
   const [view, setView] = useState<{ phase: GamePhase; result: GameResult | null }>({ phase: "start", result: null });
+  const [lesson, setLesson] = useState<LessonView | null>(null);
   const { full, enter, leave } = useFullscreen(screenRef);
   const { startRun } = leaderboard;
 
@@ -81,6 +85,12 @@ export function FoxGame({ leaderboard, onBoard, intro = true }: FoxGameProps) {
     enter();
   }, [enter, startRun]);
 
+  /** Навчання: не забіг, тож сервер про нього не знає. */
+  const learn = useCallback(() => {
+    gameRef.current?.learn();
+    enter();
+  }, [enter]);
+
   const resume = useCallback(() => {
     if (gameRef.current?.phase !== "pause") return;
     gameRef.current.resume();
@@ -95,7 +105,8 @@ export function FoxGame({ leaderboard, onBoard, intro = true }: FoxGameProps) {
   const quit = () => gameRef.current?.finish();
 
   function backToStart() {
-    if (gameRef.current?.phase === "end") gameRef.current.reset();
+    const game = gameRef.current;
+    if (game?.phase === "end" || game?.phase === "learned") game.reset();
   }
 
   /** До списку під грою. Спершу звичайна сторінка: поки гра на весь екран, решта `inert` і не прокручується. */
@@ -117,19 +128,20 @@ export function FoxGame({ leaderboard, onBoard, intro = true }: FoxGameProps) {
       texts: text,
       touch: coarse.matches,
       onPhase: (phase, result = undefined) => setView({ phase, result: result ?? null }),
+      onLesson: setLesson,
     });
     gameRef.current = game;
     if (introOn.current) game.lift();
     const listeners = new AbortController();
     const { signal } = listeners;
-    /** Клавішу тримали, коли зʼявилося вікно «Кінець гри»: її відпускання не має натиснути кнопку. */
+    /** Клавішу тримали, коли зʼявилося вікно «Кінець гри» чи кінця навчання: її відпускання не має натиснути кнопку. */
     let swallowed: string | null = null;
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
       const { code, repeat } = event;
       const target = event.target as Element;
-      if (game.phase === "end") {
+      if (game.phase === "end" || game.phase === "learned") {
         // Те саме з літерою W: інакше вона лишилась би в полі ніка.
         if (repeat && (isPress(code) || JUMP_KEYS.includes(code))) {
           event.preventDefault();
@@ -157,7 +169,7 @@ export function FoxGame({ leaderboard, onBoard, intro = true }: FoxGameProps) {
       } else if (code === "ArrowDown") {
         event.preventDefault();
         game.drop();
-      } else if (code === "KeyP" && !repeat) game.pause();
+      } else if (code === "KeyP" && !repeat) game.pressPause();
       else if (code === "Escape") {
         // Без preventDefault той самий Escape одразу закрив би вікно паузи.
         event.preventDefault();
@@ -196,6 +208,7 @@ export function FoxGame({ leaderboard, onBoard, intro = true }: FoxGameProps) {
       introOn.current = false;
       previousPhase.current = "start";
       setView({ phase: "start", result: null });
+      setLesson(null);
     };
   }, [text, run, resume, exit, enter, leave, showPane]);
 
@@ -212,7 +225,7 @@ export function FoxGame({ leaderboard, onBoard, intro = true }: FoxGameProps) {
       {intro && <GameIntro onStart={onIntroStart} onEnd={onIntroEnd} />}
       <div className="game-frame relative">
         <div ref={screenRef} data-full={full || undefined} className="game-screen absolute inset-0 rounded-field bg-scrim">
-          <div className="relative size-full overflow-hidden rounded-field">
+          <div className="game-stage relative size-full overflow-hidden rounded-field">
             <canvas
               ref={canvasRef}
               role="application"
@@ -232,32 +245,46 @@ export function FoxGame({ leaderboard, onBoard, intro = true }: FoxGameProps) {
                     <span className="game-turn-text">{text.turnPhone}</span>
                     <span className="game-turn-text-tablet">{text.turnTablet}</span>
                   </p>
-                  <Button size="lg" aria-label={text.runLabel} onClick={run}>
-                    {text.run}
-                    <svg viewBox="0 0 20 20" aria-hidden="true" className="size-5">
-                      <use href={`${fullscreenIcon.src}#icon`} />
-                    </svg>
-                  </Button>
+                  <div className="flex flex-wrap justify-center gap-3">
+                    <Button size="lg" aria-label={text.runLabel} onClick={run}>
+                      {text.run}
+                      <svg viewBox="0 0 20 20" aria-hidden="true" className="size-5">
+                        <use href={`${fullscreenIcon.src}#icon`} />
+                      </svg>
+                    </Button>
+                    <Button variant="secondary" size="lg" onClick={learn}>
+                      {text.learn}
+                    </Button>
+                  </div>
                 </div>
               </div>
             )}
 
-            {full && (
-              <button
-                type="button"
-                data-theme="dark"
-                aria-label={text.exitFull}
-                onClick={exit}
-                className="absolute right-2 bottom-2 flex size-11 cursor-pointer items-center justify-center rounded-field bg-canvas/75 text-ink transition-press hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              >
-                <svg viewBox="0 0 20 20" aria-hidden="true" className="size-5">
-                  <use href={`${closeIcon.src}#icon`} />
-                </svg>
-              </button>
-            )}
+            <LessonHint view={lesson} />
+
+            <div data-theme="dark" data-lesson={lesson ? "" : undefined} className="game-corner absolute right-2 bottom-2 flex gap-2">
+              {lesson && (
+                <Button variant="secondary" className="game-skip" onClick={() => gameRef.current?.reset()}>
+                  {text.tSkip}
+                </Button>
+              )}
+              {full && (
+                <button
+                  type="button"
+                  aria-label={text.exitFull}
+                  onClick={exit}
+                  className="flex size-11 cursor-pointer items-center justify-center rounded-field bg-canvas/75 text-ink transition-press hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  <svg viewBox="0 0 20 20" aria-hidden="true" className="size-5">
+                    <use href={`${closeIcon.src}#icon`} />
+                  </svg>
+                </button>
+              )}
+            </div>
           </div>
 
           <PauseWindow open={view.phase === "pause"} onResume={resume} onQuit={quit} />
+          <LearnedWindow open={view.phase === "learned"} onRun={run} onAgain={learn} onClose={backToStart} />
           <EndWindow result={view.result} leaderboard={leaderboard} onAgain={run} onBoard={toBoard} onClose={backToStart} />
         </div>
       </div>

@@ -42,6 +42,40 @@ export function PauseWindow({ open, onResume, onQuit }: PauseWindowProps) {
   );
 }
 
+export interface LearnedWindowProps {
+  open: boolean;
+  onRun: () => void;
+  /** «Ще раз навчання». */
+  onAgain: () => void;
+  /** Хрестик і Escape: до «Готові бігти?». */
+  onClose: () => void;
+}
+
+/** «Готово, ви все вмієте!»: кінець навчання. */
+export function LearnedWindow({ open, onRun, onAgain, onClose }: LearnedWindowProps) {
+  const text = useText("play");
+  const { close } = useText("common");
+  return (
+    <GameWindow
+      open={open}
+      title={text.tDone}
+      closeLabel={close}
+      onClose={onClose}
+      onEscape={onClose}
+      actions={
+        <>
+          <Button onClick={onRun}>{text.run}</Button>
+          <Button variant="secondary" onClick={onAgain}>
+            {text.tAgain}
+          </Button>
+        </>
+      }
+    >
+      <p className="text-body text-pretty text-ink-muted">{text.tDoneText}</p>
+    </GameWindow>
+  );
+}
+
 export interface EndWindowProps {
   /** `null` – гра ще триває, вікна немає. */
   result: GameResult | null;

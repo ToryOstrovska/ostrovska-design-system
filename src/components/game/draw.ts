@@ -237,7 +237,8 @@ export function draw({ ctx, images, world, k, viewH: h, night, reduce, running, 
     ctx.textAlign = "center";
     ctx.font = font(500, 11);
     ctx.fillStyle = colors.textMuted;
-    ctx.fillText(formatTime(t), W / 2, 19);
+    // У навчанні часу немає: це не забіг.
+    if (!world.lesson) ctx.fillText(formatTime(t), W / 2, 19);
     if (!running) return;
     ctx.fillRect(W / 2 + 24, 10, 3, 10);
     ctx.fillRect(W / 2 + 30, 10, 3, 10);

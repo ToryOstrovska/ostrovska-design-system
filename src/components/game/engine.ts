@@ -1,8 +1,10 @@
 import { draw, isPauseButton, type GameTexts } from "./draw";
+import { createLesson, type Lesson, type LessonView } from "./lesson";
 import { paintSprites } from "./sprites";
 import { drop, H, jump, newWorld, step, W, type World } from "./world";
 
-export type GamePhase = "start" | "run" | "pause" | "end";
+/** `learned` – навчання пройдено. */
+export type GamePhase = "start" | "run" | "pause" | "end" | "learned";
 
 export interface GameResult {
   coins: number;
@@ -19,6 +21,8 @@ export interface GameOptions {
   touch: boolean;
   /** Стан змінився. `result` – лише для `end`. */
   onPhase: (phase: GamePhase, result?: GameResult) => void;
+  /** Підказка навчання змінилася. `null` – навчання скінчилося або його перервали. */
+  onLesson: (view: LessonView | null) => void;
 }
 
 /** Скільки лисичка падає на місце після інтро, мс. */
@@ -31,7 +35,7 @@ export type Game = ReturnType<typeof createGame>;
  * Вікна, клавіатуру й повний екран веде FoxGame.tsx. Кадри йдуть лише під час бігу; в інших станах полотно
  * перемальовується, коли щось змінилося. `destroy` зупиняє цикл і знімає всі слухачі. У браузері нічого не зберігає.
  */
-export function createGame(canvas: HTMLCanvasElement, { texts, touch, onPhase }: GameOptions) {
+export function createGame(canvas: HTMLCanvasElement, { texts, touch, onPhase, onLesson }: GameOptions) {
   const ctx = canvas.getContext("2d")!;
   const images = paintSprites();
   const root = document.documentElement;
@@ -42,6 +46,8 @@ export function createGame(canvas: HTMLCanvasElement, { texts, touch, onPhase }:
   const { signal } = listeners;
 
   let world: World | null = null;
+  /** Триває навчання: той самий біг, але без результату. */
+  let lesson: Lesson | null = null;
   let phase: GamePhase = "start";
   let k = 1;
   let viewH = H;
@@ -84,6 +90,11 @@ export function createGame(canvas: HTMLCanvasElement, { texts, touch, onPhase }:
       finish();
       return;
     }
+    if (lesson?.tick(dt)) {
+      endLesson();
+      setPhase("learned");
+      return;
+    }
     render();
     frame = requestAnimationFrame(tick);
   }
@@ -100,8 +111,21 @@ export function createGame(canvas: HTMLCanvasElement, { texts, touch, onPhase }:
     onPhase(next, result);
   }
 
+  function endLesson() {
+    if (!lesson) return;
+    lesson = null;
+    onLesson(null);
+  }
+
   function start() {
+    endLesson();
     world = newWorld();
+    setPhase("run");
+  }
+
+  function learn() {
+    lesson = createLesson(touch, onLesson);
+    world = lesson.world;
     setPhase("run");
   }
 
@@ -109,18 +133,28 @@ export function createGame(canvas: HTMLCanvasElement, { texts, touch, onPhase }:
     if (phase === "run") setPhase("pause");
   }
 
+  /** P або значок ІІ: на останньому кроці навчання це виконане завдання, інакше – пауза. */
+  function pressPause() {
+    if (phase === "run" && !lesson?.pausePressed()) pause();
+  }
+
   function resume() {
     if (phase === "pause") setPhase("run");
   }
 
-  /** Кінець гри: сердечка скінчились або людина завершила сама. */
+  /** Кінець гри: сердечка скінчились або людина завершила сама. Навчання результату не має. */
   function finish() {
     if (!world || (phase !== "run" && phase !== "pause")) return;
+    if (lesson) {
+      reset();
+      return;
+    }
     setPhase("end", { coins: world.coins, time: world.t, rabbits: world.rabbits, lives: world.lives });
   }
 
   /** Назад до «Готові бігти?». */
   function reset() {
+    endLesson();
     world = null;
     setPhase("start");
   }
@@ -164,7 +198,7 @@ export function createGame(canvas: HTMLCanvasElement, { texts, touch, onPhase }:
       event.preventDefault();
       const rect = canvas.getBoundingClientRect();
       const scale = rect.width / W;
-      if (isPauseButton((event.clientX - rect.left) / scale, (event.clientY - rect.top) / scale, scale)) pause();
+      if (isPauseButton((event.clientX - rect.left) / scale, (event.clientY - rect.top) / scale, scale)) pressPause();
       else press();
     },
     { signal },
@@ -187,7 +221,9 @@ export function createGame(canvas: HTMLCanvasElement, { texts, touch, onPhase }:
       return phase;
     },
     start,
+    learn,
     pause,
+    pressPause,
     resume,
     finish,
     reset,

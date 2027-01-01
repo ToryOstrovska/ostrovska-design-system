@@ -28,7 +28,7 @@ export interface GameWindowProps {
 }
 
 /**
- * Вікно гри: «Пауза» й «Кінець гри». `<dialog>` на `showModal()`: фокус не виходить за вікно, воно поверх повного екрана.
+ * Вікно гри: «Пауза», «Кінець гри» й кінець навчання. `<dialog>` на `showModal()`: фокус не виходить за вікно, воно поверх повного екрана.
  * Без `useDialog`: те вікно відкриває кнопка й повертає на неї фокус, а це відкриває сама гра, і фокус далі веде вона.
  */
 export function GameWindow({ open, title, closeLabel, onClose, onEscape, onOutside, actions, children }: GameWindowProps) {

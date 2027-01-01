@@ -75,6 +75,8 @@ export interface World {
   shake: number;
   jumped: boolean;
   sky: { kind: SkyKind; from: number; to: number };
+  /** Навчання (lesson.ts): швидкість стала, сердечка не зникають. `hit` – скільки їх забрав би удар. `null` – звичайна гра. */
+  lesson: { speed: number; hit: number } | null;
 }
 
 const rnd = (a: number, b: number) => a + Math.random() * (b - a);
@@ -106,6 +108,7 @@ export function newWorld(): World {
     shake: 0,
     jumped: false,
     sky: { kind: "clear", from: 0, to: rnd(...SKY.clear) },
+    lesson: null,
   };
 }
 
@@ -121,7 +124,7 @@ export function drop(world: World) {
   if (!world.fox.ground) world.fox.fast = true;
 }
 
-const item = (k: ItemKind, x: number, y: number, warn = 0): Item => ({ k, x, y, warn, ph: 0 });
+export const item = (k: ItemKind, x: number, y: number, warn = 0): Item => ({ k, x, y, warn, ph: 0 });
 const isRunner = ({ k }: Item) => k === "rab" || k === "wolf";
 
 const clearAhead = (world: World, from: number, to: number) =>
@@ -175,11 +178,16 @@ function pop(world: World, x: number, y: number, text: string, color: Pop["color
 
 /** Мінус сердечка. `true` – гру закінчено. */
 function hurt(world: World, count: number) {
-  const { fox } = world;
-  world.lives -= count;
-  world.inv = 1.4;
+  const { fox, lesson } = world;
   world.shake = 0.25;
   pop(world, fox.x + 22, fox.y, `−${count} ♥`, "heart");
+  if (lesson) {
+    lesson.hit = count;
+    world.inv = 1;
+    return false;
+  }
+  world.lives -= count;
+  world.inv = 1.4;
   if (world.lives <= 0) {
     world.lives = 0;
     return true;
@@ -191,7 +199,7 @@ function hurt(world: World, count: number) {
 /** Один крок гри. `held` – стрибок утримують (лисичка летить вище). `true` – сердечка скінчились. */
 export function step(world: World, dt: number, held: boolean): boolean {
   world.t += dt;
-  world.speed = Math.min(world.hard ? 340 : 300, 150 + world.t * 2.2);
+  world.speed = world.lesson ? world.lesson.speed : Math.min(world.hard ? 340 : 300, 150 + world.t * 2.2);
   const dx = world.speed * dt;
   world.dist += dx;
 

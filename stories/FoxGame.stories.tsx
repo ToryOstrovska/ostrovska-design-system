@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import type { Score } from "@/lib/leaderboard/types";
-import { EndWindow, PauseWindow } from "@/src/components/game/GameWindows";
+import { EndWindow, LearnedWindow, PauseWindow } from "@/src/components/game/GameWindows";
 import { Leaderboard, type LeaderboardProps } from "@/src/components/game/Leaderboard";
+import type { LessonView } from "@/src/components/game/lesson";
+import { LessonHint } from "@/src/components/game/LessonHint";
 import type { SaveOutcome } from "@/src/components/game/useLeaderboard";
 import { PlayPage } from "@/src/components/pages/PlayPage";
 import { at, viewports } from "./viewports";
@@ -10,6 +12,7 @@ import { at, viewports } from "./viewports";
  * Гра «Лисичка-бігунка», сторінка /play (`PlayPage`): назва з кнопкою «?», гра (`FoxGame`), рейтинг, згорнуті правила.
  * У неї можна пограти просто тут: «Бігти!» відкриває гру на весь екран. День чи ніч – за темою.
  * На сайті перед нею йде інтро на 6 секунд, тут воно – лише в історії «Інтро» (зі «Зменшити рух» його немає).
+ * «Пройти навчання» теж працює; підказка й вікно наприкінці – ще й окремими історіями.
  * Сервера тут немає, тож на сторінці рейтинг «недоступний», а запис результату в окремих історіях вдаваний.
  * Рушій – `src/components/game/engine.ts`, кольори малюнків – `palette.ts`, тексти – `i18n/<мова>/play.ts`.
  * Панель вікон темна в обох темах, як корпус гри. Шапку й футер сайт додає в `app/SiteShell.tsx`.
@@ -38,6 +41,12 @@ type Story = StoryObj<typeof meta>;
 
 const nothing = () => {};
 const pause = () => <PauseWindow open onResume={nothing} onQuit={nothing} />;
+const learned = () => <LearnedWindow open onRun={nothing} onAgain={nothing} onClose={nothing} />;
+const hint = (view: Partial<LessonView>) => (
+  <main className="game-stage relative flex-1 bg-grid">
+    <LessonHint view={{ step: "mush", number: 5, total: 10, note: "task", touch: false, ...view }} />
+  </main>
+);
 const end = (coins: number, rabbits: number, lives = 0, answer: SaveOutcome = { status: "saved", place: 12 }) => (
   <EndWindow
     result={{ coins, time: 83, rabbits, lives }}
@@ -64,6 +73,11 @@ export const Page1440Dark: Story = { name: "Сторінка · 1440 · темн
 
 export const Pause375: Story = { name: "Пауза · 375", render: pause, globals: at("w375", "light") };
 export const Pause1440: Story = { name: "Пауза · 1440", render: pause, globals: at("w1440", "light") };
+export const Learned375: Story = { name: "Навчання · кінець · 375", render: learned, globals: at("w375", "light") };
+export const Learned1440: Story = { name: "Навчання · кінець · 1440", render: learned, globals: at("w1440", "light") };
+export const HintTask: Story = { name: "Навчання · підказка", render: () => hint({}), globals: at("w1440", "light") };
+export const HintOk: Story = { name: "Навчання · вдалося", render: () => hint({ note: "ok" }), globals: at("w1440", "dark") };
+export const HintHit: Story = { name: "Навчання · зачепили · 375", render: () => hint({ step: "wolf", number: 6, total: 9, note: "hit2", touch: true }), globals: at("w375", "light") };
 export const End375: Story = { name: "Кінець гри · 375", render: () => end(42, 2), globals: at("w375", "light") };
 export const End1440: Story = { name: "Кінець гри · 1440", render: () => end(42, 2), globals: at("w1440", "light") };
 export const EndByPlayer: Story = { name: "Кінець гри · завершили самі", render: () => end(42, 2, 2), globals: at("w375", "light") };
