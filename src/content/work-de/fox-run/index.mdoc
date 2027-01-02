@@ -1,0 +1,120 @@
+---
+title: >-
+  Fuchslauf
+summary: >-
+  Ein Pixelspiel im Browser: Der Fuchs läuft, Sie springen. Mit Tutorial, Rangliste und in drei Sprachen.
+role: >-
+  Idee, Regeln, Design, Texte
+team: >-
+  Code und Pixel-Sprites – gemeinsam mit Claude
+duration: >-
+  November 2026 – Januar 2027
+coverDesktopAlt: >-
+  Pixelspiel: Ein Fuchs springt über eine Falle und eine Tanne, oben drei Herzen, die Zeit und der Münzzähler
+coverPhoneAlt: >-
+  Die Spielseite auf dem Smartphone auf Ukrainisch: das Fenster „Bereit zum Laufen?“ mit zwei Buttons
+draft: false
+---
+Ein eigenes Projekt. Idee, Regeln, Texte und Entscheidungen stammen von mir. Den Code hat Claude Code geschrieben, die Pixel-Sprites hat Claude gezeichnet, und ich habe gesagt, was geändert werden soll.
+
+## Kurz gesagt
+
+{% rows
+   items=[{label: "Idee", text: "Ein Laufspiel wie der Dinosaurier in Chrome, nur mit einem Fuchs, dem Maskottchen meiner Website."}, {label: "Was ich gemacht habe", text: "Ich habe mir die Regeln ausgedacht, einen Prototyp gebaut, andere spielen lassen, das Spiel nach ihrem Feedback geändert und es in die Website eingebaut."}, {label: "Ergebnis", text: "Man kann am Computer, auf dem Tablet und auf dem Smartphone spielen, auf Ukrainisch, Englisch und Deutsch. Es gibt ein Tutorial und eine gemeinsame Rangliste."}]
+   hypotheses=false /%}
+
+{% cards
+   items=[{title: "3 Sprachen", text: "Ukrainisch, Englisch, Deutsch"}, {title: "10 Schritte", text: "hat das Tutorial am Computer, 9 auf dem Smartphone"}, {title: "6 Sekunden", text: "dauert das Intro, und man kann es überspringen"}]
+   bigNumbers=true /%}
+
+{% video
+   file="/images/work-de/fox-run/run-bdb45f74.mp4"
+   poster="/images/work-de/fox-run/run-poster-d9c20c5e.webp"
+   alt="Ein Lauf: Der Fuchs springt über eine Tanne, eine Falle, einen Wolf und einen Pilz, sammelt Münzen und fängt ein Kaninchen" /%}
+
+## Aufgabe
+
+### Früher habe ich davon geträumt, Spieleentwicklerin zu werden. Hier wollte ich herausfinden, ob ich das kann.
+
+{% rows
+   items=[{label: "Warum ein Spiel im Portfolio", text: "Ich wollte, dass die Website etwas Eigenes hat. Außerdem vermisse ich ein wenig die einfachen Spiele von früher."}, {label: "Für wen", text: "Für Menschen, die sich meine Projekte ansehen wollen. Das Spiel stört nicht: Der Link dazu steht unten auf der Seite."}, {label: "Einfache Regeln", text: "Drei Herzen. Münzen bringen Punkte, Pilze und Tannen kosten ein Herz, ein Kaninchen bringt 50 Münzen, ein Huhn gibt ein Herz zurück. Nach 200 Münzen kommen Fallen und ein Wolf dazu."}, {label: "Kein Ende", text: "Zuerst endete das Spiel bei 100 Münzen. Diese Grenze habe ich entfernt: Man läuft, solange noch Herzen da sind."}]
+   hypotheses=false /%}
+
+## Entscheidungen
+
+{% decision
+   number=1
+   title="Eine Falle statt eines Meteoriten"
+   rows=[{label: "Vorher", text: "Nach 200 Münzen fielen Meteoriten vom Himmel."}, {label: "Was nicht gut war", text: "Im Spiel geht es um Tempo, deshalb blieb keine Zeit zu verstehen, wann der Meteorit einschlägt. Zu sehen war nur ein Fleck auf dem Boden."}, {label: "Wofür ich mich entschieden habe", text: "Eine Falle. Sie steht auf dem Boden, man sieht sie rechtzeitig, und es ist klar, was zu tun ist: darüberspringen."}] %}
+{% beforeAfter
+   before="/images/work-de/fox-run/meteor-0e7b05a7.webp"
+   beforeAlt="Ein Meteorit fällt vom Himmel, auf dem Boden vor dem Fuchs ist ein roter Fleck"
+   after="/images/work-de/fox-run/trap-474a550b.webp"
+   afterAlt="Der Fuchs springt über eine Falle, die neben einer Tanne auf dem Boden steht"
+   beforeLabel="Vorher"
+   afterLabel="Nachher"
+   caption="Der Meteorit im Prototyp, November 2026, und die Falle im Spiel, Januar 2027." /%}
+{% /decision %}
+
+{% decision
+   number=2
+   title="Ein freiwilliges Tutorial"
+   rows=[{label: "Vorher", text: "Die Regeln standen als Text unter dem Spiel."}, {label: "Was nicht gut war", text: "Einer der ersten Spieler merkte erst dann, worauf er treten darf, wenn er ein Herz verlor."}, {label: "Wofür ich mich entschieden habe", text: "Neben „Los!“ gibt es den Button „Erst üben“. Dort verliert man keine Herzen und kann einen Fehler gleich wiederholen. Wer sofort spielen möchte, drückt „Los!“."}] %}
+{% picture
+   src="/images/work-de/fox-run/lesson-9587abce.webp"
+   alt="Schritt 5 von 10: „Pilz und Tanne sind gefährlich. Darüberspringen!“, vor dem Fuchs steht ein Pilz"
+   caption="Das Tutorial: der Schritt mit dem Pilz."
+   frame="none" /%}
+{% /decision %}
+
+{% decision
+   number=3
+   title="Das Spiel startet nicht von selbst"
+   rows=[{label: "Vorher", text: "Auf dem Smartphone startete das Spiel, sobald man den Bildschirm drehte."}, {label: "Was nicht gut war", text: "Als das Tutorial dazukam, konnte man es nicht auswählen: Das Spiel lief schon."}, {label: "Wofür ich mich entschieden habe", text: "Nach dem Drehen sieht man beide Buttons und entscheidet selbst. Auch nach einer Pause läuft das Spiel nicht von allein weiter."}] %}
+{% picture
+   src="/images/work-de/fox-run/start-6dbd7aef.webp"
+   alt="Das Fenster „Bereit zum Laufen?“ mit den Buttons „Los!“ und „Erst üben“"
+   caption="Das Spiel wartet, bis man sich entschieden hat."
+   frame="none" /%}
+{% /decision %}
+
+{% decision
+   number=4
+   title="Ein Wolf ohne Warnung"
+   rows=[{label: "Vorher", text: "Vor dem Wolf blinkte ein Ausrufezeichen."}, {label: "Was nicht gut war", text: "Damit war das Spiel zu leicht: Man wusste sofort, wann man springen muss."}, {label: "Wofür ich mich entschieden habe", text: "Ich habe es entfernt. Ob das Spiel dadurch zu schwer geworden ist, prüfe ich noch."}] %}
+{% /decision %}
+
+{% decision
+   number=5
+   title="Eine Rangliste ohne Registrierung"
+   rows=[{label: "Wofür ich mich entschieden habe", text: "Nach dem Lauf kann man einen Spitznamen eintragen. Der echte Name ist nicht nötig."}, {label: "Daten", text: "Im Browser speichert das Spiel nichts. Das Ergebnis bleibt bis zu 12 Monate in der Datenbank, das steht in drei Sprachen in der Datenschutzerklärung."}, {label: "Der Preis dieser Entscheidung", text: "Ohne Konten ist schwerer zu erkennen, wem ein Eintrag gehört. Deshalb lösche ich Ergebnisse von Hand und erst nach einer Prüfung."}] %}
+{% /decision %}
+
+## Das Intro
+
+Eine kurze Geschichte: Der Fuchs steht im Regen an einer Haltestelle, ein Lkw kommt, und er landet in einer neuen Welt. Zuerst wollte ich diese Geschichte vor der ganzen Website zeigen. Ich habe mich dagegen entschieden: Man kommt wegen der Projekte und nicht, um zu warten. Vor einem Spiel passt sie. Man kann sie überspringen, und wenn im System „Bewegung reduzieren“ eingeschaltet ist, wird sie nicht gezeigt.
+
+{% video
+   file="/images/work-de/fox-run/intro-f7d1404f.mp4"
+   poster="/images/work-de/fox-run/intro-poster-f6383fb8.webp"
+   alt="Der Fuchs wartet mit einem Regenschirm im Regen an einer Haltestelle, ein Lkw kommt, und der Fuchs sitzt in der Kabine" /%}
+
+## Barrierefreiheit
+
+- Man kann mit Tastatur, Maus und per Touch spielen.
+- Regeln und Hinweise stehen in Worten da, nicht nur in Farbe.
+- Die Pixelschrift habe ich entfernt: Auf Kyrillisch war sie schlecht lesbar.
+
+## Was ich gelernt habe
+
+{% rows
+   items=[{label: "Am meisten hat mich überrascht, dass es gar nicht so schwer ist.", text: "Mit KI und eigener Spielerfahrung. Ich habe viele verschiedene Spiele gespielt, deshalb verstehe ich, welche Mechaniken es gibt und wofür jede gut ist."}, {label: "Das Spiel war leichter zu machen als die Portfolio-Website.", text: "Es ist einfach und pixelig, wie auf alten Handys und den ersten Konsolen. Es gibt keine Registrierung und keine Konten, also muss ich mir keine Gedanken über Passwort-Wiederherstellung, einen Adminbereich und stärkeren Schutz machen. Mit mehreren Welten wäre es schon ein vollwertiges Produkt, das mehr Ressourcen braucht."}, {label: "Eine Mechanik muss zum Tempo des Spiels passen.", text: "Wenn ich noch einmal anfinge, würde ich gar nicht erst Meteoriten nehmen. Wo man ein Level im eigenen Tempo spielt, könnten sie funktionieren. In einem Spiel auf Tempo nicht."}, {label: "Einen kleinen Traum habe ich mir teilweise erfüllt.", text: "Das Spiel ist einfach, aber es ist meins, und man kann es schon spielen."}]
+   hypotheses=false /%}
+
+## Wie es weitergeht
+
+- Eine zweite Welt, in der der Fuchs ein Kätzchen rettet.
+- Noch ein Spiel, in dem der Fuchs Eier fängt.
+- Eine App für Smartphone, Tablet und Computer: ohne Internet und ohne Werbung.
+
+[Fuchslauf spielen](/de/play)

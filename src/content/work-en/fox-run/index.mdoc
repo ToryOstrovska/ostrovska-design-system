@@ -1,0 +1,120 @@
+---
+title: >-
+  Fox Run
+summary: >-
+  A pixel game in the browser: the fox runs, you jump. With a tutorial, a leaderboard and three languages.
+role: >-
+  Idea, rules, design, copy
+team: >-
+  Code and pixel sprites – together with Claude
+duration: >-
+  November 2026 – January 2027
+coverDesktopAlt: >-
+  Pixel game: a fox jumps over a trap and a fir tree; three hearts, the time and a coin counter at the top
+coverPhoneAlt: >-
+  The game page on a phone in Ukrainian: the “Ready to run?” window with two buttons
+draft: false
+---
+A personal project. The idea, rules, copy and decisions are mine. Claude Code wrote the code, Claude drew the pixel sprites, and I said what to change.
+
+## In short
+
+{% rows
+   items=[{label: "Idea", text: "A running game like the Chrome dinosaur, only with a fox, the mascot of my site."}, {label: "What I did", text: "I came up with the rules, put together a prototype, let other people play, changed the game after their feedback and added it to the site."}, {label: "Result", text: "You can play on a computer, tablet or phone, in Ukrainian, English and German. There’s a tutorial and a shared leaderboard."}]
+   hypotheses=false /%}
+
+{% cards
+   items=[{title: "3 languages", text: "Ukrainian, English, German"}, {title: "10 steps", text: "in the tutorial on a computer, 9 on a phone"}, {title: "6 seconds", text: "an intro you can skip"}]
+   bigNumbers=true /%}
+
+{% video
+   file="/images/work-en/fox-run/run-bdb45f74.mp4"
+   poster="/images/work-en/fox-run/run-poster-d9c20c5e.webp"
+   alt="A run: the fox jumps over a fir tree, a trap, a wolf and a mushroom, collects coins and catches a rabbit" /%}
+
+## The task
+
+### I once dreamed of becoming a game developer. Here I decided to find out if I could.
+
+{% rows
+   items=[{label: "Why a game in a portfolio", text: "I wanted the site to have something of its own. And I miss the simple games of the past a little."}, {label: "Who it’s for", text: "For people who came to look at my work. The game doesn’t get in the way: the link to it is at the bottom of the page."}, {label: "Simple rules", text: "Three hearts. Coins give points, mushrooms and fir trees take a heart, a rabbit gives 50 coins, a hen gives a heart back. After 200 coins, traps and a wolf appear."}, {label: "There’s no end", text: "At first the game ended at 100 coins. I removed the limit: you run for as long as you have hearts."}]
+   hypotheses=false /%}
+
+## Decisions
+
+{% decision
+   number=1
+   title="A trap instead of a meteor"
+   rows=[{label: "Before", text: "After 200 coins, meteors fell from the sky."}, {label: "What was wrong", text: "It’s a game of speed, so people had no time to work out when a meteor would land. All they could see was a mark on the ground."}, {label: "What I chose", text: "A trap. It sits on the ground, you can see it in advance, and it’s clear what to do: jump over it."}] %}
+{% beforeAfter
+   before="/images/work-en/fox-run/meteor-0e7b05a7.webp"
+   beforeAlt="A meteor falls from the sky, with a red mark on the ground in front of the fox"
+   after="/images/work-en/fox-run/trap-474a550b.webp"
+   afterAlt="The fox jumps over a trap on the ground next to a fir tree"
+   beforeLabel="Before"
+   afterLabel="After"
+   caption="The meteor in the prototype, November 2026, and the trap in the game, January 2027." /%}
+{% /decision %}
+
+{% decision
+   number=2
+   title="An optional tutorial"
+   rows=[{label: "Before", text: "The rules were a block of text below the game."}, {label: "What was wrong", text: "One of the first players only found out what he could step on by losing a heart."}, {label: "What I chose", text: "A “Learn to play” button next to “Run!”. You don’t lose hearts there, and you can retry a mistake right away. Anyone who wants to play at once presses “Run!”."}] %}
+{% picture
+   src="/images/work-en/fox-run/lesson-655042b5.webp"
+   alt="Step 5 of 10: “Mushrooms and fir trees are dangerous. Jump over!”, with a mushroom in front of the fox"
+   caption="The tutorial: the mushroom step."
+   frame="none" /%}
+{% /decision %}
+
+{% decision
+   number=3
+   title="The game doesn’t start by itself"
+   rows=[{label: "Before", text: "On a phone, the game started as soon as the person turned the screen."}, {label: "What was wrong", text: "Once there was a tutorial, it was impossible to choose it: the game was already running."}, {label: "What I chose", text: "After turning the phone, the person sees both buttons and decides. The game doesn’t resume from pause by itself either."}] %}
+{% picture
+   src="/images/work-en/fox-run/start-38fb7709.webp"
+   alt="The “Ready to run?” window with the buttons “Run!” and “Learn to play”"
+   caption="The game waits until the person chooses."
+   frame="none" /%}
+{% /decision %}
+
+{% decision
+   number=4
+   title="A wolf without a warning"
+   rows=[{label: "Before", text: "An exclamation mark flashed before the wolf appeared."}, {label: "What was wrong", text: "It made the game too easy: you knew right away when to jump."}, {label: "What I chose", text: "I removed it. I’m still checking whether the game has become too hard."}] %}
+{% /decision %}
+
+{% decision
+   number=5
+   title="A leaderboard without sign-up"
+   rows=[{label: "What I chose", text: "After a run you can enter a nickname. Your real name isn’t needed."}, {label: "Data", text: "The game stores nothing in the browser. A score stays in the database for up to 12 months, and the privacy policy says so in three languages."}, {label: "The cost of this decision", text: "Without accounts it’s harder to tell whose score it is. So I delete scores by hand and only after checking."}] %}
+{% /decision %}
+
+## The intro
+
+A short story: the fox stands at a bus stop in the rain, a truck arrives, and she ends up in a new world. At first I wanted to show this story before the whole site. I decided against it: people come to see my work, not to wait. Before a game it fits. You can skip it, and if “Reduce motion” is on in your system, it isn’t shown.
+
+{% video
+   file="/images/work-en/fox-run/intro-f7d1404f.mp4"
+   poster="/images/work-en/fox-run/intro-poster-f6383fb8.webp"
+   alt="The fox waits at a bus stop in the rain with an umbrella, a truck arrives, and the fox ends up in the cab" /%}
+
+## Accessibility
+
+- You can play with a keyboard, a mouse or touch.
+- Rules and hints are written in words, not only shown with color.
+- I removed the pixel font: it was hard to read in Cyrillic.
+
+## What I learned
+
+{% rows
+   items=[{label: "What surprised me most is that it isn’t that hard.", text: "With AI and my own gaming experience. I’ve played a lot of different games, so I understand what mechanics there are and what each one is for."}, {label: "The game was easier to make than the portfolio site.", text: "It’s simple and pixelated, like the games on old phones and the first consoles. There’s no sign-up and there are no accounts, so I don’t need to think through password recovery, an admin panel or stronger protection. With several worlds it would already be a full product that needs more resources."}, {label: "A mechanic has to fit the pace of the game.", text: "If I started again, I wouldn’t use meteors in the first place. Where you play a level at your own pace, they could work. In a game of speed, they don’t."}, {label: "I made a small dream partly come true.", text: "The game is simple, but it’s mine, and you can already play it."}]
+   hypotheses=false /%}
+
+## What’s next
+
+- A second world where the fox rescues a kitten.
+- One more game, where the fox catches eggs.
+- An app for phone, tablet and computer: no internet needed and no ads.
+
+[Play Fox Run](/en/play)
