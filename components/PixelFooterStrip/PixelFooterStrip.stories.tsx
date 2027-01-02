@@ -21,7 +21,7 @@ const meta = {
     (Story) => (
       <div className="bg-canvas pt-8">
         <Story />
-        <p className="bg-ink p-6 text-small text-canvas">© 2026 Вікторія Островська</p>
+        <p className="bg-ink p-6 text-small text-canvas">© 2026–2027 Вікторія Островська</p>
       </div>
     ),
   ],

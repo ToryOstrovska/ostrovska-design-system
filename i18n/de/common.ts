@@ -42,7 +42,7 @@ export const common = {
     pagesLabel: "Seiten der Website",
     impressum: { before: "", german: "Impressum", after: "" },
     privacy: "Datenschutzerklärung",
-    copyright: "© 2026 Viktoriia Ostrovska",
+    copyright: "© 2026–2027 Viktoriia Ostrovska",
     stickers: "Sticker:",
   },
 
