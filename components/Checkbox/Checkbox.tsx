@@ -33,7 +33,7 @@ export function Checkbox({ label, id, error = false, errorMessage, disabled = fa
   const message = showError ? errorMessage : undefined;
 
   return (
-    <div className={["flex flex-col gap-2", className].filter(Boolean).join(" ")}>
+    <div data-field className={["flex scroll-my-4 flex-col gap-2", className].filter(Boolean).join(" ")}>
       <div className="flex min-h-11 items-start">
         <span className="grid shrink-0">
           <input

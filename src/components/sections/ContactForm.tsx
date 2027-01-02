@@ -40,14 +40,16 @@ export interface ContactFormProps {
 
 /**
  * Форма заявки секції contact. Перевірки — lib/contact-form.ts (той самий код повторить сервер), стани й фокус — useFormSubmit,
- * надсилання — lib/send-contact.ts → серверна функція lib/contact-action.ts (лист через Resend). Помилки лише після натискання кнопки: зведення
- * над формою (фокус на нього) і текст біля кожного поля. Введене не стирається ніколи.
+ * надсилання — lib/send-contact.ts → серверна функція lib/contact-action.ts (лист через Resend). Помилки лише після натискання кнопки: одна — текст
+ * біля поля й фокус у ньому, дві й більше — ще й зведення над формою (фокус на нього). Введене не стирається ніколи.
  */
 export function ContactForm({ simulateFailure = false, defaultValues, fill = false }: ContactFormProps) {
   const { contactForm: text, form } = useText("common");
   const lang = useLang();
   const [values, setValues] = useState<ContactValues>({ name: "", email: "", message: "", ...defaultValues });
-  const { errors, status, handleSubmit, summaryRef, failureRef, successRef } = useFormSubmit<ContactField>({
+  const { errors, summaryItems, status, handleSubmit, summaryRef, failureRef, successRef } = useFormSubmit<ContactField>({
+    fields: CONTACT_FIELDS,
+    fieldId: (field) => FIELD_IDS[field],
     validate: (formData) => validateContact(readContactForm(formData), { ...text.errors, email: form.emailErrors }),
     send: (formData) => {
       formData.set(LANG_FIELD, lang);
@@ -59,11 +61,6 @@ export function ContactForm({ simulateFailure = false, defaultValues, fill = fal
     const { name, value } = event.target;
     setValues((previous) => ({ ...previous, [name]: value }));
   }
-
-  const summaryItems = CONTACT_FIELDS.filter((field) => errors[field]).map((field) => ({
-    fieldId: FIELD_IDS[field],
-    message: errors[field] as string,
-  }));
 
   const card = `${formCard}${fill ? " lg:flex-1" : ""}`;
 

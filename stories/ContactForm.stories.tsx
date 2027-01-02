@@ -30,7 +30,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-/** Натискання з порожніми полями: зведення над формою, текст біля кожного поля. */
+/** Кілька помилок (порожні поля): зведення над формою, фокус на ньому, текст біля кожного поля. */
 export const Errors: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -45,6 +45,20 @@ const filled = {
   name: "Олена",
   email: "olena@company.com",
   message: "Привіт! У нас інтернет-магазин косметики, хочемо переробити кошик і оформлення замовлення.",
+};
+
+/** Одна помилка: зведення немає, текст лише біля поля, фокус одразу в ньому. Введене лишається. */
+export const OneError: Story = {
+  args: { defaultValues: { ...filled, email: "olena@company" } },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Надіслати заявку" }));
+    const email = canvas.getByLabelText("Ваша пошта");
+    await waitFor(() => expect(email).toHaveFocus());
+    await expect(email).toHaveAccessibleDescription("Помилка: Введіть пошту у форматі name@example.com");
+    await expect(email).toHaveValue("olena@company");
+    await expect(canvas.queryByRole("group", { name: "Перевірте форму" })).toBeNull();
+  },
 };
 
 const sendFilled: Story["play"] = async ({ canvasElement }) => {
@@ -78,3 +92,5 @@ export const SuccessDark: Story = { ...Success, globals: { theme: "dark" } };
 export const FailureDark: Story = { ...Failure, globals: { theme: "dark" } };
 
 export const ErrorsDark: Story = { ...Errors, globals: { theme: "dark" } };
+
+export const OneErrorDark: Story = { ...OneError, globals: { theme: "dark" } };

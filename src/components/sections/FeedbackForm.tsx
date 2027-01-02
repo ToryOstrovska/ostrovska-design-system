@@ -46,7 +46,9 @@ export function FeedbackForm({ simulateFailure = false, defaultValues = {} }: Fe
   const lang = useLang();
   const [relation, setRelation] = useState(defaultValues.relation ?? "");
   const [length, setLength] = useState(() => countCharacters(cleanText(defaultValues.message)));
-  const { errors, status, handleSubmit, summaryRef, failureRef, successRef } = useFormSubmit<FeedbackField, HTMLHeadingElement>({
+  const { errors, summaryItems, status, handleSubmit, summaryRef, failureRef, successRef } = useFormSubmit<FeedbackField, HTMLHeadingElement>({
+    fields: FEEDBACK_FIELDS,
+    fieldId,
     validate: (formData) => validateFeedback(readFeedbackForm(formData), { ...text.errors, email: form.emailErrors }),
     send: (formData) => {
       formData.set(LANG_FIELD, lang);
@@ -83,11 +85,6 @@ export function FeedbackForm({ simulateFailure = false, defaultValues = {} }: Fe
     error: Boolean(errors[name]),
     errorMessage: errors[name],
   });
-
-  const summaryItems = FEEDBACK_FIELDS.filter((name) => errors[name]).map((name) => ({
-    fieldId: fieldId(name),
-    message: errors[name] as string,
-  }));
 
   return (
     <div className={formCard}>

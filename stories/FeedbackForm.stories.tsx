@@ -36,7 +36,7 @@ const submit = async (canvasElement: HTMLElement) => {
   return canvas;
 };
 
-/** Порожня форма: зведення над полями, текст біля кожного поля, фокус на зведенні. */
+/** Кілька помилок (порожня форма): зведення над полями, текст біля кожного поля, фокус на зведенні. */
 export const Errors: Story = {
   play: async ({ canvasElement }) => {
     const canvas = await submit(canvasElement);
@@ -66,14 +66,39 @@ const filled = {
   consent: true,
 };
 
-/** Посада на 221 символ: текст не обрізано, помилка біля поля й у зведенні. */
+/** Одна помилка: зведення немає, фокус одразу в полі, читач екрана чує текст помилки. */
+const oneError =
+  (role: "textbox" | "radio" | "checkbox", name: string | RegExp, message: string): Story["play"] =>
+  async ({ canvasElement }) => {
+    const canvas = await submit(canvasElement);
+    const field = canvas.getByRole(role, { name });
+    await waitFor(() => expect(field).toHaveFocus());
+    await expect(field).toHaveAccessibleDescription(expect.stringContaining(message));
+    await expect(canvas.queryByRole("group", { name: "Перевірте форму" })).toBeNull();
+  };
+
+/** Одна помилка: немає згоди. */
+export const OneErrorConsent: Story = {
+  args: { defaultValues: { ...filled, consent: false } },
+  play: oneError("checkbox", /^Погоджуюсь/, "Підтвердьте згоду на публікацію відгуку"),
+};
+export const OneErrorConsentDark: Story = { ...OneErrorConsent, globals: { theme: "dark" } };
+
+/** Одна помилка: не вибрано «Ми працювали разом як», фокус на першому чипі. */
+export const OneErrorRelation: Story = {
+  args: { defaultValues: { ...filled, relation: "" } },
+  play: oneError("radio", "Клієнт", "Виберіть, як ми працювали разом"),
+};
+
+/** Посада на 221 символ: текст не обрізано, помилка лише біля поля. */
 export const PositionTooLong: Story = {
   args: { defaultValues: { ...filled, position: "а".repeat(221) } },
   play: async ({ canvasElement }) => {
     const canvas = await submit(canvasElement);
-    const summary = await canvas.findByRole("group", { name: "Перевірте форму" });
-    await expect(within(summary).getAllByRole("link")).toHaveLength(1);
-    await expect(canvas.getByLabelText("Посада і компанія")).toHaveValue("а".repeat(221));
+    const position = canvas.getByLabelText("Посада і компанія");
+    await waitFor(() => expect(position).toHaveFocus());
+    await expect(position).toHaveValue("а".repeat(221));
+    await expect(canvas.queryByRole("group", { name: "Перевірте форму" })).toBeNull();
   },
 };
 

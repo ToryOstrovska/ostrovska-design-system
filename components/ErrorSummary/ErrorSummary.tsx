@@ -1,6 +1,8 @@
 "use client";
 
-import { useId, type MouseEvent, type Ref } from "react";
+import { useId, type Ref } from "react";
+import iconArrow from "@/assets/icon-arrow-down.svg";
+import { focusField } from "@/lib/focus-field";
 
 export interface ErrorSummaryItem {
   /** `id` поля з помилкою: посилання веде на `#id` і ставить фокус у поле. */
@@ -24,17 +26,10 @@ export interface ErrorSummaryProps {
   className?: string;
 }
 
-/** Клік по посиланню ставить фокус у поле (і прокручує до нього), а не лише змінює адресу. */
-function focusField(event: MouseEvent<HTMLAnchorElement>, fieldId: string) {
-  const field = document.getElementById(fieldId);
-  if (!field) return;
-  event.preventDefault();
-  field.focus();
-}
-
 /**
  * Зведення помилок над формою (як GOV.UK Error summary): заголовок і посилання на кожне поле
  * з помилкою. Зʼявляється лише після натискання кнопки надсилання; фокус переходить на нього.
+ * Для двох і більше помилок: єдину форма показує лише біля поля (useFormSubmit).
  * Межа 2 `danger`, фон `surface`, радіус `field`.
  */
 export function ErrorSummary({ title, errors, headingLevel = 3, ref, className }: ErrorSummaryProps) {
@@ -65,13 +60,19 @@ export function ErrorSummary({ title, errors, headingLevel = 3, ref, className }
           <li key={fieldId}>
             <a
               href={`#${fieldId}`}
-              onClick={(event) => focusField(event, fieldId)}
+              // Клік ставить фокус у поле (і прокручує до нього), а не лише змінює адресу.
+              onClick={(event) => {
+                if (focusField(fieldId)) event.preventDefault();
+              }}
               className={
-                "text-small underline underline-fade decoration-1 hover:decoration-2 " +
+                "group inline-flex items-start gap-2 text-small " +
                 "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               }
             >
-              {message}
+              <svg viewBox="0 0 20 20" aria-hidden="true" className="mt-0.5 size-4 shrink-0">
+                <use href={`${iconArrow.src}#icon`} />
+              </svg>
+              <span className="underline-reveal group-hover:decoration-current">{message}</span>
             </a>
           </li>
         ))}

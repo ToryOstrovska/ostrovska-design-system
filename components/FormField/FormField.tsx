@@ -118,7 +118,7 @@ export function FormField(props: FormFieldProps) {
   );
 
   return (
-    <div className={["flex flex-col gap-2", multiline && grow ? "flex-1" : null, className].filter(Boolean).join(" ")}>
+    <div data-field className={["flex scroll-my-4 flex-col gap-2", multiline && grow ? "flex-1" : null, className].filter(Boolean).join(" ")}>
       <label htmlFor={fieldId} className={["text-small font-medium", disabled ? "text-ink-muted" : "text-ink"].join(" ")}>
         {label}
       </label>

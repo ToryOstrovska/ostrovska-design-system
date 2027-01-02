@@ -60,12 +60,13 @@ export function RadioChips({
 
   return (
     <fieldset
+      data-field
       role="radiogroup"
       disabled={disabled}
       aria-required={required || undefined}
       aria-invalid={showError || undefined}
       aria-describedby={message ? errorId : undefined}
-      className={["min-w-0", className].filter(Boolean).join(" ")}
+      className={["min-w-0 scroll-my-4", className].filter(Boolean).join(" ")}
     >
       <legend className={`mb-2 text-small font-medium ${disabled ? "text-ink-muted" : "text-ink"}`}>{legend}</legend>
       <div className="flex flex-col gap-2">
@@ -79,6 +80,8 @@ export function RadioChips({
                 value={option.value}
                 checked={value === option.value}
                 onChange={() => onChange(option.value)}
+                // Фокус після помилки стає на перший варіант, а опис групи озвучують не всі читачі екрана.
+                aria-describedby={i === 0 && message ? errorId : undefined}
                 className="sr-only"
               />
               <svg viewBox="0 0 16 16" aria-hidden="true" className="hidden size-4 shrink-0 group-has-checked:block">
