@@ -31,7 +31,7 @@ Title і description — [lib/legal.ts](../lib/legal.ts), список мов �
 Секція сторінки має `id` `impressum-<мова>` або `datenschutz-<мова>`. Розділи всередині теж мають `id`, на них можна дати посилання:
 
 - Impressum: `impressum-de-kontakt`, `impressum-de-bildnachweise`, `impressum-uk-contacts`, `impressum-uk-images`, `impressum-en-contact`, `impressum-en-images`;
-- Datenschutz, 13 розділів: `datenschutz-<мова>-…` з закінченнями `controller`, `summary`, `hosting`, `form`, `feedback`, `email`, `video`, `game`, `storage`, `fonts`, `rights`, `encryption`, `changes`. На розділ 7 (`video`) посилаються за номером розділи 2 і 9, на розділ 8 (`game`) – розділ 2: змінюєш нумерацію — онови й їх, трьома мовами. На `datenschutz-uk-video` веде посилання з віконця «i» під відео (`VideoInfo`).
+- Datenschutz, 13 розділів: `datenschutz-<мова>-…` з закінченнями `controller`, `summary`, `hosting`, `form`, `feedback`, `email`, `video`, `game`, `storage`, `fonts`, `rights`, `encryption`, `changes`. На розділ 3 (`hosting`: хостинг і статистика) посилається за номером розділ 2, на розділ 7 (`video`) – розділи 2 і 9, на розділ 8 (`game`) – розділ 2: змінюєш нумерацію — онови й їх, трьома мовами. На `datenschutz-uk-video` веде посилання з віконця «i» під відео (`VideoInfo`).
 
 ## Вигляд
 
@@ -52,7 +52,7 @@ Title і description — [lib/legal.ts](../lib/legal.ts), список мов �
 Текст /datenschutz описує те, що робить код. Змінюєш щось із цього — спершу узгодь новий текст з Вікторією:
 
 - сховище браузера (зараз лише `theme` у localStorage, після кліку) або cookies (сам сайт для відвідувачів їх не ставить; Vimeo й Loom можуть, після запуску відео);
-- аналітику чи інші сторонні сервіси (аналітики немає; відео Vimeo і Loom описує розділ 7);
+- аналітику чи інші сторонні сервіси (Vercel Web Analytics описує розділ 3, на нього посилається розділ 2: без cookies і власних подій, у статистику йде адреса сторінки без параметрів, `app/SiteAnalytics.tsx`; відео Vimeo і Loom описує розділ 7);
 - відео в кейсах: інший сервіс, завантаження без натискання, запамʼятовування згоди, параметр `dnt` у Vimeo ([lib/video-embed.ts](../lib/video-embed.ts)), напис кнопки «Дивитися демо» (він є в тексті розділу 7);
 - хостинг (Vercel), надсилання листів (Resend), поля форми заявки й форми відгуку, що саме з відгуку видно на сайті;
 - захист форм: зараз у базі Upstash лише число листів за день (`forms:<дата>`), без даних людини, тож політика про нього не каже; зʼявиться IP чи інші дані – спершу текст;

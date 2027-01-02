@@ -18,11 +18,11 @@ export function DatenschutzUk() {
       <LegalPart id="datenschutz-uk-summary" title="2. Коротко">
         <p>
           Це сайт-портфоліо. Я обробляю персональні дані лише тоді, коли без них сайт не працює, коли ви самі
-          пишете мені або записуєте свій результат у рейтинг гри (розділ 8). Аналітики, трекерів і реклами на сайті немає. Сам сайт не використовує cookies для
+          пишете мені або записуєте свій результат у рейтинг гри (розділ 8). Я бачу лише загальну статистику відвідувань, без cookies (розділ 3). Рекламних трекерів і реклами на сайті немає. Сам сайт не використовує cookies для
           відвідувачів. Демо-відео завантажуються з Vimeo і Loom лише після вашого натискання (розділ 7).
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-uk-hosting" title="3. Хостинг: Vercel">
+      <LegalPart id="datenschutz-uk-hosting" title="3. Хостинг і статистика: Vercel">
         <p>
           Сайт розміщено у Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, США. Коли ви відкриваєте
           сторінку, Vercel технічно отримує й коротко зберігає в журналах сервера IP-адресу, дату й час, адресу
@@ -30,6 +30,14 @@ export function DatenschutzUk() {
           від атак. Підстава: ст.&nbsp;6 (1) (f) DSGVO – законний інтерес у стабільній і безпечній роботі сайту.
           Vercel сертифіковано за EU-U.S. Data Privacy Framework (ст.&nbsp;45 DSGVO), з Vercel діє договір про
           обробку даних (Data Processing Addendum). Журнали видаляються автоматично за короткий час.
+        </p>
+        <p>
+          Щоб розуміти, які сторінки відкривають і звідки приходять відвідувачі, я користуюся Vercel Web Analytics.
+          Cookies вона не використовує. Vercel отримує адресу сторінки, час, сайт, з якого ви прийшли, приблизне місце
+          (країна, регіон, місто), тип пристрою, операційну систему й браузер. Щоб порахувати відвідувачів, Vercel
+          створює із запиту код (хеш); за даними Vercel, його відкидають через 24 години. Мені видно загальні цифри, а
+          не окремих людей. Підстава: ст.&nbsp;6 (1) (f) DSGVO – законний інтерес розуміти, як користуються сайтом, і
+          покращувати його.
         </p>
       </LegalPart>
       <LegalPart id="datenschutz-uk-form" title="4. Форма заявки: Resend">
@@ -160,12 +168,12 @@ export function DatenschutzDe() {
       <LegalPart id="datenschutz-de-summary" title="2. Überblick">
         <p>
           Diese Website ist ein Portfolio. Ich verarbeite personenbezogene Daten nur, soweit es für den Betrieb der
-          Website nötig ist, Sie mir schreiben oder Ihr Ergebnis in die Rangliste des Spiels eintragen (Abschnitt 8). Es gibt keine Analyse- oder Tracking-Tools und keine Werbung. Die
+          Website nötig ist, Sie mir schreiben oder Ihr Ergebnis in die Rangliste des Spiels eintragen (Abschnitt 8). Ich sehe nur eine allgemeine Besuchsstatistik ohne Cookies (Abschnitt 3). Es gibt keine Werbe-Tracker und keine Werbung. Die
           Website selbst verwendet für Besucherinnen und Besucher keine Cookies. Demovideos werden erst nach Ihrem
           Klick von Vimeo und Loom geladen (Abschnitt 7).
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-de-hosting" title="3. Hosting: Vercel">
+      <LegalPart id="datenschutz-de-hosting" title="3. Hosting und Statistik: Vercel">
         <p>
           Die Website wird bei Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA, gehostet. Beim Aufruf
           einer Seite verarbeitet Vercel technisch notwendige Daten in Server-Logs: IP-Adresse, Datum und Uhrzeit,
@@ -174,6 +182,15 @@ export function DatenschutzDe() {
           stabilen und sicheren Betrieb). Vercel ist nach dem EU-U.S. Data Privacy Framework zertifiziert
           (Art.&nbsp;45 DSGVO); mit Vercel besteht ein Auftragsverarbeitungsvertrag (Data Processing Addendum). Die
           Logs werden nach kurzer Zeit automatisch gelöscht.
+        </p>
+        <p>
+          Um zu verstehen, welche Seiten aufgerufen werden und woher Besucherinnen und Besucher kommen, nutze ich
+          Vercel Web Analytics. Der Dienst verwendet keine Cookies. Vercel erhält die Adresse der Seite, die Uhrzeit,
+          die Website, von der Sie kommen, den ungefähren Standort (Land, Region, Stadt), Gerätetyp, Betriebssystem
+          und Browser. Um Besuche zu zählen, erzeugt Vercel aus der Anfrage einen Code (Hash), der nach Angaben von
+          Vercel nach 24 Stunden verworfen wird. Ich sehe nur zusammengefasste Zahlen, keine einzelnen Personen.
+          Rechtsgrundlage ist Art.&nbsp;6 Abs. 1 lit. f DSGVO (berechtigtes Interesse daran, die Nutzung der Website
+          zu verstehen und sie zu verbessern).
         </p>
       </LegalPart>
       <LegalPart id="datenschutz-de-form" title="4. Kontaktformular: Resend">
@@ -324,11 +341,11 @@ export function DatenschutzEn() {
       <LegalPart id="datenschutz-en-summary" title="2. Overview">
         <p>
           This website is a portfolio. I process personal data only where this is necessary to run the website, when
-          you write to me or when you add your result to the game’s leaderboard (section 8). There are no analytics or tracking tools and no advertising. The website itself does not
+          you write to me or when you add your result to the game’s leaderboard (section 8). I only see general visit statistics, without cookies (section 3). There are no advertising trackers and no advertising. The website itself does not
           use cookies for visitors. Demo videos are loaded from Vimeo and Loom only after you click (section 7).
         </p>
       </LegalPart>
-      <LegalPart id="datenschutz-en-hosting" title="3. Hosting: Vercel">
+      <LegalPart id="datenschutz-en-hosting" title="3. Hosting and statistics: Vercel">
         <p>
           The website is hosted by Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA. When you open a page,
           Vercel processes technically necessary data in server logs: IP address, date and time, page requested, browser and
@@ -336,6 +353,14 @@ export function DatenschutzEn() {
           is Art.&nbsp;6(1)(f) GDPR (DSGVO) (legitimate interest in stable and secure operation). Vercel is certified under
           the EU-U.S. Data Privacy Framework (Art.&nbsp;45 GDPR (DSGVO)); a data processing agreement (Data Processing
           Addendum) is in place with Vercel. The logs are deleted automatically after a short time.
+        </p>
+        <p>
+          To understand which pages are opened and where visitors come from, I use Vercel Web Analytics. It does not
+          use cookies. Vercel receives the page address, the time, the website you came from, your approximate
+          location (country, region, city), device type, operating system and browser. To count visitors, Vercel
+          creates a code (hash) from the request, which, according to Vercel, is discarded after 24 hours. I see only
+          aggregated figures, not individual people. The legal basis is Art.&nbsp;6(1)(f) GDPR (DSGVO) (legitimate
+          interest in understanding how the website is used and improving it).
         </p>
       </LegalPart>
       <LegalPart id="datenschutz-en-form" title="4. Contact form: Resend">
