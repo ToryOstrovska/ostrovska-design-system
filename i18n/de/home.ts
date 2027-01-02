@@ -62,7 +62,7 @@ export const home = {
       items: tuple(
         {
           title: "Zuerst kläre ich das Warum",
-          text: "Ich zeichne keinen Screen, bevor ich weiß, für wen er ist und welche Aufgabe er löst.",
+          text: "Ich zeichne keinen Screen, bevor ich weiß, für wen er ist, welche Aufgabe er löst und was man darauf tun soll.",
         },
         {
           title: "Ich denke an alle Zustände",

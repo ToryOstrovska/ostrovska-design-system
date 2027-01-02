@@ -62,7 +62,7 @@ export const home = {
       items: tuple(
         {
           title: "I start with why",
-          text: "I don’t draw a screen until I understand who it’s for and what problem it solves.",
+          text: "I don’t draw a screen until I understand who it’s for, what problem it solves and what people need to do on it.",
         },
         {
           title: "I think through every state",
