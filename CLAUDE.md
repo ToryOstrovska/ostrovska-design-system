@@ -236,4 +236,4 @@
 - Мови: де тексти, як додати переклад, перемикач: [docs/i18n.md](docs/i18n.md)
 - Impressum і Datenschutz, `/impressum` і `/datenschutz`, німецькою — `/de/…`, англійською — `/en/…` (мови, секції, вигляд, коли оновлювати тексти): [docs/legal.md](docs/legal.md)
 - Рішення щодо токенів: [docs/tokens-draft.md](docs/tokens-draft.md)
-- Storybook: https://ostrovska-design-system.vercel.app/storybook/ (живий); локально `npm run storybook` → http://localhost:6006 (Docs кожного компонента, сторінка «Токени»); збірка — `npm run build-storybook`
+- Storybook: https://viktoriiaostrovska.com/storybook/ (живий); локально `npm run storybook` → http://localhost:6006 (Docs кожного компонента, сторінка «Токени»); збірка — `npm run build-storybook`

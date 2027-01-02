@@ -3,7 +3,7 @@ import { dictionaries } from "../i18n";
 import { uk } from "../i18n/uk";
 import { defaultLang, localePath, ogLocales, type Lang } from "./i18n";
 
-export const siteUrl = "https://ostrovska-design-system.vercel.app";
+export const siteUrl = "https://viktoriiaostrovska.com";
 
 const siteNames: Record<Lang, string> = {
   uk: "Вікторія Островська",

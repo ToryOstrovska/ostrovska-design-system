@@ -21,7 +21,7 @@ export function ImpressumDe() {
           <span className="whitespace-nowrap">E-Mail:</span> <LegalMail row />
         </p>
         <p>
-          Kontaktformular: <LegalContactLink>ostrovska-design-system.vercel.app/de/contact</LegalContactLink>
+          Kontaktformular: <LegalContactLink>viktoriiaostrovska.com/de/contact</LegalContactLink>
         </p>
       </LegalPart>
       <LegalPart id="impressum-de-bildnachweise" title="Bildnachweise">
@@ -111,7 +111,7 @@ export function ImpressumEn() {
           <span className="whitespace-nowrap">Email:</span> <LegalMail row />
         </p>
         <p>
-          Contact form: <LegalContactLink>ostrovska-design-system.vercel.app/en/contact</LegalContactLink>
+          Contact form: <LegalContactLink>viktoriiaostrovska.com/en/contact</LegalContactLink>
         </p>
       </LegalPart>
       <LegalPart id="impressum-en-images" title="Image credits">
