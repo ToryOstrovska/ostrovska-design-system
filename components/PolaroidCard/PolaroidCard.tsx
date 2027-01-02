@@ -20,7 +20,7 @@ export interface PolaroidCardProps {
   backCaption?: string;
   /** Атрибут `sizes` для обох картинок: ширина картки мінус поля. */
   sizes?: string;
-  /** Завантажити одразу бік, з якого починаємо (картка на першому екрані); з `autoFlipMs` другий бік — слідом. */
+  /** Завантажити одразу обидва боки картки на першому екрані; якщо починаємо зі стікера, він має пріоритет. Без `defaultFlipped` — лише фото. */
   preload?: boolean;
   /** Звідки почати: `false` — фото, `true` — стікер. */
   defaultFlipped?: boolean;
@@ -166,10 +166,9 @@ export function PolaroidCard({
                 alt={photoAlt}
                 fill
                 sizes={sizes}
-                // У Next 16 `priority` замінено на `preload`. Починаємо зі стікера — фото вантажиться слідом, до першого повороту.
-                preload={preload && !defaultFlipped}
-                loading={preload && defaultFlipped ? "eager" : undefined}
-                fetchPriority={preload && defaultFlipped ? "low" : undefined}
+                // У Next 16 `priority` замінено на `preload`. Фото — і тоді, коли воно на звороті: Chrome однаково вважає його
+                // найбільшою картинкою екрана (LCP), тож пізніше завантаження погіршило б замір.
+                preload={preload}
                 placeholder="blur"
                 className="object-cover"
               />
@@ -184,7 +183,9 @@ export function PolaroidCard({
                 alt={stickerAlt}
                 fill
                 sizes={sizes}
+                // Починаємо зі стікера — він має пріоритет над фото.
                 preload={preload && defaultFlipped}
+                fetchPriority={preload && defaultFlipped ? "high" : undefined}
                 className="object-contain"
               />
             </span>
