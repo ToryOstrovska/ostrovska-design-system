@@ -6,9 +6,11 @@ import { FieldError } from "../FormField/FieldError";
 import "./Checkbox.css";
 
 export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "children"> {
-  /** Текст біля галочки, `<label>`: клік по ньому теж перемикає. Посилання став поруч, не всередину. */
+  /** Текст біля галочки, `<label>`: клік по ньому теж перемикає. Посилання став у `note`, не всередину. */
   label: ReactNode;
-  /** Стан помилки: межа `danger`, під текстом — помилка. */
+  /** Посилання чи примітка під текстом, поза `<label>`: клік не перемикає галочку. Помилка стоїть нижче. */
+  note?: ReactNode;
+  /** Стан помилки: межа `danger`, під текстом (і під `note`) — помилка. */
   error?: boolean;
   errorMessage?: string;
   /** Класи на обгортку. */
@@ -25,7 +27,7 @@ const box =
  * Галочка з підписом. Справжній `<input type="checkbox">`: пробіл перемикає, читач екрана чує стан.
  * Зона натискання — увесь рядок із текстом, від 44 px.
  */
-export function Checkbox({ label, id, error = false, errorMessage, disabled = false, className, ...rest }: CheckboxProps) {
+export function Checkbox({ label, note, id, error = false, errorMessage, disabled = false, className, ...rest }: CheckboxProps) {
   const autoId = useId();
   const fieldId = id ?? autoId;
   const errorId = `${fieldId}-error`;
@@ -60,6 +62,8 @@ export function Checkbox({ label, id, error = false, errorMessage, disabled = fa
           {label}
         </label>
       </div>
+      {/* Під текстом, а не під галочкою: 24 px квадрат + 12 px проміжок. */}
+      {note ? <div className="flex pl-9">{note}</div> : null}
       <FieldError id={errorId} message={message} />
     </div>
   );

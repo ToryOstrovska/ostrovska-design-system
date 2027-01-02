@@ -155,11 +155,14 @@ export function FeedbackForm({ simulateFailure = false, defaultValues = {} }: Fe
           onChange={(event) => setLength(countCharacters(cleanText(event.target.value)))}
         />
 
-        <div className="flex flex-col items-start gap-2">
-          <Checkbox {...field("consent")} label={text.consent} value="yes" required defaultChecked={defaultValues.consent} />
-          {/* Під текстом згоди, а не під галочкою: 24 px квадрат + 12 px проміжок. */}
-          <PrivacyLink className="ml-9" />
-        </div>
+        <Checkbox
+          {...field("consent")}
+          label={text.consent}
+          note={<PrivacyLink />}
+          value="yes"
+          required
+          defaultChecked={defaultValues.consent}
+        />
 
         <TrapField />
 

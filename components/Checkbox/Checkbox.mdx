@@ -10,10 +10,11 @@ import * as CheckboxStories from "./Checkbox.stories";
 
 ## Параметри
 
-- `label` — текст біля галочки. Посилання став поруч із компонентом, а не всередину: клік по ньому не має перемикати галочку.
+- `label` — текст біля галочки. Посилання став у `note`, а не всередину: клік по ньому не має перемикати галочку.
+- `note` — посилання чи примітка під текстом, вирівняна з ним, поза `<label>`. Порядок: текст → `note` → помилка.
 - `checked` / `defaultChecked`, `onChange`, `name`, `value`, `required` — як у звичайного `<input>`.
 - `id` — сюди веде посилання зі зведення помилок.
-- `error`, `errorMessage` — стан помилки й текст під рядком.
+- `error`, `errorMessage` — стан помилки й текст під рядком (під `note`, якщо вона є).
 - `disabled` — вимкнена.
 
 ## Стани
@@ -22,7 +23,7 @@ import * as CheckboxStories from "./Checkbox.stories";
 - **hover** — межа `ink`.
 - **увімкнена** — заливка `action`, галочка `canvas`.
 - **focus** (з клавіатури) — контур `accent` 2 px з відступом 2.
-- **помилка** — межа `danger`, під текстом іконка й помилка, `aria-invalid` і `aria-describedby`.
+- **помилка** — межа `danger`, під текстом і `note` іконка й помилка, `aria-invalid` і `aria-describedby`.
 - **disabled** — `canvas`, пунктирна межа й текст `ink-muted`.
 
 Рядок від 44 px заввишки, і весь він натискається разом із текстом.
@@ -39,6 +40,7 @@ import * as CheckboxStories from "./Checkbox.stories";
   name="consent"
   value="yes"
   label="Погоджуюсь, що відгук опублікують на сайті."
+  note={<PrivacyLink />}
   required
 />`}
 />
@@ -53,4 +55,5 @@ import * as CheckboxStories from "./Checkbox.stories";
 
 <Canvas of={CheckboxStories.Checked} />
 <Canvas of={CheckboxStories.WithError} />
+<Canvas of={CheckboxStories.WithNote} />
 <Canvas of={CheckboxStories.Disabled} />
