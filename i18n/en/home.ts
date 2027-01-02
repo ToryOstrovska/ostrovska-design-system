@@ -16,6 +16,7 @@ export const home = {
     bubble: "Hi! I’m Viktoriia,\nglad you’re here",
     photoAlt: "Viktoriia Ostrovska",
     photoCaption: "that’s me :)",
+    stickerCaption: "also me :)",
     stickerAlt: "The fox, my mascot, drawn by Tosha",
   },
 

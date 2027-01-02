@@ -149,6 +149,7 @@
   --duration-closing: 240ms; /* закриття шухляди 768 і затемнення */
   --duration-slower: 360ms; /* відкриття шухляди 768 і затемнення */
   --duration-flip: 500ms; /* переворот поляроїда (виняток) */
+  --duration-flip-auto: 800ms; /* поляроїд на головній перевертається сам (виняток) */
   --duration-pekmen: 1500ms; /* «Пекмен» до lg */
   --duration-pekmen-wide: 2000ms; /* «Пекмен» з lg */
 
@@ -276,6 +277,11 @@
    Використовується лише з motion-safe:, без руху боки просто міняються. */
 @utility flip-duration {
   transition-duration: var(--duration-flip);
+}
+
+/* Автозміна поляроїда на головній: спокійніше за поворот кліком. */
+@utility flip-duration-auto {
+  transition-duration: var(--duration-flip-auto);
 }
 
 /* Фон у клітинку (макет: «Фон · клітинка 24 px»): лінії 1 px кольору grid-line на canvas, крок 24 px.

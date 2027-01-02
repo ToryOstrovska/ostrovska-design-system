@@ -18,6 +18,7 @@ export const home = {
     bubble: "Привіт! Я Вікторія,\nрада, що ви тут",
     photoAlt: "Вікторія Островська",
     photoCaption: "це я :)",
+    stickerCaption: "теж я :)",
     stickerAlt: "Лисичка – мій маскот, малюнок Тоші",
   },
 

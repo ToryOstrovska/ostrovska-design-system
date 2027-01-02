@@ -16,6 +16,7 @@ export const home = {
     bubble: "Hallo! Ich bin Viktoriia,\nschön, dass Sie da sind",
     photoAlt: "Viktoriia Ostrovska",
     photoCaption: "das bin ich :)",
+    stickerCaption: "auch ich :)",
     stickerAlt: "Der Fuchs, mein Maskottchen, gezeichnet von Tosha",
   },
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Image, { type StaticImageData } from "next/image";
 import { useText } from "@/i18n/client";
 import flipIcon from "@/assets/icon-flip.svg";
@@ -20,10 +20,15 @@ export interface PolaroidCardProps {
   backCaption?: string;
   /** Атрибут `sizes` для обох картинок: ширина картки мінус поля. */
   sizes?: string;
-  /** Завантажити фото одразу (картка на першому екрані). */
+  /** Завантажити одразу бік, з якого починаємо (картка на першому екрані); з `autoFlipMs` другий бік — слідом. */
   preload?: boolean;
   /** Звідки почати: `false` — фото, `true` — стікер. */
   defaultFlipped?: boolean;
+  /**
+   * Картка сама перевертається кожні стільки мілісекунд, завжди в один бік, доки її не натиснуть. Лише на головній
+   * (docs/motion.md, «Автозміна поляроїда»). Без пропа — лише кліком.
+   */
+  autoFlipMs?: number;
   /** Ширина картки й відступи ззовні, наприклад `w-67`. Висоту задають пропорції фото. */
   className?: string;
 }
@@ -31,12 +36,17 @@ export interface PolaroidCardProps {
 const face =
   "col-start-1 row-start-1 flex flex-col gap-2 border border-line bg-surface p-3 backface-hidden @3xs:gap-3 @3xs:p-4";
 
+/** Картки, автозміну яких людина вже спинила: памʼятаємо до перезавантаження сторінки, навіть якщо картку розмонтовано. */
+const stopped = new Set<string>();
+
 /**
  * Картка-поляроїд, що перевертається: на лицьовому боці фото, на зворотному — стікер.
  * Уся картка — одна кнопка з `aria-pressed` (натиснута = видно стікер). Її назва починається з видимого підпису:
  * «це я :) — перевернути фото» (WCAG 2.5.3, голосове керування);
  * круглий значок у куті — лише підказка. Опис видимого боку скрінрідер чує через `aria-describedby`,
  * бо вміст кнопки з `aria-label` він не читає. Поворот анімований лише без `prefers-reduced-motion`.
+ * З `autoFlipMs` картка перевертається сама; чекає під мишкою, у фокусі, поза екраном і в прихованій вкладці,
+ * а клік спиняє її до перезавантаження сторінки. Оголошень немає: у фокусі картка не міняється.
  * Картка завжди світла (`data-theme="light"`), і в темній темі теж; контур фокусу — з теми сторінки.
  */
 export function PolaroidCard({
@@ -49,31 +59,105 @@ export function PolaroidCard({
   sizes = "268px",
   preload = false,
   defaultFlipped = false,
+  autoFlipMs,
   className,
 }: PolaroidCardProps) {
   const text = useText("common").polaroid;
-  const [flipped, setFlipped] = useState(defaultFlipped);
+  /** Скільки пів обертів зроблено (непарне — видно стікер) і чи останній зробила сама картка. */
+  const [{ turns, auto }, setTurn] = useState({ turns: defaultFlipped ? 1 : 0, auto: false });
+  const flipped = turns % 2 === 1;
   const descriptionId = useId();
+  const cardRef = useRef<HTMLButtonElement>(null);
+  const cardKey = photo.src;
+  /** Спиняє автозміну одразу, не чекаючи на новий рендер. */
+  const stopRef = useRef<(() => void) | null>(null);
   // Зворотний бік без свого підпису лишає назву сталою: стан каже aria-pressed.
   const visibleCaption = (flipped && backCaption) || caption;
+
+  useEffect(() => {
+    const card = cardRef.current;
+    if (!card || !autoFlipMs || stopped.has(cardKey)) return;
+
+    const controller = new AbortController();
+    const { signal } = controller;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timer = 0;
+    let onScreen = false;
+    // На дотикових екранах :hover «прилипає» після дотику, тож зважаємо лише на справжню мишку.
+    let hovered = window.matchMedia("(hover: hover)").matches && card.matches(":hover");
+    let focused = card === document.activeElement;
+
+    /** Відлік щоразу починається заново: і після повороту, і коли картка знову вільна. */
+    const restart = () => {
+      window.clearTimeout(timer);
+      if (signal.aborted || reduced.matches || document.hidden || !onScreen || hovered || focused) return;
+      timer = window.setTimeout(() => {
+        // Інший бік ще вантажиться — порожнього не показуємо, чекаємо ще раз.
+        const ready = [...card.querySelectorAll("img")].every((image) => image.complete);
+        if (ready) setTurn(({ turns }) => ({ turns: turns + 1, auto: true }));
+        restart();
+      }, autoFlipMs);
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      onScreen = entries[entries.length - 1].isIntersecting;
+      restart();
+    });
+    observer.observe(card);
+
+    const hover = (value: boolean) => (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      hovered = value;
+      restart();
+    };
+    const focus = (value: boolean) => () => {
+      focused = value;
+      restart();
+    };
+    card.addEventListener("pointerenter", hover(true), { signal });
+    card.addEventListener("pointerleave", hover(false), { signal });
+    card.addEventListener("focus", focus(true), { signal });
+    card.addEventListener("blur", focus(false), { signal });
+    document.addEventListener("visibilitychange", restart, { signal });
+    reduced.addEventListener("change", restart, { signal });
+
+    const stop = () => {
+      controller.abort();
+      observer.disconnect();
+      window.clearTimeout(timer);
+    };
+    stopRef.current = stop;
+    return stop;
+  }, [autoFlipMs, cardKey]);
+
+  function flip() {
+    if (autoFlipMs) {
+      stopped.add(cardKey);
+      stopRef.current?.();
+    }
+    setTurn(({ turns }) => ({ turns: turns + 1, auto: false }));
+  }
 
   return (
     <div className={["@container relative rotate-4", className].filter(Boolean).join(" ")}>
       <button
+        ref={cardRef}
         type="button"
         aria-label={text.flip(visibleCaption)}
         aria-pressed={flipped}
         aria-describedby={descriptionId}
-        onClick={() => setFlipped((value) => !value)}
+        onClick={flip}
         className="group relative block w-full cursor-pointer text-left perspective-distant transition-press focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
         {/* Усередині кнопки — лише span: figure й div у <button> заборонені.
             Обидва боки в одній клітинці сітки: картка завжди заввишки з більший бік. */}
         <span
           data-theme="light"
-          className={`grid transform-3d motion-safe:transition-transform motion-safe:flip-duration motion-safe:ease-in-out ${
-            flipped ? "rotate-y-180" : "rotate-y-0"
-          }`}
+          className={`grid transform-3d motion-safe:transition-transform motion-safe:ease-in-out ${
+            auto ? "motion-safe:flip-duration-auto" : "motion-safe:flip-duration"
+          } ${flipped ? "rotate-y-180" : "rotate-y-0"}`}
+          // З автозміною кут лише росте, тож картка завжди крутиться в один бік.
+          style={autoFlipMs ? { transform: `rotateY(${turns * 180}deg)` } : undefined}
         >
           <span aria-hidden={flipped || undefined} className={face}>
             <span className="relative block aspect-portrait w-full overflow-hidden bg-canvas">
@@ -82,8 +166,10 @@ export function PolaroidCard({
                 alt={photoAlt}
                 fill
                 sizes={sizes}
-                // У Next 16 `priority` замінено на `preload`.
-                preload={preload}
+                // У Next 16 `priority` замінено на `preload`. Починаємо зі стікера — фото вантажиться слідом, до першого повороту.
+                preload={preload && !defaultFlipped}
+                loading={preload && defaultFlipped ? "eager" : undefined}
+                fetchPriority={preload && defaultFlipped ? "low" : undefined}
                 placeholder="blur"
                 className="object-cover"
               />
@@ -93,7 +179,14 @@ export function PolaroidCard({
 
           <span aria-hidden={!flipped || undefined} className={`${face} rotate-y-180`}>
             <span className="relative block aspect-portrait w-full">
-              <Image src={sticker} alt={stickerAlt} fill sizes={sizes} className="object-contain" />
+              <Image
+                src={sticker}
+                alt={stickerAlt}
+                fill
+                sizes={sizes}
+                preload={preload && defaultFlipped}
+                className="object-contain"
+              />
             </span>
             <span className="block h-7 pr-8 font-hand text-hand text-ink">{backCaption}</span>
           </span>

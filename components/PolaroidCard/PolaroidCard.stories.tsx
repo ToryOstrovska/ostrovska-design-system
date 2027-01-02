@@ -15,6 +15,7 @@ const meta = {
     stickerAlt: { control: "text", description: "Опис стікера для скрінрідера" },
     backCaption: { control: "text", description: "Підпис на зворотному боці (необовʼязковий); коли його видно, назва кнопки починається з нього" },
     defaultFlipped: { control: "boolean", description: "Почати зі зворотного боку (стікер)" },
+    autoFlipMs: { control: "number", description: "Картка сама перевертається кожні стільки мс, доки її не натиснуть (лише на головній)" },
     sizes: { control: false },
     preload: { control: false },
     className: { control: false },
@@ -53,4 +54,6 @@ export const Playground: Story = {
 
 export const Front: Story = { name: "Звичайний" };
 export const Flipped: Story = { name: "Перевернутий", args: { defaultFlipped: true } };
+/** Як на головній: починає з лисички, міняється кожні 5 с. Клік спиняє автозміну до перезавантаження; зі «Зменшити рух» її немає. */
+export const AutoFlip: Story = { name: "Автозміна", args: { defaultFlipped: true, autoFlipMs: 5000, backCaption: "теж я :)" } };
 export const Focus: Story = { name: "Фокус", play: () => userEvent.tab() };
