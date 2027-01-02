@@ -15,8 +15,8 @@ export const home = {
     cv: "Download CV",
     bubble: "Hi! I’m Viktoriia,\nglad you’re here",
     photoAlt: "Viktoriia Ostrovska",
-    photoCaption: "that’s me :)",
-    stickerCaption: "also me :)",
+    photoCaption: "me in real life :)",
+    stickerCaption: "me as anime :)",
     stickerAlt: "The fox, my mascot, drawn by Tosha",
   },
 
