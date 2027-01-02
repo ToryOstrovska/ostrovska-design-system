@@ -21,7 +21,7 @@
   --color-accent: #b04f1a; /* акцентний текст, поточна мова, контур фокусу */
   --color-ink: #1e1b16; /* основний текст */
   --color-ink-muted: #5e574c; /* приглушений текст, межі полів і другорядних кнопок */
-  --color-danger: #b0244a; /* текст помилки й межа поля в стані помилки */
+  --color-danger: #c4372c; /* текст помилки й межа поля в стані помилки */
   --color-action: #1e1b16; /* заливка основної кнопки, текст на ній — canvas */
   --color-scrim: #1e1b16; /* затемнення під шухлядою меню, однакове в обох темах: /45 у світлій, /60 у темній */
 
@@ -181,7 +181,7 @@
   --color-accent: #f0894a;
   --color-ink: #f6efe2;
   --color-ink-muted: #c9bfae;
-  --color-danger: #f07c84;
+  --color-danger: #ff7a70;
   --color-action: #f0894a;
   /* Лінії клітинки: значення світлої теми, приглушене наявним canvas. */
   --color-grid-line: color-mix(in oklab, var(--color-line) 50%, var(--color-canvas));
@@ -211,7 +211,7 @@
   --color-accent: #b04f1a;
   --color-ink: #1e1b16;
   --color-ink-muted: #5e574c;
-  --color-danger: #b0244a;
+  --color-danger: #c4372c;
   --color-action: #1e1b16;
   --color-grid-line: #e9e2d5;
   --color-cabinet: #ede3d0;
