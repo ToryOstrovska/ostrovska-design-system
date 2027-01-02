@@ -20,6 +20,7 @@ const narrow = (text: string) => typeset(text, { title: true });
  *
  * До md — рядки: малюнок ліворуч, текст і плашка праворуч. З md — сітка 2 × 2, з lg — чотири в ряд;
  * плашки в ряду на одній лінії (`mt-auto`, пункти ряду однаково високі).
+ * Пункти проявляються по одному, зліва направо (`data-reveal="item"`, docs/motion.md, «Поява при гортанні»).
  */
 export function HomeTools({ lang }: { lang: Lang }) {
   const text = getText(lang, "home").tools;
@@ -28,9 +29,9 @@ export function HomeTools({ lang }: { lang: Lang }) {
       <div className="flex flex-col gap-6 rounded-card border border-cabinet-line bg-cabinet p-6 md:gap-8 lg:p-8">
         <SectionHeading id="tools-title">{text.title}</SectionHeading>
 
-        <ul role="list" data-reveal="text" className="grid gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-4 lg:gap-6">
+        <ul role="list" className="grid gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-4 lg:gap-6">
           {text.items.map(({ name, title, text }, index) => (
-            <li key={name} className="flex gap-4 md:flex-col md:gap-3">
+            <li key={name} data-reveal="item" className="flex gap-4 md:flex-col md:gap-3">
               <Image src={pictures[index]} alt="" className="h-auto w-26 shrink-0 self-start rounded-field md:w-full" />
               <div className="flex min-w-0 flex-1 flex-col gap-2 md:gap-3">
                 <h3 className="text-body font-semibold text-ink">{narrow(title)}</h3>

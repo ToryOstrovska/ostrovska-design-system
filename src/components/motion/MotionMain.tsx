@@ -10,8 +10,11 @@ const EASE = "power2.out";
 const DURATION = { block: 0.5, line: 0.6 };
 /** При гортанні: вміст і фото — трохи після заголовка, якщо зʼявилися разом із ним. */
 const REVEAL = { step: 0.12, most: 0.24 };
-/** Виходять по черзі, один за одним: картки кейсів (назви на /work — теж, але в MotionMain.css). */
-const ORDERED = '[data-reveal="card"]';
+/** «Чим я працюю»: пункти по одному, увесь ряд разом із проявленням — до 1 с. */
+const ITEM = { step: 0.15, most: 0.45 };
+/** Виходять по черзі, один за одним: картки кейсів (назви на /work — теж, але в MotionMain.css) і пункти «Чим я працюю». */
+const ORDERED = '[data-reveal="card"], [data-reveal="item"]';
+const isItem = (element: HTMLElement) => element.dataset.reveal === "item";
 /** Блоки `data-reveal`, які видно вже на першому екрані, виходять разом з останнім його кроком: усе разом до 1 с. */
 const AFTER_ENTER = 0.4;
 /** Гортають швидше за це (px/мс) — поява вдвічі коротша й без черги: блок не має проїхати порожнім. */
@@ -25,8 +28,8 @@ const MARGIN = { calm: "100000px 0px -8% 0px", fast: "100000px 0px 15% 0px" };
 /** Перший екран (`data-enter`) проявляє CSS, а те з нього, що нижче краю екрана, чекає на гортання з міткою `data-below`. */
 const HIDDEN = "[data-below]:not([data-shown]), [data-reveal]:not([data-shown])";
 
-/** Місце серед сусідів, що виходять по черзі: затримка за REVEAL. */
-const turn = (index: number) => Math.min(index * REVEAL.step, REVEAL.most);
+/** Місце серед сусідів, що виходять по черзі: затримка за REVEAL чи ITEM. */
+const turn = (index: number, { step, most } = REVEAL) => Math.min(index * step, most);
 
 /**
  * Елемент і його сусіди в тому самому ряду. Ряд виходить цілим, разом із тими, що за краєм екрана:
@@ -90,6 +93,8 @@ function startMotion(main: HTMLElement, pace: Pace, contextSafe: ContextSafe) {
     }
 
     show(element);
+    // «Зменшити рух»: пункти не чекають своєї черги, CSS їх і не ховав.
+    if (isItem(element) && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     run(element, { opacity: 0 }, { opacity: 1, duration: DURATION.block, delay, ease: "none", clearProps: "opacity" });
   }
 
@@ -127,6 +132,7 @@ function startMotion(main: HTMLElement, pace: Pace, contextSafe: ContextSafe) {
   const observer = new IntersectionObserver(
     contextSafe((entries: IntersectionObserverEntry[]) => {
       let order = 0;
+      let item = 0;
       const hurry = lead === 0 && speed > HURRY.speed && performance.now() - last.time < 150;
       pacing = hurry ? HURRY.scale : 1;
       for (const { isIntersecting, boundingClientRect, target } of entries) {
@@ -135,6 +141,7 @@ function startMotion(main: HTMLElement, pace: Pace, contextSafe: ContextSafe) {
           observer.unobserve(element);
           if ("shown" in element.dataset || "drawn" in element.dataset) continue;
           if (boundingClientRect.bottom <= 0) show(element);
+          else if (isItem(element)) play(element, hurry ? 0 : lead + turn(item++, ITEM));
           else play(element, hurry ? 0 : lead ? lead + turn(index) : turn(order++));
         }
       }

@@ -89,8 +89,12 @@
   }
 }
 
-/* «Зменшити рух»: лінія лише проявляється. */
+/* «Зменшити рух»: лінія лише проявляється, пункти «Чим я працюю» видно одразу. */
 @media screen and (prefers-reduced-motion: reduce) {
+  html:is([data-motion="wait"], [data-motion="on"]) [data-motion-scope] [data-reveal="item"]:not([data-shown]) {
+    opacity: 1;
+  }
+
   html:is([data-motion="wait"], [data-motion="on"]) [data-motion-scope] [data-line]:not([data-drawn])::before {
     transform: none;
     opacity: var(--line, 0);
