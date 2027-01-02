@@ -158,6 +158,38 @@ Am 5. Dezember habe ich das Formular auf der Live-Website geprüft. Name und E-M
 
 KI ist ein Werkzeug. Den Fehler zu bemerken ist Aufgabe der Designerin.
 
+## Sicherheit
+
+### Eine schöne Website reicht nicht. Sie muss die Menschen schützen, die sie besuchen, und auch mich.
+
+Immer wenn auf der Website etwas Neues dazukam, habe ich gefragt: Welche Daten bekommt sie jetzt, wer sieht sie und wie lassen sie sich löschen?
+
+**Daten der Besucherinnen und Besucher**
+
+{% rows
+   items=[{label: "So wenig Daten wie möglich", text: "Es gibt keine Analyse, keine Tracker und keine Werbung. Die Website selbst setzt für Besucherinnen und Besucher keine Cookies."}, {label: "Video nach Einwilligung", text: "Vimeo und Loom laden erst nach einem Klick. Vorher ist ein Bild von meinem Server zu sehen."}, {label: "Feedback", text: "Ich veröffentliche es nur mit Einwilligung der Person und nach einer Prüfung. E-Mail-Adressen zeige ich nicht, die Einwilligung lässt sich widerrufen."}, {label: "Rangliste des Spiels", text: "Ein Spitzname genügt. Der Server wandelt die IP-Adresse in einen Code um und speichert ihn höchstens eine Stunde, um die Rangliste vor Spam zu schützen. Ergebnisse werden nach 12 Monaten gelöscht."}]
+   hypotheses=false /%}
+
+**Schutz der Website**
+
+{% rows
+   items=[{label: "Formulare", text: "Es gibt eine Falle für Bots und Begrenzungen. Wird eine Nachricht nicht gesendet, sieht man eine Ersatz-E-Mail-Adresse, und der Text bleibt erhalten. Die genauen Grenzen beschreibe ich hier nicht, um Bots nicht zu helfen. Wenn Sie Personal suchen und es Sie interessiert, fragen Sie mich gern im Gespräch."}, {label: "Adminbereich", text: "Die Anmeldung geht nur über GitHub, mit dem Recht, mein Repository zu ändern. Solange die Anmeldung nicht funktionierte, war der Bereich auf der Live-Website geschlossen."}, {label: "Storybook", text: "Die Komponentenbibliothek ist für alle offen. Deshalb sind die Formulare darin nicht echt und senden keine E-Mails."}, {label: "Schlüssel", text: "Der Code der Website ist öffentlich, die Zugangsschlüssel liegen getrennt in den Einstellungen des Hostings. GitHub prüft zusätzlich, ob ein Schlüssel in den Code geraten ist."}]
+   hypotheses=false /%}
+
+**Regeln für KI**
+
+{% rows
+   items=[{label: "Nicht auf „läuft schon“ verlassen", text: "Man nimmt leicht an, dass die KI eine Datei mit Schlüsseln nicht von selbst öffnet. Claude Code darf Dateien im Projektordner aber ohne Nachfrage lesen, so steht es in der Dokumentation. Deshalb habe ich ein ausdrückliches Verbot ergänzt."}, {label: "Verbot statt Bitte", text: "Eine Bitte im Text gibt der KI nur eine Richtung vor. Ein Verbot in den Einstellungen setzt das Programm selbst durch. Auch das ist keine hundertprozentige Garantie, deshalb schicke ich Schlüssel auch nicht in den Chat."}, {label: "Erst fragen", text: "Die KI darf die Website nur mit meiner Erlaubnis veröffentlichen und Pakete nur mit meiner Erlaubnis installieren."}]
+   hypotheses=false /%}
+
+**Meine Balance**
+
+{% rows
+   items=[{label: "Adresse", text: "Nach den Vorgaben gebe ich auf der Website meine Adresse an. Aus Sicht der Cybersicherheit ist das eine zusätzliche Information über mich. Dafür sehen die Menschen, wer hinter der Website steht, und das schafft Vertrauen."}, {label: "Öffentlicher Code", text: "Im Repository liegt nur, was ich zeigen möchte. Material unter NDA kommt nicht hinein, auch nicht als Entwurf. Solche Arbeiten zeige ich nur an meinem eigenen Computer, in einem Videogespräch und nur, wenn der Kunde es erlaubt."}, {label: "Rechtliches", text: "Impressum und Datenschutzerklärung gibt es in drei Sprachen. Mit den Vorgaben der DSGVO habe ich mich selbst anhand öffentlicher Quellen beschäftigt. Eine Rechtsberatung ist noch geplant."}, {label: "Was noch kommt", text: "Eine Content Security Policy (CSP), ein zusätzlicher Schutz, der begrenzt, von wo die Website Code laden darf."}]
+   hypotheses=false /%}
+
+Eingebauten Schutz prüfe ich immer. Eine zusätzliche Regel kostet eine Minute, ein Leck zu beheben dauert viel länger.
+
 ## Plan und Wirklichkeit
 
 ### Den Plan vom 7. November habe ich ergänzt und geändert.

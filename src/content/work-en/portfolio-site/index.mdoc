@@ -158,6 +158,38 @@ On December 5, I tested the form on the live site. Chrome filled in the name and
 
 AI is a tool. Noticing the mistake is the designer’s responsibility.
 
+## Security
+
+### A beautiful website isn’t enough. It has to protect the people who visit it, and me too.
+
+Whenever something new appeared on the site, I asked: what data does it receive now, who will see it, and how can it be deleted?
+
+**Visitors’ data**
+
+{% rows
+   items=[{label: "As little data as possible", text: "There are no analytics, trackers or ads. The site itself sets no cookies for visitors."}, {label: "Video after consent", text: "Vimeo and Loom load only after a click. Until then, you see an image from my own server."}, {label: "Testimonials", text: "I publish them only with the person’s consent and after checking them. I don’t show email addresses, and consent can be withdrawn."}, {label: "Game leaderboard", text: "A nickname is enough. The server turns the IP address into a code and keeps it for no longer than an hour, to protect the leaderboard from spam. Results are deleted after 12 months."}]
+   hypotheses=false /%}
+
+**Protecting the site**
+
+{% rows
+   items=[{label: "Forms", text: "There is a trap for bots, and there are limits. If a message isn’t sent, people see a backup email address and their text stays. I don’t describe the exact limits here, so as not to help bots. If you’re a recruiter or an employer and you’re curious, ask me when we meet."}, {label: "Admin panel", text: "You can only sign in through GitHub, with permission to change my repository. Until sign-in worked, the panel was closed on the live site."}, {label: "Storybook", text: "The component library is open to everyone, so its forms are fake and send no emails."}, {label: "Keys", text: "The site’s code is public, while access keys are stored separately, in the hosting settings. GitHub also checks that no key has ended up in the code."}]
+   hypotheses=false /%}
+
+**Rules for AI**
+
+{% rows
+   items=[{label: "Don’t rely on “it works anyway”", text: "It’s easy to assume AI won’t open a file with keys. But Claude Code can read files in the project folder without asking, as its documentation says. So I added an explicit ban."}, {label: "A ban, not a request", text: "A request in the text only guides the AI. A ban in the settings is enforced by the program itself. Even that is no 100% guarantee, so I don’t send keys in the chat either."}, {label: "Ask first", text: "AI can publish the site and install packages only with my permission."}]
+   hypotheses=false /%}
+
+**My balance**
+
+{% rows
+   items=[{label: "Address", text: "The rules require me to show my address on the site. From a cybersecurity point of view, that’s extra information about me. But people can see who is behind the site, and that builds trust."}, {label: "Public code", text: "The repository holds only what I’m ready to show. Materials under NDA never go there, not even as a draft. I’ll show such work only from my own computer, on a call, and only if the client allows it."}, {label: "The legal side", text: "The Impressum and the privacy policy are available in three languages. I studied the GDPR requirements myself, using public sources. A legal consultation is still planned."}, {label: "Still ahead", text: "A Content Security Policy (CSP), an extra layer of protection that limits where the site can load code from."}]
+   hypotheses=false /%}
+
+I always check built-in protection. An extra rule takes a minute, while fixing a leak takes much longer.
+
 ## Plan and reality
 
 ### I kept adding to and changing the plan from November 7.
