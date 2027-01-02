@@ -156,7 +156,8 @@ export function VideoPlayer({ file, url, demo, width, height, ...player }: Video
       <div
         // Кнопка лежить на відео, тож однакова в обох темах.
         data-theme="light"
-        className="relative overflow-hidden rounded-field bg-surface"
+        // Біле тло — лише під Vimeo / Loom: за дробової висоти воно визирало б світлою смужкою під своїм відео.
+        className={`relative overflow-hidden rounded-field ${file ? "" : "bg-surface"}`}
         style={{ aspectRatio: `${width} / ${height}` }}
       >
         {file ? (
