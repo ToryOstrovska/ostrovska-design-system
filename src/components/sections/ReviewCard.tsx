@@ -38,6 +38,7 @@ export interface ReviewCardProps {
 /**
  * Картка відгуку. Головна думка займає стільки рядків, скільки є, але не більше чотирьох: довша обрізається; посада – не більше трьох. «Показати повністю», єдина дія в картці, відкриває вікно з усім текстом (ReviewDialog).
  * Рядки картки – спільні для всієї стрічки (subgrid, `.reviews-strip`): імена, звʼязок і джерело на одному рівні в усіх картках.
+ * Кнопка притиснута до низу верхньої частини, над лінією: теж на одному рівні, хоч думки різної довжини.
  * Повний текст завжди є в HTML: решту ховає лише CSS на екрані (Reviews.css), тож без JavaScript і на папері видно все.
  */
 export function ReviewCard({
@@ -81,7 +82,7 @@ export function ReviewCard({
   return (
     <>
       <figure className="row-span-5 grid grid-cols-1 grid-rows-subgrid rounded-card border border-line bg-surface p-6">
-        <div>
+        <div className="flex flex-col">
           <blockquote className="flex flex-col gap-3">
             <p ref={headlineRef} className="review-headline text-body font-semibold text-ink wrap-break-word">
               {quoted(headline, lang)}
@@ -96,7 +97,7 @@ export function ReviewCard({
           </blockquote>
 
           {reserveToggle && (
-            <div ref={openerRef} className="review-toggle flex min-h-11 items-center">
+            <div ref={openerRef} className="review-toggle mt-auto flex min-h-11 items-center">
               {expandable && (
                 <button
                   type="button"
