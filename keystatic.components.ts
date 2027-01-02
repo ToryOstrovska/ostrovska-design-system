@@ -87,7 +87,7 @@ const decisionRows = fields.array(
     main: fields.checkbox({
       label: "Головний",
       description:
-        "Необовʼязково. Рядок, який на телефоні видно одразу. Без галочки це «Що я зробила» чи «Що обрала», а якщо такого немає – перший.",
+        "Необовʼязково. Рядок, який на телефоні видно одразу. Без галочки це «Що я зробила» чи «Що обрала» («What I did», «What I chose», «Was ich gemacht habe», «Wofür ich mich entschieden habe»), а якщо такого немає – перший.",
     }),
   }),
   rowList,

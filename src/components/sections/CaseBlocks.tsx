@@ -97,8 +97,11 @@ export function CaseCards({ items, bigNumbers, tint }: CaseCardsProps) {
   );
 }
 
-/** Рядок, який на телефоні видно одразу: «Що я зробила», «Що обрала». */
-const isMainRow = ({ label }: Row) => /^що\s+(я\s+)?(зробила|обрала)/i.test(label.trim());
+/**
+ * Рядок, який на телефоні видно одразу: «Що я зробила», «Що обрала»; англійською «What I did», «What I chose»;
+ * німецькою «Was ich gemacht habe», «Wofür ich mich entschieden habe».
+ */
+const isMainRow = ({ label }: Row) => /^(що\s+(я\s+)?(зробила|обрала)|what i (did|chose)|was ich gemacht habe|wofür ich mich entschieden habe)/i.test(label.trim());
 
 /** Другий і далі підписи в назві акордеона — з малої літери. Німецькою іменники пишуть з великої, тож там лишаємо, як є. */
 const lowerFirst = (text: string, lang: Lang) => (lang === "de" ? text : text.charAt(0).toLocaleLowerCase(lang) + text.slice(1));
