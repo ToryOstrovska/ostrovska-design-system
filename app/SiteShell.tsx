@@ -5,6 +5,7 @@ import { SiteBackToTop } from "@/components/BackToTop/SiteBackToTop";
 import { Navigation } from "@/components/Navigation/Navigation";
 import { PageTransition } from "@/src/components/motion/PageTransition";
 import { Footer } from "@/src/components/sections/Footer";
+import { SiteAnalytics } from "./SiteAnalytics";
 
 /**
  * Шапка й футер сайту. Використовують layout кожної мови (`app/(site)`, `app/en`, `app/de`) і 404;
@@ -39,6 +40,7 @@ export function Shell({ lang, children }: { lang?: Lang; children: ReactNode }) 
         <SiteBackToTop />
         <Footer />
       </div>
+      <SiteAnalytics />
     </div>
   );
 }
